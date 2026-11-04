@@ -106,6 +106,8 @@ protocols, but their matrices are actual submatrices.
 | `Bounds/Rank.lean` | Rank subadditivity, constant-matrix rank, existing `0,1` encoding |
 | `Bounds/Discrepancy.lean` | `sgn`, `rectBias`, and the rectangle-bias convention |
 | `Probability/Finite.lean` | `FinDist`, finite laws and sums |
+| `Probability/Events.lean` | `eventMass`, uniform cardinality ratios, mixtures, additivity and `eventMass_law` |
+| `Bounds/Corruption.lean` | Existing `maxAlmostMonoMass` interface for optional restatements of the rectangle guarantee |
 | `Protocol/Deterministic.lean` | `HasProtocol`, local reductions, encodings and `detComplexity` |
 | `Protocol/Compose.lean` | `bind`, `depth_bind_le`, transmission of finite indices |
 | `Rectangle/Basic.lean` | Rectangles, pullbacks and monochromaticity |
@@ -113,10 +115,12 @@ protocols, but their matrices are actual submatrices.
 | mathlib `Analysis/InnerProductSpace/SingularValues` | Singular values, positivity and support cardinality equal to rank |
 | mathlib `Probability/Distributions/Gaussian/Multivariate` | Standard Gaussian and invariance under linear isometries |
 
-The event-mass, mixture and conditioning lemmas should extend the same
-`Probability/Events.lean` proposed in `CORRUPTION_DISJOINTNESS_PLAN.md`.
-That file is still planned, not available. Neither the corruption lower-bound
-theorem nor the Disjointness application is required for this project.
+The event-mass and mixture API from `CORRUPTION_DISJOINTNESS_PLAN.md` landed
+in the workspace during this audit. Reuse the now-existing
+`Probability/Events.lean` and add conditioning on an event of positive mass,
+with its event-mass formula. The generic corruption lower bound has also
+landed, although neither that theorem nor the Disjointness application is a
+prerequisite for this project.
 
 The following are new work: a discrepancy **lower** bound quantified over
 distributions; amplification; low-rank cleanup; weighted spectral
@@ -464,7 +468,7 @@ Paths below are relative to `CommunicationComplexity/`. Names are proposed.
 
 | Stage | Modules | Deliverable |
 | --- | --- | --- |
-| 1. Interfaces | `LinearAlgebra/SignMatrix.lean`, shared `Probability/Events.lean`, `Bounds/DiscrepancyLower.lean` | Sign encoding and rank bridges; finite event/conditioning API; hereditary discrepancy predicate |
+| 1. Interfaces | `LinearAlgebra/SignMatrix.lean`, extend `Probability/Events.lean`, `Bounds/DiscrepancyLower.lean` | Sign encoding and rank bridges; reuse event masses and add positive-mass conditioning; hereditary discrepancy predicate |
 | 2. Elementary amplification | `Bounds/DiscrepancyAmplification.lean` | Balanced positive-bias extraction, rebalancing identity, finite-potential argument and explicit bound (3) |
 | 3. Low-rank algebra | `LinearAlgebra/SignMatrix.lean`, `Bounds/LowRankCleanup.lean` | Small spanning families, distinct-row/column bounds, slab inequality and the `1/8` cleanup theorem |
 | 4. Rank and discrepancy | `LinearAlgebra/WeightedFactorization.lean`, `Probability/GaussianSigns.lean`, `Bounds/RankDiscrepancy.lean` | Weighted spectral factorization, Gaussian angle identity, and unconditional theorem (4) |
@@ -477,8 +481,8 @@ Stage 4 is the main analytic risk. Stage 6 is the main protocol-construction
 risk. Prototype the Gaussian two-vector identity and the nested-chain exit
 protocol early, before spending time polishing asymptotic constants.
 
-The first implementation slice should establish the sign-rank convention,
-the shared event API, and the elementary amplification theorem. It gives a
+The first implementation slice should establish the sign-matrix rank convention,
+the positive-mass conditioning bridge, and the elementary amplification theorem. It gives a
 useful standalone result and checks the selected refinement. Then complete
 the two risk prototypes and proceed through the remaining milestones.
 
