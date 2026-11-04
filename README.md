@@ -101,8 +101,11 @@ Theorem 4.1.
     (`IsFoolingSet.card_add_one_le_two_pow`): a `b`-fooling set `S` and one input of value `!b`
     force `|S| + 1 ≤ 2^c`. The same bound gives `D(EQ_m) = m + 1` for `m ≥ 1`.
 
-**Still open:** round-based message models, the randomized disjointness lower bound, further
-examples (greater-than), and the paper's randomized theorems, which are outside this plan.
+**Planned next:** the [corruption bound and randomized Disjointness lower
+bound](CORRUPTION_DISJOINTNESS_PLAN.md), reusing the randomized protocols and entropy library.
+
+**Still open:** round-based message models, further examples (greater-than), and the paper's
+randomized theorems, which are outside the original plan.
 
 ## Building
 
