@@ -180,6 +180,11 @@ not yet implemented.
 - `FinDist.condEntropy μ X Y` is `H[X | Y] = ∑_y P(Y = y) · shannon (x ↦ P(X = x, Y = y) / P(Y = y))`.
   A value `y` with `P(Y = y) = 0` contributes nothing; its conditional weights are `0` by Lean's
   division convention, and its weight is `0`.
+- `FinDist.unif Ω` is the uniform distribution on a nonempty finite type. A uniform element of a
+  finset `A` is modelled as `unif {a // a ∈ A}`, and independent uniform pairs as `unif (ι × Ω)`.
+- The available facts are the chain rule, `H[X | F X] ≤ E log₂ |fiber|`, Gibbs' inequality,
+  concavity, subadditivity (`entropy_law_pair_le`, `entropy_law_pi_le`) and
+  `condEntropy_le_entropy`. Each is proved on this finite interface.
 
 ## Target statements
 
@@ -191,7 +196,7 @@ milestones as `Prop`-valued definitions:
 | `BConnLowerBound` | `c n log₂ n ≤ N₁(BConn n)` for some `c > 0` and all large `n` | 5 |
 | `BConnUpperBound` | `N₁(BConn n) ≤ C n log₂ n` for all large `n` | 6 |
 | `Theorem41` | both bounds | 5–6 |
-| `Lemma46` | the averaged bound on `log₂ (|𝒲| + 1)` with one constant `K` | 4 |
+| `Lemma46` | the averaged bound on `log₂ (|𝒲| + 1)` with one constant `K`; **proved** (`lemma46`, `K = 4`) | 4 |
 
 A milestone discharges a statement with a theorem whose type is the definition, for example
 `theorem bconn_lowerBound : BConnLowerBound`. The `*_iff` theorems restate each definition by

@@ -39,8 +39,16 @@ Theorem 4.1.
   - Lemma 4.5 (collision multiplicity `≤ |𝒲| + 1`);
   - the boundary case of one vertex per side.
 
-**None of the paper's target statements (Theorem 4.1, Lemma 4.6) is proved yet.** They are the
-goals of Milestones 4–6.
+- **Milestone 4** (entropy and colouring) proves the following:
+  - the remaining entropy facts: Gibbs' inequality, concavity, subadditivity for pairs and
+    finite tuples, conditioning reduces entropy, and uniform-distribution facts;
+  - hitting tuples, by a counting union bound;
+  - the dyadic colouring of potential edges;
+  - reconstruction of each cycle from its colours;
+  - **Lemma 4.6**, proved as `lemma46 : Lemma46` with `K = 4`.
+
+**Theorem 4.1 is not proved yet.** Its lower bound is the goal of Milestone 5 (Lemma 4.3 and the
+recurrence) and its upper bound that of Milestone 6.
 
 ## Building
 

@@ -16,11 +16,16 @@ import CommunicationComplexity.Combinatorics.CycleSurgery
 import CommunicationComplexity.Probability.Finite
 import CommunicationComplexity.Probability.Entropy
 import CommunicationComplexity.Probability.ConditionalEntropy
+import CommunicationComplexity.Probability.Subadditivity
+import CommunicationComplexity.Probability.Uniform
+import CommunicationComplexity.Probability.HittingSet
 import CommunicationComplexity.GraphConnectivity.PermutationProblem
 import CommunicationComplexity.GraphConnectivity.Interfaces
 import CommunicationComplexity.GraphConnectivity.CountInputs
 import CommunicationComplexity.GraphConnectivity.ShrinkRectangle
 import CommunicationComplexity.GraphConnectivity.CollisionBound
+import CommunicationComplexity.GraphConnectivity.Coloring
+import CommunicationComplexity.GraphConnectivity.EntropyBound
 
 /-!
 # Communication complexity

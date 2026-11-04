@@ -96,6 +96,15 @@ theorem bconn_three_not_hasCertificates_zero : ¬ HasCertificates (BConn 3) true
   revert h₃
   decide
 
+/-- `Lemma46` is proved (`lemma46`, Milestone 4). Restated through its pinned `Iff.rfl` form, this
+is exactly the protected statement text, so the proof is checked against that text. -/
+example : ∃ K : ℝ, 0 ≤ K ∧ ∀ n : ℕ, 2 ≤ n → ∀ (A : Finset (Perm (Fin n))) (b : Perm (Fin n)),
+    A.Nonempty → (∀ a ∈ A, IsFullCycle (b⁻¹ * a)) →
+      (∑ u : Fin n, ∑ a ∈ A,
+          Real.logb 2 ((compatibleSet A b u (b⁻¹ (a u))).ncard + 1)) / (n * A.card) ≤
+        Real.logb 2 n - Real.logb 2 A.card / (2 * n) + K * logLogError n :=
+  lemma46_iff.1 lemma46
+
 /-- The hypotheses of `Lemma46` hold for `A = {finRotate n}` and `b = 1`, for every `n`. -/
 theorem lemma46_hypotheses_satisfiable (n : ℕ) :
     ({finRotate n} : Finset (Perm (Fin n))).Nonempty ∧
