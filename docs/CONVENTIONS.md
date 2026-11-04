@@ -193,7 +193,7 @@ milestones as `Prop`-valued definitions:
 
 | Definition | Meaning | Milestone |
 | --- | --- | --- |
-| `BConnLowerBound` | `c n log₂ n ≤ N₁(BConn n)` for some `c > 0` and all large `n` | 5 |
+| `BConnLowerBound` | `c n log₂ n ≤ N₁(BConn n)` for some `c > 0` and all large `n`; **proved** (`bconn_lowerBound`, `c = 1/5`) | 5 |
 | `BConnUpperBound` | `N₁(BConn n) ≤ C n log₂ n` for all large `n` | 6 |
 | `Theorem41` | both bounds | 5–6 |
 | `Lemma46` | the averaged bound on `log₂ (|𝒲| + 1)` with one constant `K`; **proved** (`lemma46`, `K = 4`) | 4 |

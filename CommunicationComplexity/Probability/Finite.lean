@@ -96,6 +96,22 @@ theorem law_snd (μ : FinDist Ω) (X : Ω → α) (Y : Ω → β) (y : β) :
   refine Finset.sum_congr rfl fun ω _ => ?_
   simp [ite_and]
 
+/-- An outcome's probability is at most the probability of its value. -/
+theorem prob_le_law_prob_self (μ : FinDist Ω) (X : Ω → α) (ω : Ω) :
+    μ.prob ω ≤ (μ.law X).prob (X ω) := by
+  rw [law_prob]
+  have := Finset.single_le_sum (f := fun ω' => if X ω' = X ω then μ.prob ω' else 0)
+    (fun ω' _ => by split_ifs; exacts [μ.nonneg ω', le_rfl]) (Finset.mem_univ ω)
+  simpa using this
+
+/-- Values of positive probability are attained. -/
+theorem mem_image_of_law_prob_ne_zero (μ : FinDist Ω) (X : Ω → α) {a : α}
+    (h : (μ.law X).prob a ≠ 0) : a ∈ Finset.univ.image X := by
+  by_contra hmem
+  apply h
+  refine Finset.sum_eq_zero fun ω _ => ite_eq_right fun hω => hmem ?_
+  exact Finset.mem_image.2 ⟨ω, Finset.mem_univ ω, hω⟩
+
 /-- Under an injective map, the law of `f ∘ X` at `f a` is the law of `X` at `a`. -/
 theorem law_comp_apply_of_injective (μ : FinDist Ω) (X : Ω → α) {f : α → β}
     (hf : Function.Injective f) (a : α) : (μ.law (f ∘ X)).prob (f a) = (μ.law X).prob a := by

@@ -105,6 +105,12 @@ example : ∃ K : ℝ, 0 ≤ K ∧ ∀ n : ℕ, 2 ≤ n → ∀ (A : Finset (Per
         Real.logb 2 n - Real.logb 2 A.card / (2 * n) + K * logLogError n :=
   lemma46_iff.1 lemma46
 
+/-- `BConnLowerBound` is proved (`bconn_lowerBound`, Milestone 5). Restated through its pinned
+`Iff.rfl` form, this is the protected statement text. -/
+example : ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ k : ℕ,
+    HasCertificates (BConn n) true k → c * n * Real.logb 2 n ≤ k :=
+  bconnLowerBound_iff.1 bconn_lowerBound
+
 /-- The hypotheses of `Lemma46` hold for `A = {finRotate n}` and `b = 1`, for every `n`. -/
 theorem lemma46_hypotheses_satisfiable (n : ℕ) :
     ({finRotate n} : Finset (Perm (Fin n))).Nonempty ∧

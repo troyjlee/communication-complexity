@@ -93,6 +93,19 @@ theorem condEntropy_le_fiber (μ : FinDist Ω) (X : Ω → α) (F : α → β) :
     _ = ∑ ω, μ.prob ω * logb 2 (fiber (F (X ω))).card :=
         sum_law_mul μ (F ∘ X) fun y => logb 2 (fiber y).card
 
+/-- **Entropy through a function.** `H[X] ≤ H[F ∘ X] + E log₂ |{x ∈ supp(law X) : F x = F X}|`.
+This combines the chain rule with the fiber bound. -/
+theorem entropy_law_le_comp_add_fiber (μ : FinDist Ω) (X : Ω → α) (F : α → β) :
+    (μ.law X).entropy ≤ (μ.law (F ∘ X)).entropy +
+      ∑ ω, μ.prob ω *
+        logb 2 (Finset.univ.filter fun x => (μ.law X).prob x ≠ 0 ∧ F x = F (X ω)).card := by
+  have hchain := chain_rule μ X (F ∘ X)
+  have hinj : (μ.law fun ω => (X ω, (F ∘ X) ω)).entropy = (μ.law X).entropy :=
+    entropy_law_comp_of_injective μ X (f := fun x => (x, F x)) fun _ _ h => congrArg Prod.fst h
+  rw [hinj] at hchain
+  rw [hchain]
+  linarith [condEntropy_le_fiber μ X F]
+
 end FinDist
 
 end CommunicationComplexity

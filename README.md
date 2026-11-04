@@ -47,8 +47,14 @@ Theorem 4.1.
   - reconstruction of each cycle from its colours;
   - **Lemma 4.6**, proved as `lemma46 : Lemma46` with `K = 4`.
 
-**Theorem 4.1 is not proved yet.** Its lower bound is the goal of Milestone 5 (Lemma 4.3 and the
-recurrence) and its upper bound that of Milestone 6.
+- **Milestone 5** (main lower bound) proves Lemma 4.3 (the rectangle recurrence), solves the
+  recurrence, establishes the factorial and counting bounds, and proves **Theorem 4.1's lower
+  bound** for the permutation problem. This is `bconn_lowerBound : BConnLowerBound`, with
+  `c = 1/5`, together with `bconn_certComplexity_ge` (the bound on the minimal certificate
+  length) and `bconn_certComplexity_isBigO`, which says `n log₂ n = O(N₁(BConn n))`.
+
+**Still open:** the upper bound of Theorem 4.1 (`BConnUpperBound`) and the graph-connectivity
+interpretation, both in Milestone 6.
 
 ## Building
 

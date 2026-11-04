@@ -26,6 +26,9 @@ import CommunicationComplexity.GraphConnectivity.ShrinkRectangle
 import CommunicationComplexity.GraphConnectivity.CollisionBound
 import CommunicationComplexity.GraphConnectivity.Coloring
 import CommunicationComplexity.GraphConnectivity.EntropyBound
+import CommunicationComplexity.GraphConnectivity.RectangleRecurrence
+import CommunicationComplexity.GraphConnectivity.NondeterministicLowerBound
+import CommunicationComplexity.Analysis.FactorialBounds
 
 /-!
 # Communication complexity
