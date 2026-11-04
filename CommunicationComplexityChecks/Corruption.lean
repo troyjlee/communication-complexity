@@ -165,4 +165,108 @@ example : binEntropyBits (1 / 2) = 1 := by
   rw [binEntropyBits, show (1 / 2 : ℝ) = 2⁻¹ by norm_num, Real.binEntropy_two_inv,
     div_self (Real.log_pos (by norm_num)).ne']
 
+/-! ### The hard distribution and sampling (Stage 2), on the smallest slice `k = 1`
+
+The ground set is `Fin 3`; the `k`-sets are singletons. `S_0` has the `6` ordered pairs of
+distinct singletons and `S_1` the `3` pairs of equal ones. A partition `(T, i)` has `|T| = 1`. -/
+
+section Sampling
+
+open CommunicationComplexity.Disjointness
+
+example : (slice 1 0).card = 6 := by decide
+example : (slice 1 1).card = 3 := by decide
+example : (parts 1).card = 6 := by decide
+
+-- The distinguished coordinate: `({0}, {0}) ∈ S_1` is compatible in mode `(1, 1)` exactly with
+-- the partitions `(T, 0)`, of which there are two.
+example : ((parts 1).filter fun p => Compat true true p ({0}, {0})).card = 2 := by decide
+-- `({0}, {1}) ∈ S_0` is compatible in mode `(0, 0)` only with `({1}, 2)`.
+example : ((parts 1).filter fun p => Compat false false p ({0}, {1})).card = 1 := by decide
+example : ((parts 1).filter fun p => Compat false false p ({0}, {1})) = {({1}, 2)} := by decide
+-- A pair in the wrong slice has no compatible partition.
+example : ((parts 1).filter fun p => Compat true true p ({0}, {1})).card = 0 := by decide
+
+-- The constants and the normalization `compatCount · |S_j| = |parts| · C(1, 1)²`.
+example : compatCount 1 true true = 2 := by decide
+example : compatCount 1 false false = 1 := by decide
+example : compatCount 1 true false = 1 ∧ compatCount 1 false true = 1 := by decide
+
+-- The swapped sum for `A = B = {{0}}`: one pair of `S_1`, counted `compatCount 1 true true = 2`
+-- times, and no pair of `S_0`.
+example : ∑ p ∈ parts 1, row 1 true {x | x = {0}} p * col 1 true {y | y = {0}} p = 2 := by
+  decide
+example : ∑ p ∈ parts 1, row 1 false {x | x = {0}} p * col 1 false {y | y = {0}} p = 0 := by
+  decide
+
+-- For `A = {{0}}` and `B = {{1}}`, the pair `({0}, {1}) ∈ S_0` is seen in modes `(0, 0)`,
+-- `(1, 0)` and `(0, 1)`, once each, and never in mode `(1, 1)`.
+example : ∑ p ∈ parts 1, row 1 false {x | x = {0}} p * col 1 false {y | y = {1}} p = 1 := by
+  decide
+example : ∑ p ∈ parts 1, row 1 true {x | x = {0}} p * col 1 false {y | y = {1}} p = 1 := by
+  decide
+example : ∑ p ∈ parts 1, row 1 false {x | x = {0}} p * col 1 true {y | y = {1}} p = 1 := by
+  decide
+example : ∑ p ∈ parts 1, row 1 true {x | x = {0}} p * col 1 true {y | y = {1}} p = 0 := by
+  decide
+
+end Sampling
+
+/-! ### Razborov's lemma and the corruption witness (Stage 4) -/
+
+section Witness
+
+open CommunicationComplexity.Disjointness
+
+-- The rational step behind the witness (5): a `1/38`-almost `true`-monochromatic rectangle with
+-- `μ₀(R) = x`, `μ₁(R) = y` and Razborov's inequality has `ν(R) = (x + y)/2 ≤ 18τ`.
+example (x y τ : ℝ) (h1 : y / 2 ≤ 1 / 38 * ((x + y) / 2))
+    (h2 : x / 18 - τ ≤ y) : (x + y) / 2 ≤ 18 * τ := by
+  linarith
+
+-- `μ₁(R) = 0` forces `μ₀(R) ≤ 18τ`: rectangles avoiding `S_1` are small under `μ₀`.
+example {k : ℕ} (hk : 1 ≤ k) (hlog : Real.logb 2 (2 * k + 1) ≤ denseExponent * k)
+    (A B : Set (Finset (Pt k))) (h : (sliceDist hk true).eventMass (A ×ˢ B) = 0) :
+    (sliceDist hk false).eventMass (A ×ˢ B) ≤ 18 * tau k := by
+  have := razborov hk hlog A B
+  linarith
+
+-- The witness instantiates the general corruption bound for `b = true`.
+example {k : ℕ} (hk : 1 ≤ k) (hlog : Real.logb 2 (2 * k + 1) ≤ denseExponent * k) :
+    maxAlmostMonoMass (Examples.disjointness (4 * k - 1)) (hardDist hk) true (1 / 38) ≤
+      18 * tau k :=
+  corruptionBound_iff_maxAlmostMonoMass_le.1 (corruptionBound_hardDist hk hlog)
+
+end Witness
+
+/-! ### Randomized Disjointness (Stage 5) -/
+
+section Randomized
+
+open CommunicationComplexity.Examples
+
+-- The corruption conversion: `ν(DISJ = true) - ε - ε/δ = 1/4` for `ε = 1/156`, `δ = 1/38`.
+example : (1 : ℝ) / 2 - 1 / 156 - (1 / 156) / (1 / 38) = 1 / 4 := by norm_num
+
+-- The `81`-fold majority: `2ε(4ε(1 - ε))^40 ≤ 1/156` at `ε = 1/3`, with `2 · 40 + 1 = 81` runs.
+example : 2 * (1 / 3 : ℝ) * (4 * (1 / 3) * (1 - 1 / 3)) ^ 40 ≤ 1 / 156 := by norm_num
+
+-- `18 · 2^(-7) < 1/4`, which turns the exponential bound into `κk - 7 ≤ c`.
+example : (18 : ℝ) * (1 / 128) < 1 / 4 := by norm_num
+
+-- Padding preserves the answer.
+example : (disjointnessCastReduction (show 3 ≤ 5 by decide)).mapA {0, 2} = {0, 2} := by decide
+
+-- The final statements, for public and private coins, and the matching upper bound.
+example : ∃ a : ℝ, 0 < a ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ c : ℕ,
+    HasPublicCoinProtocol (disjointness n) (1 / 3) c → a * (n : ℝ) ≤ (c : ℝ) :=
+  disjointness_publicCoin_linear
+example : ∃ a : ℝ, 0 < a ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ c : ℕ,
+    HasPrivateCoinProtocol (disjointness n) (1 / 3) c → a * (n : ℝ) ≤ (c : ℝ) :=
+  disjointness_privateCoin_linear
+example (n : ℕ) : HasPublicCoinProtocol (disjointness n) (1 / 3) (n + 1) :=
+  disjointness_publicCoin_upper n
+
+end Randomized
+
 end CommunicationComplexityChecks.Corruption

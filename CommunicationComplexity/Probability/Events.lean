@@ -20,7 +20,9 @@ probability of `S`: the sum of `μ.prob` over the points of `S`. The definition 
 * `eventMass_uniform`: under the uniform distribution on `s`, an event has probability
   `|s ∩ S| / |s|`;
 * `FinDist.mix w μ`: the mixture of the distributions `μ i` with weights `w`, itself a
-  distribution on the index type, and `eventMass_mix`.
+  distribution on the index type, and `eventMass_mix`;
+* support lemmas: a set containing the support has mass `1`, a set missing it has mass `0`, and
+  intersecting with a set containing it changes nothing.
 -/
 
 namespace CommunicationComplexity
@@ -88,6 +90,41 @@ theorem eventMass_biUnion {ι : Type*} (s : Finset ι) (t : ι → Set Ω)
     μ.eventMass (⋃ i ∈ s, t i) = ∑ i ∈ s, μ.eventMass (t i) := by
   unfold eventMass
   rw [Finset.indicator_biUnion s t h, Finset.sum_comm]
+
+/-- A point of positive uniform probability lies in the support set. -/
+theorem mem_of_uniform_prob_ne_zero [DecidableEq Ω] {s : Finset Ω} {hs : s.Nonempty} {ω : Ω}
+    (h : (uniform s hs).prob ω ≠ 0) : ω ∈ s := by
+  by_contra hω
+  rw [uniform_prob, ite_eq_right hω] at h
+  exact h rfl
+
+/-- Intersecting with a set containing the support does not change the mass. -/
+theorem eventMass_inter_of_support
+    (h : ∀ ω, μ.prob ω ≠ 0 → ω ∈ T) : μ.eventMass (S ∩ T) = μ.eventMass S := by
+  classical
+  unfold eventMass
+  refine Finset.sum_congr rfl fun ω _ => ?_
+  rw [Set.indicator_apply, Set.indicator_apply]
+  by_cases h0 : μ.prob ω = 0
+  · split_ifs <;> simp [h0]
+  · simp only [Set.mem_inter_iff, h ω h0, and_true]
+
+/-- A set missing the support has mass `0`. -/
+theorem eventMass_eq_zero_of_support 
+    (h : ∀ ω, μ.prob ω ≠ 0 → ω ∉ S) : μ.eventMass S = 0 := by
+  classical
+  unfold eventMass
+  refine Finset.sum_eq_zero fun ω _ => ?_
+  rw [Set.indicator_apply]
+  by_cases h0 : μ.prob ω = 0
+  · split_ifs <;> simp [h0]
+  · simp [h ω h0]
+
+/-- A set containing the support has mass `1`. -/
+theorem eventMass_eq_one_of_support 
+    (h : ∀ ω, μ.prob ω ≠ 0 → ω ∈ T) : μ.eventMass T = 1 := by
+  have := eventMass_inter_of_support μ (S := Set.univ) h
+  rwa [Set.univ_inter, eventMass_univ] at this
 
 variable [DecidableEq α]
 
