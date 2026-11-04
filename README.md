@@ -113,9 +113,18 @@ Theorem 4.1.
     public-coin protocol of cost `c` and error `1/3` for `DISJ_n`, `n ≥ n₀`; the same for private
     coins, and `n + 1` bits suffice.
 
-**Planned extension:** the [square-root-rank deterministic upper bound](LOVETT_RANK_PLAN.md),
-using an elementary refinement of Shraibman's rectangle argument and the rank-sensitive
-Nisan-Wigderson protocol.
+- **Lovett's square-root-rank bound** ([plan](LOVETT_RANK_PLAN.md)):
+  - **`exists_hasProtocol_sqrt_rank`**: one constant `C` (explicitly `2881`) such that every
+    `f : Fin m → Fin n → Bool` has a deterministic protocol of depth at most
+    `C √(r + 1) log₂ (r + 2)`, where `r` is the real rank of the `±1` sign matrix of `f`;
+    corollaries without shifts for `r ≥ 2`, for `detComplexity`, for arbitrary finite types and
+    for the `0/1` rank;
+  - its ingredients, each proved for all finite types: the elementary amplification (3) with
+    the sharp exponent (`SqrtRank.amplificationBound`), the rank–discrepancy bound `1/(8√r)` via a
+    weighted factorization and the Gaussian sign identity (`SqrtRank.rankDiscrepancyBound`),
+    Lovett's `1/8` cleanup, the slab-rank inequality and distinct-row compression
+    (`Bounds/LowRankCleanup.lean`), and a rank-sensitive Nisan–Wigderson protocol with
+    binary-search exits (`SqrtRank.nisanWigdersonBound`).
 
 **Still open:** round-based message models, further examples (greater-than), and the paper's
 randomized theorems, which are outside the original plan.

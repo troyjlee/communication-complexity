@@ -108,4 +108,21 @@ example :
   have h := sqrtRankDepth_recurrence lowRankRectExponent_le
   rwa [show (24 * 110 + 240 : ℝ) = 2880 by norm_num] at h
 
+/-! ### The unconditional theorem (Stage 7) -/
+
+-- Every pinned interface is discharged: the target holds with nothing assumed.
+example : SqrtRankBound := sqrtRankBound
+example : SqrtRankBoundUnshifted := sqrtRankBoundUnshifted
+example : NisanWigdersonBound.{0, 0} := nisanWigdersonBound
+example : LargeMonoRectBound.{0, 0} := largeMonoRectBound
+
+-- The final statement in the plan's words, instantiated: equality on `Fin 2` (sign-matrix rank
+-- one) has a protocol within the bound for the universal constant.
+example : ∃ C : ℝ, 0 < C ∧ ∃ c : ℕ,
+    HasProtocol (Problem.total fun (x y : Fin 2) => decide (x = y)) c ∧
+      (c : ℝ) ≤ C * Real.sqrt (((signMatrix fun (x y : Fin 2) => decide (x = y)).rank : ℝ) + 1) *
+        Real.logb 2 (((signMatrix fun (x y : Fin 2) => decide (x = y)).rank : ℝ) + 2) := by
+  obtain ⟨C, hC, h⟩ := CommunicationComplexity.exists_hasProtocol_sqrt_rank
+  exact ⟨C, hC, h 2 2 _⟩
+
 end CommunicationComplexityChecks.SqrtRankCombine

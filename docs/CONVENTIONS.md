@@ -202,6 +202,26 @@ not yet implemented.
   `card_powersetCard_filter_subset_disjoint` (forced-in, forced-out subset counts),
   `FinDist.entropy_bool`, and the support lemmas in `Probability/Events.lean`.
 
+## Sign matrices and the square-root-rank bound
+
+- `signMatrix f` has entries `±1` with `true ↦ 1`, matching `sgn`. Its real rank is the rank in
+  Lovett's bound; it differs from the rank of the `0/1` matrix `boolMatrix ℝ f` by at most one,
+  and it is not sign-rank.
+- `DiscAtLeast f δ` quantifies over all `σ : FinDist (X × Y)` and is vacuous on empty input
+  types. It is stated with `Set` rectangles through `signedRectMass` and bridged to `rectBias`
+  and `DiscBound`.
+- `Bounds/SqrtRankInterfaces.lean` pins, with `Iff.rfl` theorems, the statements that the stages
+  of `LOVETT_RANK_PLAN.md` hand to each other. Stages were written in parallel against these pins
+  and `Bounds/SqrtRankMain.lean` discharges every one of them. Conditional lemmas
+  (`*_of`, `*_of_ingredients`) take pinned `Prop`s as hypotheses; the final theorems take none.
+- Conditioning (`FinDist.cond`) and rebalancing (`FinDist.rebalance`) take proofs of positive
+  mass as arguments. Potentials and ratios are multiplied out, so no statement divides by a
+  quantity that may vanish.
+- The protocol recurrence `D (⌊3k/4⌋) + 2 q(k) + 2 ⌈log₂(k+1)⌉ + 16 ≤ D k` is the coordinator's
+  explicit form of the plan's `O(q(k) + log(r+1))` per phase; the proof uses `14` bits fewer.
+- Gaussian integration (`stdGaussian`) appears only inside the rank–discrepancy proof; finite
+  input distributions are `FinDist` throughout.
+
 ## Permutations and the size parameter
 
 - Permutations of `Fin n` are written `Equiv.Perm (Fin n)`, without an abbreviation. In mathlib

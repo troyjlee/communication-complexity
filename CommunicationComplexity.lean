@@ -71,6 +71,7 @@ import CommunicationComplexity.LinearAlgebra.WeightedFactorization
 import CommunicationComplexity.Bounds.RankDiscrepancy
 import CommunicationComplexity.Bounds.LowRankRectangles
 import CommunicationComplexity.Bounds.SqrtRank
+import CommunicationComplexity.Bounds.SqrtRankMain
 
 /-!
 # Communication complexity
