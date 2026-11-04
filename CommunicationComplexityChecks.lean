@@ -8,6 +8,7 @@ import CommunicationComplexityChecks.Corruption
 import CommunicationComplexityChecks.SqrtRank
 import CommunicationComplexityChecks.SqrtRankLowRank
 import CommunicationComplexityChecks.SqrtRankAmplification
+import CommunicationComplexityChecks.SqrtRankProtocol
 
 /-!
 # Checks
