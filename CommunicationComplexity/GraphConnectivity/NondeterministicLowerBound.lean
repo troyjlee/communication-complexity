@@ -7,7 +7,8 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # The nondeterministic lower bound: Theorem 4.1
 
-This file proves the target statement `BConnLowerBound` (`bconn_lowerBound`) with `c = 1/5`.
+This file proves the target statement `BConnLowerBound` (`bconn_lowerBound`) with `c = 1/5`
+and the explicit threshold `n₀ = 2^160`.
 
 1. **Solving the recurrence** (`rectLog_le`). Put `g(n) = 2 log₂ n + 4 E(n)`, which is
    nonnegative and nondecreasing. Lemma 4.3 and `S_1 = 0` give `S_n ≤ (4/5) n g(n)` by direct
@@ -16,11 +17,14 @@ This file proves the target statement `BConnLowerBound` (`bconn_lowerBound`) wit
    `M_n` accepting inputs, so `T_n ≤ 2^k M_n` for every cost-`k` 1-certificate system.
 3. **Factorials** (`logb_factorial_mul_factorial_ge`).
    `log₂ (n!(n−1)!) ≥ 2n log₂ n − 2n / ln 2 − log₂ n`.
-4. **Asymptotics** (`exists_lowerBound_threshold`). The remaining terms
-   `log₂ n + (16/5) n E(n) + 2n / ln 2` are at most `(1/5) n log₂ n` for all large `n`, because
-   `log₂ log₂ n = o(log₂ n)`.
+4. **Explicit remainder** (`lowerBound_remainder_le`). For `n ≥ 2^160`, the remaining terms
+   `log₂ n + (16/5) n E(n) + 2n / ln 2` are at most `(1/5) n log₂ n`. The proof uses elementary
+   logarithm estimates, not limits.
 
-Combining these, `k ≥ log₂ T_n − S_n ≥ (2/5) n log₂ n − (1/5) n log₂ n`. The file also gives the
+Combining these gives the explicit inequality `bconn_lowerBound_explicit` for every `n ≥ 1`:
+`k ≥ log₂ T_n − S_n ≥ (2/5) n log₂ n − 2n / ln 2 − log₂ n − (16/5) n E(n)`. With step 4 it gives
+the explicit-threshold form `bconn_lowerBound_threshold`, `(1/5) n log₂ n ≤ k` for `n ≥ 2^160`.
+`bconn_lowerBound` follows with `c = 1/5`, `n₀ = 2^160`. The file also gives the
 lower bound for the minimal certificate length (`bconn_certComplexity_ge`) and the big-O form
 `n log₂ n = O(N₁(BConn n))` (`bconn_certComplexity_isBigO`).
 
@@ -138,67 +142,17 @@ theorem logb_factorial_mul_factorial_ge {n : ℕ} (hn : 1 ≤ n) :
   rw [hrw]
   linarith
 
-/-- **The asymptotic threshold.** For all large `n`,
-`log₂ n + (16/5) n E(n) + 2n / ln 2 ≤ (1/5) n log₂ n`. -/
-theorem exists_lowerBound_threshold : ∃ n₀ : ℕ, ∀ n ≥ n₀, 2 ≤ n ∧
-    logb 2 n + 16 / 5 * n * logLogError n + 2 * n / Real.log 2 ≤ 1 / 5 * n * logb 2 n := by
-  have hlog2 : 0 < Real.log 2 := log_pos one_lt_two
-  have hlog : ∀ᶠ x : ℝ in atTop, logb 2 x ≤ x / 32 := by
-    have h := Real.isLittleO_log_id_atTop.bound (show (0 : ℝ) < Real.log 2 / 32 by positivity)
-    filter_upwards [h, eventually_gt_atTop (0 : ℝ)] with x hx hx0
-    rw [Real.norm_eq_abs, Real.norm_eq_abs, id, abs_of_pos hx0] at hx
-    rw [logb, div_le_iff₀ hlog2]
-    calc Real.log x ≤ |Real.log x| := le_abs_self _
-      _ ≤ Real.log 2 / 32 * x := hx
-      _ = x / 32 * Real.log 2 := by ring
-  have htend : Tendsto (fun n : ℕ => logb 2 ((n : ℝ) + 2)) atTop atTop :=
-    (tendsto_logb_atTop one_lt_two).comp
-      (tendsto_atTop_add_const_right _ 2 tendsto_natCast_atTop_atTop)
-  have hev : ∀ᶠ n : ℕ in atTop, (logb 2 (logb 2 ((n : ℝ) + 2)) ≤ logb 2 ((n : ℝ) + 2) / 32 ∧
-      100 ≤ logb 2 ((n : ℝ) + 2)) ∧ 2 ≤ n :=
-    (htend.eventually (hlog.and (eventually_ge_atTop 100))).and (eventually_ge_atTop 2)
-  obtain ⟨n₀, hn₀⟩ := eventually_atTop.1 hev
-  refine ⟨n₀, fun n hn => ⟨(hn₀ n hn).2, ?_⟩⟩
-  obtain ⟨⟨hx1, hx2⟩, hn2⟩ := hn₀ n hn
-  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn2
-  have hn0 : (0 : ℝ) < n := by linarith
-  have hlow : logb 2 ((n : ℝ) + 2) - 1 ≤ logb 2 n := by
-    have h := logb_le_logb_of_le one_lt_two (by linarith : (0 : ℝ) < n + 2)
-      (by linarith : (n : ℝ) + 2 ≤ 2 * n)
-    rw [logb_mul two_ne_zero hn0.ne', logb_self_eq_one one_lt_two] at h
-    linarith
-  have hup : logb 2 n ≤ n := by
-    have h2n : (n : ℝ) < 2 ^ (n : ℝ) := by
-      rw [Real.rpow_natCast]
-      exact_mod_cast Nat.lt_two_pow_self
-    exact ((logb_lt_iff_lt_rpow one_lt_two hn0).2 h2n).le
-  have h2log : 2 / Real.log 2 ≤ 3 := by
-    have := Real.log_two_gt_d9
-    rw [div_le_iff₀ hlog2]
-    norm_num at this
-    linarith
-  have hE : logLogError n = 1 + logb 2 (logb 2 ((n : ℝ) + 2)) := rfl
-  rw [hE]
-  have h1 : 16 / 5 * n * (1 + logb 2 (logb 2 ((n : ℝ) + 2))) ≤
-      16 / 5 * n * (1 + logb 2 ((n : ℝ) + 2) / 32) :=
-    mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-  have h2 : 2 * n / Real.log 2 ≤ 3 * n := by
-    rw [mul_comm, mul_div_assoc]
-    nlinarith
-  have h3 : 1 / 5 * n * (logb 2 ((n : ℝ) + 2) - 1) ≤ 1 / 5 * n * logb 2 n :=
-    mul_le_mul_of_nonneg_left hlow (by positivity)
-  have h4 : (n : ℝ) * 74 ≤ n * logb 2 ((n : ℝ) + 2) :=
-    mul_le_mul_of_nonneg_left (by linarith) hn0.le
-  nlinarith
+/-- **The explicit lower bound for `BConn`.** For every `n ≥ 1`, every cost-`k` 1-certificate
+system for `BConn n` satisfies
+`(2/5) n log₂ n − 2n / ln 2 − log₂ n − (16/5) n E(n) ≤ k`.
 
-/-- **Theorem 4.1, lower bound.** This proves the protected target `BConnLowerBound` with
-`c = 1/5`. -/
-theorem bconn_lowerBound : BConnLowerBound := by
-  obtain ⟨n₀, hn₀⟩ := exists_lowerBound_threshold
-  refine ⟨1 / 5, by norm_num, n₀, fun n hn k hk => ?_⟩
-  obtain ⟨hn2, hineq⟩ := hn₀ n hn
-  have hn1 : 1 ≤ n := by omega
-  have hcount := card_accepting_le_two_pow_mul_maxRect hn1 hk
+This contains no hidden constants. Numerically (not formalized), the left side is negative for
+`n ≤ 2^63`. The constant `K = 4` and the `log log n` term of Lemma 4.6 make the inequality
+informative only for astronomically large `n`. -/
+theorem bconn_lowerBound_explicit {n : ℕ} (hn : 1 ≤ n) {k : ℕ}
+    (hk : HasCertificates (BConn n) true k) :
+    2 / 5 * n * logb 2 n - 2 * n / Real.log 2 - logb 2 n - 16 / 5 * n * logLogError n ≤ k := by
+  have hcount := card_accepting_le_two_pow_mul_maxRect hn hk
   have hM1 := one_le_maxRect n
   have hT0 : (0 : ℝ) < ((n.factorial * (n - 1).factorial : ℕ) : ℝ) := by
     exact_mod_cast Nat.mul_pos n.factorial_pos (n - 1).factorial_pos
@@ -212,15 +166,92 @@ theorem bconn_lowerBound : BConnLowerBound := by
     push_cast at h
     rw [hR] at h
     exact h
-  have hfact := logb_factorial_mul_factorial_ge hn1
+  have hfact := logb_factorial_mul_factorial_ge hn
   push_cast at hfact
-  have hS := rectLog_le hn1
+  have hS := rectLog_le hn
   have hexp : 4 / 5 * (n : ℝ) * recurrenceTerm n =
       8 / 5 * n * logb 2 n + 16 / 5 * n * logLogError n := by
     unfold recurrenceTerm
     ring
   rw [hexp] at hS
   linarith
+
+/-- **The explicit threshold.** For `n ≥ 2^160`,
+`log₂ n + (16/5) n E(n) + 2n / ln 2 ≤ (1/5) n log₂ n`. The proof is elementary. Put
+`x = log₂ (n + 2)`. Then `log₂ x ≤ 7 + (3/2)(x/128 − 1)` by `log y ≤ y − 1` at `y = x/128`,
+`ln 2 ≥ 2/3`, `log₂ n ≥ x − 1` and `log₂ n ≤ n`, and these suffice once `x ≥ 160`. Numerically,
+the inequality first holds near `n = 2^146`. -/
+theorem lowerBound_remainder_le {n : ℕ} (hn : 2 ^ 160 ≤ n) :
+    logb 2 n + 16 / 5 * n * logLogError n + 2 * n / Real.log 2 ≤ 1 / 5 * n * logb 2 n := by
+  have hn2 : 2 ≤ n := le_trans (by norm_num) hn
+  have hnr : (2 : ℝ) ^ 160 ≤ n := by exact_mod_cast hn
+  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn2
+  have hn0 : (0 : ℝ) < n := by linarith
+  have hlog2 : 0 < Real.log 2 := log_pos one_lt_two
+  have hlog2' : 2 / 3 ≤ Real.log 2 := by
+    have := Real.log_two_gt_d9
+    norm_num at this
+    linarith
+  set x := logb 2 ((n : ℝ) + 2) with hx
+  have hL160 : 160 ≤ logb 2 (n : ℝ) := by
+    have h : logb 2 ((2 : ℝ) ^ 160) = 160 := by
+      rw [logb_pow, logb_self_eq_one one_lt_two]
+      norm_num
+    rw [← h]
+    exact logb_le_logb_of_le one_lt_two (by positivity) hnr
+  have hlow : x - 1 ≤ logb 2 n := by
+    have h := logb_le_logb_of_le one_lt_two (by linarith : (0 : ℝ) < n + 2)
+      (by linarith : (n : ℝ) + 2 ≤ 2 * n)
+    rw [logb_mul two_ne_zero hn0.ne', logb_self_eq_one one_lt_two] at h
+    linarith
+  have hxL : logb 2 (n : ℝ) ≤ x := logb_le_logb_of_le one_lt_two hn0 (by linarith)
+  have hx160 : 160 ≤ x := le_trans hL160 hxL
+  have hup : logb 2 n ≤ n := by
+    have h2n : (n : ℝ) < 2 ^ (n : ℝ) := by
+      rw [Real.rpow_natCast]
+      exact_mod_cast Nat.lt_two_pow_self
+    exact ((logb_lt_iff_lt_rpow one_lt_two hn0).2 h2n).le
+  have hlogx : logb 2 x ≤ 7 + 3 / 2 * (x / 128 - 1) := by
+    have h128 : logb 2 (128 : ℝ) = 7 := by
+      rw [show (128 : ℝ) = 2 ^ (7 : ℕ) by norm_num, logb_pow, logb_self_eq_one one_lt_two]
+      norm_num
+    have hpos : 0 < x / 128 := by positivity
+    have hsplit : logb 2 x = logb 2 (x / 128) + 7 := by
+      rw [logb_div (by linarith) (by norm_num), h128]
+      ring
+    have hl : Real.log (x / 128) ≤ x / 128 - 1 := Real.log_le_sub_one_of_pos hpos
+    have hd : logb 2 (x / 128) ≤ 3 / 2 * (x / 128 - 1) := by
+      rw [logb, div_le_iff₀ hlog2]
+      have hnn : 0 ≤ x / 128 - 1 := by linarith
+      nlinarith
+    linarith
+  have h2log : 2 / Real.log 2 ≤ 3 := by
+    rw [div_le_iff₀ hlog2]
+    linarith
+  have hE : logLogError n = 1 + logb 2 x := rfl
+  rw [hE]
+  have h1 : 16 / 5 * n * (1 + logb 2 x) ≤ 16 / 5 * n * (1 + (7 + 3 / 2 * (x / 128 - 1))) :=
+    mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+  have h2 : 2 * n / Real.log 2 ≤ 3 * n := by
+    rw [mul_comm, mul_div_assoc]
+    nlinarith
+  have h3 : 1 / 5 * n * (x - 1) ≤ 1 / 5 * n * logb 2 n :=
+    mul_le_mul_of_nonneg_left hlow (by positivity)
+  have h4 : (n : ℝ) * 160 ≤ n * x := mul_le_mul_of_nonneg_left hx160 hn0.le
+  nlinarith
+
+/-- **The explicit-threshold lower bound for `BConn`.** For every `n ≥ 2^160`, every cost-`k`
+1-certificate system for `BConn n` has `(1/5) n log₂ n ≤ k`. -/
+theorem bconn_lowerBound_threshold {n : ℕ} (hn : 2 ^ 160 ≤ n) {k : ℕ}
+    (hk : HasCertificates (BConn n) true k) : 1 / 5 * n * logb 2 n ≤ k := by
+  have h1 := bconn_lowerBound_explicit (le_trans Nat.one_le_two_pow hn) hk
+  have h2 := lowerBound_remainder_le hn
+  linarith
+
+/-- **Theorem 4.1, lower bound.** This proves the protected target `BConnLowerBound` with
+`c = 1/5` and `n₀ = 2^160`. -/
+theorem bconn_lowerBound : BConnLowerBound :=
+  ⟨1 / 5, by norm_num, 2 ^ 160, fun _ hn _ hk => bconn_lowerBound_threshold hn hk⟩
 
 /-- The lower bound for the minimal certificate length:
 `c · n · log₂ n ≤ N₁(BConn n)` for all large `n`. -/

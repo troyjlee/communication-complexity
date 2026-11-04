@@ -63,6 +63,16 @@ Theorem 4.1.
     connectivity is `Θ(N log N)` (`conn_lowerBound`, `conn_upperBound` (a deterministic
     protocol), and `conn_certComplexity_isTheta`).
 
+- **Explicit constants.** The lower bounds also have forms with no hidden constants.
+  - `bconn_lowerBound_explicit`: for every `n ≥ 1`,
+    `(2/5) n log₂ n − 2n/ln 2 − log₂ n − (16/5) n E(n) ≤ k`, with `E(n) = 1 + log₂ log₂ (n+2)`.
+    `conn_lowerBound_explicit` is the same at `n = ⌊N/4⌋`.
+  - `bconn_lowerBound_threshold`: `(1/5) n log₂ n ≤ k` for `n ≥ 2^160`.
+  - `conn_lowerBound_threshold`: `(1/80) N log₂ N ≤ k` for `N ≥ 2^162`.
+  - Numerically (not formalized), the explicit inequality is negative for every `n ≤ 2^63`, and
+    `c = 1/5` first holds near `n = 2^146`. The paper's `O(log log n)` term, which becomes
+    `4 E(n)` here, is dominated by the `(2/5) n log₂ n` margin only for astronomically large `n`.
+
 **Still open:** the operational nondeterministic model and the randomized and one-way models
 (Milestone 2), the further textbook results (Milestone 7), and the paper's randomized theorems,
 which are outside this plan.

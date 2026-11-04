@@ -23,6 +23,9 @@ vertex set `V`. The promise is that their edge sets are disjoint, and the answer
   which is all Bob needs (`connected_sup_congr`), and Bob announces the answer.
 
 The statements are `conn_lowerBound`, `conn_upperBound` and `conn_certComplexity_isTheta`.
+The lower bound also has explicit forms. `conn_lowerBound_explicit` is a non-asymptotic
+inequality for every `N ≥ 4`. `conn_lowerBound_threshold` gives `(1/80) N log₂ N ≤ k` for every
+`N ≥ 2^162`.
 -/
 
 namespace CommunicationComplexity.GraphConnectivity
@@ -372,25 +375,24 @@ theorem conn_upperBound : ∃ C : ℝ, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ k : �
   push_cast
   nlinarith
 
-/-- **Theorem 1.1, lower bound.** There are `c > 0` and `N₀` such that every 1-certificate
-system for connectivity on `N ≥ N₀` vertices has length at least `c N log₂ N`. -/
-theorem conn_lowerBound : ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ k : ℕ,
-    HasCertificates (Conn (Fin N)) true k → c * N * logb 2 N ≤ k := by
-  obtain ⟨c₀, hc₀, n₀, h₀⟩ := bconn_lowerBound
-  refine ⟨c₀ / 16, by positivity, 4 * n₀ + 64, fun N hN k hk => ?_⟩
+/-- Certificates for connectivity on `N ≥ 4` vertices give certificates of the same length for
+`BConn ⌊N/4⌋`. This goes through the port gadget, relabeling to `Fin (4⌊N/4⌋)`, and padding. -/
+theorem hasCertificates_bconn_of_conn {N k : ℕ} (hN : 4 ≤ N)
+    (hk : HasCertificates (Conn (Fin N)) true k) : HasCertificates (BConn (N / 4)) true k := by
   have hn1 : 1 ≤ N / 4 := by omega
-  have hnn₀ : n₀ ≤ N / 4 := by omega
   have h4n : 4 * (N / 4) ≤ N := Nat.mul_div_le N 4
   have hcard : Fintype.card (PortVertex (N / 4)) = 4 * (N / 4) := by
     simp only [PortVertex, Fintype.card_prod, Fintype.card_sum, Fintype.card_fin,
       Fintype.card_bool]
     ring
-  let r : (BConn (N / 4)).Reduction (Conn (Fin N)) :=
-    (bconnToPort hn1).comp ((Conn.relabel (Fintype.equivFinOfCardEq hcard)).comp
-      (padReduction (by omega) h4n))
-  have hb := h₀ (N / 4) hnn₀ k (hk.of_reduction r)
-  -- Analysis: `n = ⌊N/4⌋ ≥ N/8` and `log₂ n ≥ log₂ N − 3 ≥ log₂ N / 2`.
-  have hN64 : (64 : ℝ) ≤ N := by exact_mod_cast (show 64 ≤ N by omega)
+  exact hk.of_reduction ((bconnToPort hn1).comp
+    ((Conn.relabel (Fintype.equivFinOfCardEq hcard)).comp (padReduction (by omega) h4n)))
+
+/-- `N log₂ N / 16 ≤ ⌊N/4⌋ log₂ ⌊N/4⌋` for `N ≥ 64`, using `⌊N/4⌋ ≥ N/8` and
+`log₂ ⌊N/4⌋ ≥ log₂ N − 3 ≥ log₂ N / 2`. -/
+theorem quarter_mul_logb_ge {N : ℕ} (hN : 64 ≤ N) :
+    (N : ℝ) / 16 * logb 2 N ≤ ((N / 4 : ℕ) : ℝ) * logb 2 ((N / 4 : ℕ) : ℝ) := by
+  have hN64 : (64 : ℝ) ≤ N := by exact_mod_cast hN
   have hn8 : (N : ℝ) / 8 ≤ ((N / 4 : ℕ) : ℝ) := by
     have : N ≤ 4 * (N / 4) + 3 := by omega
     have : (N : ℝ) ≤ 4 * ((N / 4 : ℕ) : ℝ) + 3 := by exact_mod_cast this
@@ -412,11 +414,38 @@ theorem conn_lowerBound : ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀,
   have hmul : (N : ℝ) / 8 * (logb 2 (N : ℝ) / 2) ≤
       ((N / 4 : ℕ) : ℝ) * logb 2 ((N / 4 : ℕ) : ℝ) :=
     mul_le_mul hn8 hhalf (by linarith) (by positivity)
-  calc c₀ / 16 * N * logb 2 N = c₀ * ((N : ℝ) / 8 * (logb 2 (N : ℝ) / 2)) := by ring
-    _ ≤ c₀ * (((N / 4 : ℕ) : ℝ) * logb 2 ((N / 4 : ℕ) : ℝ)) :=
-        mul_le_mul_of_nonneg_left hmul hc₀.le
-    _ = c₀ * ((N / 4 : ℕ) : ℝ) * logb 2 ((N / 4 : ℕ) : ℝ) := by ring
+  linarith
+
+/-- **The explicit lower bound for connectivity.** For every `N ≥ 4`, every cost-`k`
+1-certificate system for connectivity on `N` vertices satisfies the explicit inequality of
+`bconn_lowerBound_explicit` at `n = ⌊N/4⌋`. -/
+theorem conn_lowerBound_explicit {N : ℕ} (hN : 4 ≤ N) {k : ℕ}
+    (hk : HasCertificates (Conn (Fin N)) true k) :
+    2 / 5 * ((N / 4 : ℕ) : ℝ) * logb 2 ((N / 4 : ℕ) : ℝ) - 2 * ((N / 4 : ℕ) : ℝ) / Real.log 2 -
+      logb 2 ((N / 4 : ℕ) : ℝ) - 16 / 5 * ((N / 4 : ℕ) : ℝ) * logLogError (N / 4) ≤ k :=
+  bconn_lowerBound_explicit (by omega) (hasCertificates_bconn_of_conn hN hk)
+
+/-- **The explicit-threshold lower bound for connectivity.** For every `N ≥ 2^162`, every
+cost-`k` 1-certificate system for connectivity on `N` vertices has `(1/80) N log₂ N ≤ k`. -/
+theorem conn_lowerBound_threshold {N : ℕ} (hN : 2 ^ 162 ≤ N) {k : ℕ}
+    (hk : HasCertificates (Conn (Fin N)) true k) : 1 / 80 * N * logb 2 N ≤ k := by
+  have hN4 : 4 ≤ N := le_trans (by norm_num) hN
+  have hN64 : 64 ≤ N := le_trans (by norm_num) hN
+  have hn : 2 ^ 160 ≤ N / 4 :=
+    (Nat.le_div_iff_mul_le (by norm_num)).2 (by rw [show 2 ^ 160 * 4 = 2 ^ 162 by norm_num]; exact hN)
+  have hb := bconn_lowerBound_threshold hn (hasCertificates_bconn_of_conn hN4 hk)
+  have hq := quarter_mul_logb_ge hN64
+  calc 1 / 80 * (N : ℝ) * logb 2 N = 1 / 5 * ((N : ℝ) / 16 * logb 2 N) := by ring
+    _ ≤ 1 / 5 * (((N / 4 : ℕ) : ℝ) * logb 2 ((N / 4 : ℕ) : ℝ)) := by linarith
+    _ = 1 / 5 * ((N / 4 : ℕ) : ℝ) * logb 2 ((N / 4 : ℕ) : ℝ) := by ring
     _ ≤ k := hb
+
+/-- **Theorem 1.1, lower bound.** There are `c > 0` and `N₀` such that every 1-certificate
+system for connectivity on `N ≥ N₀` vertices has length at least `c N log₂ N`. The witnesses
+are `c = 1/80` and `N₀ = 2^162` (`conn_lowerBound_threshold`). -/
+theorem conn_lowerBound : ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ k : ℕ,
+    HasCertificates (Conn (Fin N)) true k → c * N * logb 2 N ≤ k :=
+  ⟨1 / 80, by norm_num, 2 ^ 162, fun _ hN _ hk => conn_lowerBound_threshold hN hk⟩
 
 /-- **Theorem 1.1, asymptotic form**: `N log₂ N =Θ N₁(Conn (Fin N))`. The nondeterministic
 communication complexity of `N`-vertex graph connectivity is `Θ(N log N)`. -/

@@ -36,6 +36,10 @@ least `1`, and it grows like `log₂ log₂ n`. -/
 noncomputable def logLogError (n : ℕ) : ℝ :=
   1 + Real.logb 2 (Real.logb 2 (n + 2))
 
+/-- The definition of `E(n)`, stated as a theorem so that `lean-loop` protects its text. -/
+theorem logLogError_eq (n : ℕ) : logLogError n = 1 + Real.logb 2 (Real.logb 2 ((n : ℝ) + 2)) :=
+  rfl
+
 /-- **Theorem 4.1, lower bound.** Certifying connectivity of `BConn n` requires `Ω(n log n)`
 bits. For some `c > 0`, every cost-`k` 1-certificate system for `BConn n` with `n ≥ n₀` has
 `c · n · log₂ n ≤ k`. Once `N₁` is defined as the least cost (Milestone 1), this is the bound
