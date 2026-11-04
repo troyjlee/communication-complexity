@@ -61,7 +61,6 @@ import CommunicationComplexity.Bounds.DiscrepancyLower
 import CommunicationComplexity.Bounds.SqrtRankInterfaces
 import CommunicationComplexity.LinearAlgebra.LowRankAlgebra
 import CommunicationComplexity.Bounds.LowRankCleanup
-
 import CommunicationComplexity.Bounds.DiscrepancyAmplification
 
 /-!

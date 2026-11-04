@@ -7,7 +7,6 @@ import CommunicationComplexityChecks.TextbookLibrary
 import CommunicationComplexityChecks.Corruption
 import CommunicationComplexityChecks.SqrtRank
 import CommunicationComplexityChecks.SqrtRankLowRank
-
 import CommunicationComplexityChecks.SqrtRankAmplification
 
 /-!
