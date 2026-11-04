@@ -181,6 +181,26 @@ not yet implemented.
 - Corruption bounds are stated in exponential form `ν(f = b) - ε - ε/δ ≤ 2^c · M`. The
   logarithmic form assumes the left side is positive.
 
+## Randomized Disjointness
+
+- The hard distribution lives on `Pt k = Fin (4k - 1)` for `k ≥ 1`; definitions that need
+  nonempty supports take `hk : 1 ≤ k` explicitly. `true` means disjoint, as in
+  `Examples.disjointness`.
+- A partition is `(T, i)` with `|T| = 2k - 1` and `i ∉ T`: Bob's side is `T`, Alice's side is
+  `(insert i T)ᶜ`, and `flip` exchanges them. Densities are stored as counts (`row`, `col`); the
+  common denominator `C(2k-1, k)` and the constant fiber sizes cancel against the normalization
+  `compatCount_mul_card_slice`, so random partitions are normalized finite sums rather than
+  `FinDist`s.
+- The constants (`δ = 1/38`, error `1/156`, `81` runs, `κ = g/8` with `g = 1 - h(1/4)`) are the
+  plan's targets. `κ` and the threshold `k₀` are explicit, and the asymptotic statements quantify
+  them existentially.
+- Reused rather than rebuilt: coin fixing (`HasPublicCoinProtocol.hasDistributional`), majority
+  amplification, `HasPublicCoinProtocol.of_reduction`, the private-to-public simulation, uniform
+  entropy and subadditivity (`entropy_law_unif_of_injective`, `entropy_law_pi_le`),
+  `FinDist.uniform`, `FinDist.mix` and `eventMass_uniform`. New general lemmas:
+  `card_powersetCard_filter_subset_disjoint` (forced-in, forced-out subset counts),
+  `FinDist.entropy_bool`, and the support lemmas in `Probability/Events.lean`.
+
 ## Permutations and the size parameter
 
 - Permutations of `Fin n` are written `Equiv.Perm (Fin n)`, without an abbreviation. In mathlib
