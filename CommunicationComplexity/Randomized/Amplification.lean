@@ -58,6 +58,39 @@ theorem errProb_repeatDist {n : ℕ} (μ : FinDist (Fin n)) (k : ℕ)
 def anyEq (b : Bool) {k : ℕ} (v : Fin k → Bool) : Bool :=
   if ∃ i, v i = b then b else !b
 
+/-- Run the protocols in order. Stop with output `b` as soon as one outputs `b`, and output `!b`
+if none does. -/
+def firstEq (b : Bool) : (k : ℕ) → (Fin k → Protocol X Y Bool) → Protocol X Y Bool
+  | 0, _ => output (!b)
+  | k + 1, πs => (πs 0).bind fun o => if o = b then output b else firstEq b k fun i => πs i.succ
+
+/-- `firstEq` computes `anyEq` of the individual outputs. -/
+theorem run_firstEq (b : Bool) (k : ℕ) (πs : Fin k → Protocol X Y Bool) (x : X) (y : Y) :
+    (firstEq b k πs).run x y = anyEq b fun i => (πs i).run x y := by
+  induction k with
+  | zero => simp [firstEq, anyEq, run]
+  | succ k ih =>
+    simp only [firstEq, run_bind]
+    by_cases h0 : (πs 0).run x y = b
+    · simp only [h0, ite_true, run, anyEq]
+      rw [ite_eq_left ⟨0, h0⟩]
+    · simp only [h0, ite_false, ih, anyEq, Fin.exists_fin_succ, false_or]
+
+/-- Stopping early never costs more than running all `k` protocols. -/
+theorem depth_firstEq_le (b : Bool) (k : ℕ) (πs : Fin k → Protocol X Y Bool) {d : ℕ}
+    (h : ∀ i, (πs i).depth ≤ d) : (firstEq b k πs).depth ≤ k * d := by
+  induction k with
+  | zero => simp [firstEq, depth]
+  | succ k ih =>
+    simp only [firstEq]
+    refine (depth_bind_le _ _ (d := k * d) fun o => ?_).trans ?_
+    · split_ifs
+      · simp [depth]
+      · exact ih _ fun i => h _
+    · have := h 0
+      rw [Nat.succ_mul]
+      omega
+
 theorem wrong_anyEq_le {b : Bool} {x : X} {y : Y} {k : ℕ} (v : Fin k → Bool)
     (hb : P.value x y = b) : wrong P (anyEq b v) x y ≤ ∏ i, wrong P (v i) x y := by
   unfold anyEq
@@ -78,24 +111,23 @@ theorem HasOneSidedPublicCoinProtocol.amplify {b : Bool} {ε : ℝ} {c : ℕ}
     (h : HasOneSidedPublicCoinProtocol P b ε c) (k : ℕ) :
     HasOneSidedPublicCoinProtocol P b (ε ^ k) (k * c) := by
   obtain ⟨n, μ, π, hd, hgood, herr⟩ := h
-  let F : (Fin k → Fin n) → Protocol X Y Bool := fun s =>
-    (seqAll k fun i => π (s i)).map (anyEq b)
+  let F : (Fin k → Fin n) → Protocol X Y Bool := fun s => firstEq b k fun i => π (s i)
   refine ⟨n ^ k, repeatDist μ k, fun r => F (finFunctionFinEquiv.symm r), fun r hr => ?_,
     fun x y hv hb r hr => ?_, fun x y hv hb => ?_⟩
-  · simp only [F, depth_map]
-    exact depth_seqAll_le _ _ fun i => hd _ (repeatDist_support hr i)
+  · exact depth_firstEq_le _ _ _ fun i => hd _ (repeatDist_support hr i)
   · have hall : ∀ i, (π (finFunctionFinEquiv.symm r i)).run x y = P.value x y := fun i =>
       hgood x y hv hb _ (repeatDist_support hr i)
     have hno : ¬ ∃ i, (π (finFunctionFinEquiv.symm r i)).run x y = b := by
       rintro ⟨i, hi⟩
       exact hb ((hall i).symm.trans hi)
-    simp only [F, run_map, run_seqAll, anyEq, hno, ite_false]
+    simp only [F, run_firstEq, anyEq, hno, ite_false]
     cases b <;> cases hP : P.value x y <;> simp_all
   · rw [errProb_repeatDist]
     calc ∑ s, (μ.pi k).prob s * wrong P ((F s).run x y) x y
         ≤ ∑ s, (μ.pi k).prob s * ∏ i, wrong P ((π (s i)).run x y) x y :=
           Finset.sum_le_sum fun s _ => mul_le_mul_of_nonneg_left
-            (by simpa [F] using wrong_anyEq_le (fun i => (π (s i)).run x y) hb) ((μ.pi k).nonneg s)
+            (by simpa [F, run_firstEq] using wrong_anyEq_le (fun i => (π (s i)).run x y) hb)
+            ((μ.pi k).nonneg s)
       _ = (∑ r, μ.prob r * wrong P ((π r).run x y) x y) ^ k :=
           FinDist.sum_pi_mul_prod μ k fun r => wrong P ((π r).run x y) x y
       _ ≤ ε ^ k := pow_le_pow_left₀
@@ -130,10 +162,11 @@ theorem majority_eq_of_card_le {t : ℕ} {v : Fin (2 * t + 1) → Bool} {b : Boo
     omega
 
 /-- The final estimate: `(2(1-ε))^(2t+1) / ((1-ε)/ε)^(t+1) = 2ε (4ε(1-ε))^t`. -/
-theorem majority_bound_eq {ε : ℝ} (hε1 : ε < 1) (t : ℕ) :
+theorem majority_bound_eq {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (t : ℕ) :
     (2 * (1 - ε)) ^ (2 * t + 1) / ((1 - ε) / ε) ^ (t + 1) = 2 * ε * (4 * ε * (1 - ε)) ^ t := by
   have ha : 0 < 1 - ε := by linarith
-  rw [div_pow, div_div_eq_mul_div, div_eq_iff (pow_pos ha _).ne']
+  rw [div_eq_iff (pow_pos (div_pos ha hε0) _).ne', div_pow, mul_div_assoc',
+    eq_div_iff (pow_pos hε0 _).ne']
   generalize 1 - ε = a
   rw [pow_succ (2 * a) (2 * t), pow_mul (2 * a) 2 t]
   ring
@@ -205,6 +238,6 @@ theorem HasPublicCoinProtocol.amplify {ε : ℝ} {c : ℕ} (h : HasPublicCoinPro
         exact Finset.sum_congr rfl fun s _ => by ring
     _ ≤ (2 * (1 - ε)) ^ (2 * t + 1) / l ^ (t + 1) :=
         div_le_div_of_nonneg_right (pow_le_pow_left₀ hg0 hg _) (pow_pos hl0 _).le
-    _ = 2 * ε * (4 * ε * (1 - ε)) ^ t := majority_bound_eq (by linarith) t
+    _ = 2 * ε * (4 * ε * (1 - ε)) ^ t := majority_bound_eq hε0 (by linarith) t
 
 end CommunicationComplexity

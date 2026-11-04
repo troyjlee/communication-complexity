@@ -15,8 +15,9 @@ import Mathlib.Algebra.Order.Chebyshev
 * `innerProduct_discBound`: under the uniform distribution every rectangle has bias at most
   `√(2^{-m})`.
 * `innerProduct_publicCoin_lowerBound`: a public-coin protocol of cost `c` and error `ε ≤ 1/2`
-  satisfies `(1 - 2ε)^2 · 2^m ≤ 4^c`, so `c ≥ m/2 + log₂(1 - 2ε)`. Randomness does not help
-  much: the deterministic cost is at most `m + 1`.
+  satisfies `(1 - 2ε)^2 · 2^m ≤ 4^c`. For `ε < 1/2` this reads `c ≥ m/2 + log₂(1 - 2ε)`. At
+  `ε = 1/2` it says nothing, as it should: a fair coin has error `1/2` at cost `0`. Randomness
+  does not help much: the deterministic cost is at most `m + 1`.
 -/
 
 namespace CommunicationComplexity.Examples

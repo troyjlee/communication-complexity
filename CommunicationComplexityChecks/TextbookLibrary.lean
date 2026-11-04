@@ -22,6 +22,11 @@ example : anyEq false ![true, true] = true := by decide
 -- With no runs the combiner answers `!b`, matching error `ε ^ 0 = 1` on value-`b` inputs.
 example : anyEq false (Fin.elim0 : Fin 0 → Bool) = true := by decide
 
+-- One-sided repetition stops as soon as a run answers `b`: here the first run already does, so
+-- the second protocol is never started.
+example (π : Protocol Bool Bool Bool) :
+    firstEq true 2 ![Protocol.output true, π] = Protocol.output true := rfl
+
 /-! ### Log-rank -/
 
 -- The identity matrix of equality on 3 bits has rank 8.
