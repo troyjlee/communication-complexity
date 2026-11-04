@@ -64,6 +64,9 @@ import CommunicationComplexity.Bounds.LowRankCleanup
 import CommunicationComplexity.Bounds.DiscrepancyAmplification
 import CommunicationComplexity.Protocol.NestedRectangles
 import CommunicationComplexity.Bounds.NisanWigderson
+import CommunicationComplexity.Probability.GaussianSigns
+import CommunicationComplexity.LinearAlgebra.WeightedFactorization
+import CommunicationComplexity.Bounds.RankDiscrepancy
 
 /-!
 # Communication complexity
