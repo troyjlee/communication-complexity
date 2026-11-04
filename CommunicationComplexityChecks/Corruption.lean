@@ -151,4 +151,18 @@ example {c : ℕ} (h : HasPublicCoinProtocol eqBool (1 / 40) c) :
     (by rw [eqBool_mass]; norm_num)
   rwa [eqBool_mass] at this
 
+/-! ### Dense families (Stage 3) -/
+
+-- With one member `{0, 1}` in `U = {0, 1, 2, 3}`, the coordinates `2` and `3` are rare.
+example : rare (Finset.range 4) {{0, 1}} = {2, 3} := by decide
+
+-- The entropy gap and the threshold exponent are positive.
+example : 0 < entropyGap := entropyGap_pos
+example : 0 < denseExponent := denseExponent_pos
+
+-- A fair coin has one bit of entropy.
+example : binEntropyBits (1 / 2) = 1 := by
+  rw [binEntropyBits, show (1 / 2 : ℝ) = 2⁻¹ by norm_num, Real.binEntropy_two_inv,
+    div_self (Real.log_pos (by norm_num)).ne']
+
 end CommunicationComplexityChecks.Corruption
