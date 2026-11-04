@@ -15,13 +15,15 @@ A partition `p = (T, i)` is *row-exceptional* for `A` if `p₁ < p₀/3`, i.e.
 * `exc_iff_mem_rare`: with `T` fixed, `(T, i)` is row-exceptional iff `i` is a rare coordinate
   of the family `famSet A T` of members of `A` among the `k`-subsets of `U = Tᶜ`
   (`|U| = 2k`). Indeed `p₁ = 2p r_i` and `p₀ = 2p (1 - r_i)`.
-* `sum_exc_row_le`: for fixed `T`, the exceptional `i` carry at most a quarter of `∑_i p₀`, plus
-  `τ D |U|`. If the density of `A` in `U` is at least `τ`, the dense-family estimate gives at most
-  `k/4` rare coordinates, while `∑_{i ∈ U} p₀ = k |famSet A T|`. Otherwise all of `∑_i p₀` is below
-  `kτ C(2k, k) = τ D |U|`.
+* `sum_exc_row_le`, in counts `row₀ = row k false A (T, i)` (so `p₀ = row₀ / D`): for fixed `T`,
+  the exceptional `i` carry at most a quarter of `∑_{i ∈ U} row₀`, plus `τ D |U|`. If the density
+  of `A` in `U` is at least `τ`, the dense-family estimate gives at most `k/4` rare coordinates,
+  each with `row₀ ≤ |famSet A T|`, while `∑_{i ∈ U} row₀ = k |famSet A T|`. Otherwise
+  `∑_{i ∈ U} row₀ = k |famSet A T|` is below `kτ C(2k, k) = τ D |U|`.
 * `sum_exc_row_mul_le`, `sum_exc_col_mul_le`: the weighted estimates
-  `E[p₀ q₀ 1_{exceptional}] ≤ E[p₀ q₀]/4 + τ`, in counting form. The weight `p₀ q₀` stays in the
-  estimate; Bob's count `q₀` is constant once `T` is fixed. The column estimate is the row
+  `E[p₀ q₀ 1_{exceptional}] ≤ E[p₀ q₀]/4 + τ`, stated in counts as
+  `∑_{exc} row₀ col₀ ≤ (1/4) ∑ row₀ col₀ + τ |parts| D²`. The weight `p₀ q₀` stays in the
+  estimate; Bob's count `col₀` is constant once `T` is fixed. The column estimate is the row
   estimate for `(B, A)` after flipping the partitions.
 * `razborov_sum`: outside both exceptional sets `p₁ q₁ ≥ p₀ q₀ / 9`, so
   `E[p₁q₁] ≥ (E[p₀q₀] - E[p₀q₀]/2 - 2τ)/9`.

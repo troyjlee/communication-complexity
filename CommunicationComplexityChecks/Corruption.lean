@@ -239,4 +239,34 @@ example {k : ℕ} (hk : 1 ≤ k) (hlog : Real.logb 2 (2 * k + 1) ≤ denseExpone
 
 end Witness
 
+/-! ### Randomized Disjointness (Stage 5) -/
+
+section Randomized
+
+open CommunicationComplexity.Examples
+
+-- The corruption conversion: `ν(DISJ = true) - ε - ε/δ = 1/4` for `ε = 1/156`, `δ = 1/38`.
+example : (1 : ℝ) / 2 - 1 / 156 - (1 / 156) / (1 / 38) = 1 / 4 := by norm_num
+
+-- The `81`-fold majority: `2ε(4ε(1 - ε))^40 ≤ 1/156` at `ε = 1/3`, with `2 · 40 + 1 = 81` runs.
+example : 2 * (1 / 3 : ℝ) * (4 * (1 / 3) * (1 - 1 / 3)) ^ 40 ≤ 1 / 156 := by norm_num
+
+-- `18 · 2^(-7) < 1/4`, which turns the exponential bound into `κk - 7 ≤ c`.
+example : (18 : ℝ) * (1 / 128) < 1 / 4 := by norm_num
+
+-- Padding preserves the answer.
+example : (disjointnessCastReduction (show 3 ≤ 5 by decide)).mapA {0, 2} = {0, 2} := by decide
+
+-- The final statements, for public and private coins, and the matching upper bound.
+example : ∃ a : ℝ, 0 < a ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ c : ℕ,
+    HasPublicCoinProtocol (disjointness n) (1 / 3) c → a * (n : ℝ) ≤ (c : ℝ) :=
+  disjointness_publicCoin_linear
+example : ∃ a : ℝ, 0 < a ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ c : ℕ,
+    HasPrivateCoinProtocol (disjointness n) (1 / 3) c → a * (n : ℝ) ≤ (c : ℝ) :=
+  disjointness_privateCoin_linear
+example (n : ℕ) : HasPublicCoinProtocol (disjointness n) (1 / 3) (n + 1) :=
+  disjointness_publicCoin_upper n
+
+end Randomized
+
 end CommunicationComplexityChecks.Corruption

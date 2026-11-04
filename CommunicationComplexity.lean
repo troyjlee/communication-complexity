@@ -30,6 +30,7 @@ import CommunicationComplexity.Probability.SubsetEntropy
 import CommunicationComplexity.Disjointness.Distribution
 import CommunicationComplexity.Disjointness.Sampling
 import CommunicationComplexity.Disjointness.Corruption
+import CommunicationComplexity.Examples.RandomizedDisjointness
 import CommunicationComplexity.Combinatorics.FullCycle
 import CommunicationComplexity.Combinatorics.CyclicOrder
 import CommunicationComplexity.Combinatorics.MatchingUniqueness
