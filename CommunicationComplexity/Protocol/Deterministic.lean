@@ -200,6 +200,27 @@ theorem hasProtocol_of_embedding (P : Problem X Y) {c : ℕ} (e : X ↪ (Fin c �
     have hx : h.choose = x := e.injective h.choose_spec
     simp only [π, run_aliceSends, run, answer, dite_eq_left h, hx]
 
+/-- **Alice sends a sufficient statistic.** Suppose that on valid inputs the answer depends on
+Alice's input only through `φ x`, and that the values of `φ` embed into `c`-bit strings. Then
+`c + 1` bits suffice: Alice sends `φ x`, and Bob announces the answer. -/
+theorem hasProtocol_of_factor {Z : Type*} (P : Problem X Y) (φ : X → Z) {c : ℕ}
+    (e : Z ↪ (Fin c → Bool))
+    (hφ : ∀ x x' y, φ x = φ x' → (x, y) ∈ P.domain → (x', y) ∈ P.domain →
+      P.value x y = P.value x' y) :
+    HasProtocol P (c + 1) := by
+  classical
+  let answer : (Fin c → Bool) → Y → Bool := fun w y =>
+    if h : ∃ x, e (φ x) = w ∧ (x, y) ∈ P.domain then P.value h.choose y else false
+  let π : Protocol X Y Bool :=
+    aliceSends c (fun x => e (φ x)) fun w => bob (answer w) fun β => output β
+  refine ⟨π, ?_, fun x y hv => ?_⟩
+  · exact depth_aliceSends_le (Y := Y) c (fun x => e (φ x))
+      (fun w => bob (answer w) fun β => output β) (d := 1) fun w => by simp [depth]
+  · have h : ∃ x', e (φ x') = e (φ x) ∧ (x', y) ∈ P.domain := ⟨x, rfl, hv⟩
+    have hspec := h.choose_spec
+    simp only [π, run_aliceSends, run, answer, dite_eq_left h]
+    exact hφ _ _ _ (e.injective hspec.1) hspec.2 hv
+
 /-- Finite-input form: `D(P) ≤ c + 1` whenever `|X| ≤ 2 ^ c`. -/
 theorem hasProtocol_of_card_le [Fintype X] (P : Problem X Y) {c : ℕ}
     (h : Fintype.card X ≤ 2 ^ c) : HasProtocol P (c + 1) := by

@@ -11,7 +11,9 @@ This file states, but does not prove, the results that later milestones must est
 * `BConnLowerBound`: the lower bound in Theorem 4.1, the core application (Milestone 5).
   **Proved** as `GraphConnectivity.bconn_lowerBound` in `NondeterministicLowerBound.lean`, with
   `c = 1/5`;
-* `BConnUpperBound`: the matching upper bound, completing Theorem 4.1 (Milestone 6);
+* `BConnUpperBound`: the matching upper bound, completing Theorem 4.1 (Milestone 6).
+  **Proved** as `GraphConnectivity.bconn_upperBound` in `UpperBound.lean`, and `Theorem41` as
+  `GraphConnectivity.theorem41`;
 * `Lemma46`: the entropy estimate of Lemma 4.6 (Milestone 4). **Proved** as
   `GraphConnectivity.lemma46` in `EntropyBound.lean`, with `K = 4`.
 

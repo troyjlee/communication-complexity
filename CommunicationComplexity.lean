@@ -28,6 +28,10 @@ import CommunicationComplexity.GraphConnectivity.Coloring
 import CommunicationComplexity.GraphConnectivity.EntropyBound
 import CommunicationComplexity.GraphConnectivity.RectangleRecurrence
 import CommunicationComplexity.GraphConnectivity.NondeterministicLowerBound
+import CommunicationComplexity.GraphConnectivity.UpperBound
+import CommunicationComplexity.GraphConnectivity.MatchingGraph
+import CommunicationComplexity.GraphConnectivity.Connectivity
+import CommunicationComplexity.Combinatorics.Reachability
 import CommunicationComplexity.Analysis.FactorialBounds
 
 /-!

@@ -53,8 +53,19 @@ Theorem 4.1.
   `c = 1/5`, together with `bconn_certComplexity_ge` (the bound on the minimal certificate
   length) and `bconn_certComplexity_isBigO`, which says `n log₂ n = O(N₁(BConn n))`.
 
-**Still open:** the upper bound of Theorem 4.1 (`BConnUpperBound`) and the graph-connectivity
-interpretation, both in Milestone 6.
+- **Milestone 6** (graph interpretation and upper bounds) proves:
+  - **Theorem 4.1** for `BConn`, as `theorem41`, `bconn_upperBound` and
+    `bconn_certComplexity_isTheta` (`n log₂ n =Θ N₁(BConn n)`);
+  - the matching-union graph is connected iff `b⁻¹a` is a full cycle;
+  - the port-gadget reduction to ordinary connectivity with disjoint edge ownership, and
+    padding;
+  - **Theorem 1.1**: the nondeterministic communication complexity of `N`-vertex graph
+    connectivity is `Θ(N log N)` (`conn_lowerBound`, `conn_upperBound` (a deterministic
+    protocol), and `conn_certComplexity_isTheta`).
+
+**Still open:** the operational nondeterministic model and the randomized and one-way models
+(Milestone 2), the further textbook results (Milestone 7), and the paper's randomized theorems,
+which are outside this plan.
 
 ## Building
 

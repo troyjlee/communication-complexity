@@ -111,6 +111,13 @@ example : ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ k : ℕ,
     HasCertificates (BConn n) true k → c * n * Real.logb 2 n ≤ k :=
   bconnLowerBound_iff.1 bconn_lowerBound
 
+/-- `BConnUpperBound` and `Theorem41` are proved (Milestone 6), here through the pinned
+`Iff.rfl` form of the upper bound. -/
+example : ∃ C : ℝ, ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ k : ℕ,
+    (k : ℝ) ≤ C * n * Real.logb 2 n ∧ HasCertificates (BConn n) true k :=
+  bconnUpperBound_iff.1 bconn_upperBound
+example : Theorem41 := theorem41
+
 /-- The hypotheses of `Lemma46` hold for `A = {finRotate n}` and `b = 1`, for every `n`. -/
 theorem lemma46_hypotheses_satisfiable (n : ℕ) :
     ({finRotate n} : Finset (Perm (Fin n))).Nonempty ∧
