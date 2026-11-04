@@ -212,4 +212,31 @@ example : ∑ p ∈ parts 1, row 1 true {x | x = {0}} p * col 1 true {y | y = {1
 
 end Sampling
 
+/-! ### Razborov's lemma and the corruption witness (Stage 4) -/
+
+section Witness
+
+open CommunicationComplexity.Disjointness
+
+-- The rational step behind the witness (5): a `1/38`-almost `true`-monochromatic rectangle with
+-- `μ₀(R) = x`, `μ₁(R) = y` and Razborov's inequality has `ν(R) = (x + y)/2 ≤ 18τ`.
+example (x y τ : ℝ) (h1 : y / 2 ≤ 1 / 38 * ((x + y) / 2))
+    (h2 : x / 18 - τ ≤ y) : (x + y) / 2 ≤ 18 * τ := by
+  linarith
+
+-- `μ₁(R) = 0` forces `μ₀(R) ≤ 18τ`: rectangles avoiding `S_1` are small under `μ₀`.
+example {k : ℕ} (hk : 1 ≤ k) (hlog : Real.logb 2 (2 * k + 1) ≤ denseExponent * k)
+    (A B : Set (Finset (Pt k))) (h : (sliceDist hk true).eventMass (A ×ˢ B) = 0) :
+    (sliceDist hk false).eventMass (A ×ˢ B) ≤ 18 * tau k := by
+  have := razborov hk hlog A B
+  linarith
+
+-- The witness instantiates the general corruption bound for `b = true`.
+example {k : ℕ} (hk : 1 ≤ k) (hlog : Real.logb 2 (2 * k + 1) ≤ denseExponent * k) :
+    maxAlmostMonoMass (Examples.disjointness (4 * k - 1)) (hardDist hk) true (1 / 38) ≤
+      18 * tau k :=
+  corruptionBound_iff_maxAlmostMonoMass_le.1 (corruptionBound_hardDist hk hlog)
+
+end Witness
+
 end CommunicationComplexityChecks.Corruption
