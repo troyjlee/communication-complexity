@@ -112,6 +112,16 @@ theorem mem_image_of_law_prob_ne_zero (μ : FinDist Ω) (X : Ω → α) {a : α}
   refine Finset.sum_eq_zero fun ω _ => ite_eq_right fun hω => hmem ?_
   exact Finset.mem_image.2 ⟨ω, Finset.mem_univ ω, hω⟩
 
+/-- A value of positive probability is the image of an outcome of positive probability. -/
+theorem exists_of_law_prob_ne_zero (μ : FinDist Ω) (X : Ω → α) {a : α}
+    (h : (μ.law X).prob a ≠ 0) : ∃ ω, X ω = a ∧ μ.prob ω ≠ 0 := by
+  by_contra hne
+  refine h (Finset.sum_eq_zero fun ω _ => ?_)
+  split_ifs with hω
+  · by_contra h'
+    exact hne ⟨ω, hω, h'⟩
+  · rfl
+
 /-- Under an injective map, the law of `f ∘ X` at `f a` is the law of `X` at `a`. -/
 theorem law_comp_apply_of_injective (μ : FinDist Ω) (X : Ω → α) {f : α → β}
     (hf : Function.Injective f) (a : α) : (μ.law (f ∘ X)).prob (f a) = (μ.law X).prob a := by

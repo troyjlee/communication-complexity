@@ -47,8 +47,12 @@ not yet implemented.
 - Each model proves its own monotonicity along reductions (`HasCover.of_reduction`,
   `HasCertificates.of_reduction`, `HasProtocol.of_reduction`). It also proves its behaviour under
   input swapping (`*_swap_iff`) and output complementation (`*_compl_iff`). For public output,
-  swapping the parties changes nothing. Later models with a designated output owner must also
-  swap the owner.
+  swapping the parties changes nothing. Models with a designated output owner also swap the
+  owner. The receiver convention is symmetric (`hasReceiverProtocol_swap_iff`). One-way from
+  Alice becomes one-way from Bob (`hasOneWayProtocol_swap_iff`, `HasOneWayProtocolFromBob`).
+  Under complement, one-sided error on value `b` becomes one-sided error on value `!b`.
+  Distributional laws push the input distribution forward along the reduction or along
+  `Prod.swap`.
 
 ## Booleans and propositions
 
@@ -133,7 +137,9 @@ not yet implemented.
     independent seeds.
   - One-sided error (`HasOneSidedPublicCoinProtocol P b ε c`): errors are allowed only on valid
     inputs of value `b`.
-  - Distributional error (`HasDistributionalProtocol`): taken under an input distribution `ν`.
+  - Distributional error (`HasDistributionalProtocol`): taken under an input distribution `ν`,
+    which must be supported on valid inputs. Without that, answers outside the promise would
+    count.
 
   Worst-case error is over valid inputs only. Private coins are simulated by public coins at equal
   cost and error, and coin fixing gives the easy direction of Yao's principle. *(Later)*

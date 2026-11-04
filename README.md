@@ -81,6 +81,7 @@ Theorem 4.1.
     connectivity;
   - public-coin, private-coin, one-sided and distributional randomized models, with the
     simulations and coin fixing (the easy direction of Yao's principle);
+  - monotonicity, reduction, swap and complement laws for every new model;
   - **randomized equality**: cost `t + 1`, one-sided error `≤ (1/2)^t`.
 
 **Still open:** the further textbook results (Milestone 7: amplification, Newman's theorem,

@@ -113,6 +113,36 @@ theorem HasNondetProtocol.of_reduction {Q : Problem X' Y'} (r : P.Reduction Q) {
   rw [← r.value_eq x y hv, hπ _ _ (r.valid x y hv)]
   simp [NondetProtocol.Accepts]
 
+/-- Exchange the parties in every guessed protocol. -/
+def NondetProtocol.swap {m d : ℕ} (π : NondetProtocol X Y m d) : NondetProtocol Y X m d where
+  proto g := (π.proto g).swap
+  depth_le g := by rw [Protocol.depth_swap]; exact π.depth_le g
+
+@[simp] theorem NondetProtocol.accepts_swap {m d : ℕ} (π : NondetProtocol X Y m d) (x : X)
+    (y : Y) : π.swap.Accepts y x ↔ π.Accepts x y := by
+  simp [NondetProtocol.Accepts, NondetProtocol.swap]
+
+theorem HasNondetProtocol.swap {c : ℕ} (h : HasNondetProtocol P b c) :
+    HasNondetProtocol P.swap b c := by
+  obtain ⟨m, d, hmd, π, hπ⟩ := h
+  exact ⟨m, d, hmd, π.swap, fun y x hv => by simpa using hπ x y hv⟩
+
+theorem hasNondetProtocol_swap_iff {c : ℕ} : HasNondetProtocol P.swap b c ↔ HasNondetProtocol P b c :=
+  ⟨fun h => h.swap, fun h => h.swap⟩
+
+/-- Accepting the valid inputs of `P.compl` with value `b` is accepting those of `P` with value
+`!b`; the same protocol works. -/
+theorem HasNondetProtocol.compl {c : ℕ} (h : HasNondetProtocol P b c) :
+    HasNondetProtocol P.compl (!b) c := by
+  obtain ⟨m, d, hmd, π, hπ⟩ := h
+  refine ⟨m, d, hmd, π, fun x y hv => ?_⟩
+  rw [← hπ x y hv, Problem.compl_value]
+  cases P.value x y <;> cases b <;> decide
+
+theorem hasNondetProtocol_compl_iff {c : ℕ} :
+    HasNondetProtocol P.compl b c ↔ HasNondetProtocol P (!b) c :=
+  ⟨fun h => by simpa using h.compl, fun h => by simpa using h.compl⟩
+
 theorem exists_hasNondetProtocol [Finite X] [Finite Y] (P : Problem X Y) (b : Bool) :
     ∃ c, HasNondetProtocol P b c := by
   obtain ⟨c, hc⟩ := exists_hasCertificates P b

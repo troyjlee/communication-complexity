@@ -39,6 +39,24 @@ example (m : ℕ) : HasPublicCoinProtocol (equality m) (1 / 4) 3 := by
 -- Deterministically, equality on 100 bits needs at least 100 bits.
 example : 100 ≤ detComplexity (equality 100) := equality_le_detComplexity 100
 
+/-! ### The promise in the distributional model -/
+
+/-- A problem promised `x = false`, whose answer outside the promise is `x`. -/
+def promiseFalse : Problem Bool Unit where
+  domain := {p | p.1 = false}
+  value x _ := x
+
+-- A distribution with mass outside the promise is rejected, whatever the error and cost.
+example : ¬ HasDistributionalProtocol promiseFalse
+    (FinDist.uniform Finset.univ Finset.univ_nonempty) 1 5 := by
+  rintro ⟨hν, -⟩
+  have := hν (true, ()) (by simp [FinDist.uniform_prob])
+  simp [promiseFalse] at this
+
+-- One-way from Alice for the swapped problem is one-way from Bob for the original.
+example (P : Problem Bool Bool) (c : ℕ) :
+    HasOneWayProtocol P.swap c ↔ HasOneWayProtocolFromBob P c := hasOneWayProtocol_swap_iff
+
 /-! ### The two nondeterministic models -/
 
 example (m : ℕ) : certComplexity (equality m) true ≤ nondetComplexity (equality m) true :=
