@@ -24,6 +24,8 @@ import CommunicationComplexity.Examples.InnerProduct
 import CommunicationComplexity.Examples.EqualityBounds
 import CommunicationComplexity.Bounds.DetFoolingSet
 import CommunicationComplexity.Examples.Disjointness
+import CommunicationComplexity.Probability.Events
+import CommunicationComplexity.Bounds.Corruption
 import CommunicationComplexity.Combinatorics.FullCycle
 import CommunicationComplexity.Combinatorics.CyclicOrder
 import CommunicationComplexity.Combinatorics.MatchingUniqueness

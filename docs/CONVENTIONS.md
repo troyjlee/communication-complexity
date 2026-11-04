@@ -170,6 +170,17 @@ not yet implemented.
   values, and only pairs with equal values need a separating cross pair. `IsFoolingSet` bounds
   rectangle covers, so it gives `N_b`.
 
+## Events and corruption
+
+- Event probabilities are `FinDist.eventMass μ S` for arbitrary sets `S`, defined with
+  `Set.indicator`; proofs use classical decidability internally.
+- `CorruptionBound P ν b δ M` is a predicate on all rectangles, like `DiscBound`. Its finite
+  maximum form is `maxAlmostMonoMass`. Here `M` is a probability bound, not a bit count.
+- Rectangles stay products `A ×ˢ B`. Intersecting one with a promise is not a rectangle, so a
+  promise is handled by requiring `ν` to be supported on `P.domain`.
+- Corruption bounds are stated in exponential form `ν(f = b) - ε - ε/δ ≤ 2^c · M`. The
+  logarithmic form assumes the left side is positive.
+
 ## Permutations and the size parameter
 
 - Permutations of `Fin n` are written `Equiv.Perm (Fin n)`, without an abbreviation. In mathlib

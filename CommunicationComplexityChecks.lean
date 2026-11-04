@@ -4,6 +4,7 @@ import CommunicationComplexityChecks.Prototypes
 import CommunicationComplexityChecks.PermutationApplication
 import CommunicationComplexityChecks.BroaderModels
 import CommunicationComplexityChecks.TextbookLibrary
+import CommunicationComplexityChecks.Corruption
 
 /-!
 # Checks
