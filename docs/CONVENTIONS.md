@@ -114,7 +114,9 @@ not yet implemented.
   requires `n ≥ 2`, as Lemma 4.3 does.
 - `InCyclicOrder σ w x y` says that `w, x, y` are distinct and that, starting at `w` and applying
   `σ`, `x` is reached strictly before `y` within `Fintype.card α` steps. This is the paper's
-  "`(w x y)` along `σ`", and the orientation follows `σ`, not `σ⁻¹`.
+  "`(w x y)` along `σ`", and the orientation follows `σ`, not `σ⁻¹`. **It is used only for full
+  cycles.** On a shorter orbit the traversal wraps around and both orientations can hold, as
+  for `(0 1 2)` on `Fin 5`. Every statement involving it must assume that `σ` is a full cycle.
 - `compatibleSet A b x y` is the paper's `𝒲_{(x,y)}(b)`, with `A : Finset (Equiv.Perm (Fin n))`.
 
 ## Logarithms and real arithmetic

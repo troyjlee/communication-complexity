@@ -520,7 +520,7 @@ documentation is not a substitute for checking the pinned checkout.
 | [Mathlib natural logarithms](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Log.html) | `Nat.clog` and power/logarithm inequalities for exact bit counts. |
 | [Mathlib probability mass functions](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProbabilityMassFunction/Basic.html) | Probability laws underlying finite random protocols and the entropy facade. |
 | [PFR entropy development](https://teorth.github.io/pfr/docs/PFR/ForMathlib/Entropy/Basic.html) | Existing entropy, conditional entropy, chain rules, and support bounds. Assess a compatible import or a small attributed extraction before reproving them. |
-| [AUY83 Lean development](https://github.com/Mintpath/auy-83-lean) | An existing project covering rectangles, fooling sets, protocol trees, and lower-bound machinery. Audit its actual definitions, theorem hypotheses, and compatibility before deciding what to reuse. |
+| [AUY83 Lean development](https://github.com/Mintpath/auy-83-lean) | An existing project covering rectangles, fooling sets, protocol trees, and lower-bound machinery. **Decided in Milestone 0: no code from it**, neither as a dependency nor by copying or adapting. See `docs/REUSE_AUDIT.md`. |
 
 A nearby local mathlib checkout also contains `SimpleGraph` connectivity,
 finite permutation infrastructure, and `Real.negMulLog`; the neighboring

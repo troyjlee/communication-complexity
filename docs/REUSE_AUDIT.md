@@ -29,10 +29,12 @@ Repository: <https://github.com/Mintpath/auy-83-lean>, commit `4d343ad` (2026-07
 - **Escape hatches.** None. The proofs rely heavily on `grind`, `aesop`, `simp +decide`, `erw`
   and `induction'`, so they are likely to break across 6200 mathlib commits.
 
-**Decision: borrow ideas only.** The definitions are too specialized for our promised,
-type-generic problems, and its protocol trees are not protocols. Its fooling-set and counting
-arguments are short, and Milestone 1 will re-prove them on `Problem X Y` with a citation. No code
-is copied.
+**Decision (project owner, 2026-11-04): no code from this development.** Nothing is copied,
+adapted or translated from it, with or without attribution, and it is not a dependency. Its
+definitions are too specialized for our promised, type-generic problems, its protocol trees are
+not protocols, and its license is inconsistent. The fooling-set and cover-counting bounds are
+standard results. Milestone 1 proves them independently on `Problem X Y`, citing the original
+paper (Aho, Ullman and Yannakakis, STOC 1983) or a textbook, not this development.
 
 ## PFR entropy development
 

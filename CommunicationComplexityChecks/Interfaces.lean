@@ -49,6 +49,10 @@ example : InCyclicOrder (finRotate 4) 1 2 0 ∧ InCyclicOrder (finRotate 4) 2 0 
 -- The three points must be distinct.
 example : ¬ InCyclicOrder (finRotate 4) 0 0 1 := by decide
 example : ¬ InCyclicOrder (finRotate 4) 0 1 1 := by decide
+-- Not a full cycle, so not a cyclic order: `σ = (0 1 2)` on `Fin 5` wraps around its orbit within
+-- `5` steps, and both orientations hold. The definition is meant only for full cycles.
+example : let σ : Perm (Fin 5) := swap 0 1 * swap 1 2
+    ¬ IsFullCycle σ ∧ InCyclicOrder σ 0 1 2 ∧ InCyclicOrder σ 0 2 1 := by decide
 
 /-! ### The paper's `𝒲` -/
 
