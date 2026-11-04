@@ -12,6 +12,16 @@ import CommunicationComplexity.Nondeterministic.Operational
 import CommunicationComplexity.Randomized.Basic
 import CommunicationComplexity.Examples.RandomizedEquality
 import CommunicationComplexity.Examples.Equality
+import CommunicationComplexity.Protocol.Compose
+import CommunicationComplexity.Probability.Independent
+import CommunicationComplexity.Randomized.Amplification
+import CommunicationComplexity.Randomized.Minimax
+import CommunicationComplexity.Randomized.Newman
+import CommunicationComplexity.Bounds.Rank
+import CommunicationComplexity.Bounds.Discrepancy
+import CommunicationComplexity.Nondeterministic.DeterministicSimulation
+import CommunicationComplexity.Examples.InnerProduct
+import CommunicationComplexity.Examples.EqualityBounds
 import CommunicationComplexity.Combinatorics.FullCycle
 import CommunicationComplexity.Combinatorics.CyclicOrder
 import CommunicationComplexity.Combinatorics.MatchingUniqueness

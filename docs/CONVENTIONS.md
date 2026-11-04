@@ -142,8 +142,28 @@ not yet implemented.
     count.
 
   Worst-case error is over valid inputs only. Private coins are simulated by public coins at equal
-  cost and error, and coin fixing gives the easy direction of Yao's principle. *(Later)*
-  Amplification, Newman's theorem and the full minimax theorem.
+  cost and error, and coin fixing gives the easy direction of Yao's principle.
+
+## Textbook bounds (Milestone 7)
+
+- Repetition runs protocols in sequence (`Protocol.bind`, `Protocol.seqAll`) and combines their
+  public outputs. Costs add.
+  - Seeds of `k` repetitions are tuples `Fin k → Fin n` with the product law `FinDist.pi`,
+    transported to `Fin (n ^ k)` by `finFunctionFinEquiv`.
+  - Only communication is counted. Amplification makes no claim about rounds.
+- Majority amplification is stated for `0 < ε ≤ 1/2`, with the explicit error
+  `2ε (4ε(1-ε))^t`. One-sided amplification needs no condition on `ε`.
+- Matrices of total problems are 0/1 matrices over a field (`boolMatrix F f`). Rank bounds are
+  stated with `Nat.clog`, so no real logarithm of `0` arises. Promise problems have no single
+  matrix and are not covered.
+- Discrepancy uses signs `sgn true = 1`, `sgn false = -1`. A discrepancy bound is a predicate on
+  all rectangles (`DiscBound P ν γ`), not a supremum.
+- Minimax is for finite `X`, `Y`. Distributions in it are supported on valid inputs, matching
+  `HasDistributionalProtocol`.
+- Newman's theorem fixes `t` seeds by a union bound over all of `X × Y`. Its elementary
+  Chernoff bound needs `ε + δ ≤ 1/2`.
+- Aho–Ullman–Yannakakis is for total problems (`P.domain = Set.univ`). It uses certificate
+  systems as indexed rectangle covers.
 
 ## Permutations and the size parameter
 

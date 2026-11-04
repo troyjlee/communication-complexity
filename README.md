@@ -84,9 +84,17 @@ Theorem 4.1.
   - monotonicity, reduction, swap and complement laws for every new model;
   - **randomized equality**: cost `t + 1`, one-sided error `≤ (1/2)^t`.
 
-**Still open:** the further textbook results (Milestone 7: amplification, Newman's theorem,
-rank and discrepancy bounds, minimax), round-based message models, and the paper's randomized
-theorems, which are outside this plan.
+- **Milestone 7** (the textbook library) adds:
+  - sequential composition and i.i.d. seeds;
+  - **amplification**: one-sided (`ε ↦ ε^k`) and majority (`ε ↦ 2ε(4ε(1-ε))^t`);
+  - the **log-rank bound** over any field;
+  - the **discrepancy bound**, with Lindsey's lemma for inner product (`(1-2ε)² 2^m ≤ 4^c`);
+  - **Yao's minimax principle** for finite inputs, via Hahn–Banach;
+  - **Newman's theorem**, giving private-coin equality in `O(log m)` bits;
+  - the **Aho–Ullman–Yannakakis** bound `D ≤ (N₀+1)(N₁+2)` for total problems.
+
+**Still open:** round-based message models, further examples (disjointness, greater-than), and
+the paper's randomized theorems, which are outside this plan.
 
 ## Building
 

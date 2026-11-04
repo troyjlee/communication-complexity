@@ -3,6 +3,7 @@ import CommunicationComplexityChecks.Foundations
 import CommunicationComplexityChecks.Prototypes
 import CommunicationComplexityChecks.PermutationApplication
 import CommunicationComplexityChecks.BroaderModels
+import CommunicationComplexityChecks.TextbookLibrary
 
 /-!
 # Checks
