@@ -57,6 +57,21 @@ import CommunicationComplexity.GraphConnectivity.Connectivity
 import CommunicationComplexity.GraphConnectivity.Operational
 import CommunicationComplexity.Combinatorics.Reachability
 import CommunicationComplexity.Analysis.FactorialBounds
+import CommunicationComplexity.LinearAlgebra.SignMatrix
+import CommunicationComplexity.Probability.Conditioning
+import CommunicationComplexity.Bounds.DiscrepancyLower
+import CommunicationComplexity.Bounds.SqrtRankInterfaces
+import CommunicationComplexity.LinearAlgebra.LowRankAlgebra
+import CommunicationComplexity.Bounds.LowRankCleanup
+import CommunicationComplexity.Bounds.DiscrepancyAmplification
+import CommunicationComplexity.Protocol.NestedRectangles
+import CommunicationComplexity.Bounds.NisanWigderson
+import CommunicationComplexity.Probability.GaussianSigns
+import CommunicationComplexity.LinearAlgebra.WeightedFactorization
+import CommunicationComplexity.Bounds.RankDiscrepancy
+import CommunicationComplexity.Bounds.LowRankRectangles
+import CommunicationComplexity.Bounds.SqrtRank
+import CommunicationComplexity.Bounds.SqrtRankMain
 
 /-!
 # Communication complexity

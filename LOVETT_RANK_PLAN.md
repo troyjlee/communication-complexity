@@ -1,5 +1,17 @@
 # The square-root-rank upper bound: proof comparison and Lean plan
 
+**Status (2026-11-05): completed.** `exists_hasProtocol_sqrt_rank` in
+`Bounds/SqrtRankMain.lean` proves the §2 target with the explicit constant `C = 2881`, with no
+hypotheses, from the pinned stage statements of `Bounds/SqrtRankInterfaces.lean`. Stage 1 fixed
+the interfaces; Stages 2, 3, 4 and 6 and the conditional parts of Stages 5 and 7 were written in
+parallel against those pins, each audited in its own `lean-loop`, and Stage 7 discharges every
+pin. Departures from the route below: Stage 4 uses an unbalanced factorization (an orthonormal
+basis of the span of the reweighted rows) instead of the balanced singular-value factorization,
+and proves the averaging bounds (5) termwise; Stage 2 maximizes `μ(S)^(t+1)/μ(S∩E)^t` over the
+eligible rectangles instead of `μ(S)/β(S)^t`; the protocol recurrence has explicit constants
+(`2q(k) + 2⌈log₂(k+1)⌉ + 16` per phase) and compresses at every phase. The rest of this document
+is the plan as written before implementation.
+
 The target is Lovett's deterministic upper bound
 
 \[
