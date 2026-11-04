@@ -101,12 +101,21 @@ Theorem 4.1.
     (`IsFoolingSet.card_add_one_le_two_pow`): a `b`-fooling set `S` and one input of value `!b`
     force `|S| + 1 ≤ 2^c`. The same bound gives `D(EQ_m) = m + 1` for `m ≥ 1`.
 
-**Planned extensions:**
+- **Corruption and randomized Disjointness** ([plan](CORRUPTION_DISJOINTNESS_PLAN.md)):
+  - finite event probabilities (`FinDist.eventMass`) and the **corruption bound**
+    `ν(f = b) - ε - ε/δ ≤ 2^c · M` for distributional, public-coin and private-coin protocols
+    (`HasPublicCoinProtocol.corruption_le`), with the finite-maximum form `maxAlmostMonoMass`;
+  - **Razborov's rectangle lemma** `μ₁(R) ≥ μ₀(R)/18 - 2^(-κk)` on `Fin (4k-1)`
+    (`Disjointness.razborov`), from exact sampling identities over random partitions and an
+    entropy estimate for dense families of `k`-sets;
+  - the corruption witness for Disjointness (`Disjointness.corruptionBound_hardDist`);
+  - **`disjointness_publicCoin_linear`**: there are `a > 0` and `n₀` with `a·n ≤ c` for every
+    public-coin protocol of cost `c` and error `1/3` for `DISJ_n`, `n ≥ n₀`; the same for private
+    coins, and `n + 1` bits suffice.
 
-- The [corruption bound and randomized Disjointness lower
-  bound](CORRUPTION_DISJOINTNESS_PLAN.md), reusing the randomized protocols and entropy library.
-- The [square-root-rank deterministic upper bound](LOVETT_RANK_PLAN.md), using an elementary
-  refinement of Shraibman's rectangle argument and the rank-sensitive Nisan-Wigderson protocol.
+**Planned extension:** the [square-root-rank deterministic upper bound](LOVETT_RANK_PLAN.md),
+using an elementary refinement of Shraibman's rectangle argument and the rank-sensitive
+Nisan-Wigderson protocol.
 
 **Still open:** round-based message models, further examples (greater-than), and the paper's
 randomized theorems, which are outside the original plan.

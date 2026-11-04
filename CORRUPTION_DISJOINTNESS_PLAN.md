@@ -6,10 +6,24 @@ protocol model, then prove Razborov's rectangle lemma and use it to obtain
 also for private coins. The existing deterministic upper bound supplies the
 matching `O(n)` bound.
 
-This document specifies proposed declarations and proofs. The new theorems
-are not implemented yet. The repository and mathlib APIs below were inspected
-on 2026-11-05; the rational constants and amplification step were also checked
-in Lean against the existing library.
+**Status (2026-11-05): completed.** Every stage is implemented and audited, one
+`lean-loop` per stage. The final theorem is
+`Examples.disjointness_publicCoin_linear` in
+`Examples/RandomizedDisjointness.lean`. It imports the witness
+`Disjointness.corruptionBound_hardDist` and Razborov's lemma
+`Disjointness.razborov` from `Disjointness/Corruption.lean`. Their inputs are
+`Disjointness/Sampling.lean`, `Disjointness/Distribution.lean`,
+`Probability/SubsetEntropy.lean`, `Bounds/Corruption.lean` and
+`Probability/Events.lean`. No step assumes Razborov's lemma.
+
+The sampling identities are implemented as normalized finite sums over
+partitions with directly counted constant fibers, not as `FinDist` laws. The
+statements are those of §4.
+
+The rest of this document is the plan as written before implementation. The
+repository and mathlib APIs below were inspected on 2026-11-05; the rational
+constants and amplification step were also checked in Lean against the
+existing library.
 
 ## 1. Final statements and conventions
 

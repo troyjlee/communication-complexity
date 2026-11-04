@@ -212,4 +212,61 @@ example : ∑ p ∈ parts 1, row 1 true {x | x = {0}} p * col 1 true {y | y = {1
 
 end Sampling
 
+/-! ### Razborov's lemma and the corruption witness (Stage 4) -/
+
+section Witness
+
+open CommunicationComplexity.Disjointness
+
+-- The rational step behind the witness (5): a `1/38`-almost `true`-monochromatic rectangle with
+-- `μ₀(R) = x`, `μ₁(R) = y` and Razborov's inequality has `ν(R) = (x + y)/2 ≤ 18τ`.
+example (x y τ : ℝ) (h1 : y / 2 ≤ 1 / 38 * ((x + y) / 2))
+    (h2 : x / 18 - τ ≤ y) : (x + y) / 2 ≤ 18 * τ := by
+  linarith
+
+-- `μ₁(R) = 0` forces `μ₀(R) ≤ 18τ`: rectangles avoiding `S_1` are small under `μ₀`.
+example {k : ℕ} (hk : 1 ≤ k) (hlog : Real.logb 2 (2 * k + 1) ≤ denseExponent * k)
+    (A B : Set (Finset (Pt k))) (h : (sliceDist hk true).eventMass (A ×ˢ B) = 0) :
+    (sliceDist hk false).eventMass (A ×ˢ B) ≤ 18 * tau k := by
+  have := razborov hk hlog A B
+  linarith
+
+-- The witness instantiates the general corruption bound for `b = true`.
+example {k : ℕ} (hk : 1 ≤ k) (hlog : Real.logb 2 (2 * k + 1) ≤ denseExponent * k) :
+    maxAlmostMonoMass (Examples.disjointness (4 * k - 1)) (hardDist hk) true (1 / 38) ≤
+      18 * tau k :=
+  corruptionBound_iff_maxAlmostMonoMass_le.1 (corruptionBound_hardDist hk hlog)
+
+end Witness
+
+/-! ### Randomized Disjointness (Stage 5) -/
+
+section Randomized
+
+open CommunicationComplexity.Examples
+
+-- The corruption conversion: `ν(DISJ = true) - ε - ε/δ = 1/4` for `ε = 1/156`, `δ = 1/38`.
+example : (1 : ℝ) / 2 - 1 / 156 - (1 / 156) / (1 / 38) = 1 / 4 := by norm_num
+
+-- The `81`-fold majority: `2ε(4ε(1 - ε))^40 ≤ 1/156` at `ε = 1/3`, with `2 · 40 + 1 = 81` runs.
+example : 2 * (1 / 3 : ℝ) * (4 * (1 / 3) * (1 - 1 / 3)) ^ 40 ≤ 1 / 156 := by norm_num
+
+-- `18 · 2^(-7) < 1/4`, which turns the exponential bound into `κk - 7 ≤ c`.
+example : (18 : ℝ) * (1 / 128) < 1 / 4 := by norm_num
+
+-- Padding preserves the answer.
+example : (disjointnessCastReduction (show 3 ≤ 5 by decide)).mapA {0, 2} = {0, 2} := by decide
+
+-- The final statements, for public and private coins, and the matching upper bound.
+example : ∃ a : ℝ, 0 < a ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ c : ℕ,
+    HasPublicCoinProtocol (disjointness n) (1 / 3) c → a * (n : ℝ) ≤ (c : ℝ) :=
+  disjointness_publicCoin_linear
+example : ∃ a : ℝ, 0 < a ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ c : ℕ,
+    HasPrivateCoinProtocol (disjointness n) (1 / 3) c → a * (n : ℝ) ≤ (c : ℝ) :=
+  disjointness_privateCoin_linear
+example (n : ℕ) : HasPublicCoinProtocol (disjointness n) (1 / 3) (n + 1) :=
+  disjointness_publicCoin_upper n
+
+end Randomized
+
 end CommunicationComplexityChecks.Corruption
