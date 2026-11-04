@@ -51,7 +51,7 @@ theorem shannon_le_logb_card {w : α → ℝ} (hw : ∀ a, 0 ≤ w a) (hsum : �
       rw [negMulLog, log_inv]
       ring
     · intro ha
-      simp [ha] at h
+      exact h (by rw [ha, zero_mul])
   have htsum : ∑ a ∈ t, w a = 1 := by
     rw [ht, Finset.sum_filter_of_ne fun a _ h => h, hsum]
   have htne : t.Nonempty := by
@@ -118,10 +118,10 @@ theorem shannon_le_crossEntropy {p q : α → ℝ} (hp : ∀ a, 0 ≤ p a) (hpsu
   have hsupp : ∀ (f : α → ℝ), (∀ a, p a = 0 → f a = 0) → ∑ a ∈ t, f a = ∑ a, f a :=
     fun f hf => Finset.sum_filter_of_ne fun a _ h => (show p a ≠ 0 from fun ha => h (hf a ha))
   have hL : shannon p = (∑ a ∈ t, -(p a * log (p a))) / log 2 := by
-    rw [shannon, ← Finset.sum_div, hsupp _ fun a ha => by simp [ha]]
+    rw [shannon, ← Finset.sum_div, hsupp _ fun a ha => by rw [ha, zero_mul, neg_zero]]
     exact congrArg (· / log 2) (Finset.sum_congr rfl fun a _ => by rw [negMulLog]; ring)
   have hR : ∑ a, p a * -logb 2 (q a) = (∑ a ∈ t, -(p a * log (q a))) / log 2 := by
-    rw [hsupp _ fun a ha => by simp [ha], Finset.sum_div]
+    rw [hsupp _ fun a ha => by rw [ha, zero_mul, neg_zero], Finset.sum_div]
     exact Finset.sum_congr rfl fun a _ => by rw [logb]; ring
   rw [hL, hR]
   apply div_le_div_of_nonneg_right _ hlog2.le

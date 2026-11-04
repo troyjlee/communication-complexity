@@ -53,23 +53,19 @@ theorem logLogError_mono (n : ℕ) : logLogError n ≤ logLogError (n + 1) := by
     logb_le_logb_of_le one_lt_two (by positivity) (by push_cast; linarith)
   linarith [logb_le_logb_of_le one_lt_two (by linarith) h2]
 
-theorem logb_natCast_nonneg (n : ℕ) : 0 ≤ logb 2 (n : ℝ) := by
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp
-  · exact logb_nonneg one_lt_two (by exact_mod_cast hn)
+theorem logb_natCast_nonneg {n : ℕ} (hn : 1 ≤ n) : 0 ≤ logb 2 (n : ℝ) :=
+  logb_nonneg one_lt_two (by exact_mod_cast hn)
 
-theorem recurrenceTerm_nonneg (n : ℕ) : 0 ≤ recurrenceTerm n := by
-  have := logb_natCast_nonneg n
+theorem recurrenceTerm_nonneg {n : ℕ} (hn : 1 ≤ n) : 0 ≤ recurrenceTerm n := by
+  have := logb_natCast_nonneg hn
   have := logLogError_nonneg n
   unfold recurrenceTerm
   linarith
 
-theorem recurrenceTerm_mono (n : ℕ) : recurrenceTerm n ≤ recurrenceTerm (n + 1) := by
+theorem recurrenceTerm_mono {n : ℕ} (hn : 1 ≤ n) : recurrenceTerm n ≤ recurrenceTerm (n + 1) := by
   unfold recurrenceTerm
-  have h1 : logb 2 (n : ℝ) ≤ logb 2 ((n + 1 : ℕ) : ℝ) := by
-    rcases Nat.eq_zero_or_pos n with rfl | hn
-    · simp
-    · exact logb_le_logb_of_le one_lt_two (by exact_mod_cast hn) (by push_cast; linarith)
+  have h1 : logb 2 (n : ℝ) ≤ logb 2 ((n + 1 : ℕ) : ℝ) :=
+    logb_le_logb_of_le one_lt_two (by exact_mod_cast hn) (by push_cast; linarith)
   linarith [logLogError_mono n]
 
 /-- **The solved recurrence**: `S_n ≤ (4/5) n g(n)` for `n ≥ 1`. -/
@@ -77,16 +73,16 @@ theorem rectLog_le {n : ℕ} (hn : 1 ≤ n) : rectLog n ≤ 4 / 5 * n * recurren
   induction n, hn using Nat.le_induction with
   | base =>
     rw [rectLog_one]
-    have := recurrenceTerm_nonneg 1
+    have := recurrenceTerm_nonneg (n := 1) le_rfl
     positivity
   | succ m hm ih =>
     have hrec := rectLog_recurrence hm
-    have hg0 := recurrenceTerm_nonneg (m + 1)
+    have hg0 := recurrenceTerm_nonneg (n := m + 1) (by omega)
     have hgdef : recurrenceTerm (m + 1) =
         2 * logb 2 ((m : ℝ) + 1) + 4 * logLogError (m + 1) := by
       simp [recurrenceTerm]
     have hS : rectLog m ≤ 4 / 5 * m * recurrenceTerm (m + 1) :=
-      ih.trans (mul_le_mul_of_nonneg_left (recurrenceTerm_mono m) (by positivity))
+      ih.trans (mul_le_mul_of_nonneg_left (recurrenceTerm_mono hm) (by positivity))
     have hpos : (0 : ℝ) < 1 + 1 / (4 * ((m : ℝ) + 1)) := by positivity
     have hexp : (1 + 1 / (4 * ((m : ℝ) + 1))) * (4 / 5 * ((m : ℝ) + 1) * recurrenceTerm (m + 1)) =
         (4 / 5 * m + 1) * recurrenceTerm (m + 1) := by
@@ -125,7 +121,7 @@ theorem card_accepting_le_two_pow_mul_maxRect {n k : ℕ} (hn : 1 ≤ n)
 theorem logb_factorial_mul_factorial_ge {n : ℕ} (hn : 1 ≤ n) :
     2 * n * logb 2 n - 2 * n / Real.log 2 - logb 2 n ≤
       logb 2 ((n.factorial * (n - 1).factorial : ℕ) : ℝ) := by
-  have h := log_factorial_ge n
+  have h := log_factorial_ge hn
   have hfac : n * (n - 1).factorial = n.factorial := Nat.mul_factorial_pred (by omega)
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
   have hlog2 : 0 < Real.log 2 := log_pos one_lt_two
@@ -242,7 +238,7 @@ theorem bconn_certComplexity_isBigO :
   filter_upwards [eventually_ge_atTop (max n₀ 1)] with n hn
   have hn0 : n₀ ≤ n := le_of_max_le_left hn
   have hn1 : 1 ≤ n := le_of_max_le_right hn
-  have hnn : 0 ≤ (n : ℝ) * logb 2 n := mul_nonneg (Nat.cast_nonneg _) (logb_natCast_nonneg n)
+  have hnn : 0 ≤ (n : ℝ) * logb 2 n := mul_nonneg (Nat.cast_nonneg _) (logb_natCast_nonneg hn1)
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hnn, abs_of_nonneg (Nat.cast_nonneg _)]
   calc (n : ℝ) * logb 2 n = c⁻¹ * (c * n * logb 2 n) := by
         field_simp
