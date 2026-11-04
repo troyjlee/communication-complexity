@@ -141,6 +141,15 @@ not yet implemented.
   cycles.** On a shorter orbit the traversal wraps around and both orientations can hold, as
   for `(0 1 2)` on `Fin 5`. Every statement involving it must assume that `σ` is a full cycle.
 - `compatibleSet A b x y` is the paper's `𝒲_{(x,y)}(b)`, with `A : Finset (Equiv.Perm (Fin n))`.
+- Vertex deletion: `spliceOut e u v : {x // x ≠ u} ≃ {y // y ≠ v}` sends `x ↦ e x`, except that the
+  point sent to `v` goes to `e u` instead. If `a u = v` it is the restriction `a_{(u,v)}`, and it
+  is the shortcut `b_{(u,v)}` for any `b`. Constructions are done first on subtypes. Only then are
+  they renamed to `Fin n`, by `finSuccAboveEquiv`, using equivalences that depend only on the
+  deleted vertices.
+- Lemmas 4.4–4.5 are stated from `BConn (n + 1)` to `BConn n`. This avoids `n - 1` and makes the
+  boundary case (one vertex per side) `n = 0`. `shrink u v` is the composite of splicing and
+  renaming.
+- The 3-cycle `u ↦ w ↦ z ↦ u` is written `swap u z * swap u w`. Its inverse is `u ↦ z ↦ w ↦ u`.
 
 ## Logarithms and real arithmetic
 

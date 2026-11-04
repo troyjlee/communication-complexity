@@ -11,11 +11,16 @@ import CommunicationComplexity.Examples.Equality
 import CommunicationComplexity.Combinatorics.FullCycle
 import CommunicationComplexity.Combinatorics.CyclicOrder
 import CommunicationComplexity.Combinatorics.MatchingUniqueness
+import CommunicationComplexity.Combinatorics.DeleteVertex
+import CommunicationComplexity.Combinatorics.CycleSurgery
 import CommunicationComplexity.Probability.Finite
 import CommunicationComplexity.Probability.Entropy
 import CommunicationComplexity.Probability.ConditionalEntropy
 import CommunicationComplexity.GraphConnectivity.PermutationProblem
 import CommunicationComplexity.GraphConnectivity.Interfaces
+import CommunicationComplexity.GraphConnectivity.CountInputs
+import CommunicationComplexity.GraphConnectivity.ShrinkRectangle
+import CommunicationComplexity.GraphConnectivity.CollisionBound
 
 /-!
 # Communication complexity

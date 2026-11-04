@@ -29,7 +29,18 @@ Theorem 4.1.
     invariance under injective maps, conditional entropy, the chain rule, and the fiber bound
     `H(X | F(X)) ≤ E log₂ |fiber|`.
 
-**None of the paper's target statements is proved yet.** They are the goals of Milestones 3–6.
+- **Milestone 3** (permutation application) proves the following:
+  - full cycles: inverse and relabeling invariance, no fixed points, and the rotation,
+    exclusivity and totality of cyclic order;
+  - there are `(n − 1)!` full cycles, so `BConn n` has `T_n = n!(n − 1)!` accepting inputs;
+  - deleting a vertex from a full cycle leaves a full cycle;
+  - Lemma 4.4 (shrinking a 1-rectangle), with `b(u) ≠ v`;
+  - three-cycle surgery;
+  - Lemma 4.5 (collision multiplicity `≤ |𝒲| + 1`);
+  - the boundary case of one vertex per side.
+
+**None of the paper's target statements (Theorem 4.1, Lemma 4.6) is proved yet.** They are the
+goals of Milestones 4–6.
 
 ## Building
 
