@@ -5,6 +5,7 @@ import CommunicationComplexityChecks.PermutationApplication
 import CommunicationComplexityChecks.BroaderModels
 import CommunicationComplexityChecks.TextbookLibrary
 import CommunicationComplexityChecks.Corruption
+import CommunicationComplexityChecks.SqrtRank
 
 /-!
 # Checks
