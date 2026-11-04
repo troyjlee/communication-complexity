@@ -10,7 +10,7 @@ A deterministic protocol is a finite binary tree. At an Alice node labelled `f :
 Alice sends the bit `f x` and the protocol continues in the subtree `next (f x)`. Bob nodes are
 the same with `g : Y → Bool`. A leaf carries the output, so the output is a function of the
 transcript and both parties know it ("public output"). Output by one party, or by the receiver
-of the last message, is a separate model (Milestone 2). The cost is the depth of the tree, which
+of the last message, is a separate model (`LProtocol` in `Protocol/Output.lean`). The cost is the depth of the tree, which
 bounds the number of bits sent on every input.
 
 ## Main definitions

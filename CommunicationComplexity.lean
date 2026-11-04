@@ -7,6 +7,10 @@ import CommunicationComplexity.Nondeterministic.Cover
 import CommunicationComplexity.Bounds.RectangleSize
 import CommunicationComplexity.Protocol.Deterministic
 import CommunicationComplexity.Protocol.Transcript
+import CommunicationComplexity.Protocol.Output
+import CommunicationComplexity.Nondeterministic.Operational
+import CommunicationComplexity.Randomized.Basic
+import CommunicationComplexity.Examples.RandomizedEquality
 import CommunicationComplexity.Examples.Equality
 import CommunicationComplexity.Combinatorics.FullCycle
 import CommunicationComplexity.Combinatorics.CyclicOrder
@@ -31,6 +35,7 @@ import CommunicationComplexity.GraphConnectivity.NondeterministicLowerBound
 import CommunicationComplexity.GraphConnectivity.UpperBound
 import CommunicationComplexity.GraphConnectivity.MatchingGraph
 import CommunicationComplexity.GraphConnectivity.Connectivity
+import CommunicationComplexity.GraphConnectivity.Operational
 import CommunicationComplexity.Combinatorics.Reachability
 import CommunicationComplexity.Analysis.FactorialBounds
 

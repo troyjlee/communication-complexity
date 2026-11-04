@@ -123,6 +123,18 @@ theorem law_comp_apply_of_not_mem_range (μ : FinDist Ω) (X : Ω → α) {f : �
     (hb : b ∉ Set.range f) : (μ.law (f ∘ X)).prob b = 0 :=
   Finset.sum_eq_zero fun ω _ => ite_eq_right fun h => hb ⟨X ω, h⟩
 
+/-- The product of two distributions: independent draws. -/
+noncomputable def prod (μ : FinDist α) (ν : FinDist β) : FinDist (α × β) where
+  prob p := μ.prob p.1 * ν.prob p.2
+  nonneg p := mul_nonneg (μ.nonneg _) (ν.nonneg _)
+  sum_eq_one := by
+    rw [Fintype.sum_prod_type]
+    simp [← Finset.mul_sum, ν.sum_eq_one, μ.sum_eq_one]
+
+omit [DecidableEq α] [DecidableEq β] in
+theorem prod_prob (μ : FinDist α) (ν : FinDist β) (p : α × β) :
+    (μ.prod ν).prob p = μ.prob p.1 * ν.prob p.2 := rfl
+
 end FinDist
 
 /-- A `PMF` on a finite type, as a `FinDist`. -/

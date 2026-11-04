@@ -29,8 +29,8 @@ lower bound for the minimal certificate length (`bconn_certComplexity_ge`) and t
 `n log₂ n = O(N₁(BConn n))` (`bconn_certComplexity_isBigO`).
 
 Plan §1 also asks for the same bound in an operational nondeterministic model, with guessed and
-communicated bits charged. That model is Milestone 2 work and does not exist yet. Its comparison
-with certificates will transfer this bound.
+communicated bits charged. That is `bconn_nondet_lowerBound_threshold` in
+`GraphConnectivity/Operational.lean`.
 -/
 
 namespace CommunicationComplexity.GraphConnectivity

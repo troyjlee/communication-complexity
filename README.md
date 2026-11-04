@@ -73,9 +73,19 @@ Theorem 4.1.
     `c = 1/5` first holds near `n = 2^146`. The paper's `O(log log n)` term, which becomes
     `4 E(n)` here, is dominated by the `(2/5) n log₂ n` margin only for astronomically large `n`.
 
-**Still open:** the operational nondeterministic model and the randomized and one-way models
-(Milestone 2), the further textbook results (Milestone 7), and the paper's randomized theorems,
-which are outside this plan.
+- **Milestone 2** (broader models) adds:
+  - **operational nondeterministic protocols**, which charge guessed and communicated bits. They
+    match certificates up to `+2`, and the lower bounds hold there too
+    (`conn_nondet_lowerBound_threshold`);
+  - receiver-output and one-way protocols, with the one-way upper bounds for `BConn` and
+    connectivity;
+  - public-coin, private-coin, one-sided and distributional randomized models, with the
+    simulations and coin fixing (the easy direction of Yao's principle);
+  - **randomized equality**: cost `t + 1`, one-sided error `≤ (1/2)^t`.
+
+**Still open:** the further textbook results (Milestone 7: amplification, Newman's theorem,
+rank and discrepancy bounds, minimax), round-based message models, and the paper's randomized
+theorems, which are outside this plan.
 
 ## Building
 

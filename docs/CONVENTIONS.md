@@ -98,8 +98,11 @@ not yet implemented.
   `b`-covers by `2 ^ c` rectangles. Hence `N_b(P) = Nat.clog 2 (C_b P)`
   (`certComplexity_eq_clog_coverNumber`), which equals `Nat.clog 2 (max 1 (C_b P))`
   (`certComplexity_eq_clog_max`). Complement duality is `N_b(P.compl) = N_{!b}(P)`.
-- *(Milestone 2)* The operational nondeterministic model charges guessed bits as well as
-  communicated bits. It is compared with certificates with explicit constants.
+- The operational model (`NondetProtocol`, `HasNondetProtocol`) guesses `m` bits and then runs a
+  public-output protocol of depth `d`. It charges `m + d`. Certificates of length `c` give cost
+  `c + 2` (`hasNondetProtocol_of_hasCertificates`), and cost `c` gives certificates of length `c`
+  (`hasCertificates_of_hasNondetProtocol`). So `N_b ≤ nondetComplexity ≤ N_b + 2`, and the lower
+  bounds hold in both models.
 
 ## Protocols and outputs
 
@@ -112,17 +115,29 @@ not yet implemented.
   valid input. `detComplexity` is `D(P)`. Transcript fibers are products and determine the
   output. A tree of depth `d` has at most `2 ^ d` paths. Together these give `N_b(P) ≤ D(P)`
   (`certComplexity_le_detComplexity`).
-- The core model has public output leaves, where the transcript determines the output.
-  *(Milestone 2)* Output by Alice, by Bob, or by the receiver of the last message is a separate
-  model, and the names of the complexities show which. For Boolean output, publishing the
-  receiver's answer costs at most one extra bit. Where it matters we follow the paper's
-  convention: Alice speaks first, and the receiver of the last message outputs.
-- *(Milestone 2)* Rounds are counted in a message model with explicit message boundaries, never
-  by tree depth.
-- *(Milestone 2)* Randomized protocols use mathlib's `PMF` over finite seed spaces. Public coins are a
-  distribution over deterministic protocols. Private coins are a deterministic protocol on
-  `X × SeedA` and `Y × SeedB`. Cost is the worst case over inputs and supported seeds. Error is
-  `ε ∈ [0, 1]`, and worst-case error is kept separate from distributional error.
+- The core model has public output leaves, where the transcript determines the output. Local
+  output is a separate model (`LProtocol`), whose leaves are `outA f` or `outB g`.
+  `ReceiverOutputs` is the paper's convention that only the receiver of the last message outputs.
+  The complexities are named by predicate: `HasProtocol` for public output,
+  `HasReceiverProtocol`, and `HasOneWayProtocol`. Public output converts to receiver output at no
+  cost, and receiver output converts to public output with one extra bit.
+- One-way (`IsOneWay`) restricts who speaks: only Alice sends, and Bob outputs. It places no
+  restriction on depth.
+- *(Later)* Rounds are counted in a message model with explicit message boundaries, never by tree
+  depth.
+- Randomized protocols draw seeds from `Fin n` with a `FinDist`, the same finite-probability
+  interface as the entropy development, which also bridges from `PMF`.
+  - Public coins (`HasPublicCoinProtocol`): one deterministic protocol per seed, with every
+    supported seed of depth `≤ c`.
+  - Private coins (`HasPrivateCoinProtocol`): one protocol on `X × Fin nA` and `Y × Fin nB` with
+    independent seeds.
+  - One-sided error (`HasOneSidedPublicCoinProtocol P b ε c`): errors are allowed only on valid
+    inputs of value `b`.
+  - Distributional error (`HasDistributionalProtocol`): taken under an input distribution `ν`.
+
+  Worst-case error is over valid inputs only. Private coins are simulated by public coins at equal
+  cost and error, and coin fixing gives the easy direction of Yao's principle. *(Later)*
+  Amplification, Newman's theorem and the full minimax theorem.
 
 ## Permutations and the size parameter
 
