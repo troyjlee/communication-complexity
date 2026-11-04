@@ -192,8 +192,9 @@ not yet implemented.
   `compatCount_mul_card_slice`, so random partitions are normalized finite sums rather than
   `FinDist`s.
 - The constants (`δ = 1/38`, error `1/156`, `81` runs, `κ = g/8` with `g = 1 - h(1/4)`) are the
-  plan's targets. `κ` and the threshold `k₀` are explicit, and the asymptotic statements quantify
-  them existentially.
+  plan's targets. `κ = denseExponent` is explicit; a threshold `k₀ ≥ 1` is only proved to exist
+  (`exists_logb_two_mul_add_one_le`), and the asymptotic statements quantify both
+  existentially.
 - Reused rather than rebuilt: coin fixing (`HasPublicCoinProtocol.hasDistributional`), majority
   amplification, `HasPublicCoinProtocol.of_reduction`, the private-to-public simulation, uniform
   entropy and subadditivity (`entropy_law_unif_of_injective`, `entropy_law_pi_le`),
