@@ -38,10 +38,17 @@ not yet implemented.
   `(x, y) ∈ P.domain` only.
 - *(Later)* Search problems will use a specification `R : X → Y → O → Prop`. Protocol datatypes
   are therefore generic in the output type `O`.
-- *(Milestone 1)* A local reduction from `P` to `P'` consists of maps `α : X → X'` and
-  `β : Y → Y'` that send valid inputs to valid inputs and preserve answers. Composition,
-  restriction, relabeling and monotonicity are proved once per model. Input swapping and output
-  complementation get named lemmas.
+- A local reduction `Problem.Reduction P Q` consists of maps `mapA : X → X'` and
+  `mapB : Y → Y'` that send valid inputs to valid inputs and preserve answers. It comes with
+  identity and composition, and with the reductions `ofRestrict` (strengthening the promise) and
+  `ofComap` (pulling back along local maps; relabeling by equivalences is the special case of
+  maps in both directions). Reductions transfer to complements (`Reduction.compl`) and swapped
+  problems (`Reduction.swap`).
+- Each model proves its own monotonicity along reductions (`HasCover.of_reduction`,
+  `HasCertificates.of_reduction`, `HasProtocol.of_reduction`). It also proves its behaviour under
+  input swapping (`*_swap_iff`) and output complementation (`*_compl_iff`). For public output,
+  swapping the parties changes nothing. Later models with a designated output owner must also
+  swap the owner.
 
 ## Booleans and propositions
 
@@ -51,21 +58,26 @@ not yet implemented.
 - Certificate checks are `Prop`-valued. Local computation is free, so checks need not be
   decidable.
 
-## Rectangles and covers *(Milestone 1)*
+## Rectangles and covers
 
-- A rectangle is an unbundled pair `A : Set X`, `B : Set Y`, whose points are `A ×ˢ B`.
-  `Finset` versions appear only where counting needs them, with a lemma connecting them to the
-  `Set` versions.
-- `A × B` is `b`-monochromatic for `P` when every **valid** point of `A ×ˢ B` has value `b`.
-  Invalid points are unconstrained. Never intersect a rectangle with the promise, because the
-  result is generally not a product.
-- A `b`-cover of size `k` is a family `R : Fin k → Set X × Set Y` of `b`-monochromatic
-  rectangles whose union contains every valid input with value `b`. For finite input types,
-  `C_b(P)` is the least such `k`. A cover by singletons shows that one exists. An empty accepting
-  set has `C_b = 0`.
+- A rectangle is an unbundled pair `A : Set X`, `B : Set Y`, whose points are `A ×ˢ B`. Counting
+  arguments use a `Finset` of inputs against `Set` rectangles, so there are no separate `Finset`
+  rectangles. `exists_eq_prod_iff` is the cross-pair characterization of products.
+- `A × B` is `b`-monochromatic for `P` (`IsMonoRect P b A B`) when every **valid** point of
+  `A ×ˢ B` has value `b`. Invalid points are unconstrained. Never intersect a rectangle with the
+  promise, because the result is generally not a product.
+- `IsCover P b R` says that the family `R` of `b`-monochromatic rectangles contains every valid
+  input with value `b` in its union. The family may be indexed by any type. `HasCover P b k` uses
+  `R : Fin k → Set X × Set Y`, and `IsCover.hasCover` reindexes a finite family. For finite input
+  types, `coverNumber P b` (`C_b(P)`) is the least such `k`. `hasCover_card`, a cover by
+  singletons, shows that one exists. An empty accepting set has `C_b = 0`
+  (`coverNumber_eq_zero_iff`).
 - Partitions induced by protocol trees are kept distinct from arbitrary rectangle partitions.
-- A `b`-fooling set on a promise requires each pair of distinct elements to have a cross pair that
-  is valid and has value `!b`.
+- A `b`-fooling set on a promise (`IsFoolingSet`) requires each pair of distinct elements to have
+  a cross pair that is valid and has value `!b`.
+- The counting bound (`card_le_mul_of_isCover`) phrases "a rectangle contains at most `M` points
+  of `S`" without decidability: every subset of `S` inside the rectangle has at most `M`
+  elements.
 
 ## Certificates and nondeterminism
 
@@ -78,25 +90,36 @@ not yet implemented.
   `∀ k, HasCertificates P b k → L ≤ k`, and an upper bound has the form
   `∃ k ≤ U, HasCertificates P b k`. Once `N_b(P)` is the least cost, these say `L ≤ N_b(P)` and
   `N_b(P) ≤ U`. By `HasCertificates.mono`, `HasCertificates P b k ↔ N_b(P) ≤ k`.
-- *(Milestone 1)* Minimal costs over finite input types use `Nat.find`, after existence is
-  proved (`hasCertificates_of_card_le`). Infinite input types would use `WithTop ℕ`, never a
-  minimum over an empty set that silently returns `0`. The target formula is
-  `N_b(P) = Nat.clog 2 (max 1 (C_b P))`.
-- *(Milestone 1–2)* The operational nondeterministic model charges guessed bits as well as
+- Minimal costs over finite input types use `Nat.find`, after existence is proved:
+  `coverNumber`, `certComplexity` (`N_b`) and `detComplexity` (`D`), with `[Finite X]` (and
+  `[Finite Y]`) arguments. Infinite input types would use `WithTop ℕ`, never a minimum over an
+  empty set that silently returns `0`.
+- `hasCertificates_iff_hasCover` says that `b`-certificates of length `c` are the same as
+  `b`-covers by `2 ^ c` rectangles. Hence `N_b(P) = Nat.clog 2 (C_b P)`
+  (`certComplexity_eq_clog_coverNumber`), which equals `Nat.clog 2 (max 1 (C_b P))`
+  (`certComplexity_eq_clog_max`). Complement duality is `N_b(P.compl) = N_{!b}(P)`.
+- *(Milestone 2)* The operational nondeterministic model charges guessed bits as well as
   communicated bits. It is compared with certificates with explicit constants.
 
-## Protocols and outputs *(Milestones 1–2)*
+## Protocols and outputs
 
-- A deterministic protocol is a finite binary tree with three constructors: an output leaf, an
-  Alice node labelled by `X → Bool`, and a Bob node labelled by `Y → Bool`. Cost is depth, and
-  normalization removes unreachable branches before comparing with semantic costs.
-- The core model has public output leaves, where the transcript determines the output. Output by
-  Alice, by Bob, or by the receiver of the last message is a separate model, and the names of the
-  complexities show which. For Boolean output, publishing the receiver's answer costs at most one
-  extra bit. Where it matters we follow the paper's convention: Alice speaks first, and the
-  receiver of the last message outputs.
-- Rounds are counted in a message model with explicit message boundaries, never by tree depth.
-- Randomized protocols use mathlib's `PMF` over finite seed spaces. Public coins are a
+- A deterministic protocol (`Protocol X Y O`) is a finite binary tree with three constructors:
+  `output o`, `alice f next` with `f : X → Bool`, and `bob g next` with `g : Y → Bool`. The
+  speaker's bit `β` selects the subtree `next β`. Cost is the syntactic depth, which bounds every
+  transcript's length (`length_transcript_le_depth`). A comparison with the semantic maximum over
+  executions would first normalize away unreachable branches; nothing so far needs it.
+- `HasProtocol P c` says that some protocol of depth at most `c` computes `P.value` on every
+  valid input. `detComplexity` is `D(P)`. Transcript fibers are products and determine the
+  output. A tree of depth `d` has at most `2 ^ d` paths. Together these give `N_b(P) ≤ D(P)`
+  (`certComplexity_le_detComplexity`).
+- The core model has public output leaves, where the transcript determines the output.
+  *(Milestone 2)* Output by Alice, by Bob, or by the receiver of the last message is a separate
+  model, and the names of the complexities show which. For Boolean output, publishing the
+  receiver's answer costs at most one extra bit. Where it matters we follow the paper's
+  convention: Alice speaks first, and the receiver of the last message outputs.
+- *(Milestone 2)* Rounds are counted in a message model with explicit message boundaries, never
+  by tree depth.
+- *(Milestone 2)* Randomized protocols use mathlib's `PMF` over finite seed spaces. Public coins are a
   distribution over deterministic protocols. Private coins are a deterministic protocol on
   `X × SeedA` and `Y × SeedB`. Cost is the worst case over inputs and supported seeds. Error is
   `ε ∈ [0, 1]`, and worst-case error is kept separate from distributional error.

@@ -11,11 +11,19 @@ Theorem 4.1.
 
 ## Status
 
-Milestone 0 (audit and specification). The project builds. The conventions are fixed, and the
-target statements are stated in `CommunicationComplexity/GraphConnectivity/Interfaces.lean`:
-the lower and upper bounds of Theorem 4.1 for the permutation problem `BConn n`, and Lemma 4.6.
-**None of the target statements is proved yet.** The only proved results are small lemmas about
-certificate systems and full cycles, and the sanity checks in `CommunicationComplexityChecks`.
+- **Milestone 0** (audit and specification) is done. The conventions are fixed, and the target
+  statements are stated in `CommunicationComplexity/GraphConnectivity/Interfaces.lean`: the
+  lower and upper bounds of Theorem 4.1 for the permutation problem `BConn n`, and Lemma 4.6.
+- **Milestone 1** (rectangle foundation) covers problems and local reductions, monochromatic
+  rectangles and covers, and certificate systems. The following are proved:
+  - certificates are equivalent to covers, so `N_b = ⌈log₂ C_b⌉`;
+  - complement duality;
+  - the counting and fooling-set bounds;
+  - deterministic public-output protocol trees, whose transcripts are rectangles, so `N_b ≤ D`;
+  - for equality on `m` bits, `N₁ = m` and `C₁ = 2^m`, `N₀ ≤ ⌈log₂ 2m⌉`, and
+    `m ≤ D ≤ m + 1`.
+
+**None of the paper's target statements is proved yet.** They are the goals of Milestones 3–6.
 
 ## Building
 

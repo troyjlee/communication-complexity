@@ -78,4 +78,47 @@ theorem hasCertificates_of_card_le [Fintype X] (P : Problem X Y) (b : Bool) {c :
       (by rw [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]; exact h)
   exact hasCertificates_of_embedding P b e
 
+section Operations
+
+variable {X' : Type*} {Y' : Type*} {P : Problem X Y} {b : Bool} {c : ℕ}
+
+/-- Certificates pull back along local reductions: each party applies its map before checking. -/
+theorem HasCertificates.of_reduction {Q : Problem X' Y'} (r : P.Reduction Q)
+    (h : HasCertificates Q b c) : HasCertificates P b c := by
+  obtain ⟨S⟩ := h
+  refine ⟨{ checkA := fun x w => S.checkA (r.mapA x) w
+            checkB := fun y w => S.checkB (r.mapB y) w
+            correct := fun x y hv => ?_ }⟩
+  rw [← r.value_eq x y hv]
+  exact S.correct _ _ (r.valid x y hv)
+
+/-- Exchanging the parties exchanges the two checks. -/
+def CertificateSystem.swap (S : CertificateSystem P b c) : CertificateSystem P.swap b c where
+  checkA y w := S.checkB y w
+  checkB x w := S.checkA x w
+  correct y x hv := by
+    rw [Problem.swap_value, S.correct x y hv]
+    exact exists_congr fun _ => and_comm
+
+theorem hasCertificates_swap_iff : HasCertificates P.swap b c ↔ HasCertificates P b c :=
+  ⟨fun ⟨S⟩ => ⟨S.swap⟩, fun ⟨S⟩ => ⟨S.swap⟩⟩
+
+/-- **Complement duality.** `b`-certificates for the complement are `!b`-certificates for `P`;
+in particular `N₁(P.compl) = N₀(P)`. -/
+theorem hasCertificates_compl_iff : HasCertificates P.compl b c ↔ HasCertificates P (!b) c := by
+  have key : ∀ x y, (P.compl.value x y = b ↔ P.value x y = !b) := by
+    intro x y
+    rw [Problem.compl_value]
+    generalize P.value x y = v
+    cases v <;> cases b <;> decide
+  constructor
+  · rintro ⟨S⟩
+    exact ⟨{ checkA := S.checkA, checkB := S.checkB
+             correct := fun x y hv => (key x y).symm.trans (S.correct x y hv) }⟩
+  · rintro ⟨S⟩
+    exact ⟨{ checkA := S.checkA, checkB := S.checkB
+             correct := fun x y hv => (key x y).trans (S.correct x y hv) }⟩
+
+end Operations
+
 end CommunicationComplexity
