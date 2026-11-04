@@ -27,6 +27,8 @@ import CommunicationComplexity.Examples.Disjointness
 import CommunicationComplexity.Probability.Events
 import CommunicationComplexity.Bounds.Corruption
 import CommunicationComplexity.Probability.SubsetEntropy
+import CommunicationComplexity.Disjointness.Distribution
+import CommunicationComplexity.Disjointness.Sampling
 import CommunicationComplexity.Combinatorics.FullCycle
 import CommunicationComplexity.Combinatorics.CyclicOrder
 import CommunicationComplexity.Combinatorics.MatchingUniqueness
