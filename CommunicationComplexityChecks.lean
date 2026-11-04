@@ -1,5 +1,6 @@
 import CommunicationComplexityChecks.Interfaces
 import CommunicationComplexityChecks.Foundations
+import CommunicationComplexityChecks.Prototypes
 
 /-!
 # Checks

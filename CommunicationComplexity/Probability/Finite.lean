@@ -1,0 +1,121 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Basic.Real.Basic
+import Mathlib.Probability.ProbabilityMassFunction.Basic
+
+/-!
+# Finite probability distributions
+
+`FinDist Ω` is a probability distribution on a finite type with real weights. Random variables
+are functions `X : Ω → α` on a finite probability space, and `μ.law X` is the distribution of
+`X`. This is the single finite-probability interface of the library. Entropy is built on it, and
+`FinDist.ofPMF` connects it with mathlib's `PMF`, which the randomized protocols will use.
+
+## Main definitions and results
+
+* `FinDist`, `FinDist.uniform`, `FinDist.law`, `FinDist.ofPMF`;
+* `FinDist.sum_law_mul`: expectations can be computed through the law;
+* `FinDist.law_pair_comp_apply`, `FinDist.law_snd`: the law of `(X, F ∘ X)` and marginals.
+-/
+
+namespace CommunicationComplexity
+
+/-- A probability distribution on a finite type, with real weights. -/
+structure FinDist (Ω : Type*) [Fintype Ω] where
+  /-- The probability of each outcome. -/
+  prob : Ω → ℝ
+  /-- Probabilities are nonnegative. -/
+  nonneg : ∀ ω, 0 ≤ prob ω
+  /-- Probabilities sum to one. -/
+  sum_eq_one : ∑ ω, prob ω = 1
+
+namespace FinDist
+
+variable {Ω α β : Type*} [Fintype Ω] [Fintype α] [Fintype β]
+
+theorem prob_le_one (μ : FinDist Ω) (ω : Ω) : μ.prob ω ≤ 1 :=
+  μ.sum_eq_one ▸ Finset.single_le_sum (fun i _ => μ.nonneg i) (Finset.mem_univ ω)
+
+/-- The uniform distribution on a nonempty finset `s`. -/
+noncomputable def uniform [DecidableEq Ω] (s : Finset Ω) (hs : s.Nonempty) : FinDist Ω where
+  prob ω := if ω ∈ s then (s.card : ℝ)⁻¹ else 0
+  nonneg ω := by
+    split_ifs
+    · positivity
+    · exact le_rfl
+  sum_eq_one := by
+    rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, nsmul_eq_mul]
+    exact mul_inv_cancel₀ (by exact_mod_cast hs.card_pos.ne')
+
+theorem uniform_prob [DecidableEq Ω] (s : Finset Ω) (hs : s.Nonempty) (ω : Ω) :
+    (uniform s hs).prob ω = if ω ∈ s then (s.card : ℝ)⁻¹ else 0 := rfl
+
+/-- The law of the random variable `X : Ω → α` under `μ`. -/
+noncomputable def law [DecidableEq α] (μ : FinDist Ω) (X : Ω → α) : FinDist α where
+  prob a := ∑ ω, if X ω = a then μ.prob ω else 0
+  nonneg a := Finset.sum_nonneg fun ω _ => by
+    split_ifs
+    · exact μ.nonneg ω
+    · exact le_rfl
+  sum_eq_one := by
+    rw [Finset.sum_comm]
+    simp [μ.sum_eq_one]
+
+variable [DecidableEq α] [DecidableEq β]
+
+theorem law_prob (μ : FinDist Ω) (X : Ω → α) (a : α) :
+    (μ.law X).prob a = ∑ ω, if X ω = a then μ.prob ω else 0 := rfl
+
+/-- The expectation of `g ∘ X` computed through the law of `X`. -/
+theorem sum_law_mul (μ : FinDist Ω) (X : Ω → α) (g : α → ℝ) :
+    ∑ a, (μ.law X).prob a * g a = ∑ ω, μ.prob ω * g (X ω) := by
+  simp only [law_prob, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun ω _ => ?_
+  simp [ite_mul]
+
+/-- The law of the pair `(X, F ∘ X)`. -/
+theorem law_pair_comp_apply (μ : FinDist Ω) (X : Ω → α) (F : α → β) (x : α) (y : β) :
+    (μ.law fun ω => (X ω, F (X ω))).prob (x, y) = if F x = y then (μ.law X).prob x else 0 := by
+  simp only [law_prob, Prod.mk.injEq]
+  split_ifs with h
+  · refine Finset.sum_congr rfl fun ω _ => ?_
+    by_cases hω : X ω = x
+    · simp [hω, h]
+    · simp [hω]
+  · refine Finset.sum_eq_zero fun ω _ => ?_
+    rw [ite_eq_right]
+    rintro ⟨rfl, h'⟩
+    exact h h'
+
+/-- The second marginal of the law of a pair. -/
+theorem law_snd (μ : FinDist Ω) (X : Ω → α) (Y : Ω → β) (y : β) :
+    (μ.law Y).prob y = ∑ x, (μ.law fun ω => (X ω, Y ω)).prob (x, y) := by
+  simp only [law_prob, Prod.mk.injEq]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun ω _ => ?_
+  simp [ite_and]
+
+/-- Under an injective map, the law of `f ∘ X` at `f a` is the law of `X` at `a`. -/
+theorem law_comp_apply_of_injective (μ : FinDist Ω) (X : Ω → α) {f : α → β}
+    (hf : Function.Injective f) (a : α) : (μ.law (f ∘ X)).prob (f a) = (μ.law X).prob a := by
+  simp [law_prob, hf.eq_iff]
+
+omit [Fintype α] [DecidableEq α] in
+/-- The law of `f ∘ X` vanishes outside the range of `f`. -/
+theorem law_comp_apply_of_not_mem_range (μ : FinDist Ω) (X : Ω → α) {f : α → β} {b : β}
+    (hb : b ∉ Set.range f) : (μ.law (f ∘ X)).prob b = 0 :=
+  Finset.sum_eq_zero fun ω _ => ite_eq_right fun h => hb ⟨X ω, h⟩
+
+end FinDist
+
+/-- A `PMF` on a finite type, as a `FinDist`. -/
+noncomputable def FinDist.ofPMF {Ω : Type*} [Fintype Ω] (p : PMF Ω) : FinDist Ω where
+  prob ω := (p ω).toReal
+  nonneg _ := ENNReal.toReal_nonneg
+  sum_eq_one := by
+    have h := p.tsum_coe
+    rw [tsum_fintype] at h
+    rw [← ENNReal.toReal_sum fun ω _ => p.apply_ne_top ω, h, ENNReal.toReal_one]
+
+end CommunicationComplexity

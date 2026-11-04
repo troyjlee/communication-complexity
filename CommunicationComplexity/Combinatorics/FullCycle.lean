@@ -40,4 +40,33 @@ theorem isFullCycle_finRotate (n : ℕ) : IsFullCycle (finRotate n) := by
     rw [hs] at h
     exact h
 
+section Positions
+
+variable [Fintype α] {σ : Perm α}
+
+theorem IsFullCycle.isCycleOn_finsetUniv (hσ : IsFullCycle σ) :
+    σ.IsCycleOn ((Finset.univ : Finset α) : Set α) := by
+  rw [Finset.coe_univ]
+  exact hσ
+
+/-- Along a full cycle, every point is reached from `w` within `Fintype.card α` steps. -/
+theorem IsFullCycle.exists_pow_eq (hσ : IsFullCycle σ) (w x : α) :
+    ∃ k < Fintype.card α, (σ ^ k) w = x := by
+  simpa using hσ.isCycleOn_finsetUniv.exists_pow_eq (Finset.mem_univ w) (Finset.mem_univ x)
+
+/-- Along a full cycle, the first `Fintype.card α` iterates of `w` are distinct. -/
+theorem IsFullCycle.pow_apply_inj (hσ : IsFullCycle σ) (w : α) {i j : ℕ}
+    (hi : i < Fintype.card α) (hj : j < Fintype.card α) (h : (σ ^ i) w = (σ ^ j) w) : i = j := by
+  have := (hσ.isCycleOn_finsetUniv.pow_apply_eq_pow_apply (Finset.mem_univ w)).1 h
+  rw [Finset.card_univ] at this
+  exact Nat.ModEq.eq_of_lt_of_lt this hi hj
+
+/-- A full cycle returns to `w` after `Fintype.card α` steps. -/
+theorem IsFullCycle.pow_card_apply (hσ : IsFullCycle σ) (w : α) :
+    (σ ^ Fintype.card α) w = w := by
+  have := (hσ.isCycleOn_finsetUniv.pow_apply_eq (Finset.mem_univ w) (n := Fintype.card α)).2
+  simpa using this
+
+end Positions
+
 end CommunicationComplexity

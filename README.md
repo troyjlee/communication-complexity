@@ -22,6 +22,12 @@ Theorem 4.1.
   - deterministic public-output protocol trees, whose transcripts are rectangles, so `N_b ≤ D`;
   - for equality on `m` bits, `N₁ = m` and `C₁ = 2^m`, `N₀ ≤ ⌈log₂ 2m⌉`, and
     `m ≤ D ≤ m + 1`.
+- **Risk prototypes** (plan §7) cover two pieces of the later proof:
+  - the matching-uniqueness lemma behind the reconstruction step of Lemma 4.6, in an abstract
+    integer-rank form and a full-cycle form that handles the wraparound at the witness;
+  - a self-written finite Shannon entropy in bits: uniform entropy, the support bound,
+    invariance under injective maps, conditional entropy, the chain rule, and the fiber bound
+    `H(X | F(X)) ≤ E log₂ |fiber|`.
 
 **None of the paper's target statements is proved yet.** They are the goals of Milestones 3–6.
 

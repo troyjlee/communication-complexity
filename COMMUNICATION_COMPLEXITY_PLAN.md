@@ -534,7 +534,8 @@ If importing it would impose substantial unrelated dependencies, implement
 the required finite-sum interface using mathlib's analytic inequalities and
 provide a compatibility theorem. Avoid maintaining two unconnected
 definitions of entropy or probability across the randomized and application
-modules.
+modules. **Decided after Milestone 1:** a self-written finite entropy in bits
+(`CommunicationComplexity/Probability/`), with a bridge from `PMF`; no PFR code.
 
 ## 7. Milestones and completion criteria
 

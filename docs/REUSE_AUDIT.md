@@ -63,16 +63,24 @@ Apache-2.0.
 - **Import closure** of `Entropy/Basic`: 27 PFR files, about 6,000 lines, including kernel
   entropy and disintegration. Its only external dependency is mathlib.
 
-**Decision: deferred until before Milestone 4.** There are two options.
+**Decision (project owner, 2026-11-04): a self-written finite entropy.** Two options were
+considered:
 
-1. Extract a trimmed copy of `Entropy/Measure.lean` and the needed parts of `Entropy/Basic.lean`,
-   with Apache-2.0 attribution, and backport it to our pin.
-2. Write a small `Fintype`/`PMF` Shannon entropy in bits on `Real.negMulLog`. This avoids
-   measure theory, and PFR serves as a guide to the statements and proofs.
+1. extract a trimmed copy of PFR's `Entropy/Measure.lean` and part of `Entropy/Basic.lean`, with
+   Apache-2.0 attribution, and backport it to our pin;
+2. write a small finite Shannon entropy in bits on `Real.negMulLog`.
 
-The application needs entropy only of finite uniform distributions and their conditionals, and
-the randomized protocols use `PMF`. Option 2 is therefore the current preference. Either way,
-the library keeps a single entropy definition (see `CONVENTIONS.md`).
+Option 2 was chosen. The application needs entropy only of finite distributions (uniform ones and
+their conditionals), and option 2 avoids measure theory and the backport. PFR is not a
+dependency, and no code is taken from it; at most it serves as a guide to statements. The
+implementation is in `CommunicationComplexity/Probability/`:
+
+- `FinDist`, a real-weighted distribution on a finite type, with a bridge `FinDist.ofPMF` from
+  mathlib's `PMF`;
+- laws of random variables;
+- `shannon`, `FinDist.entropy` and `FinDist.condEntropy`.
+
+The library keeps this single entropy definition (see `CONVENTIONS.md`).
 
 ## Pinned mathlib
 

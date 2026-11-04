@@ -161,11 +161,16 @@ not yet implemented.
 - Where a distribution is uniform, interfaces avoid entropy. The entropy `ℍ(A)` of a uniform
   `A ∼ 𝒜` is written `log₂ |A|`, and expectations are finite averages.
 - The library has one definition of finite probability and one of entropy, shared by the
-  randomized and application modules. Entropy is in bits, as a natural-log entropy divided by
-  `Real.log 2`. A conditional fiber that occurs with probability zero contributes nothing to an
-  averaged conditional entropy.
-- The choice of entropy development is deferred until before Milestone 4. See
-  [`REUSE_AUDIT.md`](REUSE_AUDIT.md).
+  randomized and application modules. The entropy is self-written (see
+  [`REUSE_AUDIT.md`](REUSE_AUDIT.md)).
+- `FinDist Ω` is a distribution on a finite type with real weights `prob`, which are nonnegative
+  and sum to `1`. Random variables are functions `X : Ω → α`, and `μ.law X` is the distribution
+  of `X`. `FinDist.ofPMF` converts mathlib's `PMF` on a finite type.
+- `shannon w = ∑ₐ negMulLog (w a) / log 2` is in bits and accepts any weight function.
+  `FinDist.entropy μ = shannon μ.prob`. The entropy of `X` is `(μ.law X).entropy`.
+- `FinDist.condEntropy μ X Y` is `H[X | Y] = ∑_y P(Y = y) · shannon (x ↦ P(X = x, Y = y) / P(Y = y))`.
+  A value `y` with `P(Y = y) = 0` contributes nothing; its conditional weights are `0` by Lean's
+  division convention, and its weight is `0`.
 
 ## Target statements
 

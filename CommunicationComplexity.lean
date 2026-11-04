@@ -10,6 +10,10 @@ import CommunicationComplexity.Protocol.Transcript
 import CommunicationComplexity.Examples.Equality
 import CommunicationComplexity.Combinatorics.FullCycle
 import CommunicationComplexity.Combinatorics.CyclicOrder
+import CommunicationComplexity.Combinatorics.MatchingUniqueness
+import CommunicationComplexity.Probability.Finite
+import CommunicationComplexity.Probability.Entropy
+import CommunicationComplexity.Probability.ConditionalEntropy
 import CommunicationComplexity.GraphConnectivity.PermutationProblem
 import CommunicationComplexity.GraphConnectivity.Interfaces
 
