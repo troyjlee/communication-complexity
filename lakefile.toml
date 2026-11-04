@@ -1,0 +1,24 @@
+name = "CommunicationComplexity"
+version = "0.1.0"
+description = "Two-party communication complexity, with the nondeterministic lower bound for graph connectivity"
+license = "Apache-2.0"
+keywords = ["communication-complexity", "rectangles", "nondeterminism", "graph-connectivity", "formalization", "mathlib"]
+defaultTargets = ["CommunicationComplexity", "CommunicationComplexityChecks"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "CommunicationComplexity"
+
+[lean_lib.leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "CommunicationComplexityChecks"
+globs = ["CommunicationComplexityChecks.*"]
+
+[lean_lib.leanOptions]
+autoImplicit = false

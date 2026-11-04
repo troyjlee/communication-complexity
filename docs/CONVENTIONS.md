@@ -1,0 +1,166 @@
+# Conventions
+
+These conventions bind every module of the library. They were fixed in Milestone 0 of
+[`COMMUNICATION_COMPLEXITY_PLAN.md`](../COMMUNICATION_COMPLEXITY_PLAN.md). A change requires
+updating this file and saying why. Sections marked *(Milestone N)* fix interfaces that are
+not yet implemented.
+
+## Toolchain and build
+
+- Lean `leanprover/lean4:v4.35.0-rc2` with mathlib commit
+  `065356127b1dc0016f66b7283ce0ce2c4055aa55`. The neighboring projects use the same pin. The
+  pin lives in `lakefile.toml`, and `lake-manifest.json` is committed. Upgrade deliberately, in a
+  change of its own.
+- `lake build --wfail` must pass. `autoImplicit` is disabled in both libraries.
+- No `sorry`, `admit`, `axiom` declarations, `native_decide`, `implemented_by`, `extern`, `unsafe`,
+  or `debug.skipKernelTC`. Kernel-checked `decide` is fine. Central results may depend only on
+  `propext`, `Classical.choice` and `Quot.sound`.
+- `CommunicationComplexity` is the library. `CommunicationComplexityChecks` holds examples and
+  sanity checks, and nothing in the library imports it.
+- No dependencies on sibling directories or absolute paths.
+
+## Namespaces and modules
+
+- The root namespace is `CommunicationComplexity`. Material specific to Zhang's paper lives in
+  `CommunicationComplexity.GraphConnectivity`.
+- Generic permutation, probability and analysis notions live in `CommunicationComplexity` under
+  `Combinatorics/`, `Probability/` and `Analysis/`. Their statements do not mention communication
+  problems, so they can be upstreamed later.
+- Core protocol and rectangle modules never import `GraphConnectivity` or entropy modules.
+- The module layout follows plan §5. Docstrings of paper-specific declarations cite the section or
+  lemma of the paper.
+
+## Problems and promises
+
+- `Problem X Y` has a promise `domain : Set (X × Y)` and an answer `value : X → Y → Bool`.
+  `Problem.total f` has `domain = Set.univ`.
+- `value` is arbitrary outside `domain`, so every correctness notion quantifies over
+  `(x, y) ∈ P.domain` only.
+- *(Later)* Search problems will use a specification `R : X → Y → O → Prop`. Protocol datatypes
+  are therefore generic in the output type `O`.
+- *(Milestone 1)* A local reduction from `P` to `P'` consists of maps `α : X → X'` and
+  `β : Y → Y'` that send valid inputs to valid inputs and preserve answers. Composition,
+  restriction, relabeling and monotonicity are proved once per model. Input swapping and output
+  complementation get named lemmas.
+
+## Booleans and propositions
+
+- Problem answers and protocol outputs are `Bool`. Mathematical properties are `Prop`. `decide`
+  connects them, using a `Decidable` instance. For example, `BConn` uses
+  `decide (IsFullCycle (b⁻¹ * a))`, and `bconn_value_eq_true_iff` converts back.
+- Certificate checks are `Prop`-valued. Local computation is free, so checks need not be
+  decidable.
+
+## Rectangles and covers *(Milestone 1)*
+
+- A rectangle is an unbundled pair `A : Set X`, `B : Set Y`, whose points are `A ×ˢ B`.
+  `Finset` versions appear only where counting needs them, with a lemma connecting them to the
+  `Set` versions.
+- `A × B` is `b`-monochromatic for `P` when every **valid** point of `A ×ˢ B` has value `b`.
+  Invalid points are unconstrained. Never intersect a rectangle with the promise, because the
+  result is generally not a product.
+- A `b`-cover of size `k` is a family `R : Fin k → Set X × Set Y` of `b`-monochromatic
+  rectangles whose union contains every valid input with value `b`. For finite input types,
+  `C_b(P)` is the least such `k`. A cover by singletons shows that one exists. An empty accepting
+  set has `C_b = 0`.
+- Partitions induced by protocol trees are kept distinct from arbitrary rectangle partitions.
+- A `b`-fooling set on a promise requires each pair of distinct elements to have a cross pair that
+  is valid and has value `!b`.
+
+## Certificates and nondeterminism
+
+- `CertificateSystem P b c` has checks `checkA : X → (Fin c → Bool) → Prop` and `checkB`. For
+  every valid `(x, y)`, `P.value x y = b` holds iff some certificate `w` passes both checks.
+  `HasCertificates P b c := Nonempty (CertificateSystem P b c)`.
+- `N₁` accepts the value `true` and `N₀` accepts `false`. The paper's `𝐍(bConn_N)` is `N₁`,
+  which certifies connectivity.
+- Numerical results start as predicates. A lower bound has the form
+  `∀ k, HasCertificates P b k → L ≤ k`, and an upper bound has the form
+  `∃ k ≤ U, HasCertificates P b k`. Once `N_b(P)` is the least cost, these say `L ≤ N_b(P)` and
+  `N_b(P) ≤ U`. By `HasCertificates.mono`, `HasCertificates P b k ↔ N_b(P) ≤ k`.
+- *(Milestone 1)* Minimal costs over finite input types use `Nat.find`, after existence is
+  proved (`hasCertificates_of_card_le`). Infinite input types would use `WithTop ℕ`, never a
+  minimum over an empty set that silently returns `0`. The target formula is
+  `N_b(P) = Nat.clog 2 (max 1 (C_b P))`.
+- *(Milestone 1–2)* The operational nondeterministic model charges guessed bits as well as
+  communicated bits. It is compared with certificates with explicit constants.
+
+## Protocols and outputs *(Milestones 1–2)*
+
+- A deterministic protocol is a finite binary tree with three constructors: an output leaf, an
+  Alice node labelled by `X → Bool`, and a Bob node labelled by `Y → Bool`. Cost is depth, and
+  normalization removes unreachable branches before comparing with semantic costs.
+- The core model has public output leaves, where the transcript determines the output. Output by
+  Alice, by Bob, or by the receiver of the last message is a separate model, and the names of the
+  complexities show which. For Boolean output, publishing the receiver's answer costs at most one
+  extra bit. Where it matters we follow the paper's convention: Alice speaks first, and the
+  receiver of the last message outputs.
+- Rounds are counted in a message model with explicit message boundaries, never by tree depth.
+- Randomized protocols use mathlib's `PMF` over finite seed spaces. Public coins are a
+  distribution over deterministic protocols. Private coins are a deterministic protocol on
+  `X × SeedA` and `Y × SeedB`. Cost is the worst case over inputs and supported seeds. Error is
+  `ε ∈ [0, 1]`, and worst-case error is kept separate from distributional error.
+
+## Permutations and the size parameter
+
+- Permutations of `Fin n` are written `Equiv.Perm (Fin n)`, without an abbreviation. In mathlib
+  `b⁻¹ * a` is the composite `b⁻¹ ∘ a`, which is the paper's `b⁻¹ a`.
+- `BConn n` counts the vertices on **one side**. The paper's `bConn_N` has `N = 2n` vertices, and
+  statements in `n` translate to statements in `N` with changed constants.
+- `IsFullCycle σ := σ.IsCycleOn Set.univ`. It is decidable through
+  `isFullCycle_iff_forall_sameCycle`. The identity of `Fin 1` is a full cycle.
+- On `Fin 0` every permutation is a full cycle vacuously, so `BConn 0` accepts its only input.
+  This case lies outside every target statement: the lower bound is for `n ≥ n₀`, and Lemma 4.6
+  requires `n ≥ 2`, as Lemma 4.3 does.
+- `InCyclicOrder σ w x y` says that `w, x, y` are distinct and that, starting at `w` and applying
+  `σ`, `x` is reached strictly before `y` within `Fintype.card α` steps. This is the paper's
+  "`(w x y)` along `σ`", and the orientation follows `σ`, not `σ⁻¹`.
+- `compatibleSet A b x y` is the paper's `𝒲_{(x,y)}(b)`, with `A : Finset (Equiv.Perm (Fin n))`.
+
+## Logarithms and real arithmetic
+
+- Costs and cardinalities are natural numbers. Entropy and analytic estimates are real numbers.
+- Real logarithms are `Real.logb 2`. Bit counts use `Nat.clog 2` and `Nat.log 2`. Bridges
+  between them will be collected in `Analysis/Logarithms.lean`.
+- Lean defines `x / 0 = 0` and `Real.logb 2 0 = 0`. No statement may rely on these values.
+  Hypotheses such as `2 ≤ n` and `A.Nonempty` make divisions and logarithms meaningful.
+- The paper's `O(log log n)` becomes `K * logLogError n`, where
+  `logLogError n = 1 + log₂ (log₂ (n + 2))` and the single constant `K` is uniform in all other
+  parameters.
+- Asymptotic results have explicit quantifiers, `∃ c > 0, ∃ n₀, ∀ n ≥ n₀, …`.
+  `Asymptotics.IsBigO` forms are derived from them. An asymptotic inequality is never required
+  at every small input size.
+
+## Probability and entropy
+
+- Where a distribution is uniform, interfaces avoid entropy. The entropy `ℍ(A)` of a uniform
+  `A ∼ 𝒜` is written `log₂ |A|`, and expectations are finite averages.
+- The library has one definition of finite probability and one of entropy, shared by the
+  randomized and application modules. Entropy is in bits, as a natural-log entropy divided by
+  `Real.log 2`. A conditional fiber that occurs with probability zero contributes nothing to an
+  averaged conditional entropy.
+- The choice of entropy development is deferred until before Milestone 4. See
+  [`REUSE_AUDIT.md`](REUSE_AUDIT.md).
+
+## Target statements
+
+`CommunicationComplexity/GraphConnectivity/Interfaces.lean` states the goals of later
+milestones as `Prop`-valued definitions:
+
+| Definition | Meaning | Milestone |
+| --- | --- | --- |
+| `BConnLowerBound` | `c n log₂ n ≤ N₁(BConn n)` for some `c > 0` and all large `n` | 5 |
+| `BConnUpperBound` | `N₁(BConn n) ≤ C n log₂ n` for all large `n` | 6 |
+| `Theorem41` | both bounds | 5–6 |
+| `Lemma46` | the averaged bound on `log₂ (|𝒲| + 1)` with one constant `K` | 4 |
+
+A milestone discharges a statement with a theorem whose type is the definition, for example
+`theorem bconn_lowerBound : BConnLowerBound`. The `*_iff` theorems restate each definition by
+`Iff.rfl`, so that `lean-loop` protects its text. `CommunicationComplexityChecks/Interfaces.lean`
+checks the definitions on small cases and shows that the statements are not vacuous.
+
+## Verification discipline
+
+Every milestone must pass `lake build --wfail`, with an axiom check of its central results; the
+`lean-loop` gate performs both. Cycle orientations, base cases and cost conventions also get
+small kernel-checked examples. These examples supplement the proofs and never replace them.
