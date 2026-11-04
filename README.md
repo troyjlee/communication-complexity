@@ -93,8 +93,16 @@ Theorem 4.1.
   - **Newman's theorem**, giving private-coin equality in `O(log m)` bits;
   - the **Aho–Ullman–Yannakakis** bound `D ≤ (N₀+1)(N₁+2)` for total problems.
 
-**Still open:** round-based message models, further examples (disjointness, greater-than), and
-the paper's randomized theorems, which are outside this plan.
+- **Disjointness** (deterministic):
+  - `disjointness_detComplexity`: `D(DISJ_n) = n + 1` for `n ≥ 1`, with subsets of `Fin n` and
+    value `true` meaning disjoint;
+  - `N₁(DISJ_n) = n`, `C₁(DISJ_n) = 2^n` and `N₀(DISJ_n) = ⌈log₂ n⌉`;
+  - the lower bound comes from a fooling-set bound on protocol leaves
+    (`IsFoolingSet.card_add_one_le_two_pow`): a `b`-fooling set `S` and one input of value `!b`
+    force `|S| + 1 ≤ 2^c`. The same bound gives `D(EQ_m) = m + 1` for `m ≥ 1`.
+
+**Still open:** round-based message models, the randomized disjointness lower bound, further
+examples (greater-than), and the paper's randomized theorems, which are outside this plan.
 
 ## Building
 

@@ -164,6 +164,11 @@ not yet implemented.
   Chernoff bound needs `ε + δ ≤ 1/2`.
 - Aho–Ullman–Yannakakis is for total problems (`P.domain = Set.univ`). It uses certificate
   systems as indexed rectangle covers.
+- `disjointness n` takes subsets `Finset (Fin n)`, and its value `true` means disjoint. Its
+  deterministic lower bound `n + 1` needs `n ≥ 1`: `DISJ_0` is constant, with `D = 0`.
+- `IsDetFoolingSet` bounds protocol leaves, so it gives `D` directly. Its elements may have both
+  values, and only pairs with equal values need a separating cross pair. `IsFoolingSet` bounds
+  rectangle covers, so it gives `N_b`.
 
 ## Permutations and the size parameter
 

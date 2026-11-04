@@ -4,7 +4,8 @@ import CommunicationComplexity
 # Sanity checks for Milestone 7
 
 These check the combiners used by amplification, and instantiate the rank, discrepancy, minimax,
-Newman and Aho–Ullman–Yannakakis results on small standard cases.
+Newman and Aho–Ullman–Yannakakis results on small standard cases. The last section checks the
+deterministic bounds for disjointness and equality.
 -/
 
 namespace CommunicationComplexityChecks.TextbookLibrary
@@ -58,5 +59,28 @@ example (ε : ℝ) (c : ℕ) :
 example (m : ℕ) : HasProtocol (equality m) ((m + 1) * (m + 2)) :=
   hasProtocol_of_hasCertificates_false_true rfl
     (hasCertificates_of_card_le _ _ (by simp)) (hasCertificates_of_card_le _ _ (by simp))
+
+/-! ### Disjointness and the deterministic fooling-set bound -/
+
+-- `true` means disjoint.
+example : (disjointness 3).value {0} {1, 2} = true := by decide
+example : (disjointness 3).value {0, 1} {1} = false := by decide
+
+-- No protocol of depth 3 solves disjointness on 3 elements, and depth 4 suffices.
+example : ¬ HasProtocol (disjointness 3) 3 := fun h =>
+  absurd (le_of_hasProtocol_disjointness (by decide) h) (by decide)
+example : detComplexity (disjointness 3) = 4 := disjointness_detComplexity (by decide)
+
+-- For `n = 0` the problem is constant.
+example : detComplexity (disjointness 0) = 0 := disjointness_zero_detComplexity
+
+-- The certificate complexities differ exponentially: `N₁ = 8`, `N₀ = 3` on 8 elements.
+example : certComplexity (disjointness 8) true = 8 := disjointness_certComplexity 8
+example : certComplexity (disjointness 8) false = 3 := by
+  rw [disjointness_certComplexity_false]
+  decide
+
+-- Equality on one bit needs two bits of communication.
+example : detComplexity (equality 1) = 2 := equality_detComplexity (by decide)
 
 end CommunicationComplexityChecks.TextbookLibrary

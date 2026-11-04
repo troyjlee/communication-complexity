@@ -1,5 +1,4 @@
-import CommunicationComplexity.Rectangle.FoolingSet
-import CommunicationComplexity.Protocol.Transcript
+import CommunicationComplexity.Bounds.DetFoolingSet
 
 /-!
 # Equality
@@ -16,6 +15,8 @@ foundation end to end, using only the public APIs:
   `i` and Alice's bit `x i`, and Bob checks that `y i` differs. It goes through the
   certificate/cover equivalence, using a `0`-cover by `2m` rectangles.
 * `equality_le_detComplexity`, `equality_detComplexity_le`: `m ≤ D(EQ_m) ≤ m + 1`.
+* `equality_detComplexity`: `D(EQ_m) = m + 1` for `m ≥ 1`. The diagonal together with the
+  `0`-input `(0…0, 1…1)` needs `2 ^ m + 1` leaves (`IsFoolingSet.card_add_one_le_two_pow`).
 -/
 
 namespace CommunicationComplexity.Examples
@@ -138,5 +139,22 @@ theorem equality_le_detComplexity (m : ℕ) : m ≤ detComplexity (equality m) :
 `D(EQ_m) ≤ m + 1`. -/
 theorem equality_detComplexity_le (m : ℕ) : detComplexity (equality m) ≤ m + 1 :=
   detComplexity_le (hasProtocol_of_card_le _ (by simp))
+
+/-- **Deterministic lower bound.** For `m ≥ 1`, every protocol solving `EQ_m` has depth at least
+`m + 1`. -/
+theorem le_of_hasProtocol_equality (hm : 0 < m) {c : ℕ} (h : HasProtocol (equality m) c) :
+    m + 1 ≤ c := by
+  have hz : (equality m).value (fun _ => false) (fun _ => true) = !true := by
+    rw [equality_value, Bool.not_true, decide_eq_false_iff_not]
+    exact fun h => Bool.false_ne_true (congrFun h ⟨0, hm⟩)
+  have := (isFoolingSet_diagonal m).card_add_one_le_two_pow
+    (z := (fun _ => false, fun _ => true)) (Set.mem_univ _) hz h
+  rw [card_diagonal, Nat.add_one_le_iff] at this
+  exact (Nat.pow_lt_pow_iff_right Nat.one_lt_two).1 this
+
+/-- **`D(EQ_m) = m + 1`** for `m ≥ 1`. -/
+theorem equality_detComplexity (hm : 0 < m) : detComplexity (equality m) = m + 1 :=
+  le_antisymm (equality_detComplexity_le m)
+    (le_of_hasProtocol_equality hm (hasProtocol_detComplexity _))
 
 end CommunicationComplexity.Examples
