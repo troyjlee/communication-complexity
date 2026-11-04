@@ -6,6 +6,7 @@ import CommunicationComplexityChecks.BroaderModels
 import CommunicationComplexityChecks.TextbookLibrary
 import CommunicationComplexityChecks.Corruption
 import CommunicationComplexityChecks.SqrtRank
+import CommunicationComplexityChecks.SqrtRankAmplification
 
 /-!
 # Checks

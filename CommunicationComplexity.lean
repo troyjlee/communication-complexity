@@ -59,6 +59,7 @@ import CommunicationComplexity.LinearAlgebra.SignMatrix
 import CommunicationComplexity.Probability.Conditioning
 import CommunicationComplexity.Bounds.DiscrepancyLower
 import CommunicationComplexity.Bounds.SqrtRankInterfaces
+import CommunicationComplexity.Bounds.DiscrepancyAmplification
 
 /-!
 # Communication complexity
