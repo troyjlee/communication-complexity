@@ -10,6 +10,7 @@ import CommunicationComplexityChecks.SqrtRankLowRank
 import CommunicationComplexityChecks.SqrtRankAmplification
 import CommunicationComplexityChecks.SqrtRankProtocol
 import CommunicationComplexityChecks.SqrtRankDiscrepancy
+import CommunicationComplexityChecks.SqrtRankCombine
 
 /-!
 # Checks
