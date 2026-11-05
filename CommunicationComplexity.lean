@@ -42,6 +42,7 @@ import CommunicationComplexity.Probability.ConditionalEntropy
 import CommunicationComplexity.Probability.Subadditivity
 import CommunicationComplexity.Probability.Uniform
 import CommunicationComplexity.Probability.HittingSet
+import CommunicationComplexity.Probability.ConditioningEntropy
 import CommunicationComplexity.GraphConnectivity.PermutationProblem
 import CommunicationComplexity.GraphConnectivity.Interfaces
 import CommunicationComplexity.GraphConnectivity.CountInputs
