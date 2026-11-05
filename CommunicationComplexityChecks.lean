@@ -23,6 +23,7 @@ import CommunicationComplexityChecks.MutualInformation
 import CommunicationComplexityChecks.Divergence
 import CommunicationComplexityChecks.InfoTranscripts
 import CommunicationComplexityChecks.InfoIndex
+import CommunicationComplexityChecks.InfoAndBound
 
 /-!
 # Checks
