@@ -16,6 +16,7 @@ import CommunicationComplexityChecks.ConditioningEntropy
 import CommunicationComplexityChecks.WeightedEntropyBound
 import CommunicationComplexityChecks.RandomizedLowerBound
 import CommunicationComplexityChecks.AlmostMonoEntropy
+import CommunicationComplexityChecks.RandomizedRecurrence
 
 /-!
 # Checks

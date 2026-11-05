@@ -7,17 +7,19 @@ rounds. The same bound for `N`-vertex graph connectivity is the paper's Theorem 
 with the existing `Θ(N log N)` deterministic upper bound, this settles the small-error randomized
 complexity, for example `Θ(N log N)` at `ε = 1/poly(N)`.
 
-**Status (2026-11-05): Stages 1, 2, 3 and 6 approved and merged; Stage 4 in progress.** Each
+**Status (2026-11-05): Stages 1–4 and 6 approved and merged; Stage 5 in progress.** Each
 approved stage passed its audit in round 1 with no findings.
 - Stage 1: the target statements, in
   `CommunicationComplexity/GraphConnectivity/RandomizedInterfaces.lean`.
 - Stage 2: the conditional-entropy toolkit, in `Probability/ConditioningEntropy.lean`.
 - Stage 3: equation (5) and the weighted Lemma 4.6 (`shrinkFiberBound`, `lemma46Weighted`).
+- Stage 4: Lemma 5.3 without hypotheses (`lemma53`, and `lemma53_bound` with `K = 7`), in
+  `GraphConnectivity/AlmostMonoEntropy.lean`.
 - Stage 6: the conditional chain from `Lemma52` to Theorems 5.1 and 1.2, in
   `GraphConnectivity/RandomizedLowerBound.lean`. Its small-error threshold is
   `2^⌈(12K+26)²⌉`, cruder than the estimate in §6 but harmless.
 
-Stage 4 (Lemma 5.3) is in progress. Stages 5 and 7 have not started.
+Stage 5 (Lemma 5.2) is in progress. Stage 7 has not started.
 
 The repository APIs named below were inspected on 2026-11-05.
 
