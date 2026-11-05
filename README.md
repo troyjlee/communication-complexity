@@ -126,10 +126,23 @@ Theorem 4.1.
     (`Bounds/LowRankCleanup.lean`), and a rank-sensitive Nisan–Wigderson protocol with
     binary-search exits (`SqrtRank.nisanWigdersonBound`).
 
-- **Randomized connectivity** ([plan](RANDOMIZED_CONNECTIVITY_PLAN.md), in progress): the
-  paper's Theorem 5.1, `R_ε(bConn_N) = Ω(N log min(1/ε, N))` for `ε ∈ (0, 1/3)`, and its graph form
-  (Theorem 1.2). So far only the target statements exist, in
-  `GraphConnectivity/RandomizedInterfaces.lean`.
+- **Randomized connectivity** ([plan](RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:
+  - **`bconnRandomizedLowerBound`** (Theorem 5.1): there are `a > 0` and `n₀` such that every
+    public-coin protocol for `BConn n`, `n ≥ n₀`, with error `ε ∈ (0, 1/3)` costs at least
+    `a · n · log₂ min(1/ε, n)`. That is, `R_ε(bConn_N) = Ω(N log min(1/ε, N))`, and `ε` may
+    depend on `n`.
+  - **`connRandomizedLowerBound`** (Theorem 1.2): the same bound for `N`-vertex connectivity.
+  - Private-coin forms. With the zero-error upper bound, the public-coin complexity at error
+    `1/N` is `Θ(N log N)` (`conn_publicCoin_lowerBound_inv`, `conn_publicCoin_upperBound`).
+  - The ingredients, each proved:
+    - equation (5) (`shrinkFiberBound`);
+    - Lemma 4.6 for arbitrary distributions (`lemma46Weighted`);
+    - Lemma 5.3 (`lemma53`, `K = 7`);
+    - Lemma 5.2 (`lemma52`), for every product distribution;
+    - the corruption witness under the uniform distribution (`corruptionBound_bconn`);
+    - an explicit small-error bound (`bconn_smallError_explicit`).
+  - The final step uses the corruption bound in place of the paper's mutual-information
+    argument.
 
 **Still open:** round-based message models, further examples (greater-than), and the paper's
 bounded-round theorems (Sections 6–7).

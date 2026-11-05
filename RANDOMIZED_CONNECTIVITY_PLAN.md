@@ -7,19 +7,35 @@ rounds. The same bound for `N`-vertex graph connectivity is the paper's Theorem 
 with the existing `Θ(N log N)` deterministic upper bound, this settles the small-error randomized
 complexity, for example `Θ(N log N)` at `ε = 1/poly(N)`.
 
-**Status (2026-11-05): Stages 1–4 and 6 approved and merged; Stage 5 in progress.** Each
-approved stage passed its audit in round 1 with no findings.
-- Stage 1: the target statements, in
-  `CommunicationComplexity/GraphConnectivity/RandomizedInterfaces.lean`.
-- Stage 2: the conditional-entropy toolkit, in `Probability/ConditioningEntropy.lean`.
-- Stage 3: equation (5) and the weighted Lemma 4.6 (`shrinkFiberBound`, `lemma46Weighted`).
-- Stage 4: Lemma 5.3 without hypotheses (`lemma53`, and `lemma53_bound` with `K = 7`), in
-  `GraphConnectivity/AlmostMonoEntropy.lean`.
-- Stage 6: the conditional chain from `Lemma52` to Theorems 5.1 and 1.2, in
-  `GraphConnectivity/RandomizedLowerBound.lean`. Its small-error threshold is
-  `2^⌈(12K+26)²⌉`, cruder than the estimate in §6 but harmless.
+**Status (2026-11-05): completed.** Every stage is implemented and was approved in round 1 of
+its audit, with no findings. The final theorems are in
+`GraphConnectivity/RandomizedMain.lean`:
+- `bconnRandomizedLowerBound : BConnRandomizedLowerBound` (Theorem 5.1);
+- `connRandomizedLowerBound : ConnRandomizedLowerBound` (Theorem 1.2);
+- `bconnSmallErrorLowerBound`;
+- the private-coin forms;
+- the explicit `K = 7` forms (`corruptionBound_bconn`, `bconn_smallError_explicit`,
+  `bconn_smallError_threshold`);
+- the `Θ(N log N)` consequence at error `1/N`.
 
-Stage 5 (Lemma 5.2) is in progress. Stage 7 has not started.
+No step assumes a pinned statement. Modules by stage:
+- **Stage 1:** `RandomizedInterfaces.lean`.
+- **Stage 2:** `Probability/ConditioningEntropy.lean`.
+- **Stage 3:** `ShrinkFiber.lean`, `WeightedEntropyBound.lean` and
+  `Probability/WeightedAveraging.lean`.
+- **Stage 4:** `AlmostMonoEntropy.lean` (Lemma 5.3).
+- **Stage 5:** `RandomizedRecurrence.lean` (Lemma 5.2).
+- **Stage 6:** `RandomizedLowerBound.lean`.
+- **Stage 7:** `RandomizedMain.lean`.
+
+Departures from §6 and §4:
+- **Threshold.** The small-error threshold is `2^⌈(12K+26)²⌉` (`2^12100` for `K = 7`), not the
+  estimated `2^300`.
+- **Stage 4.** It splits on whether the good event has positive mass, and applies the weighted
+  Lemma 4.6 to the conditional laws of `A` given `B` under `π | G`. It does not use explicit
+  weights.
+
+The rest of this document is the plan as written before implementation.
 
 The repository APIs named below were inspected on 2026-11-05.
 

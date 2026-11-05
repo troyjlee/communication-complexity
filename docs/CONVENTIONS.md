@@ -222,6 +222,32 @@ not yet implemented.
 - Gaussian integration (`stdGaussian`) appears only inside the rank–discrepancy proof; finite
   input distributions are `FinDist` throughout.
 
+## Randomized connectivity (Zhang, Section 5)
+
+- `GraphConnectivity/RandomizedInterfaces.lean` pins the statements of `RANDOMIZED_CONNECTIVITY_PLAN.md` with `Iff.rfl` theorems, and `GraphConnectivity/RandomizedMain.lean` discharges them.
+  - Theorem 5.1 is `bconnRandomizedLowerBound`, and Theorem 1.2 is `connRandomizedLowerBound`.
+  - The conditional steps (`lemma53_of`, `lemma52_of_lemma53`, and the `*_of` lemmas of `RandomizedLowerBound.lean`) take pinned `Prop`s as hypotheses. The final theorems take none.
+- `BConn n` counts one side, so the paper's `N = 2n`.
+- The error bound is `a · n · log₂ (min ε⁻¹ n)`, for `0 < ε < 1/3`.
+  - `a` and `n₀` are chosen before `ε`, so `ε` may depend on `n`.
+- `rejectMass μ ν` is the paper's `Δ(Q)` for the product `Q = μ ⊗ ν`.
+- `connRecBound K δ n` is the paper's `S'_{n,δ}`, with `log log n` replaced by `E(n)`.
+  - It equals `S'_{n,0} + √δ · R_n` with `R_n ≥ 0`. This is how footnote 15 (concavity) is handled.
+- Lemma 5.2 is stated for every product distribution, so the maximum `S_{n,δ}` is never formed.
+- Lemma 5.3 is stated for `n + 1` vertices, because `shrink` maps `Perm (Fin (n + 1))` to `Perm (Fin n)`.
+  - It uses one good event `G = {b ∈ B*, a ∈ A*(b)}` in place of the paper's indicators `I` and `J`.
+- Theorem 5.1 is derived from the corruption bound (`HasPublicCoinProtocol.corruption_le`) under the uniform distribution on all pairs. It does not use transcript entropy and mutual information.
+  - Larger errors are reduced to `ε ≤ n^{-10}` by majority amplification.
+- Constants:
+  - `K = 4` in the weighted Lemma 4.6;
+  - `K = 7` in Lemmas 5.3 and 5.2;
+  - `δ = n^{-8}` in the small-error case;
+  - small-error threshold `2^12100` for `a = 1/5`;
+  - `a₀/5670` for all errors;
+  - a further factor `1/16` for `Conn (Fin N)`.
+- Conditioning uses `FinDist.cond` only on events of positive mass.
+  - Logarithms of fiber sizes are bounded only at support points, where the fiber is nonempty.
+
 ## Permutations and the size parameter
 
 - Permutations of `Fin n` are written `Equiv.Perm (Fin n)`, without an abbreviation. In mathlib
