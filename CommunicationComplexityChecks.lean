@@ -12,6 +12,7 @@ import CommunicationComplexityChecks.SqrtRankProtocol
 import CommunicationComplexityChecks.SqrtRankDiscrepancy
 import CommunicationComplexityChecks.SqrtRankCombine
 import CommunicationComplexityChecks.RandomizedConnectivity
+import CommunicationComplexityChecks.WeightedEntropyBound
 
 /-!
 # Checks
