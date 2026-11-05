@@ -19,6 +19,7 @@ import CommunicationComplexityChecks.AlmostMonoEntropy
 import CommunicationComplexityChecks.RandomizedRecurrence
 import CommunicationComplexityChecks.RandomizedMain
 import CommunicationComplexityChecks.Information
+import CommunicationComplexityChecks.Divergence
 
 /-!
 # Checks
