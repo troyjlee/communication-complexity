@@ -20,6 +20,7 @@ import CommunicationComplexityChecks.RandomizedRecurrence
 import CommunicationComplexityChecks.RandomizedMain
 import CommunicationComplexityChecks.Information
 import CommunicationComplexityChecks.MutualInformation
+import CommunicationComplexityChecks.Divergence
 
 /-!
 # Checks
