@@ -11,6 +11,7 @@ import CommunicationComplexityChecks.SqrtRankAmplification
 import CommunicationComplexityChecks.SqrtRankProtocol
 import CommunicationComplexityChecks.SqrtRankDiscrepancy
 import CommunicationComplexityChecks.SqrtRankCombine
+import CommunicationComplexityChecks.RandomizedConnectivity
 
 /-!
 # Checks

@@ -126,8 +126,13 @@ Theorem 4.1.
     (`Bounds/LowRankCleanup.lean`), and a rank-sensitive Nisan–Wigderson protocol with
     binary-search exits (`SqrtRank.nisanWigdersonBound`).
 
+- **Randomized connectivity** ([plan](RANDOMIZED_CONNECTIVITY_PLAN.md), in progress): the
+  paper's Theorem 5.1, `R_ε(bConn_N) = Ω(N log min(1/ε, N))` for `ε ∈ (0, 1/3)`, and its graph form
+  (Theorem 1.2). So far only the target statements exist, in
+  `GraphConnectivity/RandomizedInterfaces.lean`.
+
 **Still open:** round-based message models, further examples (greater-than), and the paper's
-randomized theorems, which are outside the original plan.
+bounded-round theorems (Sections 6–7).
 
 ## Building
 
