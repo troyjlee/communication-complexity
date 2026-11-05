@@ -44,6 +44,7 @@ import CommunicationComplexity.Probability.Uniform
 import CommunicationComplexity.Probability.WeightedAveraging
 import CommunicationComplexity.Probability.HittingSet
 import CommunicationComplexity.Probability.ConditioningEntropy
+import CommunicationComplexity.Probability.MutualInformation
 import CommunicationComplexity.GraphConnectivity.PermutationProblem
 import CommunicationComplexity.GraphConnectivity.Interfaces
 import CommunicationComplexity.GraphConnectivity.CountInputs
