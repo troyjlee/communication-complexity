@@ -1,3 +1,9 @@
 .lake/
 .DS_Store
 __pycache__/
+# Audit records stay on disk and out of the history (lean-loop).
+/audits/
+/AUDIT_LOG.md
+/.lean-loop/
+/AUDIT-*.md
+/audit-evidence/
