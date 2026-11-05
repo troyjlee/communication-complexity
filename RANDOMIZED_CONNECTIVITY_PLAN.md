@@ -7,10 +7,11 @@ rounds. The same bound for `N`-vertex graph connectivity is the paper's Theorem 
 with the existing `Θ(N log N)` deterministic upper bound, this settles the small-error randomized
 complexity, for example `Θ(N log N)` at `ε = 1/poly(N)`.
 
-**Status (2026-11-05): Stage 1 (this plan and the target statements) under audit.** The target
-statements are in `CommunicationComplexity/GraphConnectivity/RandomizedInterfaces.lean`. Sanity
-checks are in `CommunicationComplexityChecks/RandomizedConnectivity.lean`. No later stage has
-started.
+**Status (2026-11-05): Stage 1 approved; Stages 2, 3 and 6 in progress.** Stage 1 (this plan
+and the target statements) was approved by the audit in round 1 with no findings. The target
+statements are in `CommunicationComplexity/GraphConnectivity/RandomizedInterfaces.lean`, and
+sanity checks are in `CommunicationComplexityChecks/RandomizedConnectivity.lean`. Stages 2, 3
+and 6 run in parallel worktrees (§5).
 
 The repository APIs named below were inspected on 2026-11-05.
 
@@ -381,8 +382,9 @@ Stage 1 ──┬── Stage 2 ──┬── Stage 4 (needs 2, 3) ──┐
 The workflow is the one used for the Lovett plan:
 - subagents write code;
 - the coordinating session runs every gate, audit, merge and finish;
-- append-only files (`AUDIT_LOG.md`, `brief.md`, `config.toml` targets, root import lists) are
-  merged by union.
+- audit records and `.lean-loop/` are gitignored, so each worktree keeps its own copies and the
+  coordinator merges `brief.md` sections and `config.toml` targets by hand. In git, only the root
+  import lists are shared between tracks, and they are merged by union.
 
 Before each audit, check for declaration-name clashes between tracks.
 
