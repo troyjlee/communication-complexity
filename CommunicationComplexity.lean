@@ -66,6 +66,7 @@ import CommunicationComplexity.GraphConnectivity.RandomizedRecurrence
 import CommunicationComplexity.GraphConnectivity.RandomizedMain
 import CommunicationComplexity.Information.Interfaces
 import CommunicationComplexity.Information.Transcripts
+import CommunicationComplexity.Information.Index
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability
