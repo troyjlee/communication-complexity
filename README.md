@@ -144,6 +144,11 @@ Theorem 4.1.
   - The final step uses the corruption bound in place of the paper's mutual-information
     argument.
 
+- **Information complexity** ([plan](INFORMATION_COMPLEXITY_PLAN.md), in progress): mutual
+  information, divergences, transcripts as random variables, the one-way lower bound for INDEX,
+  and the BJKS information-complexity proof `R_ε(DISJ_n) ≥ n (1 − 2ε)² / 16`. So far only the
+  target statements exist, in `Information/Interfaces.lean`.
+
 **Still open:** round-based message models, further examples (greater-than), and the paper's
 bounded-round theorems (Sections 6–7).
 

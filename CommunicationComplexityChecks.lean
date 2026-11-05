@@ -18,6 +18,7 @@ import CommunicationComplexityChecks.RandomizedLowerBound
 import CommunicationComplexityChecks.AlmostMonoEntropy
 import CommunicationComplexityChecks.RandomizedRecurrence
 import CommunicationComplexityChecks.RandomizedMain
+import CommunicationComplexityChecks.Information
 
 /-!
 # Checks
