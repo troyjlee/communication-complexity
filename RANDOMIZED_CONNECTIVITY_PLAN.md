@@ -8,7 +8,9 @@ with the existing `Θ(N log N)` deterministic upper bound, this settles the smal
 complexity, for example `Θ(N log N)` at `ε = 1/poly(N)`.
 
 **Status (2026-11-05): completed.** Every stage is implemented and was approved in round 1 of
-its audit, with no findings. The final theorems are in
+its audit. Stages 1–6 had no findings. Stage 7 had one minor documentation finding: this status
+block had claimed "no findings" for Stage 7 before its audit ended. The finding is fixed by the
+present wording. The final theorems are in
 `GraphConnectivity/RandomizedMain.lean`:
 - `bconnRandomizedLowerBound : BConnRandomizedLowerBound` (Theorem 5.1);
 - `connRandomizedLowerBound : ConnRandomizedLowerBound` (Theorem 1.2);
