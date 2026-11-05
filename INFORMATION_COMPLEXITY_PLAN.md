@@ -16,9 +16,11 @@ Add an information-theory layer to the library and use it for two classical lowe
 The source papers are not in the repository. The statements are standard; this plan writes them
 out in full and fixes every constant.
 
-**Status (2026-11-05): Stage 1 (this plan and the target statements) under audit.** The target
-statements are in `CommunicationComplexity/Information/Interfaces.lean`. The sanity checks are in
-`CommunicationComplexityChecks/Information.lean`.
+**Status (2026-11-05): Stage 1 approved; wave 1 (Stages 2a and 2b) in progress.** The audit
+approved Stage 1 (this plan and the target statements) in round 1 with no findings. The target
+statements are in `CommunicationComplexity/Information/Interfaces.lean`, and the sanity checks in
+`CommunicationComplexityChecks/Information.lean`. Stages 2a and 2b run in parallel worktrees
+(§5).
 
 The repository APIs named below were inspected on 2026-11-05.
 
