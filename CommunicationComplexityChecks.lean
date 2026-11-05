@@ -13,8 +13,8 @@ import CommunicationComplexityChecks.SqrtRankDiscrepancy
 import CommunicationComplexityChecks.SqrtRankCombine
 import CommunicationComplexityChecks.RandomizedConnectivity
 import CommunicationComplexityChecks.ConditioningEntropy
-
 import CommunicationComplexityChecks.WeightedEntropyBound
+import CommunicationComplexityChecks.RandomizedLowerBound
 
 /-!
 # Checks
