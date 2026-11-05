@@ -21,6 +21,7 @@ import CommunicationComplexityChecks.RandomizedMain
 import CommunicationComplexityChecks.Information
 import CommunicationComplexityChecks.MutualInformation
 import CommunicationComplexityChecks.Divergence
+import CommunicationComplexityChecks.InfoDisjointness
 
 /-!
 # Checks
