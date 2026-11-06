@@ -289,6 +289,39 @@ not yet implemented.
   `Asymptotics.IsBigO` forms are derived from them. An asymptotic inequality is never required
   at every small input size.
 
+## Information complexity
+
+- `Information/Interfaces.lean` pins the statements of `INFORMATION_COMPLEXITY_PLAN.md` with
+  `Iff.rfl` theorems, and `Information/Main.lean` discharges the last one
+  (`disjInformationLowerBound`); `informationTargets` collects all five. The conditional steps
+  of `Information/DisjointnessInfo.lean` (`*_of`) take pinned `Prop`s as hypotheses. The final
+  theorems take none.
+- Mutual information is defined through conditional entropy:
+  `I(X; Y) = H(X) − H(X | Y)` and `I(X; Y | Z) = H(X | Z) − H(X | (Y, Z))`, in bits. There is
+  no separate sum of `log (p / (p q))` terms.
+- `hellingerSq p q = 1 − ∑ √(p q)` and `tvDist p q = (∑ |p − q|) / 2`. `bitMix p q` is a uniform
+  bit together with a sample from `p` or `q`, and `I(p, q)` in the plan means
+  `mutualInfo (bitMix p q) Prod.fst Prod.snd`.
+- `klDiv p q = ∑ p log₂ (p / q)` in bits. It is meaningful only when the support of `p` lies in
+  that of `q`, and every theorem about it assumes this.
+- Transcripts include the public seed: `fullTranscript π c r x y = (r, first c bits)`, of type
+  `Fin m × Transcript c`. A supported seed of a cost-`c` protocol has depth at most `c`, so the
+  cut keeps every bit. With the seed in the transcript, the laws factor into a part for each
+  player, and no private-coin protocol has to be built. Private coins follow from
+  `HasPrivateCoinProtocol.hasPublicCoin`.
+- The Disjointness argument runs on bit vectors (`disjBits n`); `true` means disjoint, as in
+  `Examples.disjointness`. The hard distribution `hardDistInfo n` draws i.i.d. triples
+  `(d, x, y)`: `d` uniform, then `x = 0` and `y` uniform if `d = false`, and `y = 0` and `x`
+  uniform if `d = true`.
+- The embedding into AND uses no new protocol: for each coordinate and pattern of the others it
+  forms the factored family of transcript laws, defined for all four input bits.
+- One-way protocols (`HasOneWayPublicCoinProtocol`) are `LProtocol`s with `IsOneWay`, from Alice
+  to Bob. `binEntropyBits` is the binary entropy in bits, evaluated only on `[0, 1]`.
+- Constants: `(1 − 2ε)² / 16` per coordinate, `n/144` for Disjointness at `ε = 1/3`, and
+  `n (1 − h(ε))` for INDEX, with `1/15 < 1 − h(1/3)`.
+- Conditioning is on events of positive mass only, and no proof relies on `x / 0 = 0`,
+  `logb 2 0` or `√` of a negative number.
+
 ## Probability and entropy
 
 - Where a distribution is uniform, interfaces avoid entropy. The entropy `ℍ(A)` of a uniform

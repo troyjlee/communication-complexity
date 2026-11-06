@@ -25,6 +25,7 @@ import CommunicationComplexityChecks.InfoTranscripts
 import CommunicationComplexityChecks.InfoIndex
 import CommunicationComplexityChecks.InfoAndBound
 import CommunicationComplexityChecks.InfoDisjointness
+import CommunicationComplexityChecks.InfoMain
 
 /-!
 # Checks

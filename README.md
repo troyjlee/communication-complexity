@@ -144,10 +144,27 @@ Theorem 4.1.
   - The final step uses the corruption bound in place of the paper's mutual-information
     argument.
 
-- **Information complexity** ([plan](INFORMATION_COMPLEXITY_PLAN.md), in progress): mutual
-  information, divergences, transcripts as random variables, the one-way lower bound for INDEX,
-  and the BJKS information-complexity proof `R_ε(DISJ_n) ≥ n (1 − 2ε)² / 16`. So far only the
-  target statements exist, in `Information/Interfaces.lean`.
+- **Information complexity** ([plan](INFORMATION_COMPLEXITY_PLAN.md)):
+  - **`disjInformationLowerBound`** (Bar-Yossef, Jayram, Kumar and Sivakumar): every public-coin
+    protocol for `DISJ_n` with error `ε ≤ 1/2` costs at least `n (1 − 2ε)² / 16`, which is
+    `n/144` at `ε = 1/3`, for every `n`. The same holds for private coins. This proof is
+    independent of the corruption proof above and has an explicit constant.
+  - **`disj_infoCost_ge`**: the information cost behind it. Under the hard distribution, the
+    transcript reveals `I((X, Y); T | D) ≥ n (1 − 2ε)² / 16` bits about the inputs.
+  - **`indexOneWayLowerBound`** (Kremer, Nisan and Ron): every one-way public-coin protocol for
+    INDEX with error `ε ∈ [0, 1/2]` costs at least `n (1 − h(ε))`. Two-way, `⌈log₂ n⌉ + 1` bits
+    suffice, so the gap is exponential (`index_separation`; at `ε = 1/3` the one-way cost is at
+    least `n/15`).
+  - The ingredients, each proved:
+    - mutual information and conditional mutual information, with the chain rule,
+      superadditivity over independent coordinates, and binary Fano
+      (`Probability/MutualInformation.lean`);
+    - Hellinger and total-variation distance, cut-and-paste, `I ≥ h²/2` for a uniform bit,
+      KL divergence and Pinsker's inequality (`Probability/Divergence.lean`);
+    - transcripts as random variables: their laws factor into a part for each player
+      (`transcriptRectangle`), and information is at most communication
+      (`infoLeCommunication`);
+    - the single-coordinate AND estimate `(1 − 2ε)² / 16` (`andInfoBound`).
 
 **Still open:** round-based message models, further examples (greater-than), and the paper's
 bounded-round theorems (Sections 6–7).

@@ -16,13 +16,26 @@ Add an information-theory layer to the library and use it for two classical lowe
 The source papers are not in the repository. The statements are standard; this plan writes them
 out in full and fixes every constant.
 
-**Status (2026-11-06): Stages 1, 2a and 2b approved; wave 2 (Stages 3–6) in progress.** The audit
-approved Stage 1 (this plan and the target statements), Stage 2a
-(`Probability/MutualInformation.lean`) and Stage 2b (`Probability/Divergence.lean`), each in round 1
-with no findings. The target statements are in
-`CommunicationComplexity/Information/Interfaces.lean`, and the sanity checks in
-`CommunicationComplexityChecks/Information.lean`. Stages 3, 4, 5 and 6 run in parallel worktrees
-(§5).
+**Status (2026-11-06): completed.** Every stage is implemented, and every target of
+`CommunicationComplexity/Information/Interfaces.lean` is proved without hypotheses:
+- `transcriptRectangle` and `infoLeCommunication` (`Information/Transcripts.lean`);
+- `andInfoBound` (`Information/AndBound.lean`);
+- `indexOneWayLowerBound` (`Information/Index.lean`);
+- `disjInformationLowerBound` (`Information/Main.lean`, from the conditional
+  `Information/DisjointnessInfo.lean`).
+
+Stages 1–6 were each approved in round 1 of their audits, with no findings. Stage 7
+(`Information/Main.lean`: the unconditional theorems, the private-coin and error-`1/3` forms, and
+the INDEX separation) is the final loop; its audit record is kept outside the repository.
+Departures from the route of §2, none of which changes a target:
+- Stage 3 bounds the transcript term `I((X,Y); L | (R, D)) ≤ c` in one step with
+  `condEntropy_le_of_support`, conditioning on `(R, D)`, instead of first dropping `D`.
+- Stage 6 builds the embedded family on the other coordinates and splits coordinate `i` off with
+  `Equiv.funSplitAt`, instead of overwriting it with `Function.update`. The two give the same
+  distribution; the proof does not need that equality, so it is not formalized.
+
+The sanity checks are in `CommunicationComplexityChecks/Information.lean` and the `Info*.lean`
+files next to it.
 
 The repository APIs named below were inspected on 2026-11-05.
 
