@@ -24,10 +24,22 @@ out in full and fixes every constant.
 - `disjInformationLowerBound` (`Information/Main.lean`, from the conditional
   `Information/DisjointnessInfo.lean`).
 
-Stages 1–6 were each approved in round 1 of their audits, with no findings. Stage 7
+Every stage was approved in round 1 of its audit. Stages 1–6 had no findings. Stage 7
 (`Information/Main.lean`: the unconditional theorems, the private-coin and error-`1/3` forms, and
-the INDEX separation) is the final loop; its audit record is kept outside the repository.
-Departures from the route of §2, none of which changes a target:
+the INDEX separation) had one minor documentation finding: this list omitted the Stage 2b
+departures. The first bullet below fixes it.
+Departures from the route of §2 and §8, none of which changes a target:
+- Stage 2b (`Probability/Divergence.lean`) proves three inequalities differently:
+  - `D(p‖q) ≥ 2 h²(p, q)` (`klDiv_ge_hellingerSq`) holds term by term,
+    `p ln (p / q) ≥ 2 (p − √(p q))`, from `ln x ≥ 1 − 1/x` at `x = √p / √q`. §2 item 4(a)
+    instead uses Jensen for `ln`.
+  - `h²(p, r) ≤ 2 (h²(p, q) + h²(q, r))` (`hellingerSq_le_two_mul_add`), used for `I ≥ h²/2`,
+    follows from the pointwise inequality `(a − c)² ≤ 2 ((a − b)² + (b − c)²)` applied to
+    square roots. §2 item 4(a) derives it from the triangle inequality, which is also proved
+    (`hellinger_triangle`).
+  - Pinsker (`tvDist_sq_le_klDiv`) uses the termwise inequality
+    `3 (p − q)² ≤ (2 p + 4 q) (p ln (p / q) − p + q)`, proved by the mean value theorem, and then
+    Cauchy–Schwarz. §8 instead proposes reducing to two points.
 - Stage 3 bounds the transcript term `I((X,Y); L | (R, D)) ≤ c` in one step with
   `condEntropy_le_of_support`, conditioning on `(R, D)`, instead of first dropping `D`.
 - Stage 6 builds the embedded family on the other coordinates and splits coordinate `i` off with
