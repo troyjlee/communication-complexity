@@ -166,8 +166,15 @@ Theorem 4.1.
       (`infoLeCommunication`);
     - the single-coordinate AND estimate `(1 − 2ε)² / 16` (`andInfoBound`).
 
-**Still open:** round-based message models, further examples (greater-than), and the paper's
-bounded-round theorems (Sections 6–7).
+- **Bounded-round lower bounds** ([plan](BOUNDED_ROUNDS_PLAN.md), in progress): the paper's
+  Sections 6–7. `r`-round protocols for `IP∘PC_{n,r}` cost `Ω(n log n)` (Theorem 7.1), so
+  `r`-round protocols for connectivity cost `Ω(N/r · log N)` (Theorem 6.1); the same for
+  bipartite, cycle-free, Eulerian and Hamiltonian graphs (Theorem 6.2); and `p`-pass streaming
+  connectivity needs `Ω(N/p² · log N)` bits (Corollary 6.3). So far only the model and the target
+  statements exist, in `Rounds/Interfaces.lean`.
+
+**Still open:** further examples (greater-than), and planarity in Theorem 6.2 (Mathlib has no
+planar graphs).
 
 ## Building
 

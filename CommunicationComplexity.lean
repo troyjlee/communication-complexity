@@ -70,6 +70,7 @@ import CommunicationComplexity.Information.Index
 import CommunicationComplexity.Information.AndBound
 import CommunicationComplexity.Information.DisjointnessInfo
 import CommunicationComplexity.Information.Main
+import CommunicationComplexity.Rounds.Interfaces
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability
