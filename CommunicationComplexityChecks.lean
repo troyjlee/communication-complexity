@@ -28,6 +28,7 @@ import CommunicationComplexityChecks.InfoDisjointness
 import CommunicationComplexityChecks.InfoMain
 import CommunicationComplexityChecks.Rounds
 import CommunicationComplexityChecks.RoundsCycles
+import CommunicationComplexityChecks.RoundsHistory
 
 /-!
 # Checks

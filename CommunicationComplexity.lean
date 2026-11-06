@@ -72,6 +72,7 @@ import CommunicationComplexity.Information.DisjointnessInfo
 import CommunicationComplexity.Information.Main
 import CommunicationComplexity.Rounds.Interfaces
 import CommunicationComplexity.Rounds.Cycles
+import CommunicationComplexity.Rounds.History
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability
