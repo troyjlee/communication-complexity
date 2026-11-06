@@ -78,6 +78,9 @@ import CommunicationComplexity.Rounds.Streaming
 import CommunicationComplexity.Probability.FiberConditioning
 import CommunicationComplexity.Rounds.IpPcWeakEvents
 import CommunicationComplexity.Rounds.IpPcWeak
+import CommunicationComplexity.Probability.FiberEntropy
+import CommunicationComplexity.Rounds.IpPcFullHist
+import CommunicationComplexity.Rounds.IpPcFull
 import CommunicationComplexity.Combinatorics.PermGraph
 import CommunicationComplexity.Rounds.GraphProperties
 import CommunicationComplexity.Probability.Divergence

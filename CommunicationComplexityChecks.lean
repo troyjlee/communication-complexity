@@ -32,6 +32,7 @@ import CommunicationComplexityChecks.RoundsHistory
 import CommunicationComplexityChecks.RoundsReduction
 import CommunicationComplexityChecks.RoundsStreaming
 import CommunicationComplexityChecks.RoundsIpPcWeak
+import CommunicationComplexityChecks.RoundsIpPcFull
 import CommunicationComplexityChecks.RoundsGraphProperties
 
 /-!

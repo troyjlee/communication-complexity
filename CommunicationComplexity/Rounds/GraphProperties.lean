@@ -41,8 +41,8 @@ orbit has size `2` (`disjoint_arcGraph`).
   vertices keep a 2-coloring; subdivision is not used for padding, since an odd number of new
   points would make the accepting cycle odd.
 * **Cycle-free** (`acyclicReduction`): delete `e₁` and `e₂`, then pad with isolated vertices. A
-  single cycle becomes a path (an index along it embeds the graph in `pathGraph`); with three
-  cycles, the cycle through `(0, (0, 1))` keeps all its edges.
+  single cycle becomes two paths (an index along the cycle embeds the graph in `pathGraph`); with
+  three cycles, the cycle through `(0, (0, 1))` keeps all its edges.
 * **Eulerian, Hamiltonian** (`chainReduction`): subdivide the edge of Bob's matching at the right
   vertex `(0, (0, 0))` into a path through the `N − 8n(8r + 5)` padding vertices. Every vertex
   keeps degree `2` and the number of cycles is unchanged, so each property holds iff the graph is

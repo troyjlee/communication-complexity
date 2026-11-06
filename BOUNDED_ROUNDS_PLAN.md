@@ -15,8 +15,8 @@ printed pages 21–36). With the earlier plans this completes the paper's four h
 - **Corollary 6.3**: a `p`-pass randomized streaming algorithm for connectivity needs
   `Ω(N/p² · log N)` bits of memory.
 
-**Status (2026-11-06): Stages 1, 2a, 2b and 2c are approved and merged. Wave 2 (Stages 3, 5
-and 6) is being written and audited in parallel.** The target statements are in
+**Status (2026-11-07): Stages 1, 2a, 2b, 2c, 3, 5 and 6 are approved and merged. Stage 4
+(wave 3, the full Theorem 7.1) is being written and audited.** The target statements are in
 `CommunicationComplexity/Rounds/Interfaces.lean`, and the sanity checks in
 `CommunicationComplexityChecks/Rounds.lean`.
 
@@ -434,6 +434,19 @@ limits (`2^y ≥ y²/5` and `(log₂ n)² ≤ 9n`). About 1880 library lines in 
 `ipPcLowerBound : IpPcLowerBound`, following §2 item 6, from Stage 3's infrastructure and the
 mutual-information toolkit.
 
+**As built.** The virtual messages are a list `vmsgs π i` defined by recursion on `i`: `M̂_i` is
+`⌊−log₂ q⌋₊` for the conditional probability `q > 0` of the actual `(A_i, B_i)` given
+`(Γ_{i−1}, M_i)` including `M̂_{<i}` (`vmsgBase`). `ipPcFullHist π i = (ipPcHist π i, vmsgs π i)` is
+an `IsRoundHistory`, so Stage 3's Lemmas 7.6 and 7.7 apply unchanged, with
+`Φ_i = ∑_{j ≤ i} (D₁ + 1 + 6n)/log₂ n` and `d = D₁ + 1`. Equation (15) is a level-set lemma
+(refining by `⌊−log₂ q⌋₊` keeps the probabilities within a factor `2`) and an abstract entropy bound
+(`Probability/FiberEntropy.lean`). Lemma 7.9.1 does not use Fact A.3 or independence: `(U_{<i}, G)`
+determines the round-`i` history, where `G` is all real and virtual messages, so the chain rule for
+`H(U_0, …, U_r | G)` bounds `E ∑ D₁` by `H(G) ≤ c + r log₂(N + 1)` with `N = ⌊log₂ |Ω|⌋₊`
+(Lemma 7.8 in the form `q ≥ 1/|Ω|`). Constant error: `T = 2(c + r log₂(N + 1) + 1)/δ` with
+`δ = 1/2 − ε`, and the constants are `a = (1 − 2ε)/32`, `b = 1/28`,
+`n₀ = max 2 (⌈72900/δ²⌉₊ + 1)`. About 1380 library lines in three files.
+
 ### Stage 5: other graph properties (`Rounds/GraphProperties.lean`)
 
 Conditional on `IpPcLowerBound`, following §2 item 8:
@@ -518,7 +531,7 @@ These are the expected values. The targets quantify all of them existentially.
 | Final inequality | `5n`; built with `2n` |
 | Thresholds | `Φ_i = i (c + 14 n)/log₂ n` (weak), increments `(D₁ + 1 + 14 n)/log₂ n` (full) |
 | Weak bound | `a = 1/4`, `b = 1/56`, for every `ε < 1/2` |
-| Full bound | `a = (1 − 2ε)/32`, `b = 1/56` |
+| Full bound | `a = (1 − 2ε)/32`, `b = 1/56`; built with `b = 1/28` |
 | Reduction | `m = 4n(8r + 5)` per side, `n' = ⌊n / (4(8r + 5))⌋` |
 | Streaming | `r = 2p − 1`, a factor `1/4` |
 
