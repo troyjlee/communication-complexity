@@ -15,8 +15,8 @@ printed pages 21–36). With the earlier plans this completes the paper's four h
 - **Corollary 6.3**: a `p`-pass randomized streaming algorithm for connectivity needs
   `Ω(N/p² · log N)` bits of memory.
 
-**Status (2026-11-06): Stage 1 (this plan and the target statements) is approved. Wave 1
-(Stages 2a, 2b and 2c) is being written and audited in parallel.** The target statements are in
+**Status (2026-11-06): Stages 1, 2a, 2b and 2c are approved and merged. Wave 2 (Stages 3, 5
+and 6) is being written and audited in parallel.** The target statements are in
 `CommunicationComplexity/Rounds/Interfaces.lean`, and the sanity checks in
 `CommunicationComplexityChecks/Rounds.lean`.
 
@@ -417,6 +417,17 @@ The final module also exports:
 `ipPcWeakLowerBound : IpPcWeakLowerBound`, following §2 item 5, from Stages 2a and 2b. The
 events and the chaining are written so that Stage 4 can reuse them with thresholds that depend on
 the history.
+
+**As built.** Generic fiber conditioning is in `Probability/FiberConditioning.lean` (`condAt H ω`,
+the uniform law on the fiber of `ω`, which always has positive mass). The events and Lemmas 7.6
+and 7.7 are proved in `Rounds/IpPcWeakEvents.lean` for any history family satisfying
+`IsRoundHistory` (each `H i` refines `(H (i−1), W_{i−2}, Z_{i−2})` by data of the sender of round
+`i`), with thresholds and min-entropy bounds that may depend on the history, so Stage 4 can reuse
+them. `CollisionGrowth` is the paper's `E_i` literally (the collision of `(W_i, Z_i)` given
+`(Γ_{i−1}, W_{i−1}, Z_{i−1}, M_i)`); `IsRoundHistory.law_ipPcWZ_eq` proves that it is the
+collision of `Q^{(w,z)}`. With Stage 2b's `K₁ = 6` the thresholds are `Φ_i = i(c + 7n)/log₂ n`,
+and the constants are `a = 1/4`, `b = 1/28`, `n₀ = max 2 (⌈18225/(1/2 − ε)²⌉ + 1)`, with no
+limits (`2^y ≥ y²/5` and `(log₂ n)² ≤ 9n`). About 1880 library lines in three files.
 
 ### Stage 4: the full bound (`Rounds/IpPcFull.lean`)
 
