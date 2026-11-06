@@ -245,10 +245,12 @@ The final module also exports:
      `∑ D₁ > 20L` by `∑ D₁ > T` with `T = (c + C r log₂ n)/δ`. Markov gives `Pr ≤ δ`, and
      `Φ_r ≤ n/2` once `c ≤ δ n log₂ n / 8`. So `a = (1 − 2ε)/32` works.
 7. **The reduction (Section 6.1), in permutation form.** Two lemmas replace the graph.
-   - **Layered full cycle**: if `σ (k, v) = (k + 1 mod K, ψ_k v)` on `Fin K × S`, then `σ` is a
-     full cycle iff `ψ_{K−1} ∘ ⋯ ∘ ψ_0` is a full cycle on `S`.
-   - **Layers to `BConn`**: let `Θ = ψ_{L−1} ∘ ⋯ ∘ ψ_0` on `S`, where each `ψ_ℓ` is computed
-     by one party. Then "`Θ` is a full cycle" reduces locally to `BConn (L · |S|)`. Alice's
+   - **Layered full cycle**: for `1 ≤ K`, if `σ (k, v) = (k + 1 mod K, ψ_k v)` on `Fin K × S`,
+     then `σ` is a full cycle iff `ψ_{K−1} ∘ ⋯ ∘ ψ_0` is a full cycle on `S`. The hypothesis
+     `1 ≤ K` is needed: with `K = 0` the carrier is empty, so `σ` is vacuously a full cycle, while
+     the empty composite is the identity on `S`.
+   - **Layers to `BConn`**: for `1 ≤ L`, let `Θ = ψ_{L−1} ∘ ⋯ ∘ ψ_0` on `S`, where each `ψ_ℓ` is
+     computed by one party. Then "`Θ` is a full cycle" reduces locally to `BConn (L · |S|)`. Alice's
      permutation maps `(k, v)` to `(k, ψ^A_k v)`, and Bob's has inverse
      `(k, u) ↦ (k + 1, ψ^B_k u)`. A layer owned by one party is the identity for the other. So
      `b⁻¹ a (k, v) = (k + 1, ψ^B_k ψ^A_k v)`, and the layered lemma applies.
@@ -286,9 +288,18 @@ The final module also exports:
      keep a cycle through neither edge.
    - **Eulerian, Hamiltonian**: every vertex has degree `2`, so each holds iff the graph is
      connected.
-   - Vertex counts: subdivide a Bob edge into a path of the needed length (footnote 16). This
-     keeps every vertex on a cycle, which Hamiltonicity needs; isolated padding vertices would
-     break it.
+   - **Vertex counts**, for every `N` (the targets quantify over all large `N`, not only even
+     `N` as in footnote 16). The padding depends on the property:
+     - bipartite and cycle-free: add isolated vertices. They keep a 2-coloring
+       (`Colorable.map`) and lie on no cycle.
+     - Eulerian and Hamiltonian: subdivide a Bob edge into a path of the needed length. This keeps
+       the graph a disjoint union of cycles with the same number of cycles, so each property still
+       holds iff there is one cycle. Isolated vertices would break Hamiltonicity.
+     - Subdivision must not be used for bipartiteness: an odd number of new vertices turns the
+       accepting even cycle into an odd one.
+     - The checks file shows both facts on small graphs: the 4-cycle is bipartite and the 5-cycle
+       is not, while isolated vertices keep any bipartite graph bipartite on any larger vertex
+       set, odd or even.
 9. **Streaming (Corollary 6.3).** Run Alice's edges, then Bob's (disjoint by the promise).
    - Pass `k`: Alice runs her part and sends the state (`S` bits); Bob runs his part and sends
      the state back, except after the last pass, when he outputs.
@@ -327,7 +338,9 @@ The final module also exports:
     speaks first needs 2 rounds;
   - one-way protocols are 1-round protocols, so `HasRoundPublicCoinProtocol (ipPC n 1) 1 0 c`
     holds for some `c`;
-  - `GraphProp V Connected` agrees with `Conn V`.
+  - `GraphProp V Connected` agrees with `Conn V`;
+  - parity of padding: the 4-cycle is bipartite and the 5-cycle is not, and adding isolated
+    vertices keeps a graph bipartite (§2 item 8).
 - The `config.toml` targets and the `brief.md` section.
 
 ### Stage 2a: round transcripts and conditioning on rectangles (`Rounds/History.lean`)
@@ -386,7 +399,8 @@ Conditional on `IpPcLowerBound`, following §2 item 8:
 - `eulerianRoundLowerBound_of`;
 - `hamiltonianRoundLowerBound_of`;
 
-each concluding `GraphPropRoundLowerBound` for its property.
+each concluding `GraphPropRoundLowerBound` for its property. The checks include an odd `N`
+for each property.
 
 ### Stage 6: streaming (`Rounds/Streaming.lean`)
 

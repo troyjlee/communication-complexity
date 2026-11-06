@@ -1,4 +1,5 @@
 import CommunicationComplexity
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
 
 /-!
 # Sanity checks for the bounded-round target statements
@@ -16,7 +17,10 @@ These examples test the definitions of `Rounds/Interfaces.lean`:
   first needs 2 rounds;
 * one-way protocols are 1-round protocols, so `HasRoundPublicCoinProtocol (ipPC n 1) 1 0 c`
   holds for some `c`;
-* `GraphProp V Connected` is `Conn V`.
+* `GraphProp V Connected` is `Conn V`;
+* padding for Theorem 6.2 depends on parity: the 4-cycle is bipartite but the 5-cycle (one edge
+  subdivided) is not, while isolated vertices keep a graph bipartite on any larger vertex set,
+  odd or even (plan §2 item 8).
 -/
 
 namespace CommunicationComplexityChecks
@@ -180,5 +184,25 @@ example (V : Type*) : (GraphProp V SimpleGraph.Connected).domain = (GraphConnect
 example (V : Type*) (G H : SimpleGraph V) :
     (GraphProp V SimpleGraph.Connected).value G H = (GraphConnectivity.Conn V).value G H := by
   rw [Bool.eq_iff_iff, graphProp_value_eq_true_iff, GraphConnectivity.conn_value_eq_true_iff]
+
+/-! ### Padding and parity (plan §2 item 8) -/
+
+/-- An even cycle is bipartite. -/
+example : (SimpleGraph.cycleGraph 4).Colorable 2 :=
+  SimpleGraph.IsBipartite.cycleGraph_of_even ⟨2, rfl⟩
+
+/-- Subdividing one edge of the 4-cycle gives the 5-cycle, which is not bipartite. So padding by
+subdivision must not be used for bipartiteness when the number of new vertices is odd. -/
+example : ¬ (SimpleGraph.cycleGraph 5).Colorable 2 := by
+  intro h
+  have h3 := SimpleGraph.chromaticNumber_cycleGraph_of_odd 5 (by norm_num) ⟨2, rfl⟩
+  have h2 := h.chromaticNumber_le
+  rw [h3] at h2
+  exact absurd h2 (by decide)
+
+/-- Isolated vertices keep a graph bipartite, on any larger vertex set, odd or even. -/
+example {N M : ℕ} (f : Fin N ↪ Fin M) (G : SimpleGraph (Fin N)) (h : G.Colorable 2) :
+    (G.map f).Colorable 2 :=
+  h.map f
 
 end CommunicationComplexityChecks
