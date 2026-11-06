@@ -74,6 +74,9 @@ import CommunicationComplexity.Rounds.Interfaces
 import CommunicationComplexity.Rounds.Cycles
 import CommunicationComplexity.Rounds.History
 import CommunicationComplexity.Rounds.Reduction
+import CommunicationComplexity.Probability.FiberConditioning
+import CommunicationComplexity.Rounds.IpPcWeakEvents
+import CommunicationComplexity.Rounds.IpPcWeak
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability
