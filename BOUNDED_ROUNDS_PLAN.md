@@ -400,6 +400,17 @@ The final module also exports:
   - `bconnRoundLowerBound_of (h : IpPcLowerBound) : BConnRoundLowerBound`;
   - `connRoundLowerBound_of (h : BConnRoundLowerBound) : ConnRoundLowerBound`;
   - the corresponding `Ω(N/r² · log N)` forms from `IpPcWeakLowerBound`.
+- **As built.** The layers are `blockX ++ blockY ++ blockX ++ blockY ++ [shift]`, `2r + 1` layers
+  per block and `8r + 5` in all, so the size is exactly `4n(8r + 5)` (`ipPcToBConn`, no
+  hypotheses; `n = 0` is handled separately). `sum_dotTerm_eq_dot` checks `∑_j X_j Y_{C j}`
+  against the `permAct`/`chainPerm` conventions of `ipPC`. Padding adds one point at a time
+  (`bconnPadSucc`): Alice composes with a transposition with `0`, so the new points enter the
+  cycle through `0` in the order `0 → m' − 1 → ⋯ → m`, which is equivalent to the cycle of §2
+  item 7. The asymptotics use one transfer lemma, `lowerBound_transfer`, whose only analytic input
+  is `log₂ x ≤ 3√x`; it holds for every `N ≥ N₀ = n₀² + 1` with no "large `n`" limit. The
+  constants are `a/208` from `IP∘PC` to `BConn` and `a/16` from `BConn` to `Conn`. Three checks on
+  `BConn 52` use `decide +kernel` (kernel-checked; plain `decide` exceeds the elaborator's
+  recursion depth).
 
 ### Stage 3: the weak bound (`Rounds/IpPcWeak.lean`)
 
