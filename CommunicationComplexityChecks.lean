@@ -30,6 +30,7 @@ import CommunicationComplexityChecks.Rounds
 import CommunicationComplexityChecks.RoundsCycles
 import CommunicationComplexityChecks.RoundsHistory
 import CommunicationComplexityChecks.RoundsReduction
+import CommunicationComplexityChecks.RoundsStreaming
 
 /-!
 # Checks
