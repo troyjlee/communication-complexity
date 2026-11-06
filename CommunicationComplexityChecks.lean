@@ -27,6 +27,7 @@ import CommunicationComplexityChecks.InfoAndBound
 import CommunicationComplexityChecks.InfoDisjointness
 import CommunicationComplexityChecks.InfoMain
 import CommunicationComplexityChecks.Rounds
+import CommunicationComplexityChecks.RoundsHistory
 
 /-!
 # Checks

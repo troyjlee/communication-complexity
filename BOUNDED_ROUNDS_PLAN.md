@@ -15,8 +15,9 @@ printed pages 21–36). With the earlier plans this completes the paper's four h
 - **Corollary 6.3**: a `p`-pass randomized streaming algorithm for connectivity needs
   `Ω(N/p² · log N)` bits of memory.
 
-**Status (2026-11-06): Stage 1 (this plan and the target statements) is under audit.** The target
-statements are in `CommunicationComplexity/Rounds/Interfaces.lean`, and the sanity checks in
+**Status (2026-11-06): Stage 1 (this plan and the target statements) is approved. Wave 1
+(Stages 2a, 2b and 2c) is being written and audited in parallel.** The target statements are in
+`CommunicationComplexity/Rounds/Interfaces.lean`, and the sanity checks in
 `CommunicationComplexityChecks/Rounds.lean`.
 
 **Out of scope.**
@@ -358,6 +359,14 @@ The final module also exports:
   - the two sides are independent on each fiber.
 - **IP∘PC bookkeeping**: `U_i`, `W_i`, `Z_i` as functions of `(α, β)`, `⟨W_r, Z_r⟩` is the
   value of `ipPC`, and the ownership of each `U_i`.
+- **As built.** `roundPrefix π i` follows `WithinRounds` (`roundPrefixFrom`); its values form a
+  prefix-free set of tree paths, which gives the `2^c` bound. `RectFibers H` is the cut-and-paste
+  property `H (a, b) = H (a', b') → H (a, b') = H (a, b)`, with fibers `fiberA H h ×ˢ fiberB H h`;
+  `rectFibers_roundPrefix_reveal` is the paper's `Γ_i`. The receiver's output function is built by
+  replaying the transcript (`replayA`, `replayB`), with no choice. The paper's `(A_i, B_i)` is
+  `ipPcPerms α β i` (1-indexed), and `W_i`, `Z_i` are `ipPcW`, `ipPcZ`. The file is about twice
+  the estimated size, mostly the six-case inductions over senders; a few generic `FinDist` lemmas
+  live in it rather than under `Probability/`.
 
 ### Stage 2b: cycles and collision bounds (`Rounds/Cycles.lean`)
 
