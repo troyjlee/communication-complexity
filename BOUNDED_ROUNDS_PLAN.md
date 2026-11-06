@@ -434,6 +434,16 @@ Conditional on `IpPcLowerBound`, following §2 item 8:
 each concluding `GraphPropRoundLowerBound` for its property. The checks include an odd `N`
 for each property.
 
+**As built.** Generic graphs of permutations are in `Combinatorics/PermGraph.lean`: every graph is
+`arcGraph D σ` (arcs `u → σ u` for `u ∈ D`), the union of the two matchings is the graph of
+`dcPerm a b` on `T ⊕ T` with `T = Fin (8r + 5) × (Fin n × Fin 4)`, and each party owns the arcs out
+of its own vertices. The edge sets are disjoint because no orbit has size `2`. `e₁`, `e₂` are
+Alice's fixed edges out of the left vertices `(0, (0, 0))` and `(0, (0, 2))` (layer `0` is Bob's,
+so Alice's permutation is the identity there); they lie on the same cycles as the paper's shift
+edges. Eulerian and Hamiltonian padding subdivides Bob's edge at the right vertex `(0, (0, 0))`.
+With `n = ⌊N / (64r + 42)⌋`, every `N ≥ n(64r + 42)` is reached; the transfer is
+`lowerBound_transfer` with `k(r) = 64r + 42`. About 1450 library lines.
+
 ### Stage 6: streaming (`Rounds/Streaming.lean`)
 
 `streamingConnLowerBound_of (h : ConnRoundLowerBound) : StreamingConnLowerBound`, following §2
