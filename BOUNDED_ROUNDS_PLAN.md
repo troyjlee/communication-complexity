@@ -366,6 +366,18 @@ The final module also exports:
 - `cycleMomentBound : CycleMomentBound` with `K = 5`, and
   `collisionGainBound : CollisionGainBound` with `K = 10`.
 - Identity (14), `max Q' ≤ n! · max Q`, and the step and final inequalities of §2 item 4.
+- **As built.** The constants are smaller than expected: `K = 2` for Claim 7.4 (`cycleMoment_le`),
+  `K = 4` for Lemma 7.3 (`collisionGain_le`), `K₁ = 6` in `collision_step` and `2n` in place of
+  `5n` in `bias_final`. `collision_step_of_le` and `bias_final_of_le` give every larger constant,
+  so the thresholds of §2 item 5 are unchanged.
+  - Claim 7.4 does not split at `t`. By the power-mean inequality with exponent `log₂ n ≥ 1`,
+    `E_Q 2^C ≤ (E_Q n^C)^{1/log₂ n} ≤ (M ∑_τ n^C)^{1/log₂ n}`, and
+    `∑_{σ ∈ S_n} n^{cyc σ} = n (n + 1) ⋯ (2n − 1) ≤ n! · 4^n` (`sum_pow_cycleCount`). Stirling
+    (`log_factorial_ge`) is not needed.
+  - `sum_pow_cycleCount` (`∑_σ q^{cyc σ} = ∏_{k<n} (q + k)`) is proved through
+    `Perm.decomposeFin` by counting invariant colorings, in place of the `N(n, s)` recursion. The
+    tail bound `card_cycleCount_tail_le` follows from it by Markov's inequality; no other result
+    depends on it.
 
 ### Stage 2c: closure and the reduction (`Rounds/Reduction.lean`)
 
@@ -459,9 +471,10 @@ These are the expected values. The targets quantify all of them existentially.
 
 | Quantity | Value |
 | --- | --- |
-| Claim 7.4 | `K = 5` (needs `K − 1 ≥ 2 + log₂ e`) |
-| Lemma 7.3 | `K = 10` (Claim 7.4 with `m = 2`) |
-| Step inequality | `K₁ = 13`, failure probability `2^{−n/log₂ n}` |
+| Claim 7.4 | `K = 5` (needs `K − 1 ≥ 2 + log₂ e`); built with `K = 2` |
+| Lemma 7.3 | `K = 10` (Claim 7.4 with `m = 2`); built with `K = 4` |
+| Step inequality | `K₁ = 13`, failure probability `2^{−n/log₂ n}`; built with `K₁ = 6` |
+| Final inequality | `5n`; built with `2n` |
 | Thresholds | `Φ_i = i (c + 14 n)/log₂ n` (weak), increments `(D₁ + 1 + 14 n)/log₂ n` (full) |
 | Weak bound | `a = 1/4`, `b = 1/56`, for every `ε < 1/2` |
 | Full bound | `a = (1 − 2ε)/32`, `b = 1/56` |
