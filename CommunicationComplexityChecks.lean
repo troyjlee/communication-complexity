@@ -37,6 +37,7 @@ import CommunicationComplexityChecks.RoundsGraphProperties
 import CommunicationComplexityChecks.RoundsMain
 import CommunicationComplexityChecks.GreaterThan
 import CommunicationComplexityChecks.GreaterThanDeterministic
+import CommunicationComplexityChecks.GreaterThanDiscrepancy
 
 /-!
 # Checks
