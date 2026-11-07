@@ -35,6 +35,7 @@ import CommunicationComplexityChecks.RoundsIpPcWeak
 import CommunicationComplexityChecks.RoundsIpPcFull
 import CommunicationComplexityChecks.RoundsGraphProperties
 import CommunicationComplexityChecks.RoundsMain
+import CommunicationComplexityChecks.GreaterThan
 
 /-!
 # Checks

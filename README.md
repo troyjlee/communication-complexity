@@ -199,8 +199,13 @@ Theorem 4.1.
     Lemma 7.9.1 uses the entropy chain rule over all inputs given all messages in place of the
     paper's Fact A.3.
 
-**Still open:** further examples (greater-than), and planarity in Theorem 6.2 (Mathlib has no
-planar graphs).
+- **Greater-than** ([plan](GREATER_THAN_PLAN.md)), in progress: the targets are stated in
+  `GreaterThan/Interfaces.lean`. They are `D(GT_n) = n + 1`, `N₀ = n` and `N₁ = n` (for `n ≥ 2`),
+  public-coin complexity `O(log n + log(1/ε))` and `Ω(log n)` for every `ε < 1/2`, and
+  private-coin complexity `O(log n)`.
+
+**Still open:** the proofs for greater-than, and planarity in Theorem 6.2 (Mathlib has no planar
+graphs).
 
 ## Building
 
