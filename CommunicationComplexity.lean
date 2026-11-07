@@ -92,6 +92,7 @@ import CommunicationComplexity.Probability.BadSteps
 import CommunicationComplexity.GreaterThan.PrefixTest
 import CommunicationComplexity.GreaterThan.NoisySearch
 import CommunicationComplexity.GreaterThan.Protocol
+import CommunicationComplexity.GreaterThan.Main
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability

@@ -21,9 +21,12 @@ of an exponential gap between deterministic and randomized communication.
 So the public-coin complexity of `GT_n` at constant error is `Θ(log n)`, against `n + 1`
 deterministically, and Newman's theorem carries the upper bound to private coins.
 
-**Status (2026-11-07): Stage 1 (this plan and the target statements).** The targets are stated
-in `CommunicationComplexity/GreaterThan/Interfaces.lean`, and the sanity checks are in
-`CommunicationComplexityChecks/GreaterThan.lean`.
+**Status (2026-11-07): complete.** All six targets of
+`CommunicationComplexity/GreaterThan/Interfaces.lean` are proved, and `gtTargets`
+(`GreaterThan/Main.lean`) collects them without hypotheses. Stage 1 stated the targets; Stages 2,
+3 and 4 (wave 1) proved the deterministic, discrepancy and noisy-search bounds; Stage 5 (wave 2)
+added private coins, the final theorems and the documentation. The As-built notes in §4 record
+where the proofs depart from this plan.
 
 **Out of scope.**
 - Bounded rounds (Miltersen, Nisan, Safra and Wigderson: `r` rounds need `Ω(n^{1/r})`) and the
@@ -60,9 +63,11 @@ high parts `x.val / 2 ^ j`.
   ((1 / 2) ^ k) (K * (Nat.clog 2 (n + 1) + k + 1))`. One constant for all `n` and all errors
   `2^{-k}`, i.e. `O(log n + log(1/ε))`.
 - `GtPublicCoinLowerBound`: `∀ (n c : ℕ) (ε : ℝ), ε ≤ 1 / 2 →
-  HasPublicCoinProtocol (greaterThan n) ε c → (1 - 2 * ε) ^ 2 * n ≤ 4 ^ (c + 1)`. Equivalently
-  `c ≥ (log₂ n)/2 + log₂ (1 − 2ε) − 1`. At `ε = 1/3` this is `c ≥ (log₂ n)/2 − 1 − log₂ 3`. The
-  statement is explicit and holds for every `n`, including `n = 0`.
+  HasPublicCoinProtocol (greaterThan n) ε c → (1 - 2 * ε) ^ 2 * n ≤ 4 ^ (c + 1)`. For `n > 0`
+  and `ε < 1/2` this gives `c ≥ (log₂ n)/2 + log₂ (1 − 2ε) − 1` (both restrictions are needed to
+  take logarithms: at `ε = 1/2` a fair public coin has cost `0`). At `ε = 1/3` this is
+  `c ≥ (log₂ n)/2 − 1 − log₂ 3`. The squared statement is explicit and holds for every `n`,
+  including `n = 0`.
 - `GtPrivateCoinUpperBound`: `∃ K : ℕ, ∀ n : ℕ, HasPrivateCoinProtocol (greaterThan n) (1 / 3)
   (K * (Nat.clog 2 (n + 1) + 1))`.
 
@@ -220,7 +225,8 @@ A simpler protocol amplifies each step of an ordinary binary search to error `1/
   (`Real.add_one_le_exp`);
 - `⌈log₂ t⌉ ≤ 10 + ⌈log₂ (n + 1)⌉`.
 
-The private-coin cost is `145 (D + 3) + 10 + D ≤ 446 (D + 1)`. The lower bound carries over to
+The private-coin cost is `145 (D + 3) + 10 + D ≤ 446 (D + 1)` (as built, from the explicit
+public-coin cost: `73 D + 347`, so `K = 347`). The lower bound carries over to
 private coins through `HasPrivateCoinProtocol.hasPublicCoin`.
 
 ## 3. Existing foundations to reuse
@@ -336,6 +342,21 @@ an answer the walk ignores (`lo - 1` when `lo = 0`, `mid` at a leaf), which only
 - README, a `docs/CONVENTIONS.md` section, this status block, and checks in
   `CommunicationComplexityChecks/GreaterThanMain.lean`.
 
+**As built.** `GreaterThan/Main.lean`. Newman is applied to the explicit public-coin protocol
+(`gt_hasPublicCoin_explicit n 2`, error `1/4`, cost `72 D + 337`) rather than to the pinned form
+`145 (D + 3)`, so `gt_hasPrivateCoin_explicit` has cost `72 D + 337 + ⌈log₂ (1024 (n + 1))⌉ ≤
+73 D + 347` and `gtPrivateCoinUpperBound` takes `K = 347` (the plan's `446` was looser). The
+Newman hypothesis is `card_mul_card_lt_exp_newman`: `4^n ≤ exp(32/9)^n < exp(32 (n + 1)/9)`,
+using `1 + 32/9 ≤ exp(32/9)`. `gt_privateCoin_lowerBound` and `gt_privateCoin_lowerBound_log`
+carry the lower bounds to private coins. `gt_publicCoin_lowerBound_log` takes `0 < n` and
+`ε < 1/2`, which settles the Stage 1 MINOR F1; the checks show that `ε = 1/2` breaks it.
+`gt_publicCoin_theta` uses the explicit cost `72 ⌈log₂ (n + 1)⌉ + 337` in place of the planned
+`145 (⌈log₂ (n + 1)⌉ + 3)`, and adds `72 ⌈log₂ (n + 1)⌉ + 337 ≤ 72 log₂ n + 409`
+(`clog_succ_le_logb_add_one`, through `2^{⌊log₂ n⌋} ≤ n`). `gt_separation` adds that the
+private-coin cost is below `n + 1` for `n ≥ 2048`; the checks show that it is not at `n = 1100`.
+The Stage 1 MINOR F2 is settled by `gtPublicCoinUpperBound_sublinear` in
+`CommunicationComplexityChecks/GreaterThan.lean`, which quantifies over every fixed `k`.
+
 ## 5. Schedule and parallel tracks
 
 ```
@@ -360,7 +381,7 @@ new files. The shared files are append-only: the umbrella imports, the checks im
 | discrepancy | `2/√n` under the first-difference distribution |
 | public-coin lower bound | `(1 − 2ε)² n ≤ 4^{c+1}`; at `ε = 1/3`, `c ≥ (log₂ n)/2 − 1 − log₂ 3` |
 | Newman | public error `1/4`, `δ = 1/12`, `t = 1024 (n + 1)` |
-| private-coin cost | `≤ 446 (D + 1)` at error `1/3` |
+| private-coin cost | `73 D + 347 ≤ 347 (D + 1)` at error `1/3` (planned: `≤ 446 (D + 1)`) |
 
 ## 7. Validation and completion gates
 

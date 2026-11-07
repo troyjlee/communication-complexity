@@ -366,6 +366,31 @@ not yet implemented.
 - `log₂ n` appears in a denominator only with `n ≥ 2`, and no proof relies on `x / 0 = 0` or
   `logb 2 0`.
 
+## Greater-than (`GREATER_THAN_PLAN.md`)
+
+- `GreaterThan/Interfaces.lean` pins the six targets with `Iff.rfl` theorems, and
+  `GreaterThan/Main.lean` discharges the last one; `gtTargets` collects all six.
+- `greaterThan n : Problem (Fin (2 ^ n)) (Fin (2 ^ n))` is total with value `decide (y < x)`:
+  inputs are numbers, and `true` means that Alice's number is larger. The proofs read bits as
+  `x.val.testBit i` and high parts as `x.val / 2 ^ j`.
+- `D = ⌈log₂ (n + 1)⌉` is the depth of the dyadic tree over the candidate positions of the first
+  differing bit. `n = 0` (one input, constant `false`) and `n = 1` are covered by every theorem
+  that does not exclude them; `N₁ = n` needs `n ≥ 2`, since `N₁(GT_1) = 0`.
+- **Error and cost.** Public-coin errors are `(1/2)^k`; the explicit cost is
+  `72 D + 96 k + 145` (`gt_hasPublicCoin_explicit`), so `K = 145` in the pinned form
+  `K (D + k + 1)`. Each walk step runs three one-sided hashed prefix tests, each of `t = 7` hash
+  bits and one answer bit; `T = 3D + 4k + 6` steps and a final bit cost `24 T + 1`.
+- **Private coins** use Newman with public error `1/4`, `δ = 1/12` and `t = 1024 (n + 1)` seeds,
+  for cost `73 D + 347` (`gt_hasPrivateCoin_explicit`), so `K = 347`.
+- **The lower bound** is pinned without logarithms, as `(1 − 2ε)² n ≤ 4^{c+1}` for `ε ≤ 1/2`,
+  and holds for every `n`. Its logarithmic form needs `n > 0` and `ε < 1/2`
+  (`gt_publicCoin_lowerBound_log`); no proof relies on `logb 2 0` or `x / 0 = 0`. The hard
+  distribution `gtHardDist n hn` puts the first differing bit at a uniform depth (weight
+  `2^{d+1}/(n 4^n)` per pair) and needs `0 < n`; its discrepancy bound is `2/√n`.
+- **Seeds.** A walk of `T` steps draws `T` independent step seeds (`FinDist.pi`), transported to
+  `Fin m` by `Fintype.equivFin`. The tail bound `E[2^{#bad}] ≤ (1 + p)^T`
+  (`FinDist.sum_pi_two_pow_badCount_le`) holds for any process driven by independent seeds.
+
 ## Probability and entropy
 
 - Where a distribution is uniform, interfaces avoid entropy. The entropy `ℍ(A)` of a uniform

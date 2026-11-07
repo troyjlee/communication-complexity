@@ -39,6 +39,7 @@ import CommunicationComplexityChecks.GreaterThan
 import CommunicationComplexityChecks.GreaterThanDeterministic
 import CommunicationComplexityChecks.GreaterThanDiscrepancy
 import CommunicationComplexityChecks.GreaterThanSearch
+import CommunicationComplexityChecks.GreaterThanMain
 
 /-!
 # Checks

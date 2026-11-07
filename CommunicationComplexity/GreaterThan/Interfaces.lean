@@ -23,8 +23,10 @@ whether `x > y`.
   `K (⌈log₂ (n + 1)⌉ + k + 1)` bits with public coins, for every `n` and `k`. This is
   `O(log n + log (1/ε))`, by noisy binary search.
 * `GtPublicCoinLowerBound`: a public-coin protocol of cost `c` and error `ε ≤ 1/2` has
-  `(1 - 2ε)² n ≤ 4 ^ (c + 1)`, so `c ≥ (log₂ n)/2 + log₂ (1 - 2ε) - 1`. This is `Ω(log n)` for
-  every fixed `ε < 1/2`, by discrepancy.
+  `(1 - 2ε)² n ≤ 4 ^ (c + 1)`. For `n > 0` and `ε < 1/2` this gives
+  `c ≥ (log₂ n)/2 + log₂ (1 - 2ε) - 1` (`gt_publicCoin_lowerBound_log`); at `ε = 1/2` a fair
+  public coin has cost `0`, and the logarithmic form fails. This is `Ω(log n)` for every fixed
+  `ε < 1/2`, by discrepancy.
 * `GtPrivateCoinUpperBound`: error `1/3` with private coins costs `O(log n)`, by Newman's theorem.
 
 With `GtDetComplexity`, the public-coin bounds separate deterministic from randomized

@@ -11,9 +11,9 @@ These examples test `GreaterThan/Interfaces.lean`:
   with error `0`. At error `1/3` the lower-bound target reads `n ≤ 9 · 4^(c+1)`;
 * the edge case of `GtCertComplexity`: at `n = 1` one rectangle covers the only input of value
   `true`, so `N₁(GT_1) = 0` and the restriction `2 ≤ n` is needed;
-* the upper-bound target is sublinear: for every constant `K` some `n` has
-  `K (⌈log₂ (n + 1)⌉ + 1) < n + 1`, so it beats the trivial protocol and, with
-  `GtDetComplexity`, separates randomized from deterministic complexity.
+* the upper-bound target is sublinear at every fixed error: for all constants `K` and `k` some `n`
+  has `K (⌈log₂ (n + 1)⌉ + k + 1) < n + 1`, so at error `(1/2)^k` it beats the trivial protocol
+  and, with `GtDetComplexity`, separates randomized from deterministic complexity.
 -/
 
 namespace CommunicationComplexityChecks
@@ -93,13 +93,15 @@ theorem succ_sq_lt_two_pow : ∀ m : ℕ, 6 ≤ m → (m + 1) ^ 2 < 2 ^ m := by
     rw [h2]
     nlinarith
 
-/-- For every `K` there is an `n` with `K (⌈log₂ (n + 1)⌉ + 1) < n + 1`: the bound of
-`GtPublicCoinUpperBound` at error `1` beats the trivial protocol for large `n`. -/
-example (K : ℕ) : ∃ n : ℕ, K * (Nat.clog 2 (n + 1) + 0 + 1) < n + 1 := by
-  refine ⟨2 ^ (K + 6) - 1, ?_⟩
-  have hpos : 1 ≤ 2 ^ (K + 6) := Nat.one_le_two_pow
+/-- For all `K` and `k` there is an `n` with `K (⌈log₂ (n + 1)⌉ + k + 1) < n + 1`: at every fixed
+error `(1/2)^k`, the bound of `GtPublicCoinUpperBound` beats the trivial protocol for large `n`.
+At `k = 2` (error `1/4 ≤ 1/3`) this is the bounded-error separation. -/
+theorem gtPublicCoinUpperBound_sublinear (K k : ℕ) :
+    ∃ n : ℕ, K * (Nat.clog 2 (n + 1) + k + 1) < n + 1 := by
+  refine ⟨2 ^ (K + k + 6) - 1, ?_⟩
+  have hpos : 1 ≤ 2 ^ (K + k + 6) := Nat.one_le_two_pow
   rw [Nat.sub_add_cancel hpos, Nat.clog_pow 2 _ Nat.one_lt_two]
-  have := succ_sq_lt_two_pow (K + 6) (by omega)
+  have := succ_sq_lt_two_pow (K + k + 6) (by omega)
   nlinarith
 
 end CommunicationComplexityChecks

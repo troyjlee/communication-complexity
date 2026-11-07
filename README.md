@@ -199,13 +199,31 @@ Theorem 4.1.
     Lemma 7.9.1 uses the entropy chain rule over all inputs given all messages in place of the
     paper's Fact A.3.
 
-- **Greater-than** ([plan](GREATER_THAN_PLAN.md)), in progress: the targets are stated in
-  `GreaterThan/Interfaces.lean`. They are `D(GT_n) = n + 1`, `N₀ = n` and `N₁ = n` (for `n ≥ 2`),
-  public-coin complexity `O(log n + log(1/ε))` and `Ω(log n)` for every `ε < 1/2`, and
-  private-coin complexity `O(log n)`.
+- **Greater-than** ([plan](GREATER_THAN_PLAN.md)): Alice and Bob hold `n`-bit numbers `x` and
+  `y` and decide whether `x > y`. This is the textbook exponential gap between deterministic and
+  randomized communication.
+  - **Deterministic and nondeterministic** (`gtDetComplexity`, `gtCoverNumber`,
+    `gtCertComplexity`): `D(GT_n) = n + 1` for `n ≥ 1`; `C₀ = 2^n` and `C₁ = 2^n − 1`, so
+    `N₀ = n`, and `N₁ = n` for `n ≥ 2`.
+  - **Public coins, upper bound** (`gt_hasPublicCoin_explicit`): error `2^{−k}` at cost
+    `72 ⌈log₂ (n + 1)⌉ + 96k + 145`, by noisy binary search for the longest common prefix with
+    one-sided hashed prefix tests and backtracking (Feige, Raghavan, Peleg and Upfal). The tail
+    bound `E[2^{#bad}] ≤ (1 + p)^T` holds for any process driven by independent seeds
+    (`Probability/BadSteps.lean`).
+  - **Public coins, lower bound** (`gtPublicCoinLowerBound`): error `ε ≤ 1/2` and cost `c` force
+    `(1 − 2ε)² n ≤ 4^{c+1}`, through discrepancy at most `2/√n` under the distribution that puts
+    the first differing bit at a uniformly random depth (`gt_discBound`). For `n > 0` and
+    `ε < 1/2` this is `c ≥ (log₂ n)/2 + log₂ (1 − 2ε) − 1` (`gt_publicCoin_lowerBound_log`).
+  - **`Θ(log n)`** (`gt_publicCoin_theta`): at error `1/3`, every public-coin protocol costs at
+    least `(log₂ n)/2 − 1 − log₂ 3`, and one costs at most `72 log₂ n + 409`.
+  - **Private coins** (`gt_hasPrivateCoin_explicit`): error `1/3` at cost
+    `73 ⌈log₂ (n + 1)⌉ + 347`, by Newman's theorem; the lower bound holds for private coins too
+    (`gt_privateCoin_lowerBound`).
+  - **`gt_separation`**: `D(GT_n) = n + 1` against `O(log n)`, with the private-coin cost below
+    `n + 1` once `n ≥ 2048`.
+  - `gtTargets` collects the six targets of `GreaterThan/Interfaces.lean`, without hypotheses.
 
-**Still open:** the proofs for greater-than, and planarity in Theorem 6.2 (Mathlib has no planar
-graphs).
+**Still open:** planarity in Theorem 6.2 (Mathlib has no planar graphs).
 
 ## Building
 
