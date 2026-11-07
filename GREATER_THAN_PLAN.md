@@ -277,6 +277,28 @@ The hard distribution `gtHardDist n` (`n ≥ 1`), the bias identity, the density
   `gt_hasPublicCoin_explicit : HasPublicCoinProtocol (greaterThan n) ((1/2)^k)
   (72 * Nat.clog 2 (n + 1) + 96 * k + 145)`, and `gtPublicCoinUpperBound`.
 
+**As built.** `Probability/BadSteps.lean`: `FinDist.runSteps`, `FinDist.badCount`,
+`FinDist.sum_pi_two_pow_badCount_le`, `FinDist.sum_pi_badCount_ge_le`, and the marginal lemma
+`FinDist.sum_pi_mul_apply`. `GreaterThan/PrefixTest.lean` (helpers in `GreaterThan.Search`):
+`agree`, `jstar`, `agree_iff_jstar_le`, `value_eq_testBit`, `leafAnswer_jstar`, `topBits_eq_iff`,
+`testProtocol` (cost `t + 1`), `testDist`, `testAnswer_of_agree`, `sum_testDist_testAnswer` (pass
+probability exactly `(1/2)^t`, from `two_mul_card_dot_eq` and `FinDist.sum_pi_mul_prod`) and
+`sum_testDist_wrong_le`. `GreaterThan/NoisySearch.lean`: states `(lvl, idx, cnt)` with the
+invariant `Valid`, the thresholds `thr`, the transition `step D σ a` on answers `a : Fin 3 → Bool`,
+the recursive tree distance `dist` (no common ancestors), the potential `pot`, the lemmas
+`pot_root`, `pot_step_truth`, `pot_step_le`, `eq_target_of_pot_neg`, and the analysis
+`pot_runSteps_le` (`Φ_T + T ≤ Φ_0 + 2 · #bad`, for the process `FinDist.runSteps (walkStep D ans)`
+and any answer function `ans`) with `runSteps_root_eq_target`. `GreaterThan/Protocol.lean`:
+`stepProtocol` (`seqAll 3` tests, then `map (step D σ)`), `walkProtocol`, `gtProtocol`,
+`run_walkProtocol`, `depth_gtProtocol` (`≤ 3(t + 1) T + 1`), `sum_stepDist_isBad_le`
+(`≤ 3 · (1/2)^t`), `wrong_gtProtocol_le`, `tail_estimate`, `gt_hasPublicCoin_explicit` and
+`gtPublicCoinUpperBound` (`K = 145`), with the constants of §6. Departures: the seed law is a
+product of uniform laws (`T` step seeds, three tests each, `t` hash strings each) rather than one
+uniform law on the whole tuple; a step counts as bad when any of its three answers is wrong, even
+an answer the walk ignores (`lo - 1` when `lo = 0`, `mid` at a leaf), which only over-counts;
+`n = 0` needs no special case; `runSteps` and `badCount` do not require `[Fintype Ω]`. Checks:
+`CommunicationComplexityChecks/GreaterThanSearch.lean`.
+
 ### Stage 5: private coins and integration (`GreaterThan/Main.lean`)
 
 - `gtPrivateCoinUpperBound` (§2.4) and the private-coin lower bound.
