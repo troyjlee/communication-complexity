@@ -166,12 +166,35 @@ Theorem 4.1.
       (`infoLeCommunication`);
     - the single-coordinate AND estimate `(1 − 2ε)² / 16` (`andInfoBound`).
 
-- **Bounded-round lower bounds** ([plan](BOUNDED_ROUNDS_PLAN.md), in progress): the paper's
-  Sections 6–7. `r`-round protocols for `IP∘PC_{n,r}` cost `Ω(n log n)` (Theorem 7.1), so
-  `r`-round protocols for connectivity cost `Ω(N/r · log N)` (Theorem 6.1); the same for
-  bipartite, cycle-free, Eulerian and Hamiltonian graphs (Theorem 6.2); and `p`-pass streaming
-  connectivity needs `Ω(N/p² · log N)` bits (Corollary 6.3). So far only the model and the target
-  statements exist, in `Rounds/Interfaces.lean`.
+- **Bounded-round lower bounds** ([plan](BOUNDED_ROUNDS_PLAN.md)), the paper's Sections 6–7. In the
+  paper's round model (Alice speaks first, and the receiver of the last round outputs):
+  - **`ipPcLowerBound`** (Theorem 7.1, Theorem 1.4): for every error `ε < 1/2`, `r`-round
+    public-coin protocols for `IP∘PC_{n,r}` cost at least `(1 − 2ε)/32 · n log₂ n` for
+    `1 ≤ r ≤ (log₂ n)/28` and `n ≥ n₀(ε)`. The weaker bound of Section 7.1,
+    `n log₂ n / (4r)`, is `ipPcWeakLowerBound`.
+  - **`connRoundLowerBound`** (Theorem 6.1, Theorem 1.3) and `bconnRoundLowerBound`: `r`-round
+    protocols for connectivity of `N`-vertex graphs cost `Ω(N/r · log N)` for `r = O(log N)`. With
+    the one-round protocol of cost `N ⌈log₂ N⌉`, the one-round complexity is `Θ(N log N)`
+    (`conn_oneRound_tight`).
+  - **Theorem 6.2**: the same bound for deciding whether a graph is bipartite, cycle-free,
+    Eulerian or Hamiltonian (`bipartiteRoundLowerBound`, `acyclicRoundLowerBound`,
+    `eulerianRoundLowerBound`, `hamiltonianRoundLowerBound`), for every large `N`, odd or even.
+  - **`streamingConnLowerBound`** (Corollary 6.3): `p`-pass streaming algorithms for connectivity
+    need `Ω(N/p² · log N)` bits of memory.
+  - `roundsTargets` collects all twelve targets of `Rounds/Interfaces.lean`, without hypotheses.
+  - The ingredients, each proved:
+    - Claim 7.4 and Lemma 7.3 (`cycleMomentBound`, `collisionGainBound`), through
+      `∑_σ q^{cyc σ} = q (q + 1) ⋯ (q + n − 1)` and the power-mean inequality;
+    - round transcripts, rectangle histories and the rule that refining by one party leaves the
+      other party's laws unchanged (`Rounds/History.lean`, `Rounds/IpPcWeakEvents.lean`);
+    - Lemmas 7.5–7.7 for any round history, and the virtual messages of Section 7.2 with
+      Equation (15) and Lemma 7.9 (`Rounds/IpPcFullHist.lean`, `Rounds/IpPcFull.lean`);
+    - the reduction from `IP∘PC` to connectivity in permutation form (layered full cycles),
+      padding, and the graphs of Section 6.2 (`Rounds/Reduction.lean`,
+      `Rounds/GraphProperties.lean`).
+  - Constant error needs no amplification: the event `∑ D₁ > T` uses `T ∝ 1/(1/2 − ε)`.
+    Lemma 7.9.1 uses the entropy chain rule over all inputs given all messages in place of the
+    paper's Fact A.3.
 
 **Still open:** further examples (greater-than), and planarity in Theorem 6.2 (Mathlib has no
 planar graphs).

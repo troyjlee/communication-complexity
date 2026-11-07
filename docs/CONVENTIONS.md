@@ -322,6 +322,49 @@ not yet implemented.
 - Conditioning is on events of positive mass only, and no proof relies on `x / 0 = 0`,
   `logb 2 0` or `√` of a negative number.
 
+## Bounded rounds (Zhang, Sections 6–7)
+
+- `Rounds/Interfaces.lean` pins the statements of `BOUNDED_ROUNDS_PLAN.md` with `Iff.rfl`
+  theorems, and `Rounds/Main.lean` discharges the last ones; `roundsTargets` collects all twelve.
+  The conditional steps (`*_of`) take pinned `Prop`s as hypotheses. The final theorems take none.
+- **The round model** is the paper's: Alice speaks in round 1, the speakers alternate, messages may
+  be empty, and only the receiver of round `r` outputs. `LProtocol.IsRoundProtocol r π` is
+  `π.WithinRounds false r ∧ π.OutputBy (decide (r % 2 = 1))`. A path may end early; the receiver of
+  round `r` still outputs. One-way protocols are one-round protocols
+  (`LProtocol.IsOneWay.isRoundProtocol_one`).
+- `HasRoundPublicCoinProtocol P r ε c`: a seed distribution with an `r`-round `LProtocol` of depth
+  at most `c` for each supported seed, and worst-case error at most `ε` on valid inputs. Private
+  coins are not treated.
+- **`IP∘PC_{n,r}`**: `permAct σ w = w ∘ σ⁻¹`, and `chainPerm f = f (r−1) * ⋯ * f 0`, so round
+  `i + 1` of the paper is index `i`. Alice holds the pairs of odd rounds, Bob holds `X`, `Y` and
+  the pairs of even rounds. `U_0 = (X, Y)` and `U_i = (A_i, B_i)` (`ipPcU`, `ipPcPi`); the owner of
+  `U_i` sends in round `i` (`ipPcOwner`).
+- `cycleCount σ` counts the classes of `Perm.SameCycle`, fixed points included (the paper's
+  `cyc`). Mathlib's `cycleType` omits fixed points and is not used.
+- **Histories.** Every conditioning is a fiber of a history `H : Ω → ι` under the uniform law:
+  `condAt H ω` is the uniform law on `{H = H ω}`, which has positive mass. `RectFibers H` is the
+  cut-and-paste property, and `IsRoundHistory H` says that each `H i` refines the previous
+  conditioning by data of the sender of round `i`. The paper's appeals to the rectangle property
+  are `law_condAt_eq_of_refines` (refining by one party leaves the other party's laws unchanged)
+  and `law_pair_condAt_eq_prod`.
+- `ipPcHist π i` is the paper's `(Γ_{i−1}, M_i)`, and `ipPcFullHist π i` adds the virtual messages
+  `M̂_{≤ i}` (Section 7.2). `M̂_i = ⌊−log₂ q⌋₊` is evaluated only at the outcome's own value, whose
+  conditional probability `q` is positive.
+- Divergences are written without logarithms of probabilities where possible: `2^{D₂}` is
+  `4^n ∑ P²` (`collisionAt`), `D∞ ≤ d` is `(n!)² Q(p) ≤ 2^d`, and `D₁ = log₂((n!)²) − H(Q)`
+  (`infoLoss`).
+- `r = o(log n)` is the hypothesis `r ≤ b log₂ n` for an existential `b > 0`. Constant error is a
+  quantifier `∀ ε < 1/2`; no amplification is used.
+- Constants: `K = 2` in Claim 7.4, `K = 4` in Lemma 7.3, `K₁ = 6` in the step inequality; weak
+  bound `a = 1/4`, `b = 1/28`; Theorem 7.1 `a = (1 − 2ε)/32`, `b = 1/28`,
+  `n₀ = max 2 (⌈72900/(1/2 − ε)²⌉₊ + 1)`; factors `1/208` (`IP∘PC` to `bConn`), `1/16` (`bConn` to
+  connectivity), `n = ⌊N/(64r + 42)⌋` in Theorem 6.2, and `r = 2p − 1` with a factor `1/4` for
+  streaming.
+- `GraphProp V Q` has Alice's and Bob's graphs on `V`, the promise that their edge sets are
+  disjoint, and value `decide (Q (G ⊔ H))`. Planarity is out of scope.
+- `log₂ n` appears in a denominator only with `n ≥ 2`, and no proof relies on `x / 0 = 0` or
+  `logb 2 0`.
+
 ## Probability and entropy
 
 - Where a distribution is uniform, interfaces avoid entropy. The entropy `ℍ(A)` of a uniform

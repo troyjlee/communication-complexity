@@ -15,8 +15,11 @@ printed pages 21–36). With the earlier plans this completes the paper's four h
 - **Corollary 6.3**: a `p`-pass randomized streaming algorithm for connectivity needs
   `Ω(N/p² · log N)` bits of memory.
 
-**Status (2026-11-07): Stages 1, 2a, 2b, 2c, 3, 5 and 6 are approved and merged. Stage 4
-(wave 3, the full Theorem 7.1) is being written and audited.** The target statements are in
+**Status (2026-11-07): complete.** Every target is proved without hypotheses
+(`roundsTargets`, `Rounds/Main.lean`): Theorem 7.1 (`ipPcLowerBound`), Theorem 6.1
+(`bconnRoundLowerBound`, `connRoundLowerBound`), Theorem 6.2 for the four properties, and
+Corollary 6.3 (`streamingConnLowerBound`). Stages 1–6 are approved and merged; Stage 7 is
+the integration. The target statements are in
 `CommunicationComplexity/Rounds/Interfaces.lean`, and the sanity checks in
 `CommunicationComplexityChecks/Rounds.lean`.
 
@@ -478,6 +481,14 @@ item 9. The protocol sends a state of `S` bits with `S` one-bit nodes, in altern
 - Discharge every target without hypotheses.
 - Add the one-round upper bound for `Conn (Fin N)` and the trivial protocol for `IP∘PC`.
 - Update the README, a `docs/CONVENTIONS.md` section, and this status block.
+
+**As built.** `Rounds/Main.lean` supplies `ipPcLowerBound` to the conditional theorems of Stages
+2c, 5 and 6 and collects all twelve targets in `roundsTargets`. One-way protocols are one-round
+protocols (`LProtocol.IsOneWay.isRoundProtocol_one`), which gives `conn_hasRoundProtocol_one`
+(cost `N ⌈log₂ N⌉`, Bob outputs) and `ipPC_hasRoundProtocol_one`;
+`HasRoundProtocol.hasRoundPublicCoinProtocol` turns them into public-coin protocols with error
+`0`. `conn_oneRound_tight` states the one-round `Θ(N log N)` bound for every `ε < 1/2` (Theorem
+6.1 at `r = 1`, for `N ≥ 2^{⌈1/b⌉}`). Checks in `CommunicationComplexityChecks/RoundsMain.lean`.
 
 ## 5. Schedule and parallel tracks
 
