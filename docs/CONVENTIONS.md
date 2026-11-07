@@ -325,7 +325,8 @@ not yet implemented.
 ## Bounded rounds (Zhang, Sections 6–7)
 
 - `Rounds/Interfaces.lean` pins the statements of `BOUNDED_ROUNDS_PLAN.md` with `Iff.rfl`
-  theorems, and `Rounds/Main.lean` discharges the last ones; `roundsTargets` collects all twelve.
+  theorems, and `Rounds/Main.lean` discharges the last ones; `roundsTargets` collects all eleven
+  (eight target definitions, with `GraphPropRoundLowerBound` at four properties).
   The conditional steps (`*_of`) take pinned `Prop`s as hypotheses. The final theorems take none.
 - **The round model** is the paper's: Alice speaks in round 1, the speakers alternate, messages may
   be empty, and only the receiver of round `r` outputs. `LProtocol.IsRoundProtocol r π` is

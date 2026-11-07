@@ -170,7 +170,8 @@ theorem hasRoundPublicCoin_of_hasOneWay {X Y : Type*} {P : Problem X Y} {c : ℕ
     fun x y hv => ?_⟩
   simp [oneWayErrProb, wrong, hπ x y hv]
 
-/-- The hypothesis of the `IP∘PC` targets is satisfiable: Alice sends her input in one round. -/
+/-- The hypothesis of the `IP∘PC` targets is satisfiable at `r = 1`: Alice sends her input in one
+round. Every `r ≥ 1` is `Rounds.ipPC_hasRoundProtocol`, checked in `RoundsMain.lean`. -/
 example (n : ℕ) : ∃ c, HasRoundPublicCoinProtocol (ipPC n 1) 1 0 c :=
   ⟨Fintype.card (IpPcAlice n 1),
     hasRoundPublicCoin_of_hasOneWay (hasOneWayProtocol_of_card_le _

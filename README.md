@@ -181,7 +181,10 @@ Theorem 4.1.
     `eulerianRoundLowerBound`, `hamiltonianRoundLowerBound`), for every large `N`, odd or even.
   - **`streamingConnLowerBound`** (Corollary 6.3): `p`-pass streaming algorithms for connectivity
     need `Ω(N/p² · log N)` bits of memory.
-  - `roundsTargets` collects all twelve targets of `Rounds/Interfaces.lean`, without hypotheses.
+  - `roundsTargets` collects all eleven targets of `Rounds/Interfaces.lean` (eight target
+    definitions, with `GraphPropRoundLowerBound` at four properties), without hypotheses. Their
+    hypotheses are satisfiable: every problem on finite input sets has a protocol with exactly `r`
+    rounds for each `r ≥ 1` (`hasRoundProtocol_of_fintype`, `ipPC_hasRoundProtocol`).
   - The ingredients, each proved:
     - Claim 7.4 and Lemma 7.3 (`cycleMomentBound`, `collisionGainBound`), through
       `∑_σ q^{cyc σ} = q (q + 1) ⋯ (q + n − 1)` and the power-mean inequality;

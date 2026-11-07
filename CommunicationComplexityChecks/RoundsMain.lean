@@ -10,8 +10,10 @@ These examples test `Rounds/Main.lean`:
 * the upper-bound protocols are round protocols in the paper's convention: the one-round protocol
   for connectivity has Bob output, and gives a public-coin protocol with error `0`; a concrete
   instance on `4` vertices costs `8` bits;
-* the hypotheses of every `IP∘PC` target are satisfiable for every `n` and `r`, and the protocol
-  for connectivity meets the hypothesis of `ConnRoundLowerBound` at `r = 1`;
+* the hypotheses of every `IP∘PC` target are satisfiable for every `n` and every `r ≥ 1`, with
+  exactly the `r` rounds the targets ask for; a protocol in which only Bob speaks is a two-round
+  protocol, while Alice's one-round protocol is not (for even `r` Alice must output); and the
+  protocol for connectivity meets the hypothesis of `ConnRoundLowerBound` at `r = 1`;
 * the lower and upper bounds of `conn_oneRound_tight` are consistent: at `N = 2^k` the constant
   `a` cannot exceed `N ⌈log₂ N⌉ / (N log₂ N) = 1`.
 -/
@@ -39,7 +41,8 @@ example : ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀
         a * N * Real.logb 2 N / r ≤ c :=
   hamiltonianRoundLowerBound (49 / 100) (by norm_num)
 
-/-- All twelve targets at once. -/
+/-- `roundsTargets` has eleven conjuncts: `IpPcLowerBound` is the fourth and
+`StreamingConnLowerBound` the eleventh. -/
 example : IpPcLowerBound ∧ StreamingConnLowerBound :=
   ⟨roundsTargets.2.2.2.1, roundsTargets.2.2.2.2.2.2.2.2.2.2⟩
 
@@ -62,9 +65,36 @@ example (N : ℕ) {ε : ℝ} (hε : 0 ≤ ε) :
   obtain ⟨m, μ, π, hπ, herr⟩ := (conn_hasRoundProtocol_one N).hasRoundPublicCoinProtocol
   exact ⟨m, μ, π, hπ, fun x y hv => (herr x y hv).trans hε⟩
 
-/-- The hypotheses of the `IP∘PC` targets are satisfiable for every `n` and `r`. -/
-example (n r : ℕ) : ∃ c, HasRoundPublicCoinProtocol (ipPC n r) 1 0 c :=
-  ⟨_, (ipPC_hasRoundProtocol_one n r).hasRoundPublicCoinProtocol⟩
+/-- The hypotheses of the `IP∘PC` targets (`IpPcLowerBound`, `IpPcWeakLowerBound`) are
+satisfiable for every `n`, every `r ≥ 1` and every error `ε ≥ 0`, with exactly `r` rounds. -/
+example (n r : ℕ) (hr : 1 ≤ r) {ε : ℝ} (hε : 0 ≤ ε) :
+    ∃ c, HasRoundPublicCoinProtocol (ipPC n r) r ε c := by
+  obtain ⟨m, μ, π, hπ, herr⟩ := (ipPC_hasRoundProtocol n r hr).hasRoundPublicCoinProtocol
+  exact ⟨_, m, μ, π, hπ, fun x y hv => (herr x y hv).trans hε⟩
+
+/-- In particular at `r = 2`, where Alice outputs. -/
+example (n : ℕ) : ∃ c, HasRoundPublicCoinProtocol (ipPC n 2) 2 0 c :=
+  ⟨_, (ipPC_hasRoundProtocol n 2 (by norm_num)).hasRoundPublicCoinProtocol⟩
+
+/-- A protocol in which only Bob speaks has Alice, the receiver of round 2, output: it is a
+two-round protocol (round 1 is empty). -/
+example {X Y : Type*} (g : Y → Bool) :
+    (LProtocol.bob g fun b => .outA fun _ : X => b : LProtocol X Y Bool).IsRoundProtocol 2 :=
+  LProtocol.IsOneWayFromBob.isRoundProtocol_two fun _ => trivial
+
+/-- Parity matters: Alice's one-round protocol is not a two-round protocol, since Bob outputs.
+So the one-round protocol `ipPC_hasRoundProtocol_one` does not by itself meet the hypotheses of
+the targets for even `r`. -/
+example {X Y : Type*} (f : X → Bool) :
+    ¬ (LProtocol.alice f fun b => .outB fun _ : Y => b : LProtocol X Y Bool).IsRoundProtocol 2 := by
+  rintro ⟨-, h⟩
+  exact Bool.false_ne_true (h true)
+
+/-- A one-round protocol is an `r`-round protocol for every odd `r`. -/
+example {X Y : Type*} (f : X → Bool) {r : ℕ} (hr : r % 2 = 1) :
+    (LProtocol.alice f fun b => .outB fun _ : Y => b : LProtocol X Y Bool).IsRoundProtocol r :=
+  LProtocol.IsRoundProtocol.mono (LProtocol.IsOneWay.isRoundProtocol_one fun _ => trivial)
+    (by omega) (by omega)
 
 /-- A one-round protocol has Bob, the receiver of round 1, output. -/
 example {X Y : Type*} (f : X → Bool) :

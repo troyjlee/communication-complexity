@@ -163,8 +163,9 @@ The final module also exports:
 - the matching upper bound: `HasRoundProtocol (Conn (Fin N)) 1 (N · ⌈log₂ N⌉)`, the one-way
   protocol of `conn_hasProtocol` with Bob outputting. So for constant `r` the `r`-round
   complexity of connectivity is `Θ(N log N)`;
-- a trivial one-round protocol for `IP∘PC_{n,r}` in which Alice sends her input, which checks
-  that the hypotheses are satisfiable.
+- a trivial protocol for `IP∘PC_{n,r}` with exactly `r` rounds, in which one party sends their
+  input (Alice for odd `r`, Bob in round 2 for even `r`), which checks that the hypotheses are
+  satisfiable.
 
 ## 2. Mathematical route and design decisions
 
@@ -483,12 +484,17 @@ item 9. The protocol sends a state of `S` bits with `S` one-bit nodes, in altern
 - Update the README, a `docs/CONVENTIONS.md` section, and this status block.
 
 **As built.** `Rounds/Main.lean` supplies `ipPcLowerBound` to the conditional theorems of Stages
-2c, 5 and 6 and collects all twelve targets in `roundsTargets`. One-way protocols are one-round
-protocols (`LProtocol.IsOneWay.isRoundProtocol_one`), which gives `conn_hasRoundProtocol_one`
-(cost `N ⌈log₂ N⌉`, Bob outputs) and `ipPC_hasRoundProtocol_one`;
+2c, 5 and 6 and collects all eleven targets in `roundsTargets` (eight target definitions, with
+`GraphPropRoundLowerBound` at four properties). One-way protocols are one-round protocols
+(`LProtocol.IsOneWay.isRoundProtocol_one`), which gives `conn_hasRoundProtocol_one` (cost
+`N ⌈log₂ N⌉`, Bob outputs) and `ipPC_hasRoundProtocol_one`;
 `HasRoundProtocol.hasRoundPublicCoinProtocol` turns them into public-coin protocols with error
-`0`. `conn_oneRound_tight` states the one-round `Θ(N log N)` bound for every `ε < 1/2` (Theorem
-6.1 at `r = 1`, for `N ≥ 2^{⌈1/b⌉}`). Checks in `CommunicationComplexityChecks/RoundsMain.lean`.
+`0`. A one-round protocol meets the `IP∘PC` hypotheses only for odd `r`, since for even `r` Alice
+must output, so the Stage 7 cleanup (after the audit's finding F1) adds
+`hasRoundProtocol_of_fintype` and `ipPC_hasRoundProtocol`: exactly `r` rounds for every `r ≥ 1`,
+with Bob sending his input in round 2 when `r` is even. `conn_oneRound_tight` states the
+one-round `Θ(N log N)` bound for every `ε < 1/2` (Theorem 6.1 at `r = 1`, for
+`N ≥ 2^{⌈1/b⌉}`). Checks in `CommunicationComplexityChecks/RoundsMain.lean`.
 
 ## 5. Schedule and parallel tracks
 
