@@ -47,7 +47,7 @@ open CommunicationComplexity Real
 /-! ### Private coins -/
 
 /-- The hypothesis of Newman's theorem at `δ = 1/12` and `t = 1024 (n + 1)`:
-`|X| |Y| = 4^n < (1 + 32/9)^n ≤ exp(32 n / 9) < exp(t δ² / 2) = exp(32 (n + 1) / 9)`. -/
+`|X| |Y| = 4^n ≤ (1 + 32/9)^n ≤ exp(32 n / 9) < exp(t δ² / 2) = exp(32 (n + 1) / 9)`. -/
 theorem card_mul_card_lt_exp_newman (n : ℕ) :
     (Fintype.card (Fin (2 ^ n)) * Fintype.card (Fin (2 ^ n)) : ℝ) <
       exp ((1024 * (n + 1) : ℕ) * (1 / 12 : ℝ) ^ 2 / 2) := by
