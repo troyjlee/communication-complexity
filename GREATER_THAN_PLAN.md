@@ -259,6 +259,17 @@ private coins through `HasPrivateCoinProtocol.hasPublicCoin`.
 `gtDetComplexity : GtDetComplexity`, `gtCoverNumber : GtCoverNumber` and
 `gtCertComplexity : GtCertComplexity` (§2.1), together with the fooling sets and covers.
 
+**As built.** `CommunicationComplexity/GreaterThan/Deterministic.lean` proves the three targets
+as planned, with helpers in `GreaterThan.Det`: the fooling sets `Det.diagonal`
+(`isFoolingSet_diagonal`, size `2 ^ n`) and `Det.succPairs` (`isFoolingSet_succPairs`,
+`mem_succPairs : p.1 = p.2 + 1`, size `2 ^ n - 1`), the covers `Det.hasCover_false`,
+`Det.hasCover_true`, `Det.coverNumber_false/true`, `Det.certComplexity_true :
+N₁(GT_n) = ⌈log₂ (2 ^ n - 1)⌉` for every `n`, `Det.clog_two_pow_sub_one` (`n ≥ 2`),
+`Det.le_of_hasProtocol` (lower bound via `card_add_one_le_two_pow` with `z = (1, 0)`) and
+`Det.detComplexity_zero : D(GT_0) = 0`. Checks: `CommunicationComplexityChecks/
+GreaterThanDeterministic.lean` (small values, `n = 0, 1` edge cases, `D(GT_n) = D(EQ_n)`). No
+departures from §2.1.
+
 ### Stage 3: the discrepancy bound (`GreaterThan/Discrepancy.lean`)
 
 The hard distribution `gtHardDist n` (`n ≥ 1`), the bias identity, the density square function,
