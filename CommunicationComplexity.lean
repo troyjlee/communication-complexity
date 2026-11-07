@@ -85,6 +85,8 @@ import CommunicationComplexity.Combinatorics.PermGraph
 import CommunicationComplexity.Rounds.GraphProperties
 import CommunicationComplexity.Rounds.Main
 import CommunicationComplexity.GreaterThan.Interfaces
+import CommunicationComplexity.GreaterThan.DensityMartingale
+import CommunicationComplexity.GreaterThan.Discrepancy
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability

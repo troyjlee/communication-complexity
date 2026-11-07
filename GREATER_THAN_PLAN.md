@@ -265,6 +265,21 @@ The hard distribution `gtHardDist n` (`n ≥ 1`), the bias identity, the density
 `gt_discBound : DiscBound (greaterThan n) (gtHardDist n) (2 / √n)`, and
 `gtPublicCoinLowerBound : GtPublicCoinLowerBound` (§2.2).
 
+**As built.** `GreaterThan/DensityMartingale.lean` (helpers in `GreaterThan.Disc`) holds the
+square-function part: `blockSum`, `pairCount`, the regrouping by blocks `sum_sum_ite_div_eq`, the
+parallelogram identity summed over blocks `sum_blockSum_sgnBit_sq`, and the square function
+`sum_sqFun_le`. `GreaterThan/Discrepancy.lean` holds `gtHardDist n hn` (`hn : 0 < n`; a sum over
+depths of indicators, `gtHardDist_prob`), its mass `sum_hardProb`, the bias identity
+(`rectBias_eq`, `two_mul_levelBias`), `abs_rectBias_le`,
+`gt_discBound n hn : DiscBound (greaterThan n) (gtHardDist n hn) (2 / Real.sqrt n)` and
+`gtPublicCoinLowerBound`. Departures, all within the same route: the proofs work with counts
+rather than densities; levels are counted from the least significant bit (`k = n - 1 - d`,
+converted once by `hardProb_eq`); the sums of squared densities are pair counts `pairCount`, so
+the parallelogram identity needs no child blocks; and step 5 uses AM–GM,
+`2 |a| |b| ≤ t a² + b² / t`, in place of Cauchy–Schwarz, which gives `|rectBias| ≤ t / n + 1 / t`
+for every `t > 0`, and `t = √n` gives `2 / √n`. Checks are in
+`CommunicationComplexityChecks/GreaterThanDiscrepancy.lean`.
+
 ### Stage 4: noisy binary search
 
 - `Probability/BadSteps.lean`: the process `iterate F`, `badCount F B`, the exponential moment
