@@ -40,6 +40,7 @@ import CommunicationComplexityChecks.GreaterThanDeterministic
 import CommunicationComplexityChecks.GreaterThanDiscrepancy
 import CommunicationComplexityChecks.GreaterThanSearch
 import CommunicationComplexityChecks.GreaterThanMain
+import CommunicationComplexityChecks.PartitionInterfaces
 
 /-!
 # Checks

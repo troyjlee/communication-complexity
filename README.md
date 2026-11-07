@@ -223,7 +223,16 @@ Theorem 4.1.
     `n + 1` once `n ≥ 2048`.
   - `gtTargets` collects the six targets of `GreaterThan/Interfaces.lean`, without hypotheses.
 
-**Still open:** planarity in Theorem 6.2 (Mathlib has no planar graphs).
+- **Deterministic communication vs. partition number** ([plan](PARTITION_PLAN.md)), in progress:
+  Theorems 1 and 2 of Göös, Pitassi and Watson. The targets are stated in
+  `Partition/Interfaces.lean`: some `F` has `D(F) ≥ Ω̃(log^{1.5} χ(F))`, and some `F` has
+  `D(F) ≥ Ω̃(log² χ₁(F))`, with explicit polylogarithmic factors, together with the Raz–McKenzie
+  simulation theorem, its Thickness and Projection Lemmas, and the explicit query bounds for the
+  pointer function. Decision trees, unambiguous certificates and partition numbers are defined in
+  `Query/` and `Rectangle/Partition.lean`; Yao's bound `χ_b ≤ 2^D` is proved.
+
+**Still open:** the proofs for the partition-number plan, and planarity in Theorem 6.2 (Mathlib
+has no planar graphs).
 
 ## Building
 

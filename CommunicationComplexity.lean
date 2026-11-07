@@ -93,6 +93,10 @@ import CommunicationComplexity.GreaterThan.PrefixTest
 import CommunicationComplexity.GreaterThan.NoisySearch
 import CommunicationComplexity.GreaterThan.Protocol
 import CommunicationComplexity.GreaterThan.Main
+import CommunicationComplexity.Query.DecisionTree
+import CommunicationComplexity.Query.Certificate
+import CommunicationComplexity.Rectangle.Partition
+import CommunicationComplexity.Partition.Interfaces
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability
