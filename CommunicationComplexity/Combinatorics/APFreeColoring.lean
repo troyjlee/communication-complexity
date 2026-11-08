@@ -23,8 +23,10 @@ bound. This file is pure additive combinatorics and does not mention communicati
    relation is stated additively, so no truncated subtraction enters the definitions.
 3. `exists_hitting_tuple` (`Probability/HittingSet.lean`) gives a tuple `w` of
    `t = ⌈((2n + 1) / |A|)(ln L + 1)⌉₊` shifts meeting every `shifts A n z`, `z < L`.
-4. Color `z` by the first `j` with `w j ∈ shifts A n z` (`Fin.find`). The class of `j` lies in
-   the translate `{z | ∃ a ∈ A, z + n = w j + a}`, which is progression-free because
+4. Color `z` by the first `j` with `w j ∈ shifts A n z` (`Fin.find`), and by `0` when no
+   selected shift covers `z`. Points `z ≥ L` may be covered too, so their colors are
+   unconstrained, and the theorems say nothing about them. Within `range L`, the class of `j`
+   lies in the translate `{z | ∃ a ∈ A, z + n = w j + a}`, which is progression-free because
    `x + z = 2y` is translation invariant (`APColoring.threeAPFree_shift`).
 -/
 
@@ -103,7 +105,8 @@ theorem exists_threeAPFree_coloring (L : ℕ) (hL : 1 ≤ L) :
   have ht : 0 < ⌈x⌉₊ := by
     obtain ⟨j, -⟩ := hcov 0 (Nat.succ_pos n)
     exact j.pos
-  -- Color `z < L` by the first index whose shift covers it; other points get color `0`.
+  -- Color `z` by the first index whose shift covers it, and by `0` if no selected shift covers
+  -- it. Every `z < L` is covered; points `z ≥ L` may be covered too.
   let χ : ℕ → Fin ⌈x⌉₊ := fun z =>
     if h : ∃ j, w j ∈ shifts A n z then Fin.find _ h else ⟨0, ht⟩
   have hχ : ∀ z < n + 1, w (χ z) ∈ shifts A n z := by

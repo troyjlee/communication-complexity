@@ -18,9 +18,12 @@ The plan covers four things:
    decide whether they sum to `N`. The cost tends to infinity, by Mathlib's corners theorem, and it
    is `O(√log N)`, by Mathlib's Behrend construction.
 
-**Status (2026-11-09): Stage 1.** Stage 1 states the definitions and the thirteen targets
-(`NOF/Basic.lean`, `ApproxDegree/Basic.lean`, `NOF/Interfaces.lean`), with checks in
-`CommunicationComplexityChecks/NOFInterfaces.lean`. No target is proved yet.
+**Status.** Stage 1 states the definitions and the thirteen targets (`NOF/Basic.lean`,
+`ApproxDegree/Basic.lean`, `NOF/Interfaces.lean`), with checks in
+`CommunicationComplexityChecks/NOFInterfaces.lean`. Every later stage is done exactly when its
+subsection in §4 ends with an **As built** paragraph naming its files and main declarations.
+Targets that a stage proves from other pinned `Prop`s are discharged outright in Stage 11, which
+also replaces this paragraph with a final summary.
 
 **Sources.**
 - [LS09] T. Lee and A. Shraibman, *Lower Bounds in Communication Complexity*, Foundations and
@@ -394,8 +397,9 @@ notions.
      `S_z = {z + L − 1 − a | a ∈ A}`, and `|S_z| = |A|`.
    - `exists_hitting_tuple` (`Probability/HittingSet.lean`) gives a tuple `w` of
      `t ≥ ((2L − 1) / |A|)(ln L + 1)` shifts that meets every `S_z`.
-3. **The coloring.** Color `z` by the first `j` with `wⱼ ∈ S_z`. Each class lies in a translate of
-   `A`. Translating a set in `ℤ` does not create 3-term progressions.
+3. **The coloring.** Color `z` by the first `j` with `wⱼ ∈ S_z`, and by `0` if there is none.
+   Within `range L`, each class lies in a translate of `A`. Translating a set in `ℤ` does not
+   create 3-term progressions.
 4. **Behrend.** `Behrend.roth_lower_bound` gives `r(L) ≥ L e^{−4√(ln L)}`. Hence
    `K ≤ 2 e^{4√(ln L)} (ln L + 1) + 1`.
 
@@ -698,11 +702,13 @@ the corner average `3/4` at `k = 3, n = 1`; the `k = 2` identity with `(1 − 2�
 (`K ≤ 2 e^{4√(ln L)}(ln L + 1) + 1`), both for `L ≥ 1`, with helpers in
 `CommunicationComplexity.APColoring`. The proof writes `L = n + 1` and uses shifts
 `u ∈ Fin (2n + 1)`. The point `z` is covered by `u` when `u + a = z + n` for some `a ∈ A`
-(`APColoring.shifts`), so no truncated subtraction enters the definitions. Each class lies in
-`{z | ∃ a ∈ A, z + n = w j + a}`, a translate of `A` stated in `ℕ`
-(`APColoring.threeAPFree_shift`). `χ z` is the first covering index (`Fin.find`), and `0` for
-`z ≥ L`. `K = ⌈((2n + 1)/|A|)(ln L + 1)⌉₊`; the theorem states the bound as `… + 1` instead of
-the ceiling. Checks: `CommunicationComplexityChecks/APColoring.lean`.
+(`APColoring.shifts`), so no truncated subtraction enters the definitions. `χ z` is the first
+index `j` whose shift `w j` covers `z` (`Fin.find`), and `0` when no selected shift covers `z`.
+Points `z ≥ L` may be covered, so their colors are unconstrained; the theorems say nothing about
+them. Within `range L`, the class of `j` lies in `{z | ∃ a ∈ A, z + n = w j + a}`, a translate of
+`A` stated in `ℕ` (`APColoring.threeAPFree_shift`). `K = ⌈((2n + 1)/|A|)(ln L + 1)⌉₊`; the
+theorem states the bound as `… + 1` instead of the ceiling. Checks:
+`CommunicationComplexityChecks/APColoring.lean`.
 
 ### Stage 6: Grolmusz's protocol
 
@@ -717,6 +723,26 @@ the ceiling. Checks: `CommunicationComplexityChecks/APColoring.lean`.
   `ExactNUpperBound`.
 - **Checks:** the fooling input is valid for both signs of `d`, and the protocol runs at
   `N = 4`.
+
+**As built.** `NOF/ExactN.lean` proves `not_hasNOFProtocol_exactN` (the explicit threshold
+`cornersTheoremBound ((1 / 2 ^ (c + 1)) / 9) ≤ N + 1`), `exactNLowerBound` and
+`exactNUpperBound`, by §2.6, with helpers in `CommunicationComplexity.NOF.ExactN`. Lower bound:
+`ExactN.triangle`, `oneInput` (`(a, b, N − a − b)`), `foolingInput` (`(x₁, y₁, N − x₂ − y₁)`),
+`colorClass π τ` and `isCornerFree_colorClass` (star lemma, either sign of the side). Inputs are
+built by `ExactN.inp`, which reduces entries by `Fin.ofNat` but is only used on entries `≤ N`
+(`val_inp_zero` etc.). Two small departures: the count is `(N + 1)² ≤ 2 |T|`
+(`sq_le_two_mul_card_triangle`: the reflection `(a, b) ↦ (N − a, N − b)` maps the rest of the
+square into `T`) instead of `|T| = (N + 1)(N + 2)/2`, and the pigeonhole runs over the leaf
+transcripts `π.leaves` (Stage 2's `card_leaves_le`) instead of the partition of
+`exists_cylinder_partition`. Upper bound: the numbers `ExactN.num2`, `num0`, `num1` (`s`, `s + d`,
+`s + 2d`; `num0_eq`, `num1_eq` in `ℤ`, `num2_add_num1` in `ℕ`), the protocol
+`ExactN.protocol N χ` for any coloring `χ : ℕ → Fin K` (`run_protocol_eq`, `depth_protocol_le`,
+`hasNOFProtocol_of_coloring`: cost `Nat.clog 2 K + 2`), and `hasNOFProtocol_exactN_behrend`, which
+holds for every `N`, including `0` and `1`. The constant is **`C = 35`**
+(`ExactN.clog_add_two_le`, `ExactN.hasNOFProtocol_exactN_le`): with `u = √(ln (5N + 1))`,
+`K ≤ 5 e^{6u} ≤ e^{6u + 4}`, so `⌈log₂ K⌉ + 2 < (6u + 4)/ln 2 + 3`, and `u ≤ 2 √(log₂ N)`, because
+`ln (5N + 1) ≤ ln (8N) ≤ 4 ln N ≤ 4 log₂ N` for `N ≥ 2`. Checks:
+`CommunicationComplexityChecks/NOFExactN.lean`.
 
 ### Stage 8: the dual witness for `OR`
 
