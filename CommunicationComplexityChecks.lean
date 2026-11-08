@@ -51,6 +51,7 @@ import CommunicationComplexityChecks.NOFInterfaces
 import CommunicationComplexityChecks.APColoring
 import CommunicationComplexityChecks.ApproxDegreePort
 import CommunicationComplexityChecks.NOFGip
+import CommunicationComplexityChecks.NOFCube
 
 /-!
 # Checks
