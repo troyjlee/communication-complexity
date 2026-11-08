@@ -120,6 +120,7 @@ import CommunicationComplexity.ApproxDegree.Upper
 import CommunicationComplexity.ApproxDegree.Bridge
 import CommunicationComplexity.ApproxDegree.OrWitness
 import CommunicationComplexity.NOF.OrWitness
+import CommunicationComplexity.NOF.GIP
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability
