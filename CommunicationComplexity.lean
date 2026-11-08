@@ -97,6 +97,7 @@ import CommunicationComplexity.Query.DecisionTree
 import CommunicationComplexity.Query.Certificate
 import CommunicationComplexity.Rectangle.Partition
 import CommunicationComplexity.Partition.Interfaces
+import CommunicationComplexity.Partition.Thickness
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability

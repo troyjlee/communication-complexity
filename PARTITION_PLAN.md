@@ -385,6 +385,20 @@ targets); `CommunicationComplexityChecks/PartitionInterfaces.lean`:
 
 `Partition/Thickness.lean`: `thicknessLemma : ThicknessLemma` (§2.3).
 
+**As built.** `Partition/Thickness.lean` proves `thicknessLemma : ThicknessLemma` by the route of
+§2.3. Helpers in `Partition.Thick`: the potential `potential I A = ∑_{i ∈ I} |A_{I∖{i}}|`, the
+deletion `deleteNode I i A x` (a filter), `restrictTo_eq_of_subset`, `restrictTo_eq_update`, the
+edge bijection `card_proj_filter_eq_card_fiberVals` (points of `A_I` over a right node ↔
+`fiberVals`), `card_proj_eq_card_proj_deleteNode_add`, `potential_deleteNode_lt`, and the claim
+`exists_thick_subset` (for every `τ`, by strong induction on the potential, in the
+subtraction-free form `|A_I| ≤ |A''_I| + τ (S(A) − S(A''))` with the difference in `ℝ`). The cases
+`I = ∅` and `A = ∅` take `A' = A` explicitly; for `A ≠ ∅` every `|A_{I∖{i}}|` is positive, so
+`d ≤ avgDeg` is unfolded by `le_div_iff₀` and no `x / 0` is used. No departure from the plan;
+`proj_proj` and `card_proj_le` were not needed. Checks in
+`CommunicationComplexityChecks/PartitionThickness.lean`: `[2]^2`; a non-thick set (`[5]^2` plus a
+point, where `A' = A` fails and one deletion step is computed); `I = ∅`; `|I| = 1` (`A` is thick
+at the full average degree); non-vacuity (`A ≠ ∅ → A' ≠ ∅`).
+
 ### Stage 5: the Projection Lemma
 
 `Partition/Projection.lean` (Claims 9 and 10 may go in `Partition/Sampling.lean`):
