@@ -612,6 +612,19 @@ Stage 10 proves `nofDisj_lowerBound_of` from `NofGeneralizedDiscrepancy`, `OrDua
 - **Checks:** `|ι| = 1` and `|ι| = 2`. At `|ι| = 2` the cylinder intersections are the
   rectangles, and the bound reads `|𝔼_{x,y} 1_{A×B} M|² ≤ 𝔼_{y,y'} |𝔼ₓ M(x, y) M(x, y')|`.
 
+**As built.** `NOF/CubeBound.lean` proves `cubeBound : CubeBound` with no hypotheses, by §2.2,
+with helpers in `CommunicationComplexity.NOF.Cube`: `ind` (`φᵢ`), `mix`, `F`, `R`, the step
+factors `stepPhi` and `stepG`, the step `R_sq_le` (`R(T)² ≤ R(T ∪ {j})`), the induction `claim`
+and the end `abs_R_erase_le`. One departure: the step never uses `j ≠ i₀`, so `claim` holds for
+every `T : Finset ι`, and `i₀` enters only at the end. Cauchy–Schwarz is `(𝔼 f)² ≤ 𝔼 f²`
+(`sq_expect_le`, from `Finset.expect_mul_sq_le_sq_mul_sq`) applied once per average, after the
+factor in `[0, 1]` is bounded pointwise. The averaging lemmas for reuse in Stage 9 are
+`Cube.expect_update` (`𝔼ₓ F x = 𝔼ₓ 𝔼_z F (update x j z)`, through the involution
+`(x, z) ↦ (update x j z, x j)`), `expect_apply_eval`, `expect_comp_eval`, the renaming lemma
+`expect_expect_rename`, `expect_rotate` and `sq_expect_le`. Checks:
+`CommunicationComplexityChecks/NOFCube.lean` (one player; two players, where cylinder
+intersections are exactly the rectangles; the Hadamard matrix, `|𝔼 1_C H|² ≤ 1/2`).
+
 ### Stage 4: generalized inner product, lower bound
 
 - **File:** `NOF/GIP.lean`, following §2.3.
