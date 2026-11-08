@@ -47,6 +47,7 @@ import CommunicationComplexityChecks.PartitionProjection
 import CommunicationComplexityChecks.PartitionSimulation
 import CommunicationComplexityChecks.PartitionQuery
 import CommunicationComplexityChecks.PartitionMain
+import CommunicationComplexityChecks.NOFInterfaces
 
 /-!
 # Checks

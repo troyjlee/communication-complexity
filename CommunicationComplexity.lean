@@ -108,6 +108,9 @@ import CommunicationComplexity.Query.Encoding
 import CommunicationComplexity.Partition.Pointer
 import CommunicationComplexity.Partition.AndPointer
 import CommunicationComplexity.Partition.Main
+import CommunicationComplexity.ApproxDegree.Basic
+import CommunicationComplexity.NOF.Basic
+import CommunicationComplexity.NOF.Interfaces
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability

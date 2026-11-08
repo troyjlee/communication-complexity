@@ -424,6 +424,40 @@ not yet implemented.
   for `N ≥ 5` with `c = 1/2`. The families are stated for `k ≥ 2`, and Theorems 1 and 2 use
   `k = 2^j` with `j = max 3 ⌈K⌉₊`, `c = 1/20000` and `c = 1/200000`.
 
+## Number on the forehead (`NOF_PLAN.md`)
+
+- **Separate types.** `NOF/` has its own problem type (`NOFProblem`) and protocol type
+  (`NOFProtocol`), in namespace `CommunicationComplexity.NOF`. The two-party types are unchanged.
+  `NofTwoParty` ties the models together through `NOFProblem.toTwoParty`, where Alice holds `x 0`
+  and Bob holds `x 1`.
+- **Players and inputs.** Players form an arbitrary type `ι`, finite where a statement needs it.
+  Inputs are dependent tuples `x : ∀ i, X i`.
+  - `Fin k` for GIP, equality and disjointness; `Fin 3` for Exact-`N`.
+  - `Option (Fin p)` for pattern tensors: player `none` holds the table and player `some i` holds
+    pointers.
+- **Blindness.** A speaker's bit is a function of the whole input with a proof of `Blind i f`.
+  `Blind` and `IsCylinder` are stated by agreement off `i`, not by `Function.update`, so the
+  definitions need no `DecidableEq ι`.
+- **Outputs and coins.** Public output at the leaves and blackboard communication, as in the core
+  model. Randomized protocols use public coins only (`HasNOFPublicCoinProtocol`): seeds from a
+  `FinDist` on `Fin n`, every supported seed of depth `≤ c`, error over valid inputs only.
+- **Cylinder intersections** are sets, `C = ⋂ᵢ Sᵢ` with `Sᵢ` a cylinder in direction `i`.
+  Discrepancy bounds are predicates over all cylinder intersections: `CylDiscBound P ν γ` for a
+  distribution, and a bound on `cylMass ψ C` for a signed weight `ψ` (generalized discrepancy).
+- **Averages.** The cube bound and the pattern-tensor bound use the uniform average `𝔼`
+  (`Finset.expect`) and assume every `X i` nonempty, so no average is over an empty type.
+  - The cube bound doubles every player except `i₀`. Corner `U ⊆ univ.erase i₀` is
+    `Function.update (U.piecewise b a) i₀ z`.
+- **Answers.** `gip` is `true` when the number of all-ones columns is odd. `nofDisj` is `true`
+  when no column is all ones, so `true` means disjoint, as in `Examples.disjointness`.
+- **Numbers.** Numerical results are predicates (`∀ c, Has… c → L ≤ c` and `Has… U`).
+  Asymptotic targets quantify their constants existentially (`NofDisjLowerBound`,
+  `ExactNUpperBound`).
+- **Approximate degree.** `ApproxDegree/` holds material ported from the approximate-degree
+  library `ApproxDegOr` (`~/TEX/APPROX/lean`, commit `22c5777`). Each module records its source
+  file. It is copied and adapted to the pinned toolchain, never imported from the sibling
+  directory. It does not mention communication.
+
 ## Probability and entropy
 
 - Where a distribution is uniform, interfaces avoid entropy. The entropy `ℍ(A)` of a uniform
