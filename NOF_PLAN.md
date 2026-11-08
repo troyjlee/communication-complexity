@@ -605,6 +605,43 @@ Stage 10 proves `nofDisj_lowerBound_of` from `NofGeneralizedDiscrepancy`, `OrDua
 - **Checks:** the bridge on equality, the trivial-protocol bound, a fiber that is a cylinder
   intersection but not a box, and relabeling along `Fin 2 ≃ Option (Fin 1)`.
 
+**As built.** The five files of the plan prove `nofTwoParty`, `nofPartitionBound`,
+`nofDiscrepancyMethod`, `nofGeneralizedDiscrepancy` and `nofEquality`; helpers are in
+`CommunicationComplexity.NOF.Model`. The public API, in `CommunicationComplexity.NOF`:
+`NOF/Protocol.lean` has the `Blind` lemmas (`blind_const`, `Blind.comp`, `Blind.comp₂`,
+`blind_apply`, `blind_of_restrict`, `Blind.apply`, `blind_pi`, `Blind.update`); the combinators
+`NOFProtocol.map`, `bind` (`depth_bind_le`), `seqAll`, `sendBits i m enc h cont`
+(`depth_sendBits_le`: `m + d`), `sendVal` (through `α ↪ (Fin m → Bool)`, `[Nonempty α]`) and
+`sendFin` (`Fin K`, `[NeZero K]`, `Nat.clog 2 K` bits); and the general simulation
+`NOFProtocol.comap σ F hF` (speaker `i` played by `σ i` on inputs `F x`), of which
+coordinatewise reductions and relabelings are instances. `NOFProblem.Reduction P Q` (`map`,
+`valid`, `value_eq`; `id`, `comp`, `compl`, `protocol`) gives `HasNOFProtocol.of_reduction` and
+`HasNOFPublicCoinProtocol.of_reduction`. Complements: `NOFProblem.compl_domain`, `compl_value`,
+`compl_compl` (added here; `NOF/Basic.lean` has none), `hasNOFProtocol_compl_iff`,
+`hasNOFPublicCoinProtocol_compl_iff`. Relabeling: `NOFProblem.relabel e P` along `e : ι' ≃ ι`,
+on `fun i' => X (e i')` by `Equiv.piCongrLeft`, with `NOFProtocol.relabel`/`unrelabel`,
+`hasNOFProtocol_relabel_iff` and `hasNOFPublicCoinProtocol_relabel_iff`. The trivial protocol is
+`hasNOFProtocol_of_embedding`/`hasNOFProtocol_of_card_le` (players `j ≠ i`, `|X i| ≤ 2^b`, cost
+`b + 1`); `nofDetComplexity` takes `[Nontrivial ι] [∀ i, Finite (X i)]` (`Finite`, as the
+two-party `detComplexity`), with `hasNOFProtocol_nofDetComplexity`, `nofDetComplexity_le`,
+`hasNOFProtocol_iff_nofDetComplexity_le` and `nofDetComplexity_le_clog_card_add_one`.
+`NOF/Cylinder.lean`: `NOFProtocol.transcript`, `run_eq_of_transcript_eq`, the star lemma
+`transcript_eq_of_star`, `fiber`, `isCylIntersection_fiber`, `isCylIntersection_univ`, and
+`NOFProtocol.exists_cylinder_partition` (at most `2 ^ π.depth` disjoint covering cylinder
+intersections with an output for each). **Departure:** the count of nonempty fibers goes through
+the leaf transcripts of the tree (`NOFProtocol.leaves`, `card_leaves_le`, `transcript_mem_leaves`)
+instead of padding transcripts to `Fin c → Bool`, so prefix-freeness is never needed.
+`NOF/TwoParty.lean`: `NOFProtocol.toTwoParty` (an Alice node computes "`f (a, b)` for some `b`",
+so no element of an input type is chosen) and `ofTwoParty`, `hasNOFProtocol_iff_hasProtocol`,
+`hasNOFPublicCoinProtocol_iff_hasPublicCoinProtocol`. `NOF/Randomized.lean`: `nofWrong_nonneg`,
+`nofErrProb_nonneg`, `nofWrong_compl`, `nonneg_of_cylMass_le`, `HasNOFProtocol.hasNOFPublicCoin`,
+`HasNOFPublicCoinProtocol.mono`, `nofDistErr`, `HasNOFDistributionalProtocol` (with `mono`), coin
+fixing `HasNOFPublicCoinProtocol.hasNOFDistributional`, `abs_sum_mul_sgn_run_le` (summing over
+the pieces of the partition), `cylBias_eq_cylMass`, and the distributional form
+`HasNOFDistributionalProtocol.one_sub_two_mul_le`; the ordinary method is derived from the
+generalized one. `NOF/Equality.lean`: `nofEq_hasNOFProtocol_two`,
+`le_of_hasNOFProtocol_nofEq_two`. Checks: `CommunicationComplexityChecks/NOFModel.lean`.
+
 ### Stage 3: the cube bound
 
 - **File:** `NOF/CubeBound.lean`, following §2.2.
