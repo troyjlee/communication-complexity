@@ -173,7 +173,7 @@ structure DualWitness (f : (Fin n → Bool) → ℝ) (ε : ℝ) (d : ℕ) where
 | Target | Statement | Source |
 | --- | --- | --- |
 | `NofTwoParty` | for two players, `HasNOFProtocol P c ↔ HasProtocol P.toTwoParty c`, and the same for public coins at every `ε` | §8 intro of [LS09] |
-| `NofPartitionBound` | a correct protocol of depth `c` partitions the inputs into `2^c` cylinder intersections, each monochromatic on valid inputs | [LS09] Thm 8.2 |
+| `NofPartitionBound` | a correct protocol of depth `c` partitions the inputs into at most `2^c` cylinder intersections, each monochromatic on valid inputs | [LS09] Thm 8.2 |
 | `NofDiscrepancyMethod` | if `ν` is supported on valid inputs and `CylDiscBound P ν γ` holds, then a public-coin protocol of cost `c` and error `ε` gives `1 − 2ε ≤ 2^c γ` | [LS09] §8.1 |
 | `NofGeneralizedDiscrepancy` | for `ψ` supported on valid inputs with `∑ |ψ| = 1`, `∑ ψ · sgn P ≥ δ`, and `|∑_{x ∈ C} ψ x| ≤ γ` on every cylinder intersection: `δ − 2ε ≤ 2^c γ` | [LS09] Thm 8.4, dual form |
 | `CubeBound` | the cube bound, below | [LS09] Thm 8.6 |
@@ -270,21 +270,27 @@ Every target gets a `*_iff` restatement by `Iff.rfl` so that `lean-loop` protect
 
 ### 2.1 Model basics (Stage 2)
 
-1. **Transcripts and the star lemma.** Let `transcript π x : List Bool`. Suppose that for each
-   player `i` some `x⁽ⁱ⁾` has transcript `τ` and agrees with `y` off coordinate `i`. Then `y` has
-   transcript `τ`.
+1. **Transcripts and the star lemma.** Let `transcript π x : List Bool`. Suppose that some input
+   has transcript `τ`, and that for each player `i` some `x⁽ⁱ⁾` has transcript `τ` and agrees with
+   `y` off coordinate `i`. Then `y` has transcript `τ`.
    - Proof, by induction on `π`: at `speak i f hf next`, `f y = f x⁽ⁱ⁾` by `hf`, and all the
-     `x⁽ʲ⁾` give the same bit.
-2. **Fibers are cylinder intersections.** The fiber of `τ` is `⋂ᵢ Sᵢ`, where
+     `x⁽ʲ⁾` give the same bit. There is no `speak` node without a player, so with no players
+     every protocol is an output and every input has the transcript `[]`.
+   - The first hypothesis matters only with no players. Then the input space has at most one
+     point and `y` is that input; without the hypothesis the lemma would be false.
+2. **Nonempty fibers are cylinder intersections.** A nonempty fiber of `τ` is `⋂ᵢ Sᵢ`, where
    `Sᵢ = {y | ∃ x ∈ fiber τ, ∀ j ≠ i, x j = y j}`.
    - Each `Sᵢ` is a cylinder in direction `i` by construction. The fiber is contained in `⋂ Sᵢ`
      trivially, and the reverse inclusion is the star lemma.
    - This needs no per-node bookkeeping.
+   - Empty fibers are left out. With no players, `∅` is not a cylinder intersection: the empty
+     intersection is everything.
 3. **Partition bound.** Leaf transcripts have length at most the depth and are prefix-free.
-   - So padding them to `Fin c → Bool` is injective.
-   - Index the fibers by `Fin c → Bool`, allowing empty ones (`∅` is a cylinder intersection), and
-     reindex by `Fin (2^c)`.
+   - So padding them to `Fin c → Bool` is injective, and there are at most `2^c` nonempty fibers.
+   - Enumerate the nonempty fibers as `Fin r` with `r ≤ 2^c`. They are disjoint, and they cover
+     the inputs.
    - Fibers are monochromatic because the output is a function of the transcript.
+   - The discrepancy method and the Exact-`N` count use only `r ≤ 2^c`.
 4. **Combinators, reductions and relabeling.**
    - Combinators, modeled on `Protocol/Compose.lean`: `bind`, `seqAll`, and
      `sendBits i enc hblind cont`, which costs `m` bits plus the depth of `cont`.
@@ -304,7 +310,8 @@ Every target gets a `*_iff` restatement by `Iff.rfl` so that `lean-loop` protect
 8. **Randomized model and discrepancy.**
    - Define `nofErrProb`, `HasNOFDistributionalProtocol` and coin fixing.
    - **Generalized discrepancy.** For a deterministic `π` of depth `≤ c`, summing over the leaves
-     with step 3 gives `∑ₓ ψ(x) sgn(π x) ≤ 2^c γ`. Also
+     with step 3 gives `∑ₓ ψ(x) sgn(π x) ≤ r γ ≤ 2^c γ`. Here `γ ≥ 0`, because `univ` is a
+     cylinder intersection. Also
      `∑ₓ ψ(x)(sgn(P x) − sgn(π x)) ≤ 2 ∑ₓ |ψ(x)| [π x ≠ P x]`. Averaging over the seeds bounds
      the second sum by `2ε`, so `δ − 2ε ≤ 2^c γ`.
    - The ordinary method is the case `ψ = ν · sgn P`, with `δ = 1`. The two-party proof

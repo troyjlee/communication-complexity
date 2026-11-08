@@ -7,7 +7,9 @@ These examples test the definitions and targets of Stage 1 of `NOF_PLAN.md` (`NO
 `ApproxDegree/Basic.lean`, `NOF/Interfaces.lean`):
 
 * a one-player protocol computes a constant: the only player sees nothing;
-* blindness and cylinders on small examples; `∅` and `univ` are cylinder intersections;
+* blindness and cylinders on small examples; `∅` and `univ` are cylinder intersections when
+  there is a player, and with no players every cylinder intersection is everything (regression
+  check for `NofPartitionBound`, which says "at most `2^c`" pieces);
 * a fair coin is a public-coin protocol of cost `0` and error `1/2`, so the error convention is
   the usual one;
 * `gip 2 n`, read as a two-party problem, is inner product mod 2 (`Examples.innerProduct`);
@@ -65,6 +67,26 @@ example {ι : Type} {X : ι → Type} : IsCylIntersection (Set.univ : Set (∀ i
 
 example {ι : Type} [Nonempty ι] {X : ι → Type} : IsCylIntersection (∅ : Set (∀ i, X i)) :=
   ⟨fun _ => ∅, fun _ _ _ _ => Iff.rfl, (Set.iInter_const _).symm⟩
+
+/-- **No players** (regression check for `NofPartitionBound`): the input space has one point,
+and every cylinder intersection is the intersection of an empty family, so it is everything.
+Hence `∅` is not a cylinder intersection, and a partition into cylinder intersections has at
+most one piece. -/
+example (C : Set (Empty → Unit)) (h : IsCylIntersection C) : C = Set.univ := by
+  obtain ⟨S, -, rfl⟩ := h
+  simp
+
+/-- With no players, the conclusion of `NofPartitionBound` is met with one piece: a constant
+problem, cost bound `1`, and `r = 1 ≤ 2^1`. -/
+example : ∃ (r : ℕ) (C : Fin r → Set (Empty → Unit)), r ≤ 2 ^ 1 ∧
+    (∀ t, IsCylIntersection (C t)) ∧ Pairwise (Function.onFun Disjoint C) ∧
+      (⋃ t, C t) = Set.univ ∧
+        ∀ t, ∃ b : Bool, ∀ x ∈ C t,
+          x ∈ (NOFProblem.total fun _ => true : NOFProblem (fun _ : Empty => Unit)).domain →
+            (NOFProblem.total fun _ => true : NOFProblem (fun _ : Empty => Unit)).value x = b :=
+  ⟨1, fun _ => Set.univ, by norm_num, fun _ => ⟨fun _ => Set.univ, fun _ _ _ _ => Iff.rfl,
+    by simp⟩, fun a b hab => absurd (Subsingleton.elim a b) hab, Set.iUnion_const _,
+    fun _ => ⟨true, fun _ _ _ => rfl⟩⟩
 
 /-- **A fair coin**: cost `0` and error `1/2` on every input of every problem. -/
 example {ι : Type} {X : ι → Type} (P : NOFProblem X) : HasNOFPublicCoinProtocol P (1 / 2) 0 := by

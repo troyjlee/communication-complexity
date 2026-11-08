@@ -33,7 +33,7 @@ Szegedy; [Gro94] Grolmusz; [CFL83] Chandra, Furst and Lipton; and the approximat
 * `NofTwoParty`: with two players, the NOF model is the two-party model (deterministic and public
   coins).
 * `NofPartitionBound` ([LS09] Theorem 8.2): a correct protocol of depth `c` partitions the inputs
-  into `2^c` cylinder intersections, each monochromatic on valid inputs.
+  into at most `2^c` cylinder intersections, each monochromatic on valid inputs.
 * `NofDiscrepancyMethod`: `1 − 2ε ≤ 2^c γ` from a discrepancy bound `γ` under a distribution
   supported on valid inputs.
 * `NofGeneralizedDiscrepancy` ([LS09] Theorem 8.4, dual form): `δ − 2ε ≤ 2^c γ` for a signed
@@ -171,18 +171,19 @@ theorem nofTwoParty_iff :
   Iff.rfl
 
 /-- **The NOF partition bound** ([LS09] Theorem 8.2). A correct protocol of depth at most `c`
-partitions the inputs into `2^c` cylinder intersections (some possibly empty), each
-monochromatic on valid inputs. -/
+partitions the inputs into at most `2^c` cylinder intersections, each monochromatic on valid
+inputs. "At most", as in the source: padding to exactly `2^c` pieces with `∅` would need a
+player, since with no players every cylinder intersection is the whole (one-point) input space. -/
 def NofPartitionBound : Prop :=
   ∀ {ι : Type} {X : ι → Type} (P : NOFProblem X) (c : ℕ), HasNOFProtocol P c →
-    ∃ C : Fin (2 ^ c) → Set (∀ i, X i), (∀ t, IsCylIntersection (C t)) ∧
+    ∃ (r : ℕ) (C : Fin r → Set (∀ i, X i)), r ≤ 2 ^ c ∧ (∀ t, IsCylIntersection (C t)) ∧
       Pairwise (Function.onFun Disjoint C) ∧ (⋃ t, C t) = Set.univ ∧
         ∀ t, ∃ b : Bool, ∀ x ∈ C t, x ∈ P.domain → P.value x = b
 
 theorem nofPartitionBound_iff :
     NofPartitionBound ↔ ∀ {ι : Type} {X : ι → Type} (P : NOFProblem X) (c : ℕ),
       HasNOFProtocol P c →
-        ∃ C : Fin (2 ^ c) → Set (∀ i, X i), (∀ t, IsCylIntersection (C t)) ∧
+        ∃ (r : ℕ) (C : Fin r → Set (∀ i, X i)), r ≤ 2 ^ c ∧ (∀ t, IsCylIntersection (C t)) ∧
           Pairwise (Function.onFun Disjoint C) ∧ (⋃ t, C t) = Set.univ ∧
             ∀ t, ∃ b : Bool, ∀ x ∈ C t, x ∈ P.domain → P.value x = b :=
   Iff.rfl
