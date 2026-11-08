@@ -120,7 +120,8 @@ nothing is assumed. The definitions the targets depend on have unfolding pins
 - **Lemmas 6 and 7 use cardinalities.** `α(A') ≤ α(A) + 1` becomes `|A_I| ≤ 2|A'_I|`, and
   `β(B') ≤ β(B) + 1` becomes `|B_I| ≤ 2 · 2^m · |B'_{I∖{i}}|`. Written with `log₂`, an empty `A'`
   would satisfy Lemma 6 (2) and Lemma 7 (2) through `log₂ 0 = 0`; the cardinality forms exclude
-  it. Lemma 7 (2) is replaced by the stronger property (0) of its proof,
+  it when `A` is nonempty. The hypotheses force `A` (and `B`) to be nonempty except in one case:
+  at `I = ∅` Lemma 6 allows `A = ∅`, and then `A' = ∅` satisfies it. Lemma 7 (2) is replaced by the stronger property (0) of its proof,
   `A^{i,U}_{I∖{i}} = A_{I∖{i}}`, from which (2) holds with equality.
 - **`n ≥ 2` is dropped** from both lemmas. For `n = 1` the Thickness Lemma is trivial (`A' = A`)
   and the proof of the Projection Lemma goes through (§2.4). This lets the correctness argument

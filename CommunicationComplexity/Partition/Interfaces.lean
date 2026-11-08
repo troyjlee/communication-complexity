@@ -37,7 +37,9 @@ Here `χ_b(F)` is the least number of rectangles partitioning `F⁻¹(b)` (`part
 * `ThicknessLemma` (Lemma 6), `ProjectionLemma` (Lemma 7): in cardinality form. The paper's
   density deficiencies `α(A) = log₂ (|[m]^n| / |A|)` and `β(B) = log₂ (|({0,1}^m)^n| / |B|)` are
   replaced by the equivalent statements about cardinalities, so that no statement relies on
-  `log₂ 0`, and an empty set cannot satisfy them.
+  `log₂ 0`, and an empty set cannot satisfy their conclusions when `A` is nonempty. The
+  hypotheses force `A` (and `B`) to be nonempty except in one case: at `I = ∅` the Thickness
+  Lemma allows `A = ∅`, and then `A' = ∅` satisfies it.
 * `SimulationTheorem` (Theorem 3, Raz–McKenzie): with `m = N^20` for `N` variables,
   `D(f ∘ g^N) = P^dt(f) · Θ(log N)`, for every `f` and every large `N`.
 * `PointerBounds` (Theorem 5, explicitly): `P^dt(pointerFn k) = k²` and
