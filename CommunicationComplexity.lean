@@ -111,6 +111,11 @@ import CommunicationComplexity.Partition.Main
 import CommunicationComplexity.ApproxDegree.Basic
 import CommunicationComplexity.NOF.Basic
 import CommunicationComplexity.NOF.Interfaces
+import CommunicationComplexity.NOF.Protocol
+import CommunicationComplexity.NOF.Cylinder
+import CommunicationComplexity.NOF.TwoParty
+import CommunicationComplexity.NOF.Randomized
+import CommunicationComplexity.NOF.Equality
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability
