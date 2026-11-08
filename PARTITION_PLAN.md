@@ -390,6 +390,25 @@ targets); `CommunicationComplexityChecks/PartitionInterfaces.lean`:
 `Partition/Projection.lean` (Claims 9 and 10 may go in `Partition/Sampling.lean`):
 `projectionLemma : ProjectionLemma` (§2.4).
 
+**As built.** `N₀ = 5`. `Partition/Sampling.lean` (namespace `Partition.Proj`) has Claim 10
+(`card_badSet_le_real`, the plan's `|Bad(W)| ≤ 6 (m − log₂ |W|)`, via
+`one_sixth_le_entropyGap`; and `card_badSet_le`, `|Bad(W)| ≤ 6K` when `2^m ≤ 2^K |W|`), Claim 9
+(`card_hitSet_succ` by `Fin.consEquiv`; `pow_succ_le_hitSet`,
+`m^{r+1} ≤ m · #hits + 6r(K + 2r) m^r`; `three_mul_pow_le_four_mul_card_hitSet`), the miss
+count (`two_pow_mul_card_fail_le`) and the constants (`twentyfour_mul_le`,
+`eight_mul_two_pow_mul_lt`, `eight_mul_two_pow_le`). `Partition/Projection.lean` has the averaging
+for property (3) (`pow_le_card_goodSamples`), the abstract one-coordinate lemma
+(`exists_good_sample`), the transport (`rightFiber`, `card_proj_eq_sum`, `card_proj_le`,
+`proj_filter_eq`, `isThick_erase_of_proj_eq`, `proj_erase_filter_eq`),
+`Proj.projectionLemma_of_five_le` (explicit `N ≥ 5`; `A` need not be nonempty) and
+`projectionLemma`. Checks: `CommunicationComplexityChecks/PartitionProjection.lean`. Departures:
+deficiencies are natural numbers (`2^m ≤ 2^K |W|` instead of `m − log₂ |W| ≤ B`); Claim 9 bounds
+each term of `∑_{t<r} 6(B + 2t)` by `6(B + 2r)`; all counting is in `ℕ`, with
+`(1 − N^{−3})^{N^7} ≤ 2^{−N^4}` (from `2 (k − 1)^k ≤ k^k`, i.e. `(1 − 1/k)^k ≤ e^{−1}`) in place
+of `e^{−N^4}`, and the union bound `8 · 2^{N²} (N^20)^N < 2^{N^4}`. `N = 5` is the least value
+for which Claim 9's threshold `24 N^7 (N^11 + 2N^7) ≤ N^20` holds. `|I| = 1` needs no separate
+case.
+
 ### Stage 6: the simulation
 
 `Partition/Simulation.lean`: `simulation_lowerBound_of` from the two pinned lemmas (§2.5).
