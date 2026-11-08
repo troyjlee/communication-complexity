@@ -99,6 +99,7 @@ import CommunicationComplexity.Rectangle.Partition
 import CommunicationComplexity.Partition.Interfaces
 import CommunicationComplexity.Partition.Thickness
 import CommunicationComplexity.Partition.LiftUpper
+import CommunicationComplexity.Partition.Projections
 import CommunicationComplexity.Partition.Sampling
 import CommunicationComplexity.Partition.Projection
 import CommunicationComplexity.Partition.Simulation
@@ -106,6 +107,7 @@ import CommunicationComplexity.Query.Adversary
 import CommunicationComplexity.Query.Encoding
 import CommunicationComplexity.Partition.Pointer
 import CommunicationComplexity.Partition.AndPointer
+import CommunicationComplexity.Partition.Main
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability

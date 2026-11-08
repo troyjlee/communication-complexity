@@ -1,4 +1,5 @@
 import CommunicationComplexity.Partition.Interfaces
+import CommunicationComplexity.Partition.Projections
 import CommunicationComplexity.Partition.Sampling
 
 /-!
@@ -34,7 +35,7 @@ The right nodes of `Graph_i(A_I)` are the elements `r` of `A_{I∖{i}}`, with ne
 `x|_{I∖{i}}` (`fiberVals_eq_rightFiber`, by `rfl`).
 * `card_proj_eq_sum`: `|B_I| = ∑_{r ∈ B_{I∖{i}}} |rightFiber r|`, since `y|_I` is determined by
   `y|_{I∖{i}}` and `y i` (the edge bijection of §2.4).
-* `card_proj_le`: `|A_J| ≤ |β|^{|J|}`.
+* `card_proj_le` (shared, in `Partition/Projections.lean`): `|A_J| ≤ |β|^{|J|}`.
 * `proj_filter_eq`: property (0) holds when `U` meets every neighbourhood.
 * `isThick_erase_of_proj_eq`: property (1) follows from (0), since
   `fiberVals I j A x ⊆ fiberVals (I∖{i}) j A^{i,U} x`.
@@ -237,20 +238,6 @@ theorem mem_rightFiber {J : Finset ι} {i : ι} {A : Finset (ι → β)} {r : ι
 theorem fiberVals_eq_rightFiber (I : Finset ι) (i : ι) (A : Finset (ι → β)) (x : ι → β) :
     fiberVals I i A x = rightFiber (I.erase i) i A (restrictTo (I.erase i) x) :=
   rfl
-
-/-- `|A_J| ≤ |β|^{|J|}`. -/
-theorem card_proj_le [Fintype β] (J : Finset ι) (A : Finset (ι → β)) :
-    (proj J A).card ≤ Fintype.card β ^ J.card := by
-  let ext : (J → β) → ι → Option β := fun f k => if h : k ∈ J then some (f ⟨k, h⟩) else none
-  have hsub : proj J A ⊆ univ.image ext := by
-    intro p hp
-    obtain ⟨x, -, rfl⟩ := mem_image.1 hp
-    refine mem_image.2 ⟨fun k => x k, mem_univ _, ?_⟩
-    funext k
-    by_cases hk : k ∈ J <;> simp [ext, restrictTo, hk]
-  calc (proj J A).card ≤ (univ.image ext).card := card_le_card hsub
-    _ ≤ (univ : Finset (J → β)).card := card_image_le
-    _ = Fintype.card β ^ J.card := by rw [card_univ, Fintype.card_fun, Fintype.card_coe]
 
 /-- Two maps that identify the same pairs of points of `s` have images of the same size. -/
 theorem card_image_eq_of_iff {α γ δ : Type*} [DecidableEq γ] [DecidableEq δ] (s : Finset α)

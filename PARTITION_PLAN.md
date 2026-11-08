@@ -19,11 +19,15 @@ The paper's route, followed here:
    `UP^cc(f ∘ g^N) ≤ UP^dt(f) · O(log N)` and the same for `coUP` (easy, (2) of the paper), and
    `D(f ∘ g^N) ≥ P^dt(f) · Ω(log N)` (Theorem 3, the Raz–McKenzie simulation, Section 3).
 
-**Status (2026-11-08): Stage 1 (this plan and the target statements).** The targets are stated in
-`CommunicationComplexity/Partition/Interfaces.lean`, on top of decision trees
+**Status (2026-11-08): complete.** All seven targets of
+`CommunicationComplexity/Partition/Interfaces.lean` are proved without hypotheses; the last three
+(`simulationTheorem`, `gpwTheorem1`, `gpwTheorem2`) are in `Partition/Main.lean`, and
+`partitionTargets` collects all seven. The targets rest on decision trees
 (`Query/DecisionTree.lean`), unambiguous certificates (`Query/Certificate.lean`) and partition
-numbers (`Rectangle/Partition.lean`). The sanity checks are in
-`CommunicationComplexityChecks/PartitionInterfaces.lean`.
+numbers (`Rectangle/Partition.lean`). Theorem 3 holds with `N₀ = 5` and `c = 1/2`, Theorem 2 with
+`c = 1/200000` and Theorem 1 with `c = 1/20000`. Each stage's sanity checks are in
+`CommunicationComplexityChecks/Partition*.lean`; the **As built.** notes of §4 record the
+departures from this plan.
 
 **Out of scope.**
 - The upper bounds `D(F) ≤ O(log² χ(F))` (Aho–Ullman–Yannakakis) and `O(log² χ₁(F))`
@@ -113,7 +117,7 @@ nothing is assumed. The definitions the targets depend on have unfolding pins
   `K ≤ log₂ χ` makes the family infinite and keeps every logarithm positive. Since
   `log₂ χ ≤ D + 1` for every `F`, an exponent-`1` version would be trivial; the targets need
   exponents `3/2` and `2`.
-- **Lemmas 6 and 7 use cardinalities.** `α(A) ≤ α(A') + 1` becomes `|A_I| ≤ 2|A'_I|`, and
+- **Lemmas 6 and 7 use cardinalities.** `α(A') ≤ α(A) + 1` becomes `|A_I| ≤ 2|A'_I|`, and
   `β(B') ≤ β(B) + 1` becomes `|B_I| ≤ 2 · 2^m · |B'_{I∖{i}}|`. Written with `log₂`, an empty `A'`
   would satisfy Lemma 6 (2) and Lemma 7 (2) through `log₂ 0 = 0`; the cardinality forms exclude
   it. Lemma 7 (2) is replaced by the stronger property (0) of its proof,
@@ -309,8 +313,9 @@ The claim: there is a tree `T` such that `T.eval z = f z` for every `z` consiste
   - The paper stops at `|I| = 1` and argues directly. With `n = 1` allowed it runs to `I = ∅`.
 - **Communication** (`AvgDeg_i(A_I) ≥ N^19` for all `i ∈ I`, `v = alice g next`):
   - Choose `b` with `|(A ∩ {g = b})_I| ≥ |A_I|/2`; then `AvgDeg_i ≥ N^19/2`.
-  - Apply the Thickness Lemma with `d = N^19/2`. Then `d/(2|I|) ≥ N^18/4 ≥ N^17` for `N ≥ 4`, and
-    `|A'_I| ≥ |A_I|/4`.
+  - Apply the Thickness Lemma with `d = N^19/2`. Here `I ≠ ∅` (the case `I = ∅` is the base case,
+    treated first), so `1 ≤ |I| ≤ N` and `d/(2|I|) ≥ N^18/4 ≥ N^17` for `N ≥ 4`; and
+    `|A'_I| ≥ |A_I|/4`. For `I = ∅` the quotient has denominator `2|I| = 0`; it is not used.
   - Recurse at `next b`. The potential absorbs the factor `4` into `4^{depth v}`.
   - For Bob, choose `b` with `|(B ∩ {g = b})_I| ≥ |B_I|/2`. The budget absorbs the factor `2`
     because `depth v` drops.
@@ -480,6 +485,44 @@ query, Alice/Bob, so (as in Algorithm 1) Bob also speaks only when no coordinate
 `gpwTheorem1 : GpwTheorem1`, `gpwTheorem2 : GpwTheorem2`, and `partitionTargets` (all seven
 targets). Also: README, a `docs/CONVENTIONS.md` section, this status block, and checks.
 
+**As built.** `Partition/Main.lean` proves `simulationTheorem`, `gpwTheorem1`, `gpwTheorem2` and
+`partitionTargets`; checks in `CommunicationComplexityChecks/PartitionMain.lean`.
+- **Theorem 3**, `N₀ = 5`, `c = 1/2`. The lower half is `simulation_lowerBound` (`N ≥ 5`), which
+  runs `Sim.lowerBound_core` with `thicknessLemma` and `Proj.projectionLemma_of_five_le`, so the
+  threshold is explicit (`simulation_lowerBound_of thicknessLemma projectionLemma` hides the same
+  `N₀ = max 5 4` in an existential). The upper half is `liftIndex_detComplexity_le`.
+- **The families.** `ptrBits k = ⌈log₂ |PtrSym k|⌉ = ⌈log₂ (2k² + 2)⌉` (`card_ptrSym`), with
+  `ptrBits_le : ptrBits k ≤ 2⌈log₂ k⌉ + 2` and `two_le_ptrBits` (`k ≥ 1`). For any surjective
+  `h : (Fin s_k → Bool) → PtrSym k`, `pointerLift k h` is `F₂ = (bitEncode h (pointerFn k)) ∘ g^N`
+  on `PtrBitIdx k` (`N = k² s_k`, `m = N^20`), and `andPointerLift k h` is `F₁` for
+  `bitEncode h (andPointer k k)` on `AndBitIdx k` (`N = k³ s_k`); both are `Problem.total` of the
+  target's form by `rfl`. For `k ≥ 2` (so `N ≥ 5`):
+  - `D(F₂) ≥ (1/2) k² log₂ N`; `χ₁(F₂) ≤ (2N·N^20 + 1)^{s_k(2k−1)}`;
+    `log₂ χ₁(F₂) ≤ s_k(2k − 1) · 22 log₂ N`; `20 log₂ N ≤ log₂ χ₁(F₂)`;
+  - `D(F₁) ≥ (1/2) k³ log₂ N`; `χ_b(F₁) ≤ (2N·N^20 + 1)^{3k² s_k}` for both `b` (both widths are
+    at most `3k² s_k`); `log₂ χ(F₁) ≤ 1 + 3k² s_k · 22 log₂ N`; `20 log₂ N ≤ log₂ χ(F₁)`.
+
+  Nonconstancy of `f₁`, `f₂`, hence `χ₁ ≥ N^20 > 0` before any logarithm, comes from
+  `P^dt ≥ 1` (`Final.exists_ne_of_queryComplexity_pos`: a constant function is a leaf), and
+  `2N·N^20 + 1 ≤ N^22` for `N ≥ 3`.
+- **Departures in the final step.**
+  - Only `k = 2^j` with `j ≥ 3` is used (`pointerLift_explicit`, `andPointerLift_explicit`). Then
+    `log₂ k = j` exactly and `s_k ≤ 2j + 2 ≤ min(4j, 2^j)`, so `2j ≤ log₂ N ≤ 3j` for `F₂` and
+    `3j ≤ log₂ N ≤ 4j` for `F₁`. For a given `K` the proof takes `j = max 3 ⌈K⌉₊`, and
+    `K ≤ j ≤ 40j ≤ log₂ χ₁(F₂)` (resp. `60j ≤ log₂ χ(F₁)`).
+  - The monotonicity of `t²/(log t)³` and `t^{3/2}/(log t)²` is replaced by a case split on
+    `t = log₂ χ₁` (resp. `log₂ χ`) (`Final.pointer_arith`, `Final.andPointer_arith`). If `t ≤ k`
+    (resp. `t ≤ k²`), then `t² ≤ k² ≤ D` (resp. `t^{3/2} = (√t)³ ≤ k³ ≤ D`), since `log₂ N ≥ 2`,
+    and `log₂ t ≥ 1` since `t ≥ 2`. Otherwise `log₂ t ≥ j` (resp. `2j`), and `t ≤ 176 j k log₂ N`
+    (resp. `t ≤ 1072 j² k²`, so `√t ≤ 33 j k`). This gives `c = 1/200000` for Theorem 2 and
+    `c = 1/20000` for Theorem 1, in place of `1/(44² · 144)` and `3/(32 · 67^{3/2})`.
+- **Deduplication (§8).** The only literal duplicate among the projection helpers was
+  `Proj.card_proj_le` = `Sim.card_proj_le_pow` (`|A_J| ≤ |β|^{|J|}`). It is now `card_proj_le` in
+  `Partition/Projections.lean`, imported by `Partition/Projection.lean` and
+  `Partition/Simulation.lean`; those two files changed only by the import, the deleted copy and
+  one renamed use. The other helpers (`Thick.*`, the `Proj` transport lemmas, the `Sim`
+  projection lemmas) have no duplicate statements and remain per-module.
+
 ## 5. Schedule and parallel tracks
 
 ```
@@ -502,17 +545,17 @@ checks imports, and `.lean-loop` targets. Stages 5 and 6 are the long poles. Wav
 | gadget size | `m = N^20`, `⌈log₂ m⌉ + 1` bits per simulated query |
 | thickness | `MinDeg ≥ N^17 = m^{17/20}` |
 | query threshold | `AvgDeg < N^19 = m^{19/20}` |
-| Thickness Lemma | `d = N^19/2`, `d/(2|I|) ≥ N^18/4 ≥ N^17` for `N ≥ 4` |
+| Thickness Lemma | `d = N^19/2`, `d/(2|I|) ≥ N^18/4 ≥ N^17` for `N ≥ 4` and `I ≠ ∅` |
 | samples | `s = N^7 = m^{7/20}`, with replacement |
 | Claim 10 | `|Bad(W)| ≤ 6 β(W)` (`1 − h(1/4) ≥ 1/6`) |
 | Claim 9 | `β(W) ≤ N^11`: `Pr[V ∩ W ≠ ∅] ≥ 1 − 6/N² − 6/N^6 ≥ 3/4` (`N ≥ 5`) |
 | budget | `β(B_I) ≤ N² = m^{2/20}`; protocols with `k ≤ N² − N + 1` |
 | potential | `N^{depth T} |A_I| ≤ 4^{depth v} m^{|I|}`, so `P^dt(f) log₂ N ≤ 2 D` (`c = 1/2`) |
-| `N₀` | expected `8`; the target states `∃ N₀` |
+| `N₀` | expected `8`; the target states `∃ N₀` (as built: `5`) |
 | bits per symbol | `s_k = ⌈log₂ (2k² + 2)⌉ ≤ 2 log₂ k + 4` |
 | partitions | `χ_b(f ∘ g^N) ≤ (2Nm + 1)^{w_b}`, `≥ m` for nonconstant `f` |
-| Theorem 2 | `c = 1/(44² · 144)` |
-| Theorem 1 | `c = 3/(32 · 67^{3/2})` |
+| Theorem 2 | `c = 1/(44² · 144)` (as built: `1/200000`) |
+| Theorem 1 | `c = 3/(32 · 67^{3/2})` (as built: `1/20000`) |
 
 ## 7. Validation and completion gates
 

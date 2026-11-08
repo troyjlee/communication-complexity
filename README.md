@@ -223,16 +223,38 @@ Theorem 4.1.
     `n + 1` once `n ≥ 2048`.
   - `gtTargets` collects the six targets of `GreaterThan/Interfaces.lean`, without hypotheses.
 
-- **Deterministic communication vs. partition number** ([plan](PARTITION_PLAN.md)), in progress:
-  Theorems 1 and 2 of Göös, Pitassi and Watson. The targets are stated in
-  `Partition/Interfaces.lean`: some `F` has `D(F) ≥ Ω̃(log^{1.5} χ(F))`, and some `F` has
-  `D(F) ≥ Ω̃(log² χ₁(F))`, with explicit polylogarithmic factors, together with the Raz–McKenzie
-  simulation theorem, its Thickness and Projection Lemmas, and the explicit query bounds for the
-  pointer function. Decision trees, unambiguous certificates and partition numbers are defined in
-  `Query/` and `Rectangle/Partition.lean`; Yao's bound `χ_b ≤ 2^D` is proved.
+- **Deterministic communication vs. partition number** ([plan](PARTITION_PLAN.md)): Theorems 1
+  and 2 of Göös, Pitassi and Watson. `χ_b(F)` is the least number of rectangles partitioning
+  `F⁻¹(b)`, and `χ = χ₀ + χ₁`. Yao's bound `χ_b ≤ 2^D` gives `log₂ χ ≤ D + 1` for every `F`;
+  the theorems show that `D` can be much larger. Decision trees, unambiguous certificates and
+  partition numbers are defined in `Query/` and `Rectangle/Partition.lean`.
+  - **Theorem 1** (`gpwTheorem1`): for every `K` some total `F` has `K ≤ log₂ χ(F)` and
+    `(1/20000) (log₂ χ(F))^{3/2} ≤ D(F) (log₂ log₂ χ(F))²`, i.e. `D(F) ≥ Ω̃(log^{1.5} χ(F))`. So
+    `log χ` does not determine `D` up to constant factors (Kushilevitz–Nisan, Open Problem 2.10).
+    `F` lifts `AND_k ∘ pointer_k`, `k = 2^j`, encoded in bits (`andPointerLift_explicit`).
+  - **Theorem 2** (`gpwTheorem2`): for every `K` some total `F` has `K ≤ log₂ χ₁(F)` and
+    `(1/200000) (log₂ χ₁(F))² ≤ D(F) (log₂ log₂ χ₁(F))³`, i.e. `D(F) ≥ Ω̃(log² χ₁(F))`. `F` lifts
+    the pointer function `pointer_k`, `k = 2^j`, encoded in bits (`pointerLift_explicit`).
+  - **The families, explicitly**: `F₂` (Theorem 2) and `F₁` (Theorem 1) have
+    `s_k = ⌈log₂ (2k² + 2)⌉` bits per symbol, `N = k² s_k` (resp. `k³ s_k`) variables and the
+    index gadget on `m = N^20` values. For `k ≥ 2`:
+    `D(F₂) ≥ (1/2) k² log₂ N` and `20 log₂ N ≤ log₂ χ₁(F₂) ≤ 22 s_k (2k − 1) log₂ N`;
+    `D(F₁) ≥ (1/2) k³ log₂ N` and `20 log₂ N ≤ log₂ χ(F₁) ≤ 1 + 66 k² s_k log₂ N`.
+  - **Theorem 3** (`simulationTheorem`, Raz–McKenzie): for `N ≥ 5` variables and every `f`,
+    `(1/2) P^dt(f) log₂ N ≤ D(f ∘ g^N) ≤ P^dt(f) (⌈log₂ N^20⌉ + 1)` for the index gadget on
+    `m = N^20` values. The lower bound turns a protocol into a decision tree (Algorithm 1 as an
+    existence proof), through the Thickness Lemma (`thicknessLemma`) and the Projection Lemma
+    (`projectionLemma`, `N₀ = 5`, sampling with replacement).
+  - **Query separations** (`pointerBounds`, `andPointerBounds`): the pointer function on `k × k`
+    matrices has `P^dt = k²` and `UP^dt ≤ 2k − 1`; `AND_q ∘ pointer_k` has `P^dt = q k²`,
+    `UP^dt ≤ q (2k − 1)` and `coUP^dt ≤ (q − 1)(2k − 1) + k²`. Encoding in bits does not lower
+    `P^dt` and multiplies `UP^dt` by at most the bits per symbol.
+  - **Lifting**: `χ_b(f ∘ g^N) ≤ (2Nm + 1)^w` for an unambiguous `b`-family of width `w`, and
+    `χ_b(f ∘ g^N) ≥ m` for nonconstant `f`.
+  - `partitionTargets` collects the seven targets of `Partition/Interfaces.lean`, without
+    hypotheses.
 
-**Still open:** the proofs for the partition-number plan, and planarity in Theorem 6.2 (Mathlib
-has no planar graphs).
+**Still open:** planarity in Theorem 6.2 (Mathlib has no planar graphs).
 
 ## Building
 

@@ -1,4 +1,5 @@
 import CommunicationComplexity.Partition.Interfaces
+import CommunicationComplexity.Partition.Projections
 import CommunicationComplexity.Protocol.Deterministic
 
 /-!
@@ -109,22 +110,6 @@ theorem card_proj_empty {A : Finset (ι → β)} (hA : A.Nonempty) : (proj ∅ A
     funext x i
     simp [restrictTo]
   rw [proj_def, h, Finset.image_const hA, Finset.card_singleton]
-
-/-- `|A_I| ≤ |β|^{|I|}`. -/
-theorem card_proj_le_pow [Fintype β] (I : Finset ι) (A : Finset (ι → β)) :
-    (proj I A).card ≤ Fintype.card β ^ I.card := by
-  let e : (I → β) → ι → Option β := fun g i => if h : i ∈ I then some (g ⟨i, h⟩) else none
-  have hsub : proj I A ⊆ (Finset.univ : Finset (I → β)).image e := by
-    intro p hp
-    rw [proj_def, Finset.mem_image] at hp
-    obtain ⟨x, -, rfl⟩ := hp
-    refine Finset.mem_image.mpr ⟨fun j => x j, Finset.mem_univ _, ?_⟩
-    funext i
-    by_cases hi : i ∈ I <;> simp [e, restrictTo, hi]
-  calc (proj I A).card ≤ ((Finset.univ : Finset (I → β)).image e).card :=
-        Finset.card_le_card hsub
-    _ ≤ (Finset.univ : Finset (I → β)).card := Finset.card_image_le
-    _ = Fintype.card β ^ I.card := by rw [Finset.card_univ, Fintype.card_fun, Fintype.card_coe]
 
 /-- The full set projects onto all coordinates bijectively. -/
 theorem card_proj_univ [Fintype β] :
@@ -393,7 +378,7 @@ theorem goal_of_output (hPA : ProjAt ι N) (hN : Fintype.card ι = N)
     have hrun := hπ x y (by simp)
     rw [h.agree x hx y hy, liftIndex_value, hz'] at hrun
     exact hrun
-  · have := card_proj_le_pow I A
+  · have := card_proj_le I A
     rw [Fintype.card_fin] at this
     simpa [Protocol.depth] using this
 

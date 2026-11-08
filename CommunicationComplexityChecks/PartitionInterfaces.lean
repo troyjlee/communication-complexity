@@ -15,7 +15,9 @@ These examples test the definitions and targets of Stage 1 of `PARTITION_PLAN.md
   of the column is followed, and `AND ∘` pointer;
 * the hypotheses of the Projection Lemma are satisfiable: the full sets with `I = ι` are thick
   and have `β = 0`;
-* the conclusions of the Thickness and Projection Lemmas cannot be met by empty sets.
+* the conclusions of the Thickness and Projection Lemmas cannot be met by an empty `A'` (resp. an
+  empty pruned set `A^{i,U}`) when `A` is nonempty; at `I = ∅` and `A = ∅` the Thickness Lemma
+  is met by `A' = ∅`.
 -/
 
 namespace CommunicationComplexityChecks

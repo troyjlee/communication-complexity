@@ -391,6 +391,39 @@ not yet implemented.
   `Fin m` by `Fintype.equivFin`. The tail bound `E[2^{#bad}] ≤ (1 + p)^T`
   (`FinDist.sum_pi_two_pow_badCount_le`) holds for any process driven by independent seeds.
 
+## Partition number (`PARTITION_PLAN.md`)
+
+- `Partition/Interfaces.lean` pins the seven targets with `Iff.rfl` theorems, and
+  `Partition/Main.lean` discharges the last three; `partitionTargets` collects all seven. The
+  conditional step `simulation_lowerBound_of` takes the pinned `ThicknessLemma` and
+  `ProjectionLemma` as hypotheses. The final theorems take none.
+- **Partial assignments** are `ι → Option α`: certificates (`Consistent`, `width`), and the
+  projections of the simulation. Points are total functions on one fixed index type, and the
+  paper's `A_I ⊆ [m]^I` is `proj I A`, the image of `A` under `restrictTo I`. So sets on different
+  coordinate sets live in one type, and no dependent types are needed. Facts about projections
+  used by several stages live in `Partition/Projections.lean`.
+- **Degrees.** `avgDeg I i A = |A_I| / |A_{I∖{i}}|` is a real quotient. It is unfolded only with
+  `A` nonempty, so the denominator is positive, and is cleared with `le_div_iff₀` or
+  `div_lt_iff₀`. The Thickness Lemma's threshold `d / (2|I|)` is compared with other thresholds
+  only for `I ≠ ∅`; `I = ∅` is a separate base case.
+- **Deficiencies are cardinalities.** `α(A') ≤ α(A) + 1` is `|A_I| ≤ 2 |A'_I|`, and
+  `β(B_I) ≤ N²` is `(2^m)^{|I|} ≤ 2^{N²} |B_I|`, so no conclusion is met through `log₂ 0`.
+- **Sampling** is with replacement: a sample is `j : Fin s → Fin m`, with `U = image j`, and every
+  probability is a count over `Fin s → Fin m` (`Fin.consEquiv` adds one draw). Counting is in `ℕ`:
+  deficiencies `2^m ≤ 2^K |W|`, and `(1 − N^{−3})^{N^7} ≤ 2^{−N^4}` in place of `e^{−N^4}`.
+- **Bits.** `bitEncode h f` reads symbol `i` from the bits `(i, t)`, `t < s`, decoded by
+  `h : (Fin s → Bool) → α`. The lower bound `P^dt(f) ≤ P^dt(bitEncode h f)` needs `h`
+  surjective; `exists_surjective_bits` gives one with `s = ⌈log₂ |α|⌉`
+  (`ptrBits k = ⌈log₂ (2k² + 2)⌉` for the pointer alphabet).
+- **`Ω̃` is explicit.** The polylogarithmic factors are `(log₂ log₂ χ)²` in Theorem 1 and
+  `(log₂ log₂ χ₁)³` in Theorem 2, and `K ≤ log₂ χ` keeps the family infinite and every logarithm
+  positive. Logarithms are taken only of numbers proved positive (`χ_b ≥ N^20` for nonconstant
+  functions, `N ≥ 5`); no proof relies on `x / 0 = 0`, `logb 2 0` or natural subtraction
+  underflow.
+- **Thresholds and constants.** The Projection Lemma holds for `N ≥ 5` (`N₀ = 5`), the simulation
+  for `N ≥ 5` with `c = 1/2`. The families are stated for `k ≥ 2`, and Theorems 1 and 2 use
+  `k = 2^j` with `j = max 3 ⌈K⌉₊`, `c = 1/20000` and `c = 1/200000`.
+
 ## Probability and entropy
 
 - Where a distribution is uniform, interfaces avoid entropy. The entropy `ℍ(A)` of a uniform
