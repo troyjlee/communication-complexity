@@ -101,6 +101,7 @@ import CommunicationComplexity.Partition.Thickness
 import CommunicationComplexity.Partition.LiftUpper
 import CommunicationComplexity.Partition.Sampling
 import CommunicationComplexity.Partition.Projection
+import CommunicationComplexity.Partition.Simulation
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability

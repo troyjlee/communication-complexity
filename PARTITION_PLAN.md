@@ -439,6 +439,23 @@ case.
 
 `Partition/Simulation.lean`: `simulation_lowerBound_of` from the two pinned lemmas (§2.5).
 
+**As built.** `Partition/Simulation.lean` proves `simulation_lowerBound_of` with
+`N₀ = max N₀(Lemma 7) 4` and `c = 1/2`; checks in
+`CommunicationComplexityChecks/PartitionSimulation.lean`. Helpers live in `Partition.Sim`: the
+state invariants `Sim.Inv` (fields (i)–(iii) and the multiplicative budget
+`(2^m)^{|I|} 2^{depth v + |I|} ≤ 2^{k+N} |B_I|`), the claim `Sim.Goal` (correctness on inputs
+consistent with `ρ`, potential `N^{depth T} |A_I| ≤ 4^{depth v} m^{|I|}`), the cases
+`goal_of_empty` (`I = ∅`, no thickness used), `goal_of_output` (via `extended_execution`, by
+induction on `|I|` with budget `(2^m)^{|I|} 2^{|I|} ≤ 2^{N²+1} |B_I|`), `goal_of_query`,
+`goal_of_alice` (Thickness Lemma at `d = N^19/2`, `pow_seventeen_le`), `goal_of_bob`, the
+induction `exists_tree` (strong induction on `depth v + |I|`, no recursive definitions), the root
+`inv_root`, and the final arithmetic `half_mul_logb_le_of_pow_le` and `half_mul_logb_le_of_deep`
+(`k + N > N² + 1`). The Projection Lemma is used through `Sim.ProjAt ι N`, its body at one `N`
+and `ι` (`projectionLemma_iff_projAt : … := Iff.rfl`). `k` is `D(liftIndex m f)` and the
+protocol has depth `≤ k`. Small departures: the cases are tried in the order `I = ∅`, leaf,
+query, Alice/Bob, so (as in Algorithm 1) Bob also speaks only when no coordinate has
+`AvgDeg < N^19`; the invariant `ρ i = none` on `I` is maintained but not used.
+
 ### Stage 7: Theorems 1 and 2
 
 `Partition/Main.lean`: `simulationTheorem : SimulationTheorem`, the explicit families and bounds,
