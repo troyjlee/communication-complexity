@@ -42,6 +42,7 @@ import CommunicationComplexityChecks.GreaterThanSearch
 import CommunicationComplexityChecks.GreaterThanMain
 import CommunicationComplexityChecks.PartitionInterfaces
 import CommunicationComplexityChecks.PartitionThickness
+import CommunicationComplexityChecks.PartitionLift
 
 /-!
 # Checks

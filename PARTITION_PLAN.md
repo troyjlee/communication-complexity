@@ -381,6 +381,18 @@ targets); `CommunicationComplexityChecks/PartitionInterfaces.lean`:
 `Partition/LiftUpper.lean`: `liftIndex_detComplexity_le`, `liftIndex_partitionNumber_le`,
 `le_liftIndex_partitionNumber` (§2.2).
 
+**As built.** `Partition/LiftUpper.lean` proves the three statements as specified, with helpers in
+`CommunicationComplexity.Partition.LiftUp`. The simulation `LiftUp.simTree` decodes Alice's
+message with `Function.partialInv` of an embedding `Fin m ↪ (Fin ⌈log₂ m⌉ → Bool)` and outputs
+`false` on a non-code (`run_simTree`, `depth_simTree_le`). The partition is indexed by the
+subtype of lifted certificates `p : ι → Option (Bool × Fin m)` whose underlying certificate
+`certOf p` lies in the family (`isPartition_certRect`). They are counted by listing their graphs
+in `w` slots, an injection into `Fin w → Option (ι × (Bool × Fin m))` (`card_width_le_le`). The
+fooling set takes `x^a ≡ a` in every coordinate (not `0` off `i₀`), so `m = 0` needs no case
+split (`exists_sensitive`, `isFoolingSet_fool`). The checks are in
+`CommunicationComplexityChecks/PartitionLift.lean`; they also derive `⌈log₂ m⌉ ≤ D(f ∘ g^ι)` for
+nonconstant `f`.
+
 ### Stage 4: the Thickness Lemma
 
 `Partition/Thickness.lean`: `thicknessLemma : ThicknessLemma` (§2.3).
