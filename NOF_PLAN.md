@@ -619,6 +619,25 @@ Stage 10 proves `nofDisj_lowerBound_of` from `NofGeneralizedDiscrepancy`, `OrDua
 - **Checks:** the corner identity at `k = 3, n = 1`, and the comparison with the inner-product
   bound at `k = 2`.
 
+**As built.** `NOF/GIP.lean` proves `gip_lowerBound_of (hD : NofDiscrepancyMethod)
+(hC : CubeBound) : GipLowerBound`; the helpers are in `CommunicationComplexity.NOF.GIP`.
+`GIP.cornerAvg` computes the right side of the cube bound for `sgn ∘ gip` exactly, as
+`(1 − 2^{1−k})^n`, for every player `i₀` (the proof uses `i₀ = 0`).
+`GIP.gip_cylDiscBound` is the resulting `CylDiscBound` under the uniform `FinDist`, with
+`γ = ((1 − 2^{1−k})^n)^{(2^{k−1})⁻¹}`, and holds for every `k ≥ 1`. Departures from §2.3:
+- The corner product factors over the columns through `colCorner`, the product over corners of
+  one column. The global sign `(−1)^{2^{k−1}}` is removed by the absolute value, so the parity of
+  the number of corners is never used.
+- The count of all-ones corners of a column is `Finset.prod_add`. Its parity is decided by a
+  case split: some row of `T` with `s i = t i` gives an even factor.
+- The logarithmic form is derived from the exponential form, not from `1 − 2ε ≤ 2^c γ`.
+  `log 2 ≤ 1` comes from `log x ≤ x − 1`.
+
+Checks (`CommunicationComplexityChecks/NOFGip.lean`): one column's corners at `k = 3` by hand;
+the corner average `3/4` at `k = 3, n = 1`; the `k = 2` identity with `(1 − 2ε)² 2^n ≤ 4^c`;
+`n = 0` and `k = 1`; non-vacuity (no exact cost-`0` protocol for `gip 2 1`); and satisfiability
+(the fair coin, and an exact cost-`0` protocol at `n = 0`, where both forms are equalities).
+
 ### Stage 5: colorings without 3-term progressions
 
 - **File:** `Combinatorics/APFreeColoring.lean`, following §2.4.
