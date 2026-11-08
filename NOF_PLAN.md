@@ -624,6 +624,17 @@ Stage 10 proves `nofDisj_lowerBound_of` from `NofGeneralizedDiscrepancy`, `OrDua
 - **File:** `Combinatorics/APFreeColoring.lean`, following §2.4.
 - **Content:** the coloring and the Behrend corollary. No targets; Stage 7 uses it.
 
+**As built.** `Combinatorics/APFreeColoring.lean` proves `exists_threeAPFree_coloring`
+(`K ≤ ((2L − 1)/r(L))(ln L + 1) + 1`) and `exists_threeAPFree_coloring_behrend`
+(`K ≤ 2 e^{4√(ln L)}(ln L + 1) + 1`), both for `L ≥ 1`, with helpers in
+`CommunicationComplexity.APColoring`. The proof writes `L = n + 1` and uses shifts
+`u ∈ Fin (2n + 1)`. The point `z` is covered by `u` when `u + a = z + n` for some `a ∈ A`
+(`APColoring.shifts`), so no truncated subtraction enters the definitions. Each class lies in
+`{z | ∃ a ∈ A, z + n = w j + a}`, a translate of `A` stated in `ℕ`
+(`APColoring.threeAPFree_shift`). `χ z` is the first covering index (`Fin.find`), and `0` for
+`z ≥ L`. `K = ⌈((2n + 1)/|A|)(ln L + 1)⌉₊`; the theorem states the bound as `… + 1` instead of
+the ceiling. Checks: `CommunicationComplexityChecks/APColoring.lean`.
+
 ### Stage 6: Grolmusz's protocol
 
 - **File:** `NOF/Grolmusz.lean`, following §2.5.
