@@ -45,6 +45,7 @@ import CommunicationComplexityChecks.PartitionThickness
 import CommunicationComplexityChecks.PartitionLift
 import CommunicationComplexityChecks.PartitionProjection
 import CommunicationComplexityChecks.PartitionSimulation
+import CommunicationComplexityChecks.PartitionQuery
 
 /-!
 # Checks
