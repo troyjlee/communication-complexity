@@ -112,6 +112,14 @@ import CommunicationComplexity.ApproxDegree.Basic
 import CommunicationComplexity.NOF.Basic
 import CommunicationComplexity.NOF.Interfaces
 import CommunicationComplexity.Combinatorics.APFreeColoring
+import CommunicationComplexity.ApproxDegree.Certificate
+import CommunicationComplexity.ApproxDegree.RoundedNodes
+import CommunicationComplexity.ApproxDegree.Chebyshev
+import CommunicationComplexity.ApproxDegree.WeakDuality
+import CommunicationComplexity.ApproxDegree.Upper
+import CommunicationComplexity.ApproxDegree.Bridge
+import CommunicationComplexity.ApproxDegree.OrWitness
+import CommunicationComplexity.NOF.OrWitness
 import CommunicationComplexity.Probability.Divergence
 import CommunicationComplexity.GraphConnectivity.RandomizedLowerBound
 import CommunicationComplexity.Combinatorics.Reachability

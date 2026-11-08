@@ -658,6 +658,29 @@ the ceiling. Checks: `CommunicationComplexityChecks/APColoring.lean`.
 - **Also proves:** the character form used by Stage 10.
 - **Checks:** the witness's correlation at `m = 1`, and `chi` as a polynomial of degree `|T|`.
 
+**As built.** `ApproxDegree/{Certificate,RoundedNodes,Chebyshev,Upper,Bridge}.lean` are APPROX's
+files (commit `22c5777`) with the namespace renamed and only mechanical fixes: `p.coeff m`;
+`ite_eq_left`/`ite_eq_right` for the deprecated `if_pos`/`if_neg`; one unused `simp` argument
+dropped; the unused hypothesis of `tNode_lt` renamed `_hpos`; `Mathlib.Basic.Real.Basic` for the
+deprecated `Mathlib.Data.Real.Basic`; and `Mathlib.Algebra.BigOperators.Field` for `sum_div`.
+As separate modules, no `Finsupp.prod` rewrite or ambiguous `C` came up.
+`ApproxDegree/WeakDuality.lean` is the non-definition part of `Cube.lean` (`Approximates`,
+`no_approx_of_dualWitness`).
+`ApproxDegree/OrWitness.lean` is `Headline.lean`, split:
+- `dualWitness_OR_of_one_le` is the `D ≥ 1` branch, verbatim, returning the witness. It is the
+  only declaration under `maxHeartbeats 1000000`, and it needs it.
+- `orZeroPsi` and `orZeroDualWitness` give the `D = 0` witness.
+- `exists_dualWitness_OR` combines the two cases.
+- `approxDegree_OR_lower_explicit` is now derived from the witness by weak duality.
+
+The character form is in `NOF/OrWitness.lean`, not `Characters.lean`:
+- `orDualWitness : OrDualWitness`;
+- `sum_mul_chi_eq_zero_of_dualWitness` and `sum_mul_sgn_or_of_dualWitness`;
+- the helpers `OrWit.chiPoly` (`∏_{t ∈ T} (1 − 2 X_t)`), `OrWit.chi_eq_evalB`,
+  `OrWit.totalDegree_chiPoly_le`, `OrWit.sum_psi_eq_zero` and `OrWit.sgn_or_eq`.
+
+Checks: `CommunicationComplexityChecks/ApproxDegreePort.lean`.
+
 ### Stage 9: the pattern-tensor bound
 
 - **Files:** `NOF/Walsh.lean` and `NOF/PatternTensor.lean`, following §2.8.
