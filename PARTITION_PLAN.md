@@ -376,6 +376,24 @@ targets); `CommunicationComplexityChecks/PartitionInterfaces.lean`:
 `pointerBounds : PointerBounds`, `andPointerBounds : AndPointerBounds`, and the encoding lemmas
 (`queryComplexity_le_encode`, `unambCertWidth_encode_le`) (§2.1).
 
+**As built.** `Query/Adversary.lean`: `QueryAdv.IsAdversary` (properties (a)–(c)),
+`QueryAdv.card_unassigned_le_depth`, `QueryAdv.queryComplexity_eq_card`. Property (c) is derived
+from (b) and its case of one unassigned variable (`QueryAdv.IsAdversary.of_last`), which is all
+the pointer and `AND` adversaries prove. `AND` composition: `QueryAdv.blockAnd`,
+`QueryAdv.andAdv`, `QueryAdv.queryComplexity_blockAnd` (for `Nonempty κ`). `Query/Encoding.lean`:
+`bitEncode`, `queryComplexity_le_bitEncode` (simulation `QueryAdv.simBits` through a section
+`Function.surjInv`), `unambCertWidth_bitEncode_le` (lifts `QueryAdv.bitCerts`; no surjectivity),
+`exists_surjective_bits`. The plan's names `queryComplexity_le_encode` and
+`unambCertWidth_encode_le` became `queryComplexity_le_bitEncode` and `unambCertWidth_bitEncode_le`.
+`Partition/Pointer.lean`: the adversary `Ptr.ptrAdv` keeps the critical cells as a list, newest
+first, with the chain condition `Ptr.ChainOK`; `Ptr.queryComplexity_pointerFn` holds for every
+`k` (including `0` and `1`). The certificates `Ptr.ptrCerts` are the restrictions `restrictTo
+(Ptr.readSet j M c) M` for `Ptr.AccWith M j i₀ c` (the check with the first-pointer row and target
+explicit); `Ptr.isUnambCerts_ptrCerts` gives width `k + (k − 1)`, which is `2k − 1` for `k ≥ 1`.
+`Partition/AndPointer.lean`: generic `AND` certificates `Ptr.andCerts1` (width `q w`) and
+`Ptr.andCerts0` (width `(q − 1) w + |κ|`), then `andPointerBounds` (its hypothesis `1 ≤ q` is not
+used). Checks: `CommunicationComplexityChecks/PartitionQuery.lean`.
+
 ### Stage 3: lifting upper bounds
 
 `Partition/LiftUpper.lean`: `liftIndex_detComplexity_le`, `liftIndex_partitionNumber_le`,
