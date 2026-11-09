@@ -114,6 +114,8 @@ import CommunicationComplexity.NOF.Interfaces
 import CommunicationComplexity.NOF.Grolmusz
 import CommunicationComplexity.NOF.ExactN
 import CommunicationComplexity.NOF.Disjointness
+import CommunicationComplexity.NOF.Walsh
+import CommunicationComplexity.NOF.PatternTensor
 import CommunicationComplexity.Combinatorics.APFreeColoring
 import CommunicationComplexity.ApproxDegree.Certificate
 import CommunicationComplexity.ApproxDegree.RoundedNodes

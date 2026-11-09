@@ -807,6 +807,37 @@ Checks: `CommunicationComplexityChecks/ApproxDegreePort.lean`.
 - **Checks:** the Walsh expansion at `m = 2`, the even-multiplicity identity on a small multiset,
   and degeneracy at `p = 1`.
 
+**As built.** `NOF/PatternTensor.lean` proves `patternTensorBound_of (hC : CubeBound) :
+PatternTensorBound`, using `CubeBound` only as a hypothesis (it imports `NOF/CubeBound.lean` for
+`Cube.expect_comp_eval` and `NOF/GIP.lean` for `GIP.expect_pi_prod`). `NOF/Walsh.lean` (helpers
+in `CommunicationComplexity.NOF.Walsh`, no communication notions) has `Walsh.coeff`
+(`v̂_T = 2^{−m} ∑_z v(z) chi_T(z)`), `sum_chi_mul_chi`, `expansion`, `abs_coeff_le`,
+`coeff_eq_zero`, `sum_powerset_abs_coeff_le`, `sum_powerset_abs_coeff_eq_zero`, the odd-variable
+identity `expect_prod_sg_eq_zero` (for a uniform `z : E → Bool` over any finite `E`, a product of
+signs in which some entry occurs once averages to `0`; proved by flipping that entry,
+`flipAt`), and `abs_expect_prod_le`: if copies `c : ι` of `v` read entries `(t, e c t)` of a
+uniform table `z : Fin m → β → Bool` and `c ↦ e c t` is injective off `D`, then
+`|𝔼_z ∏_c v(t ↦ z t (e c t))| ≤ (∑_{T ⊆ D} |v̂_T|)^{|ι|}`. Helpers of `PatternTensor.lean` are in
+`CommunicationComplexity.NOF.Pattern`: `ptrs`, `degSet`, `corners` (`card_corners`: `2^p`),
+`cornerPtrs`, `cornerPtrs_injective`, `abs_expect_corner_le`, `pow_sum_coeff_le`, `splitEquiv`,
+`expect_ptrs`, `expect_subset_degSet_le`, `sum_card_gt_le`, `cornerAvg_le`
+(`𝔼_{a,b} |𝔼_z ∏_U Q| ≤ 2^{−m 2^p} 2^{−d}`) and `le_rpow_of_pow_le`. Departures from §2.8:
+- The even-multiplicity identity is replaced by the odd-variable identity: a term with some
+  `T_U ⊄ D` contains a nondegenerate index, whose entry occurs once; the other terms are bounded
+  using `|chi| = 1`, so the value `1` of the even case is never needed.
+- The bound for fixed pointers is `(∑_{T ⊆ D} |v̂_T|)^{2^p}`, which is `0` for `|D| ≤ d` and at
+  most `2^{|D| 2^p} 2^{−m 2^p}` otherwise.
+- Degeneracy: `[|D| > d] 2^{|D| 2^p} ≤ ∑_{|S| > d} [S ⊆ D] (2^{2^p})^{|S|}` (the term `S = D`),
+  and `Pr_b[S ⊆ D(a, b)] ≤ (p/M)^{|S|}` for each fixed `a` (union bound, then independence of the
+  pointer columns of `b`); `Finset.sum_powerset_apply_card` groups the subsets by size.
+- `C(m, g) ≤ (e m / g)^g` comes from `Nat.choose_le_pow_div` and `Real.pow_div_factorial_le_exp`,
+  not from `Analysis/FactorialBounds.lean`; the tail is `geom_sum_Ico_le_of_lt_one`.
+- Edge cases: `m = 0` is proved directly (orthogonality to `chi ∅` forces `v = 0`); for `m ≥ 1`,
+  `M = 0` contradicts the parameter condition (this is the only use of `1 ≤ p`). The hypothesis
+  `1 ≤ d` is not used.
+
+Checks: `CommunicationComplexityChecks/NOFPattern.lean`.
+
 ### Stage 10: disjointness
 
 - **File:** `NOF/Disjointness.lean`, following §2.9.

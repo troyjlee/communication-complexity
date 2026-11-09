@@ -51,6 +51,7 @@ import CommunicationComplexityChecks.NOFInterfaces
 import CommunicationComplexityChecks.NOFGrolmusz
 import CommunicationComplexityChecks.NOFExactN
 import CommunicationComplexityChecks.NOFDisj
+import CommunicationComplexityChecks.NOFPattern
 import CommunicationComplexityChecks.APColoring
 import CommunicationComplexityChecks.ApproxDegreePort
 import CommunicationComplexityChecks.NOFGip
