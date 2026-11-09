@@ -49,9 +49,12 @@ For the induction step of [RY15] Appendix B, with `p + 1` constrained players an
 
 * `DisjBlockDiscBound` ([She12] Theorem 4.2; [RY15] (7)): for every cylinder intersection `C`,
   `(Σ_{x ∈ V} 1_C(x) σ(x))² · ∏ᵢ |Bᵢ| ≤ |V|² (2^p − 1)^{2|I|}`, with `V = validSet B y` and
-  `σ = blockSign B`. Dividing by `|V|² ∏ᵢ |Bᵢ|` and taking square roots gives [RY15] (7):
-  `|𝔼_V 1_C σ| ≤ ∏ᵢ (2^p − 1)/√|Bᵢ|`. The squared form needs neither square roots nor
-  divisions; an empty block makes `V` empty, and then both sides are `0`.
+  `σ = blockSign B`. When `V` is nonempty (so every block is nonempty), dividing by
+  `|V|² ∏ᵢ |Bᵢ|` and taking square roots gives [RY15] (7): `|𝔼_V 1_C σ| ≤ ∏ᵢ (2^p − 1)/√|Bᵢ|`.
+  For `p ≥ 1`, `V` is nonempty exactly when every block is nonempty; for `p = 0` (where the
+  common part of no sets is the whole block), exactly when every block has one element. When `V`
+  is empty there is no distribution to average over, and both sides of the squared form are `0`.
+  The squared form needs neither square roots nor divisions.
 * `BlockPairEstimate` ([RY15] (10)–(13)): for every block `B` of size `ℓ`,
   `ℓ · Σ_{x ∈ blockValid B} Σ_{s ∈ firstChoices x B} pairFactor p B x s / |firstChoices x B|
   ≤ (2^{p+1} − 1)² · |blockValid B|`.
@@ -172,7 +175,9 @@ end DisjDet
 squared and without divisions. For `p` constrained players and pairwise disjoint blocks `B`,
 every cylinder intersection `C` satisfies
 `(Σ_{x ∈ V} 1_C(x) σ(x))² · ∏ᵢ |Bᵢ| ≤ |V|² (2^p − 1)^{2|I|}`, where `V = validSet B y` and
-`σ = blockSign B`. That is, `|𝔼_V 1_C σ| ≤ ∏ᵢ (2^p − 1)/√|Bᵢ|` when every block is nonempty.
+`σ = blockSign B`. That is, `|𝔼_V 1_C σ| ≤ ∏ᵢ (2^p − 1)/√|Bᵢ|` when `V` is nonempty (for
+`p ≥ 1`: every block nonempty; for `p = 0`: every block a singleton). When `V` is empty both sides
+are `0`.
 -/
 def DisjBlockDiscBound : Prop :=
   ∀ (p : ℕ) {U I : Type} [Fintype U] [DecidableEq U] [Fintype I] (B : I → Finset U)
