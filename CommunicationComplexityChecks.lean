@@ -50,6 +50,7 @@ import CommunicationComplexityChecks.PartitionMain
 import CommunicationComplexityChecks.NOFInterfaces
 import CommunicationComplexityChecks.NOFMain
 import CommunicationComplexityChecks.DisjDetInterfaces
+import CommunicationComplexityChecks.DisjDetBlockPair
 import CommunicationComplexityChecks.NOFGrolmusz
 import CommunicationComplexityChecks.NOFExactN
 import CommunicationComplexityChecks.NOFDisj

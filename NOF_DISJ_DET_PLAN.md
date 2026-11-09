@@ -339,6 +339,31 @@ the trivial protocol. The counts use `decide`, with a local `maxRecDepth` for th
   far from tight, because (14) drops the condition `Z = 1`; the checks test the inequality, not
   equality.
 
+**As built.** `NOF/DisjDet/BlockPair.lean` proves `blockPairEstimate : BlockPairEstimate` in
+`CommunicationComplexity.NOF`, with helpers in `DisjDet.BlockPair`; it imports only
+`Interfaces` and uses nothing from Stage 2. The split and the symmetry are as in §2.5:
+`pairFactor / |A| = f₀ + (2^p − 1)² (f₁ + f₁')/2`, and the involution
+`(x, s) ↦ (withFirst x s, x (some 0))` (`sum_swap`) gives `W'₁ = W₁`. Per configuration,
+`firstChoices x B` is parametrized by `c' ∈ w` and `P ⊆ B ∖ w` (`sum_firstChoices_decomp`), so
+`|A(x)| = |w| 2^{|B ∖ w|}` (`card_firstChoices`), the `Z = 0` part of `x` is `1/|w(x)|`
+(`sum_same_div`), and the `Z = 1` part is at most `2/|S₀ ∩ B|` (`sum_diff_div_le`): for
+`c' ≠ c(x)`, `Q = insert c(x) (T ∖ P)` with `T = (S₀ ∩ B) ∖ w`, and
+`(|T| + 1) Σ_{P ⊆ D} 1/(|T ∖ P| + 1) ≤ 2 · 2^{|D|}` for `T ⊆ D`
+(`card_add_one_mul_sum_sdiff_le`, from `(t + 1) C(t, m) = C(t + 1, m + 1)(m + 1)`).
+**Departure from §2.5:** the global counts neither group by `w` nor use the key count (14), and
+`|𝒱(B)|` is never computed. One bijection (`transport`) replaces the membership vector of the
+common element by a vector of `P ∖ fullVec` and relates `𝒱(B)` to `𝒩 = noCommon B`, the
+configurations inside `B` with no common element. Three choices of `P` give
+`ℓ |𝒩| = (2^{p+1} − 1) |𝒱(B)|` (`card_mul_card_noCommon`), `Σ_{𝒱} 1/|w| ≤ |𝒩|`
+(`sum_inv_card_restCommon_le`, hence (12)) and `(2^p − 1) Σ_{𝒱} 1/|S₀ ∩ B| ≤ |𝒩|`
+(`sum_inv_card_first_le`, hence (13) without dividing by `2^p − 1`). So neither `p = 0` nor
+`B = ∅` is a special case. Checks (`CommunicationComplexityChecks/DisjDetBlockPair.lean`):
+`|𝒱| = 24`, `|𝒩| = 36` at `p = 1, ℓ = 2` and `56`, `196` at `p = 2, ℓ = 2`; the vector counts
+behind `transport`; the `|w|` and `|S₀ ∩ B|` splits at `p = 1, ℓ = 2` (`Σ 1/|w| = W₀ = 20 ≤ 36`);
+the per-configuration lemmas on one configuration at `p = 1, ℓ = 3`; and `blockPairEstimate` at
+`p = 1, ℓ = 2`, at `B = ∅` (both sides `0`) and at `p = 0, ℓ = 1`, where both sides equal `2`.
+The checks of (14) and of the strengthened (13) listed above were dropped with that route.
+
 ### Stage 4: the discrepancy bound
 
 - **File:** `NOF/DisjDet/Discrepancy.lean`. Proves
