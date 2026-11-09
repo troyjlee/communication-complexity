@@ -763,6 +763,37 @@ Checks: `CommunicationComplexityChecks/ApproxDegreePort.lean`.
 - **Content:** proves `nofDisj_lowerBound_of`, which takes the three pinned `Prop`s as hypotheses.
 - **Checks:** the embedding on one input at `p = 1, m = 2, M = 2`, and padding.
 
+**As built.** `NOF/Disjointness.lean` proves `nofDisj_lowerBound_of (hG :
+NofGeneralizedDiscrepancy) (hW : OrDualWitness) (hP : PatternTensorBound) : NofDisjLowerBound`
+with `c₀ = 1 / (5 · 10⁶)` and `C₀ = 4`, uniform in `k` and `n`, through
+`Disj.nofDisj_lowerBound_explicit` (the bound with these constants); the helpers are in
+`CommunicationComplexity.NOF.Disj`. The pattern form is `Disj.patternOR_lowerBound`
+(`2/15 ≤ 2^c 2^{−D/2^p}` for `p ≥ 1`, `D = ⌊√m / 30⌋₊ ≥ 1`, `2 e p 2^{2^p} m ≤ D M`,
+`ε ≤ 1/3`) and `Disj.patternOR_lowerBound_logb` (`D / 2^p − log₂ (15/2) ≤ c`). Uniformity of
+`select` is `Disj.expect_comp_select` (for `M ≥ 1`, which the hypotheses force): resample the
+table with `Cube.expect_update`, then `Disj.expect_comp_evalAt` splits each row at its selected
+column with `Equiv.piSplitAt`. The witness is `Disj.liftPsi`, `Ψ w = 2^m v(select w) / |W|`; this
+is the plan's `v(select w) / (|W| 𝔼|v ∘ select|)`, since `𝔼|v ∘ select| = 2^{−m}` when
+`∑ |v| = 1`. The embedding is `Disj.reduction`, a `NOFProblem.Reduction` from `patternOR p m M`
+to the complement of `(nofDisj (p + 1) n).relabel (finSuccEquiv p).symm` for `m M^p ≤ n`. Column
+`(t, s)` is `Disj.colIdx` (`finProdFinEquiv`, `finFunctionFinEquiv`, then `Fin.castLE`, so the
+padding is part of the same reduction rather than a separate one), and the rows `Disj.embedRow`
+are `decide (∃ q, colIdx q = j ∧ …)`, so padding entries are `false` without inverting the
+column map; `Disj.exists_allOnes_iff` is the all-ones-column property. **Departure (parameters,
+step 4):** instead of `M = ⌈2 e p 2^{2^p} m / D⌉` and the largest `m`, with `p = k − 1`,
+`A = 2 e p 2^{2^p}` (`Disj.coefA`), `B = 900 · 901^p · A^p` (`Disj.coefB`),
+`X = (n / B)^{1/(p+2)}` and `j = ⌊X⌋₊`, the choice is `m = 900 j²` (so `D = j` exactly,
+`Disj.floor_sqrt_nine_hundred`) and `M = ⌈900 A j⌉₊`; then `m M^p ≤ B j^{p+2} ≤ n` and
+`c ≥ X / 2^p − 4` (`Disj.param_le`). When `j = 0` (in particular `n = 0`, where
+`X = 0^{1/(p+2)} = 0`) the bound `X / 2^p − 4` is negative. `Disj.lower_le` uses
+`B^{1/(p+2)} ≤ 900 · 901 · A`, `p 2^p 2^{2^p} ≤ 2^{2^k}` (`Disj.mul_two_pow_le`) and
+`e < 3` (`Real.exp_one_lt_three`, from `Mathlib.Analysis.Complex.ExponentialBounds`). Checks:
+`CommunicationComplexityChecks/NOFDisj.lean` (the embedded rows at `p = 1, m = 2, M = 2`, with a
+selected and an unselected `1`, through the relabeling and the complement; padding at `n = 5`;
+the degree `1` at `m = 900` and `0` at `m = 899`; the parameters at `k = 2, n = 2 · 10⁷`, where
+`j ≥ 1`; `n = 0`; no protocol of cost `8` for `nofDisj 2 (10²⁷)` given the hypotheses; and
+satisfiability, with only `PatternTensorBound` left open).
+
 ### Stage 11: integration
 
 - **File:** `NOF/Main.lean`.
