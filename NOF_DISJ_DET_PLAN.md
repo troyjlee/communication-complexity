@@ -19,8 +19,9 @@ The proof has two parts:
    `1/4`, and `c ≥ m + 1`.
 
 **Status.** Stage 1 states the definitions and the three targets (`NOF/DisjDet/Interfaces.lean`),
-with checks in `CommunicationComplexityChecks/DisjDetInterfaces.lean`; nothing is proved yet.
-Each later stage is done when its subsection in §4 ends with an **As built** paragraph.
+with checks in `CommunicationComplexityChecks/DisjDetInterfaces.lean`. Every later stage is done
+exactly when its subsection in §4 ends with an **As built** paragraph naming its files and main
+declarations. Stage 6 replaces this paragraph with a final summary.
 
 **Sources.**
 - [RY15] A. Rao and A. Yehudayoff, *Simplified lower bounds on the multiparty communication
@@ -103,8 +104,11 @@ restatement by `Iff.rfl`, and `disjDetTargets` collects the three at the end.
 
 - **Squared form, no square roots or divisions.** [RY15] (7) bounds an expectation by
   `∏ (2^{k−1} − 1)/√ℓᵢ`. `DisjBlockDiscBound` squares it and multiplies through by `|V|²` and
-  `∏ |Bᵢ|`. The two are equivalent when every block is nonempty. An empty block makes `V` empty,
-  and then both sides of the pinned form are `0 ≤ …`.
+  `∏ |Bᵢ|`. The two are equivalent when `V = validSet B y` is nonempty, which forces every
+  block to be nonempty. For `p ≥ 1` that is exactly the condition; for `p = 0`, where the common
+  part of no sets is the whole block, `V` is nonempty exactly when every block is a singleton.
+  When `V` is empty there is nothing to average over, and both sides of the pinned form are
+  `0`.
 - **The induction starts at one player.** At `p = 0` the only player is the free one. A
   cylinder intersection is `∅` or everything. A valid block has exactly one element (the common
   part of zero sets is the whole block), and `Σ_V σ = 0` once there is a block, which matches
@@ -326,6 +330,36 @@ the trivial protocol. The counts use `decide`, with a local `maxRecDepth` for th
     of the smaller game; a one-player cylinder intersection is `∅` or `univ`.
 - **Checks:** the counts at `ℓ ∈ {1, 2, 3}` and `p ∈ {0, 1, 2}`; the factorization on two
   blocks; the pullback on a concrete rectangle.
+
+**As built.** `NOF/DisjDet/Blocks.lean` (namespace `DisjDet`; helpers in `DisjDet.Blocks`).
+Factorization: `boxSet` and `sum_boxSet_prod`, proved by induction on the set of blocks over any
+commutative semiring (`Blocks.sum_boxSet_prod'`); `sum_validSet_prod` and `card_validSet`, with
+inputs written element-major (`Function.swap`), validity of each block as an indicator factor,
+and `Blocks.sum_boxSet_unit_congr` to change the default off a block. One block:
+`card_blockValid` (`|𝒱(B)| = ℓ (2^p − 1)^{ℓ−1} 2^ℓ`, split by the common element, each part a
+`Fintype.piFinset` of per-element sets of membership vectors), `two_mul_card_blockValid_disjoint`
+(toggling the free player at the common element), `sum_validSet_blockSign` and
+`card_validSet_allDisjoint`. Player `some 0`: `drop` and `insert0` with `drop_insert0`,
+`insert0_drop`, `insert0_some_zero` (simp) and `withFirst_eq_insert0`; `globalChoices` (`A(x)`)
+with `globalChoices_withFirst`, `self_mem_globalChoices`, `withFirst_mem_validSet`,
+`card_globalChoices` (`|A(x)| = ∏ᵢ |firstChoices x (B i)|`) and `sum_validSet_eq_sum_drop`;
+`sum_pairs_prod`, the pair sum of §2.4 as a product of per-block sums over `blockValid` and
+`firstChoices` (pairs `(x, s)` as element-major functions into `(Option (Fin (p + 1)) → Bool) ×
+Bool`; every denominator is positive on the summed pairs, `Blocks.card_firstChoices_pos`).
+`sq_sum_fiber_le` (§2.1) follows from `Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul`. Cylinders:
+`isCylIntersection_split` (`C = S₀ ∩ R`, membership in `S₀` read on `drop x`; fixing player
+`some 0` to `a` and to `b` in `R` gives a cylinder intersection of the game with players
+`Option (Fin p)`) and `isCylIntersection_zero`. Departures: the counts are stated for `p`
+constrained players (`(2^p − 1)^{ℓ−1}`, the plan's formula with `p + 1` shifted); the element-wise
+count uses `Fintype.card_piFinset` instead of `Finset.prod_univ_sum`; `sum_validSet_blockSign`
+assumes `[Nonempty I]` (with no block the sum is `1`). Checks
+(`CommunicationComplexityChecks/DisjDetBlocks.lean`): `card_blockValid` against `decide` for
+`p ≤ 2`, `ℓ ≤ 3` and for a block inside a larger universe; the half count; two blocks
+(`|V| = 16 = 8 · 2`, a concrete factorization `24 = 8 · 3`, `Σ_V σ = 0` counted, `4` all-disjoint
+inputs); `card_globalChoices` (`4 = 4 · 1`, and `0` when a block has no replacement); the
+regrouping by fibers; `sum_pairs_prod` at `Φ ≡ 1` gives back `card_validSet`; `I` empty; `p = 0`;
+`sq_sum_fiber_le` at concrete values; the pullback on a three-player rectangle; and
+`isCylIntersection_zero`.
 
 ### Stage 3: the per-block estimate
 
