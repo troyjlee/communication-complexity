@@ -710,6 +710,30 @@ the ceiling. Checks: `CommunicationComplexityChecks/APColoring.lean`.
 - **Discharges:** `GipUpperBound`.
 - **Checks:** runs at `k = 3, n = 3` on a few inputs, and the cost at `k = 2`.
 
+**As built.** `NOF/Grolmusz.lean` proves `gipUpperBound : GipUpperBound` with the exact pinned
+count, through `Grolmusz.protocol m n` for `k = m + 2` players (written `m + 1 + 1`, rows `≥ 1`
+indexed by `Fin.succ`), with `depth_protocol_le` (`(m + 1)(numBlocks m n + 1)`) and
+`run_protocol`; helpers are in `CommunicationComplexity.NOF.Grolmusz`. Parities are in
+`ZMod 2`. Departures from §2.5:
+- `Z_β` is never listed in order. `pat r t` is the column with `r l || (t ≤ l)` in row `l.succ`
+  (`true` in row `0`), so `S_t = {l ∈ Z | l < t}` is cut by a threshold. Player `i.succ`'s term
+  for a column is `chainTerm_eq`: `[c = pat r i] + [c = pat r (i + 1)]`, also for `i ∉ Z`,
+  where the two patterns coincide; the chain is then a telescoping sum over all `i`
+  (`sum_telescope`).
+- The chain identity is proved per column (`sum_chainTerm`) and summed into the per-block
+  identity `sum_chainBit` ([LS09] Lemma 9.1, parity case); `chainBit_eq_card` restates a chain
+  bit as the parity of a count, and `chainBit_congr` is its blindness.
+- Blocks: column `j` is in block `j / (2^{m+1} − 1)` (`block`, `blockCols`), a block has at most
+  `2^{m+1} − 1` columns (`card_blockCols_le`), and player `0`'s string is a classical choice
+  (`missing`, from `exists_missing`), sent with `sendVal` through `Equiv.curry` and
+  `finProdFinEquiv`. The players `1, …, m + 1` speak in `seqAll`. The protocol is
+  noncomputable; the chain bits are computable.
+Checks (`CommunicationComplexityChecks/NOFGrolmusz.lean`): the cost at `k = 3, n = 3`, at
+`k = 2` and at `n = 0`; blocks at `k = 3`; the chain bits of a concrete `3 × 3` block by
+`decide`, for two missing strings, and a present string for which the identity fails;
+`gipUpperBound` at concrete parameters; and outputs on concrete inputs through `run_protocol`
+(the protocol's `run` itself does not evaluate).
+
 ### Stage 7: Exact-`N`
 
 - **File:** `NOF/ExactN.lean`, following §2.6.
