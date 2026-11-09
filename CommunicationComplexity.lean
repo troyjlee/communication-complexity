@@ -111,6 +111,7 @@ import CommunicationComplexity.Partition.Main
 import CommunicationComplexity.ApproxDegree.Basic
 import CommunicationComplexity.NOF.Basic
 import CommunicationComplexity.NOF.Interfaces
+import CommunicationComplexity.NOF.Main
 import CommunicationComplexity.NOF.Grolmusz
 import CommunicationComplexity.NOF.ExactN
 import CommunicationComplexity.NOF.Disjointness

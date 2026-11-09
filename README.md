@@ -1,6 +1,7 @@
 # Communication complexity in Lean
 
-A Lean 4 library for two-party communication complexity. Its first substantial application is the
+A Lean 4 library for two-party communication complexity, with a multiparty extension in the
+number-on-the-forehead model. Its first substantial application is the
 nondeterministic lower bound of Zhijun Zhang, *Settling Nondeterministic Communication Complexity
 of Graph Connectivity* (ECCC TR26-269, [`docs/nondeterministic.pdf`](docs/nondeterministic.pdf)),
 Theorem 4.1.
@@ -253,6 +254,29 @@ Theorem 4.1.
     `χ_b(f ∘ g^N) ≥ m` for nonconstant `f`.
   - `partitionTargets` collects the seven targets of `Partition/Interfaces.lean`, without
     hypotheses.
+
+- **Number on the forehead** ([plan](NOF_PLAN.md)): `k` players, where player `i` sees every
+  input except its own `x_i`, and writes on a shared blackboard (`NOF/`, after Lee and
+  Shraibman, Chapters 8–9).
+  - **The model**: deterministic and public-coin protocols, cylinder intersections, and the
+    partition bound (`nofPartitionBound`); with two players it is the two-party model
+    (`nofTwoParty`); the discrepancy method and its generalized (dual) form
+    (`nofDiscrepancyMethod`, `nofGeneralizedDiscrepancy`).
+  - **The cube bound** (`cubeBound`, Babai–Nisan–Szegedy in Chattopadhyay's form): the
+    `2^{k−1}`-th power of a cylinder intersection's correlation is at most a cube average.
+  - **Generalized inner product**: every public-coin protocol with error `ε < 1/2` costs at least
+    `n / 4^{k−1} + log₂ (1 − 2ε)` (`gipLowerBound`, Babai–Nisan–Szegedy), and Grolmusz's protocol
+    costs `(k − 1)(⌈n / (2^{k−1} − 1)⌉ + 1)` (`gipUpperBound`); side by side in `gip_bounds`.
+  - **Disjointness** (`nofDisjLowerBound`, Lee–Shraibman and Chattopadhyay–Ada): at error `1/3`,
+    `c ≥ n^{1/(k+1)} / (5 · 10⁶ · 2^{2^k}) − 4` for every `k ≥ 2` and `n`
+    (`nofDisj_lowerBound_explicit`), through pattern tensors (`patternTensorBound`) and the dual
+    witness for `OR` (`orDualWitness`, ported from the approximate-degree library `ApproxDegOr`).
+  - **Exact-`N`** (Chandra–Furst–Lipton): three players decide whether their numbers in
+    `{0, …, N}` sum to `N`. No protocol of cost `c` works once `N` passes the corners-theorem
+    threshold (`exactNLowerBound`), and `35 √(log₂ N)` bits suffice for `N ≥ 2` through
+    Behrend's construction (`exactNUpperBound`).
+  - **Equality**: `2` bits for `k ≥ 3` players, and at least `n` for two (`nofEquality`).
+  - `nofTargets` collects the thirteen targets of `NOF/Interfaces.lean`, without hypotheses.
 
 **Still open:** planarity in Theorem 6.2 (Mathlib has no planar graphs).
 

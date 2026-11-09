@@ -426,6 +426,10 @@ not yet implemented.
 
 ## Number on the forehead (`NOF_PLAN.md`)
 
+- `NOF/Interfaces.lean` pins the thirteen targets with `Iff.rfl` theorems, and `NOF/Main.lean`
+  discharges the last three; `nofTargets` collects all thirteen. The conditional steps
+  `gip_lowerBound_of`, `patternTensorBound_of` and `nofDisj_lowerBound_of` take pinned targets as
+  hypotheses. The final theorems take none.
 - **Separate types.** `NOF/` has its own problem type (`NOFProblem`) and protocol type
   (`NOFProtocol`), in namespace `CommunicationComplexity.NOF`. The two-party types are unchanged.
   `NofTwoParty` ties the models together through `NOFProblem.toTwoParty`, where Alice holds `x 0`

@@ -3,7 +3,7 @@
 Add the `k`-party number-on-the-forehead (NOF) model to the library. In this model the input is
 `x = (x₁, …, x_k)`, and player `i` sees every `x_j` except its own `x_i`. The players write on a
 blackboard that everyone sees. For `k = 2` this is the two-party model with the players' roles
-swapped. The library is two-party only today.
+swapped. Before this plan, the library was two-party only.
 
 The plan covers four things:
 1. **The model.** Deterministic and public-coin protocols, and cylinder intersections, which play
@@ -18,12 +18,18 @@ The plan covers four things:
    decide whether they sum to `N`. The cost tends to infinity, by Mathlib's corners theorem, and it
    is `O(√log N)`, by Mathlib's Behrend construction.
 
-**Status.** Stage 1 states the definitions and the thirteen targets (`NOF/Basic.lean`,
-`ApproxDegree/Basic.lean`, `NOF/Interfaces.lean`), with checks in
-`CommunicationComplexityChecks/NOFInterfaces.lean`. Every later stage is done exactly when its
-subsection in §4 ends with an **As built** paragraph naming its files and main declarations.
-Targets that a stage proves from other pinned `Prop`s are discharged outright in Stage 11, which
-also replaces this paragraph with a final summary.
+**Status: complete.** All eleven stages are done; each subsection of §4 ends with an **As built**
+paragraph naming its files and main declarations. The thirteen targets of `NOF/Interfaces.lean`
+are proved without hypotheses, and `nofTargets` (`NOF/Main.lean`) collects them; each uses only
+the axioms `propext`, `Classical.choice` and `Quot.sound`. The headline constants are:
+- generalized inner product: `c ≥ n / 4^{k−1} + log₂ (1 − 2ε)` for public coins
+  (`gipLowerBound`), and Grolmusz's protocol of cost `(k − 1)(⌈n / (2^{k−1} − 1)⌉ + 1)`
+  (`gipUpperBound`);
+- disjointness: `c ≥ n^{1/(k+1)} / (5 · 10⁶ · 2^{2^k}) − 4` at error `1/3`, for every `k ≥ 2`
+  and `n` (`nofDisj_lowerBound_explicit`);
+- Exact-`N`: no protocol of cost `c` once `N + 1 ≥ cornersTheoremBound (2^{−(c+1)} / 9)`
+  (`not_hasNOFProtocol_exactN`), and at most `35 √(log₂ N)` bits for `N ≥ 2` (`exactNUpperBound`);
+- equality: `2` bits for `k ≥ 3`, and at least `n` for `k = 2` (`nofEquality`).
 
 **Sources.**
 - [LS09] T. Lee and A. Shraibman, *Lower Bounds in Communication Complexity*, Foundations and
@@ -883,6 +889,21 @@ satisfiability, with only `PatternTensorBound` left open).
   - `nofTargets`;
   - update the README and `docs/CONVENTIONS.md`, and add "As built" notes to this plan.
 
+**As built.** `NOF/Main.lean` supplies the hypotheses of the three conditional stages:
+`gipLowerBound := gip_lowerBound_of nofDiscrepancyMethod cubeBound`,
+`patternTensorBound := patternTensorBound_of cubeBound` and
+`nofDisjLowerBound := nofDisj_lowerBound_of nofGeneralizedDiscrepancy orDualWitness
+patternTensorBound`. `nofTargets` is the conjunction of the thirteen targets, in the order of
+`NOF/Interfaces.lean`. Corollaries: `nofDisj_lowerBound_explicit` (the explicit constants
+`c₀ = 1/(5 · 10⁶)` and `C₀ = 4`, without hypotheses); `gip_deterministic_lowerBound`
+(`n / 4^{k−1} ≤ c`, the error-`0` case); `gip_publicCoin_oneThird`
+(`n / 4^{k−1} − log₂ 3 ≤ c`); and `gip_bounds`, Grolmusz's protocol next to the error-`1/3`
+bound. Checks: `CommunicationComplexityChecks/NOFMain.lean` (the components of `nofTargets`; no
+protocol of cost `1` for `gip 2 8` or of cost `3` for `gip 3 64`; no error-`1/3` protocol of cost
+`2` for `gip 2 16`; both GIP bounds at `k = 3, n = 6`; no error-`1/3` protocol of cost `8` for
+`nofDisj 2 (10²⁷)`, now without hypotheses; disjointness at `n = 0` and on the trivial protocol;
+the pattern-tensor bound at `m = 0`).
+
 ## 5. Schedule and parallel tracks
 
 ```
@@ -916,9 +937,9 @@ Stage 1 ─┬─ Stage 2 (model) ─────────┬─ Stage 6 (Gro
 | `OR` dual witness | degree `⌊(1 − 2ε)/(10(1 − ε)) √m⌋₊`; at `ε = 2/5`, `⌊√m / 30⌋₊` with correlation `> 4/5` |
 | pattern tensors | `|𝔼 1_C Q| ≤ 2^{−m} 2^{−d/2^p}` when `d M ≥ 2 e p 2^{2^p} m` |
 | disjointness, pattern form | `c ≥ D / 2^p − log₂ (15/2)` at error `1/3` |
-| disjointness | `c ≥ c₀ n^{1/(k+1)} / 2^{2^k} − C₀`, with `c₀`, `C₀` recorded as built |
+| disjointness | `c ≥ c₀ n^{1/(k+1)} / 2^{2^k} − C₀`, with `c₀ = 1/(5 · 10⁶)` and `C₀ = 4` (as built) |
 | Exact-`N`, lower bound | no protocol of cost `c` once `N + 1 ≥ cornersTheoremBound (1 / (9 · 2^{c+1}))` |
-| Exact-`N`, upper bound | `⌈log₂ K⌉ + 2` with `K ≤ 2 e^{4√(ln L)} (ln L + 1) + 1`, `L = 5N + 1`; then `C √(log₂ N)` |
+| Exact-`N`, upper bound | `⌈log₂ K⌉ + 2` with `K ≤ 2 e^{4√(ln L)} (ln L + 1) + 1`, `L = 5N + 1`; then `35 √(log₂ N)` for `N ≥ 2` (as built) |
 
 ## 7. Validation and completion gates
 
