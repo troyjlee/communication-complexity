@@ -111,6 +111,8 @@ import CommunicationComplexity.Partition.Main
 import CommunicationComplexity.ApproxDegree.Basic
 import CommunicationComplexity.NOF.Basic
 import CommunicationComplexity.NOF.Interfaces
+import CommunicationComplexity.NOF.Walsh
+import CommunicationComplexity.NOF.PatternTensor
 import CommunicationComplexity.Combinatorics.APFreeColoring
 import CommunicationComplexity.ApproxDegree.Certificate
 import CommunicationComplexity.ApproxDegree.RoundedNodes
