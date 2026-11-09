@@ -22,9 +22,9 @@ The plan covers four things:
 paragraph naming its files and main declarations. The thirteen targets of `NOF/Interfaces.lean`
 are proved without hypotheses, and `nofTargets` (`NOF/Main.lean`) collects them; each uses only
 the axioms `propext`, `Classical.choice` and `Quot.sound`. The headline constants are:
-- generalized inner product: `c ≥ n / 4^{k−1} + log₂ (1 − 2ε)` for public coins
-  (`gipLowerBound`), and Grolmusz's protocol of cost `(k − 1)(⌈n / (2^{k−1} − 1)⌉ + 1)`
-  (`gipUpperBound`);
+- generalized inner product, for `k ≥ 2` players: `c ≥ n / 4^{k−1} + log₂ (1 − 2ε)` for public
+  coins with error `ε < 1/2` (`gipLowerBound`), and Grolmusz's protocol of cost
+  `(k − 1)(⌈n / (2^{k−1} − 1)⌉ + 1)` (`gipUpperBound`);
 - disjointness: `c ≥ n^{1/(k+1)} / (5 · 10⁶ · 2^{2^k}) − 4` at error `1/3`, for every `k ≥ 2`
   and `n` (`nofDisj_lowerBound_explicit`);
 - Exact-`N`: no protocol of cost `c` once `N + 1 ≥ cornersTheoremBound (2^{−(c+1)} / 9)`

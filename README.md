@@ -264,9 +264,10 @@ Theorem 4.1.
     (`nofDiscrepancyMethod`, `nofGeneralizedDiscrepancy`).
   - **The cube bound** (`cubeBound`, Babai–Nisan–Szegedy in Chattopadhyay's form): the
     `2^{k−1}`-th power of a cylinder intersection's correlation is at most a cube average.
-  - **Generalized inner product**: every public-coin protocol with error `ε < 1/2` costs at least
-    `n / 4^{k−1} + log₂ (1 − 2ε)` (`gipLowerBound`, Babai–Nisan–Szegedy), and Grolmusz's protocol
-    costs `(k − 1)(⌈n / (2^{k−1} − 1)⌉ + 1)` (`gipUpperBound`); side by side in `gip_bounds`.
+  - **Generalized inner product**, for `k ≥ 2` players: every public-coin protocol with error
+    `ε < 1/2` costs at least `n / 4^{k−1} + log₂ (1 − 2ε)` (`gipLowerBound`,
+    Babai–Nisan–Szegedy), and Grolmusz's protocol costs `(k − 1)(⌈n / (2^{k−1} − 1)⌉ + 1)`
+    (`gipUpperBound`); side by side in `gip_bounds`.
   - **Disjointness** (`nofDisjLowerBound`, Lee–Shraibman and Chattopadhyay–Ada): at error `1/3`,
     `c ≥ n^{1/(k+1)} / (5 · 10⁶ · 2^{2^k}) − 4` for every `k ≥ 2` and `n`
     (`nofDisj_lowerBound_explicit`), through pattern tensors (`patternTensorBound`) and the dual
