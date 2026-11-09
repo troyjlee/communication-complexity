@@ -49,6 +49,7 @@ import CommunicationComplexityChecks.PartitionQuery
 import CommunicationComplexityChecks.PartitionMain
 import CommunicationComplexityChecks.NOFInterfaces
 import CommunicationComplexityChecks.NOFGrolmusz
+import CommunicationComplexityChecks.NOFExactN
 import CommunicationComplexityChecks.APColoring
 import CommunicationComplexityChecks.ApproxDegreePort
 import CommunicationComplexityChecks.NOFGip

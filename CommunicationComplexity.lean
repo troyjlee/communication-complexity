@@ -112,6 +112,7 @@ import CommunicationComplexity.ApproxDegree.Basic
 import CommunicationComplexity.NOF.Basic
 import CommunicationComplexity.NOF.Interfaces
 import CommunicationComplexity.NOF.Grolmusz
+import CommunicationComplexity.NOF.ExactN
 import CommunicationComplexity.Combinatorics.APFreeColoring
 import CommunicationComplexity.ApproxDegree.Certificate
 import CommunicationComplexity.ApproxDegree.RoundedNodes
