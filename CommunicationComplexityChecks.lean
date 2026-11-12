@@ -52,6 +52,7 @@ import CommunicationComplexityChecks.NOFMain
 import CommunicationComplexityChecks.DisjDetInterfaces
 import CommunicationComplexityChecks.DisjDetBlocks
 import CommunicationComplexityChecks.DisjDetBlockPair
+import CommunicationComplexityChecks.DisjDetDiscrepancy
 import CommunicationComplexityChecks.NOFGrolmusz
 import CommunicationComplexityChecks.NOFExactN
 import CommunicationComplexityChecks.NOFDisj

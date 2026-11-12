@@ -408,6 +408,33 @@ The checks of (14) and of the strengthened (13) listed above were dropped with t
   rectangle with nonzero correlation (`−1/(2ℓ)` on one block of size `ℓ`), so the bound is not
   `0 ≤ 0`.
 
+**As built.** `NOF/DisjDet/Discrepancy.lean` proves
+`disjBlockDiscBound_of (h : BlockPairEstimate) : DisjBlockDiscBound` in
+`CommunicationComplexity.NOF` by induction on `p` (`Disc.BoundAt`, `Disc.boundAt_zero`,
+`Disc.boundAt_succ`), with helpers in `DisjDet.Disc`. It uses `h` only in the factorization step
+and takes from Stage 3 only `BlockPair.card_firstChoices` and basic lemmas, not
+`blockPairEstimate`. Cauchy–Schwarz is `Disc.sq_sum_le` (summand `Disc.pairL`). The
+decomposition is `Disc.sum_pairL_le`: the summed pairs (`Disc.pairs`) are grouped by
+`Disc.classKey`, that is player `some 0`'s set, the replacement, the pattern `Disc.zPat` and the
+normal form `Disc.normal` of `drop x` (forgetting `D`). The key lemma `Disc.fiber_eq_image`
+states that a class is exactly the image of `validSet (Disc.newBlocks B a s Z) o` under
+`z' ↦ (insert0 a z', s)`; its inclusions are `Disc.drop_mem_of_classKey_eq` and
+`Disc.mem_pairs_of_mem_validSet`, and its core is `Disc.common_insert0_eq`. On a class, `|A|`
+(`Disc.card_globalChoices_insert0`) and `∏ᵢ pairFactor` (`Disc.pairFactor_congr`) are constant,
+and `L = 1_{C'} σ'` (`Disc.pairL_eq`, `Disc.blockSign_mul_blockSign`). `Disc.class_bound` applies
+the inductive hypothesis and compares squares through `Disc.amgm_block`, so no square root is
+taken. The factorization is Stage 2's `sum_pairs_prod` and `card_validSet`. Departures: the class
+key is a structure `Disc.ClassKey`, because the `DecidableEq` instance of the 4-tuple exceeds the
+default instance-search size; `Disc.pairs` is `@[irreducible]`, so that concrete instances do not
+make the elaborator evaluate it. Checks (`CommunicationComplexityChecks/DisjDetDiscrepancy.lean`):
+the key lemma at `p = 1` on one block of size `3`, with `S₀ = {0, 1}`, `S₁ = {0, 2}` and
+`s = {1, 2}` (`Z = 1`, `Q = {0}`, `Q' = {2}`). The class, counted from the definitions by
+`decide +kernel`, has `4` pairs, as does the predicted `validSet`; with `s = {0}` (`Z = 0`) the
+class is one pair. At `p = 1` on one block of size `2`, the rectangle "the free set is empty"
+has `Σ_V 1_C σ = −2` (correlation `−1/4`), so the instance reads `8 ≤ 64`. Edge cases: `p = 0`
+(one block of size `1`: both sides `0`; no block: both sides `1`), `I` empty at `p = 1` (both
+sides `1`) and an empty block (both sides `0`).
+
 ### Stage 5: the lower bound
 
 - **File:** `NOF/DisjDet/LowerBound.lean`. Proves
