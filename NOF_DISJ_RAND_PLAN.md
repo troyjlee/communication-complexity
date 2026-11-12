@@ -1,0 +1,530 @@
+# Randomized NOF disjointness: formalization plan
+
+Prove Sherstov's lower bound: **every public-coin `k`-party number-on-the-forehead protocol for
+disjointness on `n` bits with error `1/3` costs `Ω(√n / (k 2^k))` bits** ([She13] Theorem 1.1, in
+the simplified form of [RY15] Theorem 2). The target quantifies its constants:
+`c₀ √n / (k 2^k) − C₀ ≤ c` for every `k ≥ 2`, `n` and error `ε ≤ 1/3`. The library's current
+randomized bound (`nofDisjLowerBound`, NOF_PLAN.md Stage 10) is
+`n^{1/(k+1)} / (5 · 10⁶ · 2^{2^k}) − 4`.
+For deterministic protocols the library already has `n / 4^{k+1}` (NOF_DISJ_DET_PLAN.md).
+
+The proof has two parts.
+1. **Sherstov's discrepancy bound** ([She13] Corollary 4.19, used by [RY15] as Theorem 6). Draw `m`
+   independent blocks from the distribution `γ` of [RY15] Figure 2. Then every cylinder
+   intersection has correlation at most `(c k² 4^k / ℓ)^{m/4}` with the parity of the number of
+   disjoint blocks. [RY15] cite it without proof; [She13] §4.1–4.3 prove it in about 30 pages, by
+   an induction on `k` (Lemma 4.15, with Claim 4.16) whose recurrence is solved by Lemma 4.17.
+   This part is about three quarters of the work.
+2. **The approximation argument** ([RY15] §2.2–3). Let `f(t)` be the probability that the protocol
+   accepts given that `t` of the `m` blocks are disjoint. A zero-cost symmetrization ([RY15]
+   Lemma 8) and part 1 show that `f` has tiny correlation with every parity ([RY15] Lemma 9). A new
+   basis of polynomials ([RY15] Theorem 3) then gives a polynomial of degree `< c` that is
+   `2^{−3c}`-close to `f` on `{0, …, m}`. Since `f` is within `1/3` of the indicator of `m`, such a
+   polynomial has degree `Ω(√m)`. [RY15] use Markov's inequality there (Theorem 7); the library's
+   dual witness for `OR` (`orDualWitness`) gives the same bound with a worse constant. With
+   `ℓ = Θ(k² 4^k)` and `m ≈ n / ℓ`, `c = Ω(√m) = Ω(√n / (k 2^k))`.
+
+Stage A also proves [She12]'s weaker `Ω((n / 4^k)^{1/4})` from tools the library already has (the
+block discrepancy bound of NOF_DISJ_DET_PLAN.md and the dual witness for `OR`). It gives an
+unconditional randomized improvement early, independent of part 1.
+
+**Status.** Stage 1 states the definitions and the four targets (`NOF/DisjRand/Interfaces.lean`),
+with checks in `CommunicationComplexityChecks/DisjRandInterfaces.lean`. Every later stage is done
+exactly when its subsection in §4 ends with an **As built** paragraph naming its files and main
+declarations. Stage 11 replaces this paragraph with a final summary.
+
+**Sources.**
+- [She13] A. Sherstov, *Communication lower bounds using directional derivatives*, STOC 2013;
+  J. ACM 61(6), 2014; ECCC TR13-005 (`~/TEX/FAMOUS/papers/dl-she13/she13.pdf`). Uses §2 (the DISJ
+  convention, cylinder intersections, Fact 2.1 on the Hellinger distance) and §4.1–4.3 up to
+  Corollary 4.19. §3 (directional derivatives), Definition 4.1 and Theorems 4.2 and 4.20 are not
+  needed.
+- [RY15] A. Rao and A. Yehudayoff, *Simplified lower bounds on the multiparty communication
+  complexity of disjointness*, CCC 2015; ECCC TR14-060 rev. 1
+  (`~/TEX/FAMOUS/papers/rao-yehudayoff-disj.pdf`). Uses Figure 2 (`γ`), Theorem 6 (statement),
+  Lemmas 8–9, Theorem 3 with Lemmas 10–11, and the proof of Theorem 2.
+- [She12] A. Sherstov, *The multiparty communication complexity of set disjointness*, STOC 2012:
+  only for Stage A (`Ω((n / 4^k)^{1/4})`).
+- The library: `NOF/Basic.lean` (`IsCylIntersection`, `cylMass`, `HasNOFPublicCoinProtocol`),
+  `NOF/Randomized.lean` (`abs_sum_mul_sgn_run_le`), `NOF/Protocol.lean` (`NOFProtocol.comap`,
+  relabeling), `ApproxDegree/` (`DualWitness`, `no_approx_of_dualWitness`, `orDualWitness`), and
+  `NOF/DisjDet/` (the block layout and the Cauchy–Schwarz induction as templates).
+
+**Scope.** The randomized bound for disjointness. Quantum protocols, the XOR lemma, direct
+product theorems and the nondeterministic and Merlin–Arthur bounds of [She13] are out of scope
+(§9).
+
+## 1. Target statements
+
+### 1.1 The distribution `γ` and the block game
+
+- **Columns and histograms.** A `k`-row Boolean matrix with `ℓ` columns is a player-major input
+  `x : Fin k → Fin ℓ → Bool`; its column at `u` is `fun p => x p u : Col k`, where
+  `Col k := Fin k → Bool`. Its *histogram* counts each column value.
+- **`γ`** ([RY15] Figure 2, equal to [She13]'s `π_{k,t}`). Let `ℓ = 2^{k−1} + t (2^k − 1)`. With
+  probability `1/2` each, `γ` is a uniformly random arrangement of the column multiset
+  `T_k ⊎ H'_{k,t}` or `F_k ⊎ H'_{k,t}`. Here `T_k` is the set of columns `v` with `|v| ≡ k (mod 2)`
+  (it contains `1^k`), `F_k` its complement, and `H'_{k,t}` is `t` copies of every column except
+  `1^k`. So a sample is non-disjoint (has an all-ones column) exactly in the `T_k` case.
+- **The block game.** `m` blocks of `ℓ` columns: inputs `Fin k → Fin m × Fin ℓ → Bool`, with
+  `block x i : Fin k → Fin ℓ → Bool`. The weight is `∏ᵢ γ(block x i)`, and the sign is
+  `∏ᵢ disjSign (block x i)`, where `disjSign y = 1` if `y` has an all-ones column and `−1`
+  otherwise ([She13]'s DISJ, equal to `(−1)^{Disjoint}`).
+
+```lean
+namespace CommunicationComplexity.NOF.DisjRand
+
+abbrev Col (k : ℕ) := Fin k → Bool
+
+/-- [RY15]'s block length `ℓ = 2^{k−1} + t (2^k − 1)`. -/
+def gammaLen (k t : ℕ) : ℕ := 2 ^ (k - 1) + t * (2 ^ k - 1)
+
+/-- The column histogram of a `k × ℓ` matrix. -/
+def hist (x : Fin k → Fin ℓ → Bool) (v : Col k) : ℕ :=
+  (univ.filter fun u => (fun p => x p u) = v).card
+
+/-- The histogram of `γ` given `b` (`true`: not disjoint, the class `T_k`). -/
+def gammaHist (k t : ℕ) (b : Bool) (v : Col k) : ℕ :=
+  (if (decide ((univ.filter (v · = true)).card % 2 = k % 2) = b) then 1 else 0) +
+    (if v = fun _ => true then 0 else t)
+
+/-- `γ`: a fair bit `b`, then a uniform arrangement of `gammaHist k t b`. -/
+noncomputable def gamma (k t : ℕ) (x : Fin k → Fin (gammaLen k t) → Bool) : ℝ :=
+  ∑ b : Bool, if hist x = gammaHist k t b then
+    1 / (2 * ((univ.filter fun x' => hist x' = gammaHist k t b).card : ℝ)) else 0
+
+def block (x : Fin k → Fin m × Fin ℓ → Bool) (i : Fin m) : Fin k → Fin ℓ → Bool :=
+  fun p u => x p (i, u)
+
+def disjSign (y : Fin k → Fin ℓ → Bool) : ℝ := if ∃ u, ∀ p, y p u = true then 1 else -1
+```
+
+(The exact spelling is fixed in Stage 1. The denominators are positive; Stage 1's checks show
+`Σ γ = 1` and the balance of `disjSign`.)
+
+### 1.2 The targets
+
+| Target | Statement | Source |
+| --- | --- | --- |
+| `GammaXorDiscBound` | `∃ c₀ > 0`: for `k ≥ 2`, every `t, m` and every cylinder intersection `C` of the block game, `(Σₓ 1_C(x) ∏ᵢ γ(xᵢ) ∏ᵢ disjSign(xᵢ))⁴ ≤ (c₀ k² 4^k / ℓ)^m` | [She13] Cor 4.19; [RY15] Thm 6 |
+| `ParityApprox` | if `f` has small correlation with every parity of `j ≥ d` bits (scaled by `m / J`), then a polynomial of degree `< d` is `δ`-close to `f` on `{0, …, m}` | [RY15] Thm 3 |
+| `NofDisjRandLowerBound` | `∃ c₀ > 0, C₀`: for `k ≥ 2` and `ε ≤ 1/3`, a public-coin protocol of cost `c` for `nofDisj k n` has `c₀ √n / (k 2^k) − C₀ ≤ c` | [She13] Thm 1.1; [RY15] Thm 2 |
+| `NofDisjQuarterLowerBound` | the same with `c₀ (n / 4^k)^{1/4} − C₀ ≤ c` (Stage A) | [She12] |
+
+```lean
+def GammaXorDiscBound : Prop :=
+  ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ k t m : ℕ, 2 ≤ k →
+    ∀ C : Set (Fin k → Fin m × Fin (DisjRand.gammaLen k t) → Bool), IsCylIntersection C →
+      (∑ x, C.indicator (fun x => (∏ i, DisjRand.gamma k t (DisjRand.block x i)) *
+          ∏ i, DisjRand.disjSign (DisjRand.block x i)) x) ^ 4 ≤
+        (c₀ * k ^ 2 * 4 ^ k / DisjRand.gammaLen k t) ^ m
+
+/-- The smallest power of two that is at least `j`. -/
+def pow2Ceil (j : ℕ) : ℕ := 2 ^ Nat.clog 2 j
+
+/-- `𝔼_{Y ∈ {0,1}^j} f(|Y| m / J) (−1)^{|Y|}` with `J = pow2Ceil j`. -/
+noncomputable def parityCorr (m j : ℕ) (f : ℕ → ℝ) : ℝ :=
+  (∑ y : Fin j → Bool, f ((m / pow2Ceil j) * (univ.filter (y · = true)).card) *
+    (-1) ^ (univ.filter (y · = true)).card) / 2 ^ j
+
+def ParityApprox : Prop :=
+  ∀ (μ d : ℕ) (f : ℕ → ℝ) (δ : ℝ), 0 < d → 0 ≤ δ →
+    (∀ j, d ≤ j → j ≤ 2 ^ μ → |DisjRand.parityCorr (2 ^ μ) j f| ≤ δ / 2 ^ (12 * DisjRand.pow2Ceil j)) →
+      ∃ g : Polynomial ℝ, g.natDegree < d ∧
+        ∀ t : ℕ, t ≤ 2 ^ μ → |g.eval (t : ℝ) - f t| ≤ δ
+
+def NofDisjRandLowerBound : Prop :=
+  ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ C₀ : ℝ, ∀ (k n : ℕ) (ε : ℝ) (c : ℕ), 2 ≤ k → ε ≤ 1 / 3 →
+    HasNOFPublicCoinProtocol (nofDisj k n) ε c → c₀ * Real.sqrt n / (k * 2 ^ k) - C₀ ≤ c
+
+def NofDisjQuarterLowerBound : Prop :=
+  ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ C₀ : ℝ, ∀ (k n : ℕ) (ε : ℝ) (c : ℕ), 2 ≤ k → ε ≤ 1 / 3 →
+    HasNOFPublicCoinProtocol (nofDisj k n) ε c → c₀ * ((n : ℝ) / 4 ^ k) ^ (1 / 4 : ℝ) - C₀ ≤ c
+```
+
+Every target gets a `*_iff` restatement by `Iff.rfl`, and `disjRandTargets` collects the four at
+the end. Stage 5 adds the pinned interfaces internal to part 1 (§4).
+
+### 1.3 Design decisions
+
+- **Pin the interface between the parts.** `GammaXorDiscBound` is the only fact part 2 needs from
+  part 1. Part 2 proves `nofDisjRand_lowerBound_of (h₁ : GammaXorDiscBound) (h₂ : ParityApprox)`
+  early. Part 1 is long and carries most of the risk; if it stalls, the library still gains the
+  conditional theorem and `ParityApprox`.
+- **Fourth powers, no real exponents.** [RY15] Theorem 6 bounds `|E|` by `(·)^{m/4}`; the target
+  states `E⁴ ≤ (·)^m`. [RY15] Theorem 3's `2^{−12J}` becomes a division by `2^{12J}`.
+- **Integer points.** [RY15] Theorem 3 approximates on the interval `[0, m]`. The argument only
+  evaluates at integers, so `ParityApprox` takes `f : ℕ → ℝ` and approximates on `{0, …, m}`. The
+  basis polynomials `b_i` are still evaluated at rational points `t I / m` inside the proof.
+- **Theorem 7 from the dual witness.** [RY15] Theorem 7 needs Markov's inequality for polynomial
+  derivatives. Instead: if `g` has degree `≤ D`, `|g(t)| ≤ ε'` for `t < m` and `|1 − g(m)| ≤ ε'`,
+  then `p(x) = 1 − g(m − |x|)` approximates `OR_m` within `ε'`. So `orDualWitness` and
+  `no_approx_of_dualWitness` give `D > ⌊(1 − 2ε') / (10 (1 − ε')) √m⌋`. Here `ε' = 1/3 + 2^{−3c}`,
+  and the constant drops from `1/√3` to about `1/65`.
+- **Column histograms for part 1.** [She13]'s distributions are uniform column permutations of
+  fixed column multisets, and its key quantity `Γ` re-permutes every matrix it feeds to the
+  cylinder intersection. So `Γ` depends on its inputs only through their column histograms.
+  Part 1 defines `μ_{k,m}`, `λ_{k,m}` and `ν^i` as finite distributions over histograms. It applies
+  the uniform arrangement only when it evaluates a cylinder intersection. Then [She13]'s
+  "by inspection" identities (Propositions 4.3–4.5) become equalities of multisets.
+- **Lists of matrices as one matrix.** [She13] feeds a list of matrices of different widths to a
+  cylinder intersection. Part 1 encodes a list as one player-major input over a sigma-type column
+  index, so the library's `IsCylIntersection` applies unchanged, and widths live in the index type.
+- **One simulation lemma.** [She13] Definition 4.13 lists nine operations "derivable with no
+  communication" and checks each in Proposition 4.14. Every one of them is *row-local*: for fixed
+  internal randomness, row `p` of the output depends only on row `p` of the input. One lemma
+  covers them all: precomposing a cylinder intersection with a row-local map gives a cylinder
+  intersection (an instance of `NOFProtocol.comap`-style blindness).
+- **Finite sums, explicit witnesses, existential targets.** Every expectation is a weighted finite
+  sum; there is no measure theory. The proof produces explicit constants (§6), but the targets
+  quantify them existentially, as `NofDisjLowerBound` does.
+- **[RY15]'s block length is too small.** [RY15] set `ℓ = 2^{64} c₀ k² 4^k`, so that Lemma 9 gives
+  `2^{c − 16j}`. Theorem 3 needs `2^{c − 16j} ≤ 2^{−12J − 3c}` for `j ≥ c`, and `J` can be
+  `2j − 1`, so this fails. `ℓ ≥ 2^{112} c₀ k² 4^k` gives `2^{c − 28j}`, and
+  `28j ≥ 12(2j − 1) + 4c` for `j ≥ c`. Only the constant changes.
+
+## 2. Mathematical route
+
+### 2.1 `γ` and [She13]'s `π_{k,t}`
+
+[She13] §4.3 defines `π_{k,m}` as `[M H'_{k,m}]^↻`, with `M ∈ {T_k, F_k}` uniform and `↻` a
+uniform column permutation. With [RY15]'s `t` for [She13]'s `m`, this is `γ`: a uniform bijection
+`σ : A(b) ∪ W → [ℓ]` is a uniform arrangement of the column multiset `A(b) ⊎ W`, and `A(b)` is `T_k`
+or `F_k`. [She13]'s `n` (the number of instances) is [RY15]'s `m`, and [She13]'s `M` is `ℓ`.
+[RY15] Theorem 6 follows from [She13] Corollary 4.19 in three steps:
+- a protocol of cost `c` splits into at most `2^c` cylinder intersections; this step is in part 2
+  here (`abs_sum_mul_sgn_run_le`), since `GammaXorDiscBound` is stated for cylinder intersections;
+- for `t ≥ 1`, `k² 2^k / t ≤ (3/2) k² 4^k / ℓ`;
+- for `t = 0` the bound is trivial once `c₀ ≥ 1/8`.
+
+### 2.2 Part 1: [She13] §4.1–4.3
+
+Notation: [She13]'s `m` is `t` above; `m' = ⌈(1 − α) m / 2⌉`.
+
+1. **Distributions** (pp. 33–38).
+   - `μ_{k,m}`: `M ∈ {T_k, F_k}` uniform, then `(A, B) = ([M H'_{k,2m}]^↻, [M H_{k,m}]^↻)`.
+     The first marginal is `π_{k,2m}`.
+   - `λ_{k,m}`: `μ_{k,m}` with the last row duplicated: two conditionally independent completions of
+     the top `k − 1` rows. This is the distribution produced by Cauchy–Schwarz over player `k`.
+   - `ν^0_{k,m}`, `ν^1_{k,m}`: "no-information" approximations of `λ` (Algorithms 3–4), and their
+     components `ν^i_{k,P_1,…,P_8}` (Definition 4.6).
+   - Good pairs and `𝒢^i_{k,m,α}`, with the characterization of Proposition 4.7.
+   - Propositions 4.3–4.5: algorithmic descriptions (on histograms: per block of top rows `z`, the
+     bottom-row pattern counts are independent hypergeometric variables).
+2. **Statistics** (pp. 38–44).
+   - Lemma 4.8: `H(α_{m,j}, β_m) ≤ 1.5 / √m` for hypergeometric laws. Prove it through the closed
+     form of `χ²(α‖β)` (the ratio `α/β` is a cubic), which is a polynomial inequality in `m`.
+   - Lemma 4.9: `‖λ_{k,m} − ν^i_{k,m}‖₁ ≤ 5 √(2^k / m)`, through Fact 2.1 (Hellinger tensorizes;
+     `‖·‖₁ ≤ 2√2 H`).
+   - Lemmas 4.10–4.11: `λ` and `ν` put mass at most `2^{−c α² m + k}` on bad pairs. These need an
+     elementary Chernoff bound for binomial sums (`Σ_{i ≤ s} C(n, i) ≤ x^{−s} (1 + x)^n`) and a
+     hypergeometric-to-binomial domination. Exponential tails are essential: Chebyshev would
+     destroy the recurrence.
+   - Theorem 4.12: `λ = λ₁ + λ₂ + λ₃` with `λ₁` a conical combination of good `ν`'s (`‖λ₁‖₁ ≤ 1`),
+     `λ₂` small and supported on good pairs, `λ₃` exponentially small.
+3. **The quantity `Γ`** (pp. 46–47). `Γ(k, m, d, ℓ_1, …, ℓ_n)` is the largest correlation of a
+   cylinder intersection with `∏ DISJ(A_{t,z})`, over `μ_{k,m}` samples `(A_{t,z}, B_{t,z})` indexed
+   by `t ≤ n` and `z ∈ Z_t ⊆ {0,1}^d` with `|Z_t| = ℓ_t`. The list fed to the cylinder intersection
+   holds the `A_{t,z}`, the concatenations `[B_{t,z} B_{t,z'}]` for hypercube neighbours
+   `z, z'`, and their first-row complements, each re-permuted. `Γ(k, m, 0, 1, …, 1)` is the left
+   side of Corollary 4.19 at `π_{k,2m}` (4.30).
+4. **The induction** (Lemma 4.15 with Claim 4.16, pp. 47–56). For `k ≥ 2`:
+
+   `Γ(k, m, d, ℓ)² ≤ Σ_{i,j} ∏_t C(ℓ_t, i_t) C(ℓ_t − i_t, j_t) p^{i_t} q^{j_t}`
+   `· max_{ℓ'} Γ(k − 1, m', d + 1, ℓ')`,
+
+   over `ℓ'_t ≥ 2 max{0, ℓ_t − i_t − (d + 1) j_t}`, with `p = √(2^k/(cm)) + 2^k 2^{−cα²m}` and
+   `q = 2^k 2^{−cα²m}`. `Γ(1, ·) = 0` unless every `ℓ_t = 0`.
+   - Condition on the top `k − 1` rows, drop player `k`'s factor, and square (Cauchy–Schwarz). The
+     samples become `λ_{k,m}`, and the product of two cylinder intersections with rows `k, k + 1`
+     fixed is a `(k − 1)`-dimensional one.
+   - Decompose each `λ` by Theorem 4.12, with `i = PARITY(z)`, and expand multilinearly over the
+     maps `ι_t : Z_t → {1, 2, 3}`.
+   - Claim 4.16, the core. Keep the good vertices `Y_t` with no bad neighbour. Split every matrix
+     by its last two rows (Step I). Read off the laws of the blocks from the table on p. 54
+     (Step II). Show the result is derivable without communication from `μ_{k−1,m'}` samples
+     indexed by `Y_t × {0,1} ⊆ {0,1}^{d+1}` (Step III). Hypercube neighbours have opposite parity,
+     so neighbouring `ν`'s alternate between `ν^0` and `ν^1`, and the `B` blocks glue correctly.
+5. **The recurrence** (Lemma 4.17, pp. 56–57). Any `A ∈ [0, 1]` satisfying that recurrence obeys
+   `A(k, d, ℓ) ≤ (Σ_{i ≤ k} p_i + 8 Σ_{i ≤ k} q_i^{1/(d+k−i+1)})^{(Σℓ)/2}`. Pure real inequalities;
+   independent of everything else.
+6. **Conclusion** (Theorem 4.18, Corollary 4.19, pp. 58–59). `Γ` is non-increasing in `m`. Choose
+   `m_k = ⌈2^k m / ∏_{i ≤ k}(1 − (3/4)^i)⌉` and `α_k = (3/4)^k`. Then Lemma 4.17 gives
+   `Γ(k, m, d, ℓ) ≤ (C√(k² 2^k/m) + C e^{−m/(C 2^k (d+k))})^{(Σℓ)/2}`, and at `d = 0`,
+   Corollary 4.19: `(c k² 2^k / m)^{n/4}`.
+
+Issues in [She13] that the formalization must handle (none affects the theorem): Theorem 4.12
+omits a case split when `α² m` is small; Lemma 4.10's intermediate `2^{−Ω(α²m)}` is false for tiny
+`α` (the final `+k` saves it); Lemma 4.17's inner claim fails literally at `ℓ = 0`; small `m` is
+handled trivially but never stated; (4.16) drops the bars; pp. 33 and 46 disagree on which of
+`T_k`, `F_k` is "true"; Claim 4.16's `γ` must also maximize over the choice of good `ν`'s; Step I
+needs, but never states, that the bottom-row histograms are deterministic.
+
+### 2.3 Part 2: [RY15] §2.2–3
+
+1. **Symmetry of `γ`.** Given its bit `b`, `γ` is a uniform arrangement of `gammaHist k t b`. So for
+   a fixed sample `F` with bit `b` and a uniform permutation `ρ` of `[ℓ]`, `ρ(F)` has law `γ | b`.
+2. **Symmetrization** ([RY15] Lemma 8). Let `m` be a power of two, `j ≤ m`, and `J = pow2Ceil j`.
+   From `F_1, …, F_j`, public coins add `J − j` samples of `γ | disjoint = 0`, repeat each of the
+   `J` samples `m / J` times, permute the `m` positions by a uniform `η`, and re-randomize each by a
+   uniform `ρ_i`. The result has the law of `γ^m` conditioned on
+   `Σ Disjoint = (m/J) Σ_{i ≤ j} Disjoint(F_i)`. Under `γ^m` the disjointness bits are independent
+   and uniform, so conditioned on their sum the bit vector is uniform among vectors with that sum,
+   and given the bits the samples are independent `γ | b`. All of this is finite counting. Each
+   player's part of the new input depends only on that player's part of the old one, so running a
+   protocol on it is a protocol of the same cost on the `j` blocks (`NOFProtocol.comap`).
+3. **Correlation with parity** ([RY15] Lemma 9). Let `f(t)` be the acceptance probability given
+   `t` disjoint blocks. Then `|parityCorr m j f|⁴ ≤ 2^{4c} (c₀ k² 4^k / ℓ)^j` for `1 ≤ j ≤ m`,
+   by 2, `GammaXorDiscBound` on `j` blocks, and the split of each deterministic protocol into at
+   most `2^c` cylinder intersections.
+4. **Approximation** ([RY15] Theorem 3, Lemmas 10–11). With `I = pow2Ceil i`,
+   `b_i(x) = 2^i C(xI/m, i)` (a polynomial of degree `i` in `x`).
+   - Lemma 10: `|b_i(x)| ≤ 8^i` on `[0, m]`.
+   - Lemma 11: `parityCorr m j b_i` is `0` for `i < j`, `1` for `i = j`, `0` for `j < i ≤ J`
+     (roots at `r m / I`), and at most `8^i` for `i > J`.
+   - Write `f = Σ a_i b_i` on `{0, …, m}` (Lagrange interpolation, then the degree-triangular
+     basis), let `g = Σ_{i<d} a_i b_i`, and bound the `|a_i|` by a downward induction over
+     dyadic blocks.
+5. **Degree bound** (replaces [RY15] Theorem 7; §1.3).
+6. **Assembly.** Take `t = ⌈2^{112} c₀ k² 4^k / (2^k − 1)⌉`, so `ℓ = Θ(k² 4^k)`, and let `m` be the
+   largest power of two with `m ℓ ≤ n`. Embed the block game in `nofDisj k n` with padding columns
+   `false`, as in NOF_DISJ_DET_PLAN.md Stage 5. A protocol with error `≤ 1/3` gives `|f(t)| ≤ 1/3`
+   for `t < m` and `|1 − f(m)| ≤ 1/3`. Theorem 3 with `d = c` and `δ = 2^{−3c}` gives `g` of degree
+   `< c`, and 5 gives `c > √m / 65 − 1`. Since `m ≥ n / (2ℓ)`, this is `Ω(√n / (k 2^k))`. The cases
+   `c = 0`, `m < 1` and `c > m` are absorbed into `C₀`.
+
+## 3. Existing foundations to reuse
+
+- `IsCylIntersection`, `cylMass`, `sgn`, `HasNOFPublicCoinProtocol` (`NOF/Basic.lean`); `nofDisj`
+  (`NOF/Interfaces.lean`).
+- `abs_sum_mul_sgn_run_le`, `NOFProtocol.exists_cylinder_partition` (`NOF/Randomized.lean`,
+  `NOF/Cylinder.lean`): a protocol of depth `c` against cylinder-intersection bounds.
+- `NOFProtocol.comap` with `run_comap`, `depth_comap` (`NOF/Protocol.lean`): protocols on
+  transformed inputs, for the symmetrization.
+- `ApproxDegree.DualWitness`, `no_approx_of_dualWitness`, `orDualWitness`, `ORf`, `evalB`
+  (`ApproxDegree/`, `NOF/OrWitness.lean`).
+- The block layout of `NOF/DisjDet/LowerBound.lean` (`block`, padding, relabeling) and the
+  Cauchy–Schwarz induction of `NOF/DisjDet/Discrepancy.lean` (removing one player, pulling a
+  cylinder intersection back).
+- Mathlib: `Lagrange.interpolate`, `Polynomial`, `descPochhammer`/`Ring.choose`, `Nat.clog`,
+  `Finset.sum_mul_sq_le_sq_mul_sq`, `Real.sqrt`, `Real.exp`, `Nat.add_choose_eq` (Vandermonde),
+  `Equiv.Perm` and `Fintype.card_perm`.
+
+## 4. Stages
+
+### Stage 1: plan, definitions and target statements
+
+- **Files:** `NOF/DisjRand/Interfaces.lean`: `Col`, `gammaLen`, `hist`, `gammaHist`, `gamma`,
+  `block`, `disjSign`, `pow2Ceil`, `parityCorr`, each with an unfolding theorem; the three targets
+  with their `*_iff`.
+- **Checks** (`CommunicationComplexityChecks/DisjRandInterfaces.lean`):
+  - `gammaLen 2 1 = 5`, `gammaLen 3 1 = 11`; `gammaHist` sums to `gammaLen`; `T_k` contains `1^k`;
+  - `Σ γ = 1` and `Σ γ · disjSign = 0` at `k = 2`, `t ∈ {0, 1}` (exact counts);
+  - `γ` is supported on matrices with an all-ones column exactly when `b = true`;
+  - `pow2Ceil` at `1, 2, 3, 4, 5`; `parityCorr` of a constant is `0` for `j ≥ 1`;
+  - `ParityApprox` is not vacuous: at `μ = 0` and `d = 1`, the constant polynomial works; the
+    hypothesis fails for `f(t) = (−1)^t` at `d = 1` (correlation `1`);
+  - `NofDisjRandLowerBound`'s hypotheses are satisfiable (the trivial protocol at error `0`).
+- Add the targets to `.lean-loop/config.toml` and a section to the brief.
+
+**As built.** `NOF/DisjRand/Interfaces.lean` defines, in namespace `DisjRand`, `Col`, `gammaLen`,
+`hist`, `gammaHist`, `gamma`, `block`, `disjSign`, `pow2Ceil` and `parityCorr`, each with an
+unfolding theorem (`*_def`), and states `GammaXorDiscBound`, `ParityApprox`,
+`NofDisjRandLowerBound` and `NofDisjQuarterLowerBound` in `CommunicationComplexity.NOF`, each with
+its `*_iff`. `gamma` normalizes each class by its own number of arrangements: at `k = 2, t = 1`
+the class with an all-ones column has `60` arrangements and the other `30` (`H'_{k,t}` is not
+invariant under complementing the first row, so the counts differ). Departure: Stage A's target
+`NofDisjQuarterLowerBound` is pinned here, since Stage A runs in wave 1. Checks
+(`CommunicationComplexityChecks/DisjRandInterfaces.lean`): the block lengths; `gammaHist` has
+`gammaLen k t` columns at `k ∈ {2, 3}`, and contains the all-ones column exactly for `b = true`;
+`Σ γ = 1` whenever both classes have an arrangement, with the counts `2, 2` and `60, 30` at
+`k = 2` by `decide`; on the class of `b`, `disjSign` is `1` exactly when `b = true`, so
+`Σ γ · disjSign = 0`; `pow2Ceil` at small arguments; `parityCorr m 1 f = (f 0 − f m) / 2`; at
+`m = 1, d = 1` the hypothesis of `ParityApprox` holds for constants (with the constant polynomial
+as `g`) and fails for `(−1)^t` when `δ < 2^{12}`; `GammaXorDiscBound` at `m = 0`; and the trivial
+protocol of cost `17` for `nofDisj 2 16` as a public-coin protocol with error `0`.
+
+### Stage 2: [RY15] Theorem 3
+
+- **File:** `NOF/DisjRand/ParityApprox.lean`. Proves `parityApprox : ParityApprox` (§2.3.4).
+  Independent of everything else.
+- **Content:** the basis `b_i` as real polynomials (degree `i`, leading coefficient nonzero);
+  Lemma 10 on `[0, m]`; Lemma 11 (the `i < j` case is "a polynomial of degree `< j` in `|y|` has
+  zero correlation with the parity of `j` bits", by finite differences); the expansion of a
+  function on `{0, …, m}` in the `b_i`; the dyadic induction (6) and the final estimate.
+- **Checks:** `b_i` at small `m`; Lemma 11 at `m = 4`, all `i, j ≤ 4`; Theorem 3 on a concrete `f`
+  where `g` can be computed.
+
+### Stage 3: symmetrization
+
+- **File:** `NOF/DisjRand/Symmetrize.lean` (§2.3.1–3).
+- **Content:** `γ | b` is a uniform arrangement; `ρ(F) ∼ γ | b`; conditioning `γ^m` on the number
+  of disjoint blocks; the acceptance function `f` of a public-coin protocol on the block game; the
+  public-coin protocol `τ` on `j` blocks, built with `comap`, and Lemma 8 as an identity of finite
+  averages; Lemma 9 from `GammaXorDiscBound`.
+- **Checks:** `ρ(F) ∼ γ | b` counted at `k = 2`, `t = 1`; the conditioning identity at `m = 2`;
+  Lemma 9 at `j = m = 1` against a direct computation.
+
+### Stage 4: the lower bound from the two targets
+
+- **File:** `NOF/DisjRand/LowerBound.lean`. Proves
+  `nofDisjRand_lowerBound_of (h₁ : GammaXorDiscBound) (h₂ : ParityApprox) : NofDisjRandLowerBound`
+  (§2.3.5–6), with the explicit form for a given `c₀`.
+- **Content:** the degree bound from `orDualWitness` (the univariate-to-multivariate polynomial
+  `1 − g(m − |x|)` and its total degree); the parameter choice; the embedding into `nofDisj k n`;
+  `|f(t)| ≤ ε` from the error bound; the constants.
+- **Checks:** the degree bound at `m = 4`; the parameters at `k = 2, 3`; `n < 2ℓ` (trivial case).
+
+### Stage 5: part 1 foundations and interfaces
+
+- **Files:** `NOF/DisjRand/Hist.lean` (histograms, `T_k`, `F_k`, `H_k`, `H'_k`, the first-row
+  complement and (4.6)–(4.10), uniform arrangements, histogram domination `⊑`);
+  `NOF/DisjRand/Dists.lean` (finite distributions over histogram tuples, products, Hellinger
+  distance and Fact 2.1; `μ_{k,m}`, `λ_{k,m}`, `ν^i_{k,m}`, `ν^i_{k,P}`, good pairs, `𝒢`);
+  `NOF/DisjRand/GammaDef.lean` (lists of matrices over a sigma-type column index, `enc`, `Γ`, and
+  `γ = π_{k,t}` with (4.30)); `NOF/DisjRand/PartOneInterfaces.lean`.
+- **Pinned interfaces** (exact statements fixed in this stage, each with `*_iff`):
+  - `LambdaDecomposition`: [She13] Theorem 4.12, with the case split of §2.2;
+  - `GammaRecurrence`: [She13] Lemma 4.15 (the inequality of §2.2.4, and the base case `k = 1`);
+  - `Claim416`: the statement of Claim 4.16, if it can be stated outside the proof of Lemma 4.15
+    (otherwise Stages 9a and 9b run in sequence).
+- **Checks:** `Σ μ = 1`, the marginal of `μ_{k,m}` is `π_{k,2m}`, histogram sizes; Proposition 4.7
+  on a concrete `P`; `Γ` at `k = 1` (`0` or `1`); (4.30) at `n = 1`.
+
+### Stage 6: analytic lemmas
+
+- **File:** `NOF/DisjRand/Analytic.lean`, `NOF/DisjRand/Recurrence.lean`. Independent of the
+  definitions; can start with Stage 2.
+- **Content:** Lemma 4.8 through the closed-form `χ²` (`≤ 9/(2m)`, so `H ≤ 1.5/√m`); the binomial
+  tail bound and the hypergeometric-to-binomial domination; Lemma 4.17 for an abstract `A`; the
+  real estimates of Theorem 4.18 (`(2eD)^{1/D} ≤ 2e`, `∏ (1 − (3/4)^i) ≥ 1/65`,
+  `sup √y e^{−y/(2C)}`).
+- **Checks:** the `χ²` formula at `m ≤ 6` by exact arithmetic; the tail bound at small `n`;
+  Lemma 4.17 on a hand-made `A`.
+
+### Stage 7: statistical lemmas
+
+- **File:** `NOF/DisjRand/Statistics.lean`. Proves `lambdaDecomposition : LambdaDecomposition`.
+- **Content:** Propositions 4.3–4.5 on histograms; Lemma 4.9 (Hellinger, from Lemma 4.8);
+  Lemmas 4.10–4.11 (tails, with the explicit small-`α` case split); Theorem 4.12.
+- **Checks:** the algorithm identities at `k = 2, m = 1`; the bad mass at `k = 2`, small `m`.
+
+### Stage 8: the simulation layer
+
+- **File:** `NOF/DisjRand/Simulate.lean`.
+- **Content:** row-local maps and the single simulation lemma (Proposition 4.14 for all nine
+  operations, and concatenation); splitting a uniform arrangement along a fixed partition of
+  columns (Step I's tool); the Cauchy–Schwarz step (fixing rows `k, k + 1` in a product of two
+  cylinder intersections gives a `(k − 1)`-dimensional one); `Γ` non-increasing in `m`.
+- **Checks:** each operation on a concrete list; the splitting lemma at small widths.
+
+### Stage 9: [She13] Lemma 4.15
+
+- **9a. File:** `NOF/DisjRand/Induction.lean`. The body of Lemma 4.15: conditioning, squaring,
+  the decomposition by `LambdaDecomposition`, the multilinear expansion over `ι`, the count
+  `C(ℓ_t, i_t) C(ℓ_t − i_t, j_t)`, from `Claim416`.
+- **9b. File:** `NOF/DisjRand/Claim416.lean`. Claim 4.16: the good vertices `Y_t`
+  (`|Y_t| ≥ ℓ_t − i_t − (d + 1) j_t`), Steps I–III, and the simulation from `μ_{k−1,m'}` samples on
+  `Y_t × {0,1}`.
+- Together: `gammaRecurrence_of (h : LambdaDecomposition) : GammaRecurrence`.
+- **Checks:** the table of Step II on one concrete good pair at `k = 2`; the count of `ι`'s; the
+  base case `k = 1`.
+
+### Stage 10: [She13] Theorem 4.18 and Corollary 4.19
+
+- **File:** `NOF/DisjRand/Discrepancy.lean`. Proves
+  `gammaXorDiscBound_of (h : GammaRecurrence) : GammaXorDiscBound` from Lemma 4.17, the
+  monotonicity of Stage 8, (4.30) and §2.1.
+- **Checks:** the bound at `n = 1` and small `k`; `t = 0`.
+
+### Stage 11: integration
+
+- **File:** `NOF/DisjRand/Main.lean`: `gammaXorDiscBound`, `nofDisjRandLowerBound` without
+  hypotheses, `disjRandTargets` (with Stage A's `nofDisjQuarterLowerBound`), and a comparison
+  with `nofDisjLowerBound`: the new bound is larger for every `k ≥ 2` once `n` exceeds an
+  explicit threshold.
+- Update the README, `docs/CONVENTIONS.md` and this plan.
+
+### Stage A: [She12]'s `Ω((n / 4^k)^{1/4})`
+
+- **File:** `NOF/DisjRand/Quarter.lean`. Proves
+  `nofDisjQuarterLowerBound : NofDisjQuarterLowerBound`, an unconditional randomized bound from
+  tools the library already has: the block discrepancy bound `disjBlockDiscBound`
+  (NOF_DISJ_DET_PLAN.md), a dual witness for `AND_m` (from `orDualWitness` by negating inputs), and
+  `nofGeneralizedDiscrepancy`. With `Ψ = 2^m ψ(Disjoint bits) ∏ᵢ µ(blockᵢ)`,
+  `|cylMass Ψ C| ≤ Σ_{s > d} C(m, s) ε^s` with `ε = (2^{k−1} − 1)/√ℓ`, since `ψ` has no Fourier
+  weight at degree `≤ d` and the blocks outside a set `S` can be fixed. Take `ε ≈ d / (2em)`, i.e.
+  `ℓ = Θ(4^k m)`, so `m ≈ (n / 4^k)^{1/2}` and `c = Ω(√m)`. About 1,000 lines; it runs in parallel
+  with wave 1 and gives a randomized bound that already beats `nofDisjLowerBound` for every `k ≥ 3`
+  once `n` is large, independent of part 1's risk.
+
+## 5. Schedule and parallel tracks
+
+Dependencies:
+- Stages 2, 3, 5, 6 and A need only Stage 1.
+- Stage 4 needs Stage 3. Stages 7 and 8 need Stage 5; Stage 7 also needs Stage 6 (Lemma 4.8 and
+  the tails).
+- Stage 9 needs Stages 7 (through the pinned `LambdaDecomposition` only) and 8. Stage 10 needs
+  Stage 6 (Lemma 4.17) and Stage 8 (monotonicity), and the pinned `GammaRecurrence`.
+- Stage 11 needs everything.
+
+- **Wave 1:** Stages 2, 3, 5, 6 and A, one worktree each.
+- **Wave 2:** Stages 4, 7 and 8.
+- **Wave 3:** Stages 9a, 9b (in parallel if `Claim416` is pinned in Stage 5) and 10.
+- **Stage 11** follows.
+- Shared files are append-only: the umbrella imports, the checks imports, and the `.lean-loop`
+  targets and brief.
+
+## 6. Constants
+
+| Quantity | Value |
+| --- | --- |
+| Hellinger, Lemma 4.8 | `H(α_{m,j}, β_m) ≤ 1.5 / √m` (true supremum `0.75 / √m`) |
+| Lemma 4.9 | `‖λ − ν^i‖₁ ≤ 5 √(2^k / m)` |
+| tails, Lemmas 4.10–4.11 | `2^{−c α² m + k}`, `c ≈ 0.05–0.1` analytically (`0.6` numerically) |
+| Theorem 4.12 | `c ≈ 0.04` |
+| Lemma 4.17 | `8` |
+| Corollary 4.19 | `c ≈ 3 · 10²` with careful bookkeeping, up to `10⁶` following the paper's bounds |
+| `GammaXorDiscBound` | `c₀ = 3c/2` |
+| block length | `ℓ = 2^{k−1} + t (2^k − 1)` with `t = ⌈2^{112} c₀ k² 4^k / (2^k − 1)⌉` |
+| degree bound | `deg g > √m / 65 − 1` at `ε' ≤ 11/24` |
+| lower bound | `c ≥ c₀' √n / (k 2^k) − C₀` with `c₀'` astronomically small (about `2^{−67}`); the target is existential |
+
+## 7. Validation and completion gates
+
+- `lake build --wfail` passes with no warnings.
+- Every target uses only `propext`, `Classical.choice` and `Quot.sound`.
+- No `sorry`, no `native_decide`. No proof relies on `x / 0 = 0`, `√` of a negative number,
+  `Real.log 0` or natural-subtraction underflow. Every division in a distribution is by a count
+  proved positive.
+- The pinned statements, and those of NOF_PLAN.md and NOF_DISJ_DET_PLAN.md, do not change.
+- Each stage adds checks in `CommunicationComplexityChecks/DisjRand*.lean`, covering `k = 2`,
+  `t = 0`, `m = 1`, `j = m`, `d > m` and the small-parameter case splits listed in §2.2.
+
+## 8. Risks
+
+- **Claim 4.16** (the highest risk and about half of part 1). [She13]'s "derivable with no
+  communication" bookkeeping must become an explicit row-local map with a proof that it pushes
+  the law of the encoded `μ_{k−1,m'}` samples to the law of the split list, jointly with the DISJ
+  product, while `k`, `m`, `d` and the index sets all change.
+  - Mitigation: histograms (§1.3), the single simulation lemma and the splitting lemma (Stage 8),
+    and lists over sigma-type indices. Check the table of Step II on concrete instances first.
+- **Dependent shapes.** The shape of `enc` depends on `(k, m, d, Z_t)`, and the induction maps
+  `Z_t ↦ Y_t × {0,1}`.
+  - Mitigation: define `Γ` as a maximum over a finite set of cylinder intersections (or as the least
+    bound `B` with `∀ C, |…| ≤ B`), so Lemma 4.17 can take actual values.
+- **Explicit tail bounds** with the case splits [She13] omits.
+  - Mitigation: isolated in Stage 6, checked numerically before formalizing.
+- **The Hellinger step.** If Lemma 4.9's tensorization blocks progress, total-variation
+  subadditivity works but weakens Corollary 4.19 to `(c 4^k / m)^{n/4}` and the final bound to
+  `Ω(√n / 2^{1.5k})`; that would be a change of target and needs approval.
+- **Size.** About 9,000–15,000 lines: part 1 6,000–12,000 (Stage 9 alone 3,000–6,000), part 2
+  2,500–3,500. That is three to four times NOF_DISJ_DET_PLAN.md.
+
+## 9. Out of scope
+
+- The quantum bound, the XOR lemma, the direct product theorem and the nondeterministic and
+  Merlin–Arthur bounds of [She13] §5–6, and [She13] §3 (directional derivatives) and Theorem 4.20
+  (repeated discrepancy).
+- Grolmusz's `O(log² n + k² n / 2^k)` protocol for disjointness.
+- Optimizing constants, in particular [RY15] Theorem 7's `1/√3` (it needs Markov's inequality).
