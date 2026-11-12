@@ -417,6 +417,32 @@ The checks of (14) and of the strengthened (13) listed above were dropped with t
   column); `δ = 2^{1−m}` at `m = 1, 2`; `n = 0`; no deterministic protocol of cost `2` for
   `nofDisj 2 32` given `h`.
 
+**As built.** `NOF/DisjDet/LowerBound.lean` proves `nofDisjDet_lowerBound_explicit_of` and
+`nofDisjDet_lowerBound_of` in `CommunicationComplexity.NOF`, with helpers in `DisjDet.Lower`; it
+imports `NOF/Randomized.lean` and Stage 2 only. Layout: `blockLen p = 16 (2^p − 1)²`
+(`cast_blockLen`, `sixteen_le_blockLen`, `blockLen_lt : ℓ < 4^{p+2}`); `block n ℓ m t`, the
+`u : Fin n` with `tℓ ≤ u < tℓ + ℓ`, with `pairwise_disjoint_block`, `card_block` (for `mℓ ≤ n`)
+and `notMem_block_of_le` (padding); `valid p n ℓ m`, the `validSet` with default `false`, with
+`card_valid` and `card_valid_pos`. `relDisj p n` is `nofDisj (p + 1) n` relabeled along
+`(finSuccEquiv p).symm` (`relDisj_value`; on `V`, `relDisj_value_of_mem` via
+`exists_allOnes_iff`: a padding column is never all ones). The witness `witness p n ℓ m`
+(`ψ = (−1)^m 1_V σ / |V|`) has `sum_abs_witness`, `sum_witness_mul_sgn` (`δ`, from
+`two_pow_mul_sum_blockSign_mul_sgn`, which holds for any `|I| ≥ 1` pairwise disjoint blocks and
+any default) and `abs_cylMass_witness_le` (`|cylMass ψ C| ≤ 1/4^m` from `DisjBlockDiscBound`,
+comparing squares). `add_one_le` applies `nofGeneralizedDiscrepancy` at error `0` for any
+`m ≥ 1` with `mℓ ≤ n`; `one_le_of_hasNOFProtocol` covers `m = 0`. Departures: `δ` is stated as
+`2 / 2^m`, so no exponent uses natural subtraction; the `m = 0` case uses `cases` on the protocol
+(`value_eq_of_hasNOFProtocol_zero`) instead of `card_leaves_le`; the relabeling lemma
+`forall_relabel_iff` is re-proved locally instead of importing `NOF/Disjointness.lean`. Checks
+(`CommunicationComplexityChecks/DisjDetLowerBound.lean`): `ℓ = 16, 144` and `ℓ < 4^{k+1}`; the
+blocks at `n = 33, k = 2` (`m = 2`, the blocks by `decide`, column `32` the one padding column);
+`card_valid` against `decide` for blocks of size `1` and for `m = 0`; `relDisj` on concrete
+inputs, one of them in `V`; `δ = 1` at `m = 1` and `1/2` at `m = 2` (blocks of size `16` and
+`1`); `Σ |ψ| = 1`; the mass bound at `C = univ`; `n = 0` (where the explicit form fails without
+`n ≥ 1`); `n < ℓ` (no protocol of cost `0`, unconditionally); the trivial protocol of cost
+`n + 1` for `nofDisj 2 32`; and, given `h`, no protocol of cost `2` for `nofDisj 2 32` or
+`nofDisj 3 288`.
+
 ### Stage 6: integration
 
 - **File:** `NOF/DisjDet/Main.lean`: `disjBlockDiscBound`, `nofDisjDetLowerBound` without
