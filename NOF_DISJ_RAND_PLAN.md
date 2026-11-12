@@ -458,6 +458,33 @@ protocol of cost `17` for `nofDisj 2 16` as a public-coin protocol with error `0
   with wave 1 and gives a randomized bound that already beats `nofDisjLowerBound` for every `k ≥ 3`
   once `n` is large, independent of part 1's risk.
 
+**As built.** `NOF/DisjRand/QuarterMass.lean` and `NOF/DisjRand/Quarter.lean` (helpers in
+`DisjRand.Quarter`) prove `nofDisjQuarterLowerBound : NofDisjQuarterLowerBound` without hypotheses,
+from `disjBlockDiscBound`, `orDualWitness` and `nofGeneralizedDiscrepancy`, with `c₀ = 1/500` and
+`C₀ = 3` (`Quarter.lowerBound_explicit`: `(n / 4^k)^{1/4} / 500 − 3 ≤ c`). Intermediate results:
+`two_pow_mul_card_meetBits_eq` and `two_pow_mul_sum_meetBits` (the block bits are uniform on
+`validSet`); `subBlock_bound` (for every `T ⊆ I`, in the squared form of `DisjBlockDiscBound`: the
+classes of the restriction off the blocks of `T` are `validSet` of the blocks of `T` with a new
+default, `filter_resetOn_eq`, and the class bounds are summed through square roots) and
+`abs_sum_blockSign_le` (blocks of size `L²`); `chi_meetBits`; the mass bound
+`two_pow_mul_abs_sum_le` (`2^m |Σ_V 1_C ψ(bits)| ≤ |V| Σ_{|T| > D} ε^{|T|}`, by
+`Walsh.expansion`); the tail `sum_tail_le`; the witness `quarterWitness` with
+`abs_cylMass_quarterWitness_le`; the parameters `blockCount j = 900 j²` (degree `D = j` at
+error `2/5`), `blockSide p j = 7200 · 2^p · j` and `tail_param`; and `le_add_two`
+(`60⁶ 4^p j⁴ ≤ n` gives `j ≤ c + 2`). Departures: the bits are the *meeting* bits
+(`meetBits`, `true` when a block is not disjoint), so the answer on `V` is `¬ OR(bits)` and the
+`OR` witness is used without substituting `z ↦ ¬z` (with `Ψ = −2^m ψ(bits) / |V|`); the error of
+the dual witness is `2/5` (as in `NOF/Disjointness.lean`) rather than `5/12`; the block length is
+a perfect square `L²`, so `ε = (2^p − 1) / L` needs no square root; and the tail
+`Σ_{|T| > D} ε^{|T|}` is bounded by `4^{−D} (1 + 4ε)^m ≤ 4^{−D} e^{4εm} ≤ 2^{−D}` for `8εm ≤ D`
+instead of `C(m, s) ≤ (e m / s)^s`. Checks (`CommunicationComplexityChecks/DisjRandQuarter.lean`):
+the sub-block bound at `T = ∅` and `T = univ` (where it is `disjBlockDiscBound`); half of the `8`
+valid configurations of a block with `p = 1`, `ℓ = 2` are disjoint, and each bit vector is taken
+once by the `4` valid inputs of two singleton blocks (`decide`); the tail at `D ≥ m`; the
+parameters at `k = 2, 3`; cost `≥ 1` at `k = 2` for `n = 60⁶ · 4 · 3⁴` (`le_add_two`) and for
+`n = 16 · 2000⁴` (`lowerBound_explicit`); the explicit bound is negative at `n = 0`; and the trivial
+protocol satisfies the hypotheses of the target.
+
 ## 5. Schedule and parallel tracks
 
 Dependencies:
