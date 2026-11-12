@@ -280,8 +280,8 @@ needs, but never states, that the bottom-row histograms are deterministic.
 4. **Approximation** ([RY15] Theorem 3, Lemmas 10–11). With `I = pow2Ceil i`,
    `b_i(x) = 2^i C(xI/m, i)` (a polynomial of degree `i` in `x`).
    - Lemma 10: `|b_i(x)| ≤ 8^i` on `[0, m]`.
-   - Lemma 11: `parityCorr m j b_i` is `0` for `i < j`, `1` for `i = j`, `0` for `j < i ≤ J`
-     (roots at `r m / I`), and at most `8^i` for `i > J`.
+   - Lemma 11: `parityCorr m j b_i` is `0` for `i < j`, `(−1)^i` for `i = j` (so `|·| = 1`;
+     [RY15] write `1`), `0` for `j < i ≤ J` (roots at `r m / I`), and at most `8^i` for `i > J`.
    - Write `f = Σ a_i b_i` on `{0, …, m}` (Lagrange interpolation, then the degree-triangular
      basis), let `g = Σ_{i<d} a_i b_i`, and bound the `|a_i|` by a downward induction over
      dyadic blocks.
@@ -354,6 +354,28 @@ protocol of cost `17` for `nofDisj 2 16` as a public-coin protocol with error `0
   function on `{0, …, m}` in the `b_i`; the dyadic induction (6) and the final estimate.
 - **Checks:** `b_i` at small `m`; Lemma 11 at `m = 4`, all `i, j ≤ 4`; Theorem 3 on a concrete `f`
   where `g` can be computed.
+
+**As built.** `NOF/DisjRand/ParityApprox.lean` proves `parityApprox : ParityApprox`; helpers are
+in `DisjRand.PA`. `parityCorr_eq_sum` puts `parityCorr` in binomial form; it reads `h` only on
+`{0, …, m}` (`parityCorr_congr`), is linear (`parityCorr_sum`), and vanishes on polynomials of
+degree `< j` (`parityCorr_eval_eq_zero`, from Mathlib's `fwdDiff_iter_eq_zero_of_degree_lt`). The
+basis is `basis m i = C (2^i / (i! q^i)) * ∏_{s<i} (X − C (s q))` with `q = scale m i = m / I`;
+`basis_natDegree`, `basis_coeff_ne_zero`, and `basis_eval_mul` (`b_i(q r) = 2^i binom(r, i)`).
+Lemma 10 is `abs_basis_eval_le`; Lemma 11 is `corr_basis_of_lt`, `corr_basis_self` (`(−1)^j`),
+`corr_basis_of_lt_of_le` and `abs_corr_basis_le`; the expansion is `exists_expansion` (Lagrange
+interpolation, then `exists_expansion_poly`); (5) is `abs_coeff_le` and `coeff_bound`; (6) is
+`block_bound`; the final estimate is `final_bound`. Departures: Lemma 10 is proved only at the
+integers `0, …, m` (all the proof uses), by comparing `|∏_{s<i} (y − s)|` with factorials rather
+than by [RY15]'s symmetry argument; the dyadic induction bounds the tails
+`Σ_{2^k < i ≤ m} 8^i |a_i| ≤ δ / 8^{4·2^k}` by downward induction on `k` (`tail_bound`), and (6)
+and the final estimate follow from it, instead of [RY15]'s induction on `j`; the `8^i` case of
+Lemma 11 is stated for every `i ≤ m`. Checks
+(`CommunicationComplexityChecks/DisjRandParityApprox.lean`): the values of `b_i` at `m = 4` for
+`i, t ≤ 4`, `natDegree b_i = i`, a leading coefficient and `b_i(q r)`; the full table of
+`parityCorr 4 j b_i` (`1 ≤ j ≤ 4`, `i ≤ 4`) by direct computation, and the four cases of Lemma 11
+at entries of it; Lemma 10 at `m = 8, i = 3`; `parityApprox` for `f t = t` at `m = 4`, `d = 2`,
+`δ = 0` (the hypothesis holds and `g` interpolates exactly), the failure of its hypothesis at
+`d = 1`, and the case `d > m`.
 
 ### Stage 3: symmetrization
 
