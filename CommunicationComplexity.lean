@@ -126,6 +126,10 @@ import CommunicationComplexity.NOF.DisjRand.SymCount
 import CommunicationComplexity.NOF.DisjRand.Symmetrize
 import CommunicationComplexity.NOF.DisjRand.Analytic
 import CommunicationComplexity.NOF.DisjRand.Recurrence
+import CommunicationComplexity.NOF.DisjRand.Hist
+import CommunicationComplexity.NOF.DisjRand.Dists
+import CommunicationComplexity.NOF.DisjRand.GammaDef
+import CommunicationComplexity.NOF.DisjRand.PartOneInterfaces
 import CommunicationComplexity.NOF.Grolmusz
 import CommunicationComplexity.NOF.ExactN
 import CommunicationComplexity.NOF.Disjointness

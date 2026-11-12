@@ -436,6 +436,48 @@ applies, instantiated at `j = m = 1` (against `parityCorr 1 1 f = (f 0 − f 1)/
 - **Checks:** `Σ μ = 1`, the marginal of `μ_{k,m}` is `π_{k,2m}`, histogram sizes; Proposition 4.7
   on a concrete `P`; `Γ` at `k = 1` (`0` or `1`); (4.30) at `n = 1`.
 
+**As built.** Four files, helpers in `DisjRand.P1`. `NOF/DisjRand/Hist.lean`: histograms
+`Col k → ℕ` (`+` is concatenation, `≤` is `⊑`), `tfHist k b` (`T_k`/`F_k`), `hcube`, `hcube'`
+(`H_k`, `H'_k`), `bHist`, `bLen`, `gammaHist_eq`, the bar `colBar`/`barH`/`matBar` with (4.6)–(4.10)
+(`barH_barH`, `barH_add`, `barH_smul_hcube`, `barH_tfHist`), `hist_concat`, sizes (`size_tfHist`,
+`size_gammaHist`, `size_bHist`, …); uniform arrangements `arrSet`, `arrW` (`1/|arrSet|` on the
+support, positive count `card_arrSet_pos`), `sum_arrW`, `gamma_eq_arrW`; lists of matrices as one
+input `LInp k w = Fin k → (Σ e, Fin (w e)) → Bool` with `entry`, `listArrW` (independent uniform
+arrangements per entry), `sum_entry_prod`, `sum_listArrW`; `isCylIntersection_preimage_rowwise`
+and `isCylIntersection_one`. `NOF/DisjRand/Dists.lean`: `IsDist`, `l1Norm`, `piDist`; the
+Hellinger distance (`bhatt`, `hellSq`) with Fact 2.1 as `l1_sq_le_eight_hellSq`
+(`‖μ − ν‖₁² ≤ 8 H²`), `one_sub_hellSq_piDist` and `hellSq_piDist_le`; `mu` on `MuSpace k m` with
+`sum_mu` and `sum_mu_fst` (first marginal `γ = π_{k,2m}`, all `k ≥ 1`); `lam` on `LamSpace k m`
+(pairs of `(k+1)`-row matrices) as [She13]'s conditional product `μ(view₁) μ(view₂) / muTop`
+(guarded `if`); `nu i k m` (Algorithm 3 on histograms: hypergeometric pattern counts `hypW`,
+`nuCountA`, `nuCountB`); `nuP i k m P` (Definition 4.6 via `nuHistA`, `nuHistB`, with
+`P : Fin 8 → Col (k − 1) → ℕ`), `sum_nuP`; columns of `(k+1)`-row matrices as `(topC, rowA, rowB)`
+with `colOf`; `mPrime`, `IsGoodM`, `IsGood`, `InG` (widths of `λ`'s matrices and support on good
+pairs) and Proposition 4.7 (`inG_iff`). `NOF/DisjRand/GammaDef.lean`: the entries of `enc`
+(`AIdx`, `BIdx`, `EIdx`, `HAdj`, `encWidth`), `encH` (any number of rows), `encHist`, `bitSign`,
+`corr`, `gammaZ`, and `DisjRand.Gamma` (`⨆` over `Z` with `|Z t| = ℓ t` of `⨆` over cylinder
+intersections of `|corr|`, `0` by an explicit `if` off `ℓ_t ≤ 2^d`); given the bits of the pairs,
+`σ · enc` is a list of independent uniform arrangements of histograms fixed by the bits, so `corr`
+is [She13]'s correlation (module docstring). Required theorems `Gamma_def`, `Gamma_nonneg`,
+`Gamma_le_one`, `Gamma_of_lt`, `Gamma_one_eq_zero`, `abs_sum_le_Gamma` (its `_hk` is unused), plus
+`Gamma_zero` (`Γ = 1` on the empty list) and the API `abs_corr_le_Gamma`, `Gamma_le_of`,
+`abs_corr_le_gammaZ`, `gammaZ_le_of`, `size_encHist`, `corr_Z0`. `NOF/DisjRand/PartOneInterfaces.lean`:
+`GammaRecurrence` (exact statement), `LambdaDecomposition` (conical part as `Σ_j w_j ν^i_{k,P_j}`
+over `Fin N` with `Σ w_j ≤ 1`, which is `‖λ^i_1‖₁` by `l1Norm_conical`; same `c` convention as
+`GammaRecurrence`) and `Claim416`, generalized to any `χ''` that is a `(k−1)`-dimensional cylinder
+intersection for each value of the last two rows (`IsCylSlices`, `glue`) and any factors `λ_a`
+with norm bounds `s a`, with `Φ` as `phi` and `⟨Φ, ⊗ λ_a⟩` as `phiInner`; each with `*_iff`. So
+Stages 9a and 9b can run in parallel. Departures: the distributions are real functions on matrix
+sample spaces built from uniform arrangements of histograms (equivalent, since all are invariant
+under column permutations), and `λ_{k,m}` is defined by [She13]'s conditional product, so
+Propositions 4.3–4.5 (not stated here) are Stage 7's bridge to Algorithms 1–4; Fact 2.1(ii) is in
+squared form and its lower half `2H² ≤ ‖·‖₁` is omitted. Checks
+(`CommunicationComplexityChecks/DisjRandPartOne.lean`): sizes and (4.6)–(4.10) at `k = 2, 3`
+(`decide`), `H̄'_2 ≠ H'_2`; `Σ μ = 1` and the marginal of `μ` in general; Proposition 4.7 at
+`k = 2, m = 4, α = 1/2` on a concrete `P` (both `i`, free of all-ones columns) and on one that
+fails; `Γ(1, ·) = 0`, `Γ = 1` at `ℓ = 0`, `Γ = 0` off the domain, (4.30) at `n = 1`; satisfiable
+hypotheses of the three interfaces; `H(μ, μ) = 0`.
+
 ### Stage 6: analytic lemmas
 
 - **File:** `NOF/DisjRand/Analytic.lean`, `NOF/DisjRand/Recurrence.lean`. Independent of the
