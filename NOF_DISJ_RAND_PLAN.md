@@ -387,6 +387,29 @@ at entries of it; Lemma 10 at `m = 8, i = 3`; `parityApprox` for `f t = t` at `m
 - **Checks:** `ρ(F) ∼ γ | b` counted at `k = 2`, `t = 1`; the conditioning identity at `m = 2`;
   Lemma 9 at `j = m = 1` against a direct computation.
 
+**As built.** `NOF/DisjRand/Symmetrize.lean` defines `numDisj`, `acceptProb` and `acceptGiven`
+(each with `*_def`) and proves `acceptGiven_mem_Icc` and `parityCorr_acceptGiven_pow_four_le`
+([RY15] Lemma 9); helpers are in `DisjRand.Sym`. `NOF/DisjRand/SymCount.lean` does the counting:
+`card_perm_comp_mul_card` (`#{σ | f ∘ σ = g} · #(class of f) = |α|!` on the class, by
+`Equiv.ofFiberEquiv` and cosets of the stabilizer), `sum_colPerm_class` (re-randomizing a block of a
+class gives `γ` conditioned on its bit), `nArr_pos` (both classes are nonempty for `k ≥ 1`, through
+`sum_gammaHist` and `card_parity_class`), `sum_gamma_isDisj` (the bit is a fair coin) and
+`card_boolVec_eq_choose`. In `Symmetrize.lean`: `sum_numDisj_eq`
+(`Σ_{numDisj = s} γ^m = C(m, s) / 2^m`), `sum_gamma_mul_dvec`, `sum_scramble_eq` (the law of the
+scrambled input is `γ^m | numDisj = s`), `sum_seed_acceptProb` and `sum_seed_acceptProb_lift`
+(Lemma 8 as an identity of finite averages over `Seed m ℓ = Perm (Fin m) × (Fin m → Perm (Fin ℓ))`),
+`liftProtocol` (`τ` by `comap`, same depth) and `abs_sum_mul_accept_le`. Departures: the `J − j`
+extra blocks of Figure 3 are one fixed block of the class `b = true` (each copy is re-randomized,
+so the law is unchanged); the repetition pattern is any `φ : Fin m → Option (Fin j)` hitting each
+block `m / J` times (`exists_rep`); Lemma 9 is proved without `1 ≤ j`
+(`Sym.parityCorr_acceptGiven_pow_four_le_of`), and the pinned statement only wraps it. Checks
+(`CommunicationComplexityChecks/DisjRandSymmetrize.lean`): `numDisj` on concrete inputs; the class
+counts; re-randomization counted at `k = 2`, `t ∈ {0, 1}` (`1` and `4 = 5!/30` permutations); the
+conditioning identity at `k = 2`, `t = 0`, `m ≤ 2` and for `s > m`; `|Seed|`; the trivial protocol
+(`acceptGiven = 1`, `parityCorr = 0` for `j ≥ 1`); `hdisc` with `B = 1` for all `k ≥ 1`, so Lemma 9
+applies, instantiated at `j = m = 1` (against `parityCorr 1 1 f = (f 0 − f 1)/2`), `j = m = 2` and
+`j = 3, m = 4`.
+
 ### Stage 4: the lower bound from the two targets
 
 - **File:** `NOF/DisjRand/LowerBound.lean`. Proves

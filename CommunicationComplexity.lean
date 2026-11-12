@@ -122,6 +122,8 @@ import CommunicationComplexity.NOF.DisjRand.Interfaces
 import CommunicationComplexity.NOF.DisjRand.QuarterMass
 import CommunicationComplexity.NOF.DisjRand.Quarter
 import CommunicationComplexity.NOF.DisjRand.ParityApprox
+import CommunicationComplexity.NOF.DisjRand.SymCount
+import CommunicationComplexity.NOF.DisjRand.Symmetrize
 import CommunicationComplexity.NOF.Grolmusz
 import CommunicationComplexity.NOF.ExactN
 import CommunicationComplexity.NOF.Disjointness
