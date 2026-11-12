@@ -402,6 +402,25 @@ protocol of cost `17` for `nofDisj 2 16` as a public-coin protocol with error `0
 - **Checks:** the `χ²` formula at `m ≤ 6` by exact arithmetic; the tail bound at small `n`;
   Lemma 4.17 on a hand-made `A`.
 
+**As built.** `NOF/DisjRand/Analytic.lean`: `hypAlpha`, `hypBeta` (with `_def`), `sum_hypAlpha`,
+`sum_hypBeta`, `chiSq_hypAlpha_hypBeta_le` (`χ² ≤ 9/(2m)`, `m ≥ 1`, `j ∈ {1, 2}`) and
+`hellinger_hypAlpha_hypBeta_le` (`Σ (√α − √β)² ≤ 9/(2m)`, i.e. `H ≤ 1.5/√m`); the `χ²` closed
+forms are proved from the ratio `α/β = K · cubic` and the moments `Σ_s C(m,s)² s^e`, `e ≤ 3`
+(reflection `s ↦ m − s` and `s C(m,s) = m C(m−1,s−1)`). Tails: `sum_range_choose_le_div_pow`,
+`sum_range_choose_le_exp` (Chernoff–Hoeffding, via `Real.cosh_le_exp_half_sq`) and
+`sum_choose_mul_choose_le_exp` (Hoeffding's hypergeometric lower tail, by Chvátal's bound applied
+to the unmarked count; Hoeffding's lemma for a Bernoulli variable is Mathlib's
+`hasSubgaussianMGF_of_mem_Icc` on `bernoulliMeasure`). `NOF/DisjRand/Recurrence.lean`:
+`recurrence_bound` ([She13] Lemma 4.17 for an abstract `A ∈ [0, 1]`, recurrence in "every family
+`M` of upper bounds" form, ℕ subtraction as the paper's `max{0, ·}`, conclusion the square of
+(4.60)), and the estimates `one_div_hundred_le_prod`, `two_exp_mul_rpow_le`,
+`sqrt_mul_exp_neg_le`. Helpers in `NOF.DisjRand.An`. Checks:
+`CommunicationComplexityChecks/DisjRandAnalytic.lean`. Departures: the product estimate is pinned
+as `≥ 1/100` (not `1/65`); the tails are a binomial Chernoff bound and Hoeffding's
+hypergeometric tail instead of a hypergeometric-to-binomial domination; Lemma 4.17's inner claim
+is proved with constant `4` (via `C(L, j) ≤ C(L, Dj) 2^{Dj}`) instead of the paper's
+`2 + (2eD)^{1/D}`, and handles `ℓ = 0` separately; the `χ²` checks are at `m ≤ 3`.
+
 ### Stage 7: statistical lemmas
 
 - **File:** `NOF/DisjRand/Statistics.lean`. Proves `lambdaDecomposition : LambdaDecomposition`.
