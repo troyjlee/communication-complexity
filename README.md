@@ -272,6 +272,14 @@ Theorem 4.1.
     `c ≥ n^{1/(k+1)} / (5 · 10⁶ · 2^{2^k}) − 4` for every `k ≥ 2` and `n`
     (`nofDisj_lowerBound_explicit`), through pattern tensors (`patternTensorBound`) and the dual
     witness for `OR` (`orDualWitness`, ported from the approximate-degree library `ApproxDegOr`).
+  - **Deterministic disjointness** ([plan](NOF_DISJ_DET_PLAN.md), Rao–Yehudayoff after
+    Sherstov): for `k ≥ 2` players, every deterministic protocol costs at least `n / 4^{k+1}`
+    (`nofDisjDetLowerBound`), and at least `⌊n / (16 (2^{k−1} − 1)²)⌋ + 1` when `n ≥ 1`
+    (`nofDisjDet_lowerBound_explicit`). The proof is Sherstov's block discrepancy bound
+    (`disjBlockDiscBound`, by induction on the number of players, with the per-block estimate
+    `blockPairEstimate`) and generalized discrepancy. The bound is linear in `n`, and for
+    deterministic protocols it exceeds the randomized bound above (`nofDisj_explicit_lt_det`).
+    `disjDetTargets` collects the three targets of `NOF/DisjDet/Interfaces.lean`.
   - **Exact-`N`** (Chandra–Furst–Lipton): three players decide whether their numbers in
     `{0, …, N}` sum to `N`. No protocol of cost `c` works once `N` passes the corners-theorem
     threshold (`exactNLowerBound`), and `35 √(log₂ N)` bits suffice for `N ≥ 2` through

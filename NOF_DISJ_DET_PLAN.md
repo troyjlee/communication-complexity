@@ -18,10 +18,16 @@ The proof has two parts:
    gives `2^{1−m} ≤ 2^c ((2^{k−1} − 1)/√ℓ)^m`. Take `ℓ = 16 (2^{k−1} − 1)²`, so the factor is
    `1/4`, and `c ≥ m + 1`.
 
-**Status.** Stage 1 states the definitions and the three targets (`NOF/DisjDet/Interfaces.lean`),
-with checks in `CommunicationComplexityChecks/DisjDetInterfaces.lean`. Every later stage is done
-exactly when its subsection in §4 ends with an **As built** paragraph naming its files and main
-declarations. Stage 6 replaces this paragraph with a final summary.
+**Status.** Complete. All three targets of `NOF/DisjDet/Interfaces.lean` are proved without
+hypotheses in `NOF/DisjDet/Main.lean`, and `disjDetTargets` collects them: `blockPairEstimate`
+(Stage 3), `disjBlockDiscBound` (Stage 4, from `blockPairEstimate`) and `nofDisjDetLowerBound`
+(Stage 5, from `disjBlockDiscBound`). The explicit form `nofDisjDet_lowerBound_explicit` gives
+`c ≥ ⌊n / (16 (2^{k−1} − 1)²)⌋ + 1` for `k ≥ 2` and `n ≥ 1`. `nofDisj_explicit_lt_det` shows that
+the target form `n / 4^{k+1}` exceeds the right-hand side of the randomized bound
+`nofDisj_lowerBound_explicit` for every `k` and `n`, so for deterministic protocols the new bound is
+the stronger one. The development is about 3,800 lines in `NOF/DisjDet/` and 1,350 lines of checks
+in `CommunicationComplexityChecks/DisjDet*.lean`. Each stage's subsection in §4 ends with an
+**As built** paragraph recording its files, its main declarations and its departures from this plan.
 
 **Sources.**
 - [RY15] A. Rao and A. Yehudayoff, *Simplified lower bounds on the multiparty communication
@@ -476,6 +482,21 @@ inputs, one of them in `V`; `δ = 1` at `m = 1` and `1/2` at `m = 2` (blocks of 
   hypotheses, `disjDetTargets`, and a comparison with `nofDisjLowerBound`: for deterministic
   protocols the new bound is the larger one for every `k ≥ 2` and `n ≥ 1`.
 - Update the README, `docs/CONVENTIONS.md` and this plan.
+
+**As built.** `NOF/DisjDet/Main.lean` proves `disjBlockDiscBound`
+(`disjBlockDiscBound_of blockPairEstimate`), `nofDisjDetLowerBound`, the explicit
+`nofDisjDet_lowerBound_explicit` and `disjDetTargets`, all without hypotheses. The comparison is
+`nofDisj_explicit_lt_det`: for every `k` and `n`, the right-hand side of
+`nofDisj_lowerBound_explicit`, `n^{1/(k+1)} / (5 · 10⁶ · 2^{2^k}) − 4`, is strictly below
+`n / 4^{k+1}`. Its leading term alone is at most `n / 4^{k+1}`, since `n^{1/(k+1)} ≤ n` and
+`4^{k+1} ≤ 5 · 10⁶ · 2^{2^k}`. Departure: the comparison holds for every `k` and `n`, not only
+`k ≥ 2` and `n ≥ 1`; it compares the two bounds' expressions, and both bounds apply to a
+deterministic protocol when `k ≥ 2`. Checks (`CommunicationComplexityChecks/DisjDetMain.lean`): no
+protocol of cost `2` for `nofDisj 2 32` or `nofDisj 3 288`, none of cost `0` for `nofDisj 2 15`;
+the explicit and target forms at `k = 2`, `n = 10⁴⁰`; the trivial protocol of cost `33` for
+`nofDisj 2 32`; both bounds and their comparison for one deterministic protocol; and
+`disjDetTargets` unpacked. The README and `docs/CONVENTIONS.md` describe the result and its
+conventions.
 
 ## 5. Schedule and parallel tracks
 

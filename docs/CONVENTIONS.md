@@ -462,6 +462,26 @@ not yet implemented.
   file. It is copied and adapted to the pinned toolchain, never imported from the sibling
   directory. It does not mention communication.
 
+## Deterministic NOF disjointness (`NOF_DISJ_DET_PLAN.md`)
+
+- `NOF/DisjDet/Interfaces.lean` pins the three targets (`DisjBlockDiscBound`,
+  `BlockPairEstimate`, `NofDisjDetLowerBound`) with `Iff.rfl` theorems. The conditional steps
+  `disjBlockDiscBound_of` and `nofDisjDet_lowerBound_of` (with `nofDisjDet_lowerBound_explicit_of`)
+  take pinned targets as hypotheses. `NOF/DisjDet/Main.lean` discharges them, and
+  `disjDetTargets` collects all three. Helpers live in sub-namespaces of
+  `CommunicationComplexity.NOF.DisjDet`: `Blocks`, `BlockPair`, `Disc` and `Lower`.
+- **Players.** The discrepancy bound uses players `Option (Fin p)`: `none` is the free player and
+  `some j` are the `p` constrained players. Inputs are
+  `DisjDet.Inp p U = Option (Fin p) → U → Bool`.
+  The induction step removes player `some 0` (`drop`, `insert0`). The lower bound transfers to
+  `nofDisj k n` along `(finSuccEquiv p).symm : Option (Fin p) ≃ Fin (p + 1)`.
+- **Blocks.** Blocks are pairwise disjoint `Finset`s `B : I → Finset U` of one ambient universe,
+  with a default input off the blocks, so the induction step's new blocks need no change of type.
+  `validSet B y` is the support of the hard distribution, and averages over it are finite sums.
+- **Squared form, no junk values.** `DisjBlockDiscBound` is [RY15] (7) squared and multiplied out,
+  without square roots or divisions. Weights `1 / |A(x)|` and `1 / |Q|` appear only where the
+  denominator is proved positive, and comparisons of square roots are done by comparing squares.
+
 ## Probability and entropy
 
 - Where a distribution is uniform, interfaces avoid entropy. The entropy `ℍ(A)` of a uniform

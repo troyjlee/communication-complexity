@@ -117,6 +117,7 @@ import CommunicationComplexity.NOF.DisjDet.Blocks
 import CommunicationComplexity.NOF.DisjDet.BlockPair
 import CommunicationComplexity.NOF.DisjDet.LowerBound
 import CommunicationComplexity.NOF.DisjDet.Discrepancy
+import CommunicationComplexity.NOF.DisjDet.Main
 import CommunicationComplexity.NOF.Grolmusz
 import CommunicationComplexity.NOF.ExactN
 import CommunicationComplexity.NOF.Disjointness
