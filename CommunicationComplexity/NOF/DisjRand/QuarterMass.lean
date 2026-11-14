@@ -20,7 +20,9 @@ of the constrained players in each block.
 ## Main results
 
 * `meetBits B x : I → Bool`: bit `i` is `true` when the `p + 1` sets meet in block `i` (block `i`
-  is not disjoint). The input is disjoint exactly when every bit is `false`.
+  is not disjoint). Block `i` is disjoint exactly when bit `i` is `false`; with `false` padding
+  off the blocks (the layout of `Quarter.lean`), the whole input is disjoint exactly when every
+  bit is `false`.
 * **The meeting bits are uniform** (`two_pow_mul_card_meetBits_eq`,
   `two_pow_mul_sum_meetBits`): every bit vector is taken by a `2^{−|I|}` fraction of `V`. The
   count factorizes over the blocks (`sum_validSet_prod`), and in each block toggling the free

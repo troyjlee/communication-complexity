@@ -18,6 +18,7 @@ distribution of §4.1 is built from uniform arrangements of histograms (`P1.arrW
 * `P1.bhatt μ ν = Σ √(μ ν)` and `P1.hellSq μ ν = 1 − Σ √(μ ν)` ([She13] p. 12: `H(μ, ν)²`).
 * [She13] Fact 2.1(ii), upper half, squared: `‖μ − ν‖₁² ≤ 8 H(μ, ν)²` (`P1.l1_sq_le_eight_hellSq`),
   i.e. `‖μ − ν‖₁ ≤ 2√2 H`, through `|μ − ν| = |√μ − √ν| (√μ + √ν)` and Cauchy–Schwarz.
+  Lower half: `2 H(μ, ν)² ≤ ‖μ − ν‖₁` (`P1.two_hellSq_le_l1`), from `μ + ν − 2√(μν) ≤ |μ − ν|`.
 * [She13] Fact 2.1(iii): `1 − H²(⊗μᵢ, ⊗νᵢ) = ∏ (1 − H²(μᵢ, νᵢ))` (`P1.one_sub_hellSq_piDist`)
   and `H²(⊗μᵢ, ⊗νᵢ) ≤ Σ H²(μᵢ, νᵢ)` (`P1.hellSq_piDist_le`).
 
@@ -778,6 +779,26 @@ theorem inG_iff (hk2 : 2 ≤ k) (i : Bool) (m : ℕ) (α : ℝ) (P : Fin 8 → C
       · exact (h5 z).trans (Nat.le_add_left _ _)
       · exact (h4 z).trans (Nat.le_add_left _ _)
       · exact (h7 z).trans (Nat.le_add_left _ _)
+
+/-- The lower half of [She13] Fact 2.1(ii) in this file's convention
+`hellSq = 1 − Σ √(μ ν)`: `2 H² ≤ ‖μ − ν‖₁`. Termwise, `μ + ν − 2√(μν) ≤ |μ − ν|`. -/
+theorem two_hellSq_le_l1 {Ω : Type*} [Fintype Ω] {μ ν : Ω → ℝ} (hμ : IsDist μ) (hν : IsDist ν) :
+    2 * hellSq μ ν ≤ ∑ x, |μ x - ν x| := by
+  have hterm : ∀ x, μ x + ν x - 2 * Real.sqrt (μ x * ν x) ≤ |μ x - ν x| := by
+    intro x
+    have hs := Real.sq_sqrt (mul_nonneg (hμ.1 x) (hν.1 x))
+    have hn := Real.sqrt_nonneg (μ x * ν x)
+    rcases le_total (μ x) (ν x) with h | h
+    · rw [abs_of_nonpos (sub_nonpos.mpr h)]
+      nlinarith [mul_nonneg (hμ.1 x) (sub_nonneg.mpr h)]
+    · rw [abs_of_nonneg (sub_nonneg.mpr h)]
+      nlinarith [mul_nonneg (hν.1 x) (sub_nonneg.mpr h)]
+  calc
+    2 * hellSq μ ν = ∑ x, (μ x + ν x - 2 * Real.sqrt (μ x * ν x)) := by
+      simp only [hellSq, bhatt, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+        ← Finset.mul_sum, hμ.2, hν.2]
+      ring
+    _ ≤ ∑ x, |μ x - ν x| := Finset.sum_le_sum (fun x _ => hterm x)
 
 end P1
 

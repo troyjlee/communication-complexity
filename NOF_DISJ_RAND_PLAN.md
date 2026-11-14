@@ -420,6 +420,31 @@ applies, instantiated at `j = m = 1` (against `parityCorr 1 1 f = (f 0 − f 1)/
   `|f(t)| ≤ ε` from the error bound; the constants.
 - **Checks:** the degree bound at `m = 4`; the parameters at `k = 2, 3`; `n < 2ℓ` (trivial case).
 
+**As built.** `NOF/DisjRand/LowerBound.lean` proves `nofDisjRand_lowerBound_of`; helpers are in
+`DisjRand.LB`. `degree_bound`: `1 - liftPoly m g` (the substitution of `ApproxDegree/Upper.lean`)
+has total degree `≤ deg g` (`totalDegree_one_sub_liftPoly_le`) and approximates `ORf`
+(`approximates_ORf`), against `orDualWitness`. `lowerBound_explicit`: from `c₀ > 0`, the body of
+`GammaXorDiscBound` at `c₀` and `ParityApprox`, `√n / (2^{64} √(c₀ + 1) k 2^k) − 1 ≤ c`.
+Parameters: `tParam c₀ k = ⌈2^{112} c₀ k² 4^k / (2^k − 1)⌉`, `le_gammaLen_tParam`,
+`gammaLen_tParam_le` (`ℓ ≤ 2^{112} (c₀ + 1) k² 4^k`), `bias_le` (`B ≤ 2^{−112}`),
+`pow2Ceil_lt_two_mul`, `corr_target_le`, `exists_blocks` (`m = 2^μ`, `m ℓ ≤ n < 2 m ℓ`). The
+embedding: `embedRow`, `embed` (`finProdFinEquiv` onto the first `m ℓ` positions, `false`
+padding, same players), `exists_allTrue_embed_iff`, `numDisj_eq_iff`, `value_embed`, and `liftP`
+(by `comap`, same coins and depth). Then `one_sub_le_acceptProb`, `acceptProb_le_of_lt`,
+`acceptGiven_top`, `acceptGiven_low`, `abs_parityCorr_le` (`|parityCorr m j f| ≤ 2^{c − 28 j}`),
+`pow_lt_of_protocol` (`m < 4225 c²`), `scaled_sqrt_le` and `scaled_sqrt_le_one_of_lt` (the case
+`n < ℓ`). Departures: `ParityApprox` is applied with `d = c + 1` and `δ = 2^{−3c−3}` (degree
+`≤ c`, `ε' = 11/24`), which gives `c > √m / 65` with no `− 1` and no case `c = 0`; the trivial
+case is `n < ℓ`; the constants are `c₀' = 1 / (2^{64} √(c₀ + 1))` and `C₀ = 1`. Also (wave-1
+audits): `P1.two_hellSq_le_l1` in `Dists.lean`, and the `meetBits` sentence of `QuarterMass.lean`'s
+docstring is corrected. Checks (`CommunicationComplexityChecks/DisjRandLowerBound.lean`):
+`degree_bound` at `m = 4` (floor `0`) with its hypotheses met by a polynomial of degree `4`, and at
+`m = 16900`, `ε = 11/24` (floor `2`); `pow2Ceil j < 2 j` at small `j`, tight up to `1` at
+`j = 5, 9`; `t` and `ℓ` exactly at `c₀ = 1`, `k = 2, 3`, against both bounds on `ℓ`;
+`exists_blocks` at `n = 100`, `ℓ = 7`; the embedding on two concrete inputs with a padding column
+(`decide`); the trivial case at `n = 5`; the trivial protocol against `lowerBound_explicit`;
+`nofDisjRand_lowerBound_of h₁ parityApprox`; `two_hellSq_le_l1` at two point masses (equality).
+
 ### Stage 5: part 1 foundations and interfaces
 
 - **Files:** `NOF/DisjRand/Hist.lean` (histograms, `T_k`, `F_k`, `H_k`, `H'_k`, the first-row
@@ -471,7 +496,7 @@ Stages 9a and 9b can run in parallel. Departures: the distributions are real fun
 sample spaces built from uniform arrangements of histograms (equivalent, since all are invariant
 under column permutations), and `λ_{k,m}` is defined by [She13]'s conditional product, so
 Propositions 4.3–4.5 (not stated here) are Stage 7's bridge to Algorithms 1–4; Fact 2.1(ii) is in
-squared form and its lower half `2H² ≤ ‖·‖₁` is omitted. Checks
+squared form and its lower half `2H² ≤ ‖·‖₁` is `two_hellSq_le_l1`. Checks
 (`CommunicationComplexityChecks/DisjRandPartOne.lean`): sizes and (4.6)–(4.10) at `k = 2, 3`
 (`decide`), `H̄'_2 ≠ H'_2`; `Σ μ = 1` and the marginal of `μ` in general; Proposition 4.7 at
 `k = 2, m = 4, α = 1/2` on a concrete `P` (both `i`, free of all-ones columns) and on one that
