@@ -515,6 +515,49 @@ is proved with constant `4` (via `C(L, j) ≤ C(L, Dj) 2^{Dj}`) instead of the p
   Lemmas 4.10–4.11 (tails, with the explicit small-`α` case split); Theorem 4.12.
 - **Checks:** the algorithm identities at `k = 2, m = 1`; the bad mass at `k = 2`, small `m`.
 
+**As built.** Seven files, helpers in `DisjRand.St`; `lambdaDecomposition : LambdaDecomposition`
+(exact pinned statement, in `CommunicationComplexity.NOF`) with `c = 1/1024`, through
+`St.lambdaDecomposition_explicit`. `NOF/DisjRand/LamCount.lean`: the multinomial count
+`card_arrSet_mul_prod` (`|arrSet w h| · ∏ (h v)! = w!`, from Stage 3's orbit–stabilizer count and
+Mathlib's `DomMulAct.stabilizer_card`); columns `col2 z e`, `colOf z e e'` with reindexing of sums
+and products; histograms of row selections (`hist_view₁`, `hist_view₂`, `hist_rowsTop`); and
+`muTop_eq` (the top `k − 1` rows of `μ_{k,m}` are independent uniform arrangements of `topA`,
+`topB` whatever the bit; the fibers of `A ↦ rowsTop A` have equal size, `card_topFiber_eq`).
+`LamHist.lean`, `LamLaw.lean` (Proposition 4.4, derived from the conditional-product definition of
+`lam`): `lam_eq` (`λ = ¼ Σ_{f,f'} lamA f f' ⊗ lamB f f'`) and `lamA_eq`, `lamB_eq` (given
+`f, f'`, a mixture of uniform arrangements of `GA f f' c`, `GB f f' c'` over pattern counts
+`c z` = number of `(e_z, e'_z)` columns, i.e. (4.16) with the bars, with independent block laws
+`hypBeta (2m−1)`, `hypBeta (m−1)` and the two-point law `qOne` above `1^{k−1}`), from one generic
+lemma `L_eq_sum` (hypotheses `BlockData`: multinomial ratios per block, `ratio_eq`); `sum_lam`.
+`NuHist.lean`: Proposition 4.5 as `nu_eq_sum_nuP` (`ν^i = Σ_{J,J'} wJ J J' · ν^i_{Pof i k m J J'}`,
+`nuCountA_eq_nuHistA`, `nuCountB_eq_nuHistB`, `Pof_allOnes`, `sum_wJ`, sizes `size_nuCountA/B`),
+and the pattern-count form `nuA_eq`, `nuB_eq` (laws `hypAlpha M j` with `j = jA, jB ∈ {1, 2}`,
+through `sum_reindex` and the fiber sums `fiber_kapA/B`); `sum_nu`. `StatL1.lean`: Lemma 4.9 as
+`lemma49` (`Σ |λ − ν^i| ≤ √(27 · 2^k / m)` for `k, m ≥ 2`): the triangle inequality on the common
+mixture (`l1_mix_le`), Fact 2.1, `hellSq_prod_le` and `hellSq_piDist_le`, Lemma 4.8 per block
+(`hellSq_beta_alpha_le`, `H² ≤ 9/(4M)`) and `hellSq_qOne_le` (`≤ 1/(2m+1)`). `StatTails.lean`:
+Lemmas 4.10–4.11 as `lemma410` (mass of `λ` on any finite set of bad pairs) and `lemma411` (the
+`wJ`-weight of the `(J, J')` failing `GoodJ`: `2m' ≤ J z ≤ 2m − 1 − 2m'` above `z ≠ 1^{k−1}`,
+`m' ≤ J' z ≤ m − 1 − m'`), both `≤ 2^{k+1} e^{−α² m/24}` under `8 ≤ α m`; per block
+`≤ 2 e^{−α² m/24}` from Stage 6's `sum_choose_mul_choose_le_exp` on both tails (`block_tail`; the
+upper tail by reflection to the unmarked count) and a union bound (`sum_prod_marg`, `sum_marg2`).
+`Statistics.lean`: `inG_Pof` (good `(J, J')` give `ν_P ∈ 𝒢`, via `inG_iff`), `exp_tail_le` and the
+theorem: if `c α² m ≤ k` then `N = 0`, `λ₂ = 0`, `λ₃ = λ`; otherwise (`α² m > 2048`, so `α m ≥ 8`,
+`m ≥ 2`) `λ₁` is indexed by the good `(J, J')` (`Finset.equivFin`), `λ₃ = λ · 1_bad`,
+`λ₂ = λ · 1_good − λ₁ = (λ − ν) − λ₃ + ν^bad`. Departures: the multinomial and equal-fiber route
+instead of a conditioning lemma; Lemma 4.9 has constant `√27` and only `m ≥ 2` (`m = 1` is in the
+trivial branch); Lemmas 4.10–4.11 carry `8 ≤ α m` and the bound `2^{k+1} e^{−α² m/24}` (the
+paper's per-block `2^{−Ω(α² m)}` is false for small `α² m`, outline §9 items 4–5), and Lemma 4.11
+is stated for the sufficient condition `GoodJ` rather than `ν_P ∉ 𝒢`; Hoeffding's hypergeometric
+tail instead of the binomial domination. Checks
+(`CommunicationComplexityChecks/DisjRandStatistics.lean`): arrangement counts (`decide`) against
+`card_arrSet_mul_prod`; `λ` depends only on the column histograms; Proposition 4.5 at `k = 2`,
+`m ∈ {1, 2}`, both `i` (`decide`), in general, and `P_1, P_2, P_4` free of all-ones columns;
+`nuCountA = GA (kapA J)` at `k = 2, m = 2`; `Σ λ = Σ ν = 1` (general and `k = 2, m = 1`),
+`Σ wJ = 1`; Lemma 4.9 at `m = 2` and at `m = 100` (bound `< 2`); Lemmas 4.10–4.11 at `α = 1/2`,
+`m = 16`, with `m' = 4`; Theorem 4.12 at `k = 2, m = 1, α = 1/2` (trivial branch) and `m = 10⁵`
+(conical branch), and `exp_tail_le`.
+
 ### Stage 8: the simulation layer
 
 - **File:** `NOF/DisjRand/Simulate.lean`.
