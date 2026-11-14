@@ -524,6 +524,42 @@ is proved with constant `4` (via `C(L, j) ≤ C(L, Dj) 2^{Dj}`) instead of the p
   cylinder intersections gives a `(k − 1)`-dimensional one); `Γ` non-increasing in `m`.
 - **Checks:** each operation on a concrete list; the splitting lemma at small widths.
 
+**As built.** `NOF/DisjRand/Simulate.lean` and `NOF/DisjRand/GammaMono.lean` (helpers in
+`DisjRand.Sim`). In `DisjRand.P1`: `sum_colPerm_eq_sum_arrW` (a uniformly permuted fixed matrix is
+the uniform arrangement of its histogram, from Stage 3's `Sym.sum_colPerm`); `sum_arrW_add`
+(Claim 4.16 Step I for one matrix); `listPerm` (`σ · x`) with `sum_listPerm_eq_sum_listArrW`;
+`abs_sum_indicator_le_of_pushforward` (Proposition 4.14 in one lemma: push-forward under random
+row-wise maps); `rowsA`, `rowsB` (`= view₁`, `view₂` by `rfl` on `Fin N`) and
+`exists_cylSlices_split` (the Cauchy–Schwarz step: `χ = S ∩ χ'`, and `{X | rowsA X ∈ χ' ∧
+rowsB X ∈ χ'}` satisfies `IsCylSlices`); `encMat` (`enc` on pairs of `r`-row matrices; the
+`[B_z B_{z'}]` entries are `concat` followed by `Fin.cast (two_mul _)`, the barred ones `matBar` of
+that) with `hist_entry_encMat` and `encMat_rowSel`; `corr_eq_sum_mu`. In `DisjRand`:
+`Gamma_antitone` (all `m₁ ≤ m₂`, including `m₁ = 0`). In `Sim`: the row-wise building blocks
+`colMap` (select/duplicate/reorder entries and columns), `colMapFill` (append fixed entries),
+`appendCols`, `castCols`, `listXor`, `barEntries` (complement row `0` of chosen entries) and
+`listConcat`, each with `isCylIntersection_preimage_*`, `isRowwise_*` and entry/histogram lemmas;
+`IsRowwise` (closed under composition) with `abs_sum_indicator_le_of_pushforward_rowwise`; the
+list-level splitting lemmas `sum_mul_sum_listPerm`, `sum_listArrW_append` (fixed second parts,
+pointwise `listArrW_append_eq`) and `sum_listArrW_add` (independent second parts), with widths
+related by explicit equalities and `castCols`; `appendRow`, `rowsA_glue`, `rowsB_glue`,
+`rowsA_listPerm`, `rowsB_listPerm`, `rowsA_encMat`, `rowsB_encMat` (`r ≥ 2`),
+`sum_listPerm_encMat` and `corr_eq_sum_mu_listPerm` ([She13]'s formula for `Γ(k, m, d, Z)` on
+p. 47 verbatim, with `σ · encMat`). Monotonicity: `encHist_add` (`m + s` adds the bit-independent
+`extH`: `2s • H'_k` on `A` entries, `2s • H_k` on `[B B']` and on its bar), `corrFn`,
+`abs_corr_add_le_gammaZ` (via `listArrW_append_eq` and the row-wise push-forward with weights
+`1 / ∏_e (w_e)!`) and `gammaZ_antitone`. Departures: Definition 4.13's nine operations are not
+stated separately; the module docstring maps each to the building blocks and the push-forward
+lemma, and a chain of one-step derivations is handled by composing the maps (`IsRowwise.comp`).
+Checks (`CommunicationComplexityChecks/DisjRandSimulate.lean`): `sum_colPerm_eq_sum_arrW` and
+`sum_arrW_add` at `r = 1`, width `2` (`Σ_σ g = 1` by `decide`, so the uniform expectation is
+`1/2`); each building block on concrete one- and two-entry lists and each preimage lemma on a
+concrete cylinder intersection; a composite of blocks is row-wise and a row swap is not; the
+push-forward lemmas with two maps; `exists_cylSlices_split` at `k = 2` (slices `∅` or everything)
+and `k = 1` (slices everything); `rowsA = view₁`, `rowsB = view₂` by `rfl`; `hist_entry_encMat` at
+`d = 1`, `Z = {0, 1}`, `k = 2`, `m = 0` against direct counts; `corr_eq_sum_mu` and
+`corr_eq_sum_mu_listPerm` at `k = 2`; `Gamma_antitone` at `m + 1` and `m₁ = 0`, and on the empty
+list.
+
 ### Stage 9: [She13] Lemma 4.15
 
 - **9a. File:** `NOF/DisjRand/Induction.lean`. The body of Lemma 4.15: conditioning, squaring,
