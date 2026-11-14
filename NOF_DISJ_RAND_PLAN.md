@@ -674,6 +674,37 @@ matrix; `C(3, i) C(3 − i, j)` for all `i, j ≤ 3` and the count of the `ι` a
 `gammaRecurrence_explicit` at `c = 1/1024` via `St.lambdaDecomposition_explicit`, with the
 `k = 1` end (`Gamma_one_eq_zero`) at `k = 2`; `gammaRecurrence_of_claim416 lambdaDecomposition`.
 
+**As built (9b).** `NOF/DisjRand/Claim416Reduce.lean`, `Claim416Split.lean`,
+`Claim416Table.lean` and `Claim416.lean` (helpers in `DisjRand.C416`); `claim416 : Claim416` in
+`CommunicationComplexity.NOF`. Reduce: `IsY`, `Yt` (good vertices with no bad neighbour),
+`card_sub_le_card_Yt` ((4.37); a vertex has at most `d` neighbours, `card_filter_hAdj_le`),
+`parity_ne_of_hAdj`, `Zp` (`Z'_t = {w | tail w ∈ Y_t}`, the new bit is coordinate `0`,
+`Fin.cons`), `card_Zp`, `yEquiv : AIdx Z' ≃ Y × Bool`, `prod_sum_bits` (the bits
+`(b₁, b₂) = (b'(z, !PARITY z), b'(z, PARITY z))`), `phiInner_expand` and `abs_phiInner_le`
+(convexity; choices with a zero coefficient are dropped, so the bound is needed only for
+configurations, and [She13]'s `γ` ranges over the `ν`'s). Split: `blk` (block `(ε, ε')`),
+`blk_barH` (`k ≥ 2`), `sum_size_blk`, `Layout`, `asm`, `hist_entry_asm`, `stepI`,
+`sum_indicator_stepI` and `isCylIntersection_asm` ((4.43)). Table: block descriptions `BD`,
+`bdVal`, `descA`, `descB`; the table `blk_nuHistA_Y`, `blk_nuHistB_Y`; the DISJ identity
+`disjSign_view₁_of_hist`, `disjSign_view₂_of_hist`; sources `srcH`, `exists_src_one`,
+`exists_src_pair`; the configuration histograms `cfgA`, `cfgB`, `cfgH`; and the block lemma
+`exists_blockSrc` (every block is one optionally barred entry of `encHist (k − 1) m' Z'` or
+nothing, plus a fixed histogram; each subtraction is justified by `inG_iff` or by the goodness of
+the fixed pairs at the neighbours of `Y`). Claim416: `cfgFac`, `phiInner_cfg` (the histogram form
+over the bits of `Z'`), `simMap0`, `isRowwise_simMap`, `listArrW_src_eq` (the push-forward) and
+`abs_phiInner_cfg_le` (the configuration bound `≤ Γ(k − 1, m', d + 1, 2|Y_t|)`). Departures: the
+block lemma is proved before Step I and supplies the bit-independent block sizes (outline §9
+item 9); [She13]'s list (4.45)–(4.59) becomes a case analysis on block descriptions, one source
+entry per block (sources may repeat), and two neighbours in `Y` with `M_{zc} + M̄_{z'c}` use the
+barred pair `[z̄'c zc]` with the ends swapped. Checks
+(`CommunicationComplexityChecks/DisjRandClaim416.lean`): the table at `k = 2` on Stage 5's `P₀`
+for both parities and all bits (`decide`) and one block as numbers; the DISJ identity at `k = 2`;
+(4.37) on `{0,1}^2` with one bad vertex (`Y = {11}`, `Z' = {011, 111}`) and `Y = Z' = ∅` when all
+vertices are bad; neighbours have opposite parity and adjacency in `Z'` (`decide`); `claim416` at
+`k = 2`, `m = 4`, `α = 1/2`, `d = 0` with `ι = 0`, `λ = ν_{2,P₀}`, `s = 1` and `M = 0`
+(`Γ(1, ·) = 0`), giving `⟨Φ, λ⟩ ≤ 0` for every admissible `χ''`, e.g. `univ`, and with every
+vertex bad.
+
 ### Stage 10: [She13] Theorem 4.18 and Corollary 4.19
 
 - **File:** `NOF/DisjRand/Discrepancy.lean`. Proves

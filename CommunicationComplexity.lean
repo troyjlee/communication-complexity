@@ -123,6 +123,10 @@ import CommunicationComplexity.NOF.DisjRand.BlockMono
 import CommunicationComplexity.NOF.DisjRand.Discrepancy
 import CommunicationComplexity.NOF.DisjRand.CauchySchwarz
 import CommunicationComplexity.NOF.DisjRand.Induction
+import CommunicationComplexity.NOF.DisjRand.Claim416Reduce
+import CommunicationComplexity.NOF.DisjRand.Claim416Split
+import CommunicationComplexity.NOF.DisjRand.Claim416Table
+import CommunicationComplexity.NOF.DisjRand.Claim416
 import CommunicationComplexity.NOF.DisjRand.LowerBound
 import CommunicationComplexity.NOF.DisjRand.Simulate
 import CommunicationComplexity.NOF.DisjRand.GammaMono
