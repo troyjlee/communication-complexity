@@ -10,9 +10,10 @@ bounds using directional derivatives*, STOC 2013 (ECCC TR13-005), §4.3, pp. 46�
 
 Fix `d` and `Z_1, …, Z_n ⊆ {0,1}^d`. For matrix pairs `(A_{t,z}, B_{t,z})` (`t < n`, `z ∈ Z_t`),
 `enc(…, A_{t,z}, B_{t,z}, …)` is the list of (i) the `A_{t,z}`; (ii) the concatenations
-`[B_{t,z} B_{t,z'}]` for all ordered pairs `z, z' ∈ Z_t` with `|z ⊕ z'| = 1`; (iii) their
-first-row complements. `σ · enc` permutes the columns of every entry of the list independently and
-uniformly. Then
+`[B_{t,z} B_{t,z'}]` for all ordered pairs `z, z' ∈ Z_t` with `|z ⊕ z'| = 1`; (iii) the matrices
+`[B̄_{t,z} B_{t,z'}]` for the same pairs, where `B̄_{t,z}` is `B_{t,z}` with its first row
+complemented (only `B_{t,z}` is barred, [She13] p. 46). `σ · enc` permutes the columns of every
+entry of the list independently and uniformly. Then
 `Γ(k, m, d, Z) = max_χ |𝔼_{(A_{t,z}, B_{t,z}) ∼ μ_{k,m}} 𝔼_σ χ(σ · enc) ∏_{t,z} DISJ(A_{t,z})|`
 (the pairs i.i.d.) over `k`-dimensional cylinder intersections `χ`, and
 `Γ(k, m, d, ℓ) = max_{|Z_t| = ℓ_t} Γ(k, m, d, Z)` for `ℓ_t ≤ 2^d`.
@@ -22,7 +23,8 @@ uniformly. Then
 `μ_{k,m}` draws a bit `b` (`M = T_k` iff `b = true`) and then `A = [M H'_{k,2m}]^↻`,
 `B = [M H_{k,m}]^↻`. Given the bits `b_{t,z}` of all pairs, the column histogram of every entry of
 `enc` is determined: `A_{t,z}` has `gammaHist k (2m) b_{t,z}`, `[B_{t,z} B_{t,z'}]` has
-`bHist k m b_{t,z} + bHist k m b_{t,z'}`, and the barred entry has the `barH` of that. A uniform
+`bHist k m b_{t,z} + bHist k m b_{t,z'}`, and `[B̄_{t,z} B_{t,z'}]` has
+`barH (bHist k m b_{t,z}) + bHist k m b_{t,z'}`. A uniform
 column permutation of a matrix depends only on its histogram, and `σ` permutes the entries
 independently, so given the bits, `σ · enc` is a list of *independent uniform arrangements* of
 these histograms (`P1.listArrW (P1.encHist k m Z b)`), whatever the correlations between the
@@ -35,7 +37,7 @@ throughout ([She13] pp. 33 and 46 disagree on which class is "true"; only the ba
 
 * `P1.HAdj z z'`: `|z ⊕ z'| = 1`. `P1.AIdx Z` indexes the `A` entries (`(t, z)` with `z ∈ Z t`),
   `P1.BIdx Z` the ordered neighbour pairs, and `P1.EIdx Z = AIdx Z ⊕ BIdx Z × Bool` the entries of
-  `enc` (`inr (q, true)` is the barred concatenation). `P1.encWidth k m Z` gives the widths
+  `enc` (`inr (q, true)` is `[B̄_{t,z} B_{t,z'}]`). `P1.encWidth k m Z` gives the widths
   `gammaLen k (2m)` and `2 bLen k m`; the encoded list is one input of type
   `P1.LInp k (P1.encWidth k m Z)`, so `IsCylIntersection` applies unchanged.
 * `P1.encH Z hA hB`: the histograms of `enc` given histograms `hA, hB` of the `A_{t,z}`, `B_{t,z}`
@@ -93,7 +95,7 @@ abbrev BIdx (Z : Fin n → Finset (Fin d → Bool)) :=
   Σ t : Fin n, {q : {z // z ∈ Z t} × {z // z ∈ Z t} // HAdj q.1.1 q.2.1}
 
 /-- The entries of `enc`: `inl a` is `A_a`, `inr (q, false)` is `[B_{t,z} B_{t,z'}]` and
-`inr (q, true)` its first-row complement. -/
+`inr (q, true)` is `[B̄_{t,z} B_{t,z'}]` (the first row of `B_{t,z}` complemented). -/
 abbrev EIdx (Z : Fin n → Finset (Fin d → Bool)) := AIdx Z ⊕ BIdx Z × Bool
 
 /-- Registered so that instance search for the list types stays small. -/
@@ -131,18 +133,19 @@ theorem encWidth_def (k m : ℕ) (Z : Fin n → Finset (Fin d → Bool)) (e : EI
   rfl
 
 /-- The histograms of the entries of `enc`, given the histograms `hA a`, `hB a` of the pair at
-`a = (t, z)`: `A_a`; `[B_a B_{a'}]`; and its bar. Any number `r` of rows. -/
+`a = (t, z)`: `A_a`; `[B_a B_{a'}]`; and `[B̄_a B_{a'}]` (only `B_a` is barred, [She13] p. 46
+(iii)). Any number `r` of rows. -/
 def encH {r : ℕ} (Z : Fin n → Finset (Fin d → Bool)) (hA hB : AIdx Z → Col r → ℕ) :
     EIdx Z → Col r → ℕ
   | .inl a => hA a
   | .inr (q, false) => hB q.fst + hB q.snd
-  | .inr (q, true) => barH (hB q.fst + hB q.snd)
+  | .inr (q, true) => barH (hB q.fst) + hB q.snd
 
 theorem encH_def {r : ℕ} (Z : Fin n → Finset (Fin d → Bool)) (hA hB : AIdx Z → Col r → ℕ)
     (e : EIdx Z) : encH Z hA hB e = match e with
       | .inl a => hA a
       | .inr (q, false) => hB q.fst + hB q.snd
-      | .inr (q, true) => barH (hB q.fst + hB q.snd) :=
+      | .inr (q, true) => barH (hB q.fst) + hB q.snd :=
   rfl
 
 /-- The histograms of `enc` for `μ_{k,m}` samples whose bits are `b`. -/
@@ -161,7 +164,7 @@ theorem size_encHist (hk : 1 ≤ k) (Z : Fin n → Finset (Fin d → Bool)) (b :
   | .inr (q, false) => by
     simp only [encHist, encH, encWidth, size_add, size_bHist hk]; ring
   | .inr (q, true) => by
-    simp only [encHist, encH, encWidth, size_barH, size_add, size_bHist hk]; ring
+    simp only [encHist, encH, encWidth, size_add, size_barH, size_bHist hk]; ring
 
 /-- `DISJ` of a sample of `γ` or `μ` with bit `b`: `1` if `b = true` (an all-ones column), else
 `−1`. -/
