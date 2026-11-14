@@ -122,6 +122,13 @@ import CommunicationComplexity.NOF.DisjRand.Interfaces
 import CommunicationComplexity.NOF.DisjRand.LowerBound
 import CommunicationComplexity.NOF.DisjRand.Simulate
 import CommunicationComplexity.NOF.DisjRand.GammaMono
+import CommunicationComplexity.NOF.DisjRand.LamCount
+import CommunicationComplexity.NOF.DisjRand.LamHist
+import CommunicationComplexity.NOF.DisjRand.LamLaw
+import CommunicationComplexity.NOF.DisjRand.NuHist
+import CommunicationComplexity.NOF.DisjRand.StatL1
+import CommunicationComplexity.NOF.DisjRand.StatTails
+import CommunicationComplexity.NOF.DisjRand.Statistics
 import CommunicationComplexity.NOF.DisjRand.QuarterMass
 import CommunicationComplexity.NOF.DisjRand.Quarter
 import CommunicationComplexity.NOF.DisjRand.ParityApprox
