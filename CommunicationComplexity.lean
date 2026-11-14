@@ -119,6 +119,10 @@ import CommunicationComplexity.NOF.DisjDet.LowerBound
 import CommunicationComplexity.NOF.DisjDet.Discrepancy
 import CommunicationComplexity.NOF.DisjDet.Main
 import CommunicationComplexity.NOF.DisjRand.Interfaces
+import CommunicationComplexity.NOF.DisjRand.Claim416Reduce
+import CommunicationComplexity.NOF.DisjRand.Claim416Split
+import CommunicationComplexity.NOF.DisjRand.Claim416Table
+import CommunicationComplexity.NOF.DisjRand.Claim416
 import CommunicationComplexity.NOF.DisjRand.LowerBound
 import CommunicationComplexity.NOF.DisjRand.Simulate
 import CommunicationComplexity.NOF.DisjRand.GammaMono
