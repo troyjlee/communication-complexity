@@ -26,6 +26,10 @@ These examples test `NOF/DisjRand/Simulate.lean` and `NOF/DisjRand/GammaMono.lea
   the histograms of the three kinds of entries (`P1.hist_entry_encMat`), checked against a direct
   computation (`decide`); `P1.encMat_rowSel` for the row selection `(0, 1, 1)`, and a row swap
   violates its hypothesis;
+* **the bar is on `B_{t,z}` only** ([She13] p. 46 (iii)): at `k = 2`, `m = 1`, `Z = {0, 1}` and
+  samples of positive `μ_{2,1}`-weight, the entry `[B̄_0 B_1]` of `encMat` has `3` all-ones columns
+  and histogram `barH (bHist 2 1 b) + bHist 2 1 b'` (`= encHist`), which differs from
+  `barH (bHist 2 1 b + bHist 2 1 b')` (`2` all-ones columns);
 * **`corr`** as an expectation over `μ` samples (`P1.corr_eq_sum_mu`) at `k = 2`, and [She13]'s
   formula with `σ · encMat` (`Sim.corr_eq_sum_mu_listPerm`);
 * **`Gamma_antitone`**: `Γ(k, m+1, d, ℓ) ≤ Γ(k, m, d, ℓ)`, `Γ(k, m, d, ℓ) ≤ Γ(k, 0, d, ℓ)`, and the
@@ -269,7 +273,8 @@ theorem q01_fst : q01.fst = a0 := rfl
 theorem q01_snd : q01.snd = a1 := rfl
 
 /-- Concrete pairs `(A_z, B_z)` of `2`-row matrices (`gammaLen 2 0 = bLen 2 0 = 2`). -/
-def pairs : AIdx Z1 → (Fin 2 → Fin (gammaLen 2 (2 * 0)) → Bool) × (Fin 2 → Fin (bLen 2 0) → Bool) :=
+def pairs :
+    AIdx Z1 → (Fin 2 → Fin (gammaLen 2 (2 * 0)) → Bool) × (Fin 2 → Fin (bLen 2 0) → Bool) :=
   fun a => (fun p u => decide (p.val = u.val) || a.2.1 0,
     fun p u => decide (p.val ≤ u.val) && !a.2.1 0)
 
@@ -278,18 +283,19 @@ example : hist (entry (encMat 2 0 Z1 pairs) (.inl a1)) = hist (pairs a1).1 ∧
     hist (entry (encMat 2 0 Z1 pairs) (.inr (q01, false))) =
       hist (pairs a0).2 + hist (pairs a1).2 ∧
     hist (entry (encMat 2 0 Z1 pairs) (.inr (q01, true))) =
-      barH (hist (pairs a0).2 + hist (pairs a1).2) :=
+      barH (hist (pairs a0).2) + hist (pairs a1).2 :=
   ⟨hist_entry_encMat 2 0 Z1 pairs _, hist_entry_encMat 2 0 Z1 pairs _,
     hist_entry_encMat 2 0 Z1 pairs _⟩
 
 /-- The same histograms computed directly: `B_0` has rows `[1 1]`, `[0 1]` and `B_1 = 0`, so
-`[B_0 B_1]` has the columns `10, 11, 00, 00` (row `0` first), and its bar `00, 01, 10, 10`. -/
+`[B_0 B_1]` has the columns `10, 11, 00, 00` (row `0` first), and `[B̄_0 B_1]` (only `B_0` barred)
+has `00, 01, 00, 00`. -/
 example : hist (entry (encMat 2 0 Z1 pairs) (.inr (q01, false))) ![true, true] = 1 ∧
     hist (entry (encMat 2 0 Z1 pairs) (.inr (q01, false))) ![true, false] = 1 ∧
     hist (entry (encMat 2 0 Z1 pairs) (.inr (q01, false))) ![false, false] = 2 ∧
-    hist (entry (encMat 2 0 Z1 pairs) (.inr (q01, true))) ![true, false] = 2 ∧
+    hist (entry (encMat 2 0 Z1 pairs) (.inr (q01, true))) ![false, false] = 3 ∧
     hist (entry (encMat 2 0 Z1 pairs) (.inr (q01, true))) ![false, true] = 1 ∧
-    hist (entry (encMat 2 0 Z1 pairs) (.inr (q01, true))) ![true, true] = 0 := by
+    hist (entry (encMat 2 0 Z1 pairs) (.inr (q01, true))) ![true, false] = 0 := by
   decide
 
 /-- The `A` entry at `z = 1` is `A_1`, which is all ones: two columns `11`. -/
@@ -306,6 +312,56 @@ example : encMat 2 0 Z1 (fun a => (fun p => (pairs a).1 ((![0, 1, 1] : Fin 3 →
 /-- Swapping the two rows moves row `0`, so it violates the hypothesis of `encMat_rowSel` (the
 bar would move to row `1`). -/
 example : ¬ ∀ p : Fin 2, p.val = 0 ↔ (Fin.rev p).val = 0 := by decide
+
+/-! ### The bar is on `B_{t,z}` only ([She13] p. 46 (iii)), at `k = 2`, `m = 1` -/
+
+/-- An `A` on the support of `μ_{2,1}` with `M = T_2`: histogram `T_2 + 2 H'_2`. -/
+def Apos : Fin 2 → Fin (gammaLen 2 (2 * 1)) → Bool := fun p u =>
+  if u.val < 3 then false else if u.val < 5 then decide (p = 0)
+  else if u.val < 7 then decide (p = 1) else true
+
+/-- A `B` on the support of `μ_{2,1}` with `M = T_2`: histogram `T_2 + H_2`. -/
+def Bpos : Fin 2 → Fin (bLen 2 1) → Bool := fun p u =>
+  if u.val < 2 then false else if u.val = 2 then decide (p = 0)
+  else if u.val = 3 then decide (p = 1) else true
+
+theorem hist_Apos : hist Apos = gammaHist 2 (2 * 1) true := by decide
+
+theorem hist_Bpos : hist Bpos = bHist 2 1 true := by decide
+
+/-- `(Apos, Bpos)` has positive `μ_{2,1}`-weight. -/
+theorem mu_pos : 0 < mu 2 1 (Apos, Bpos) := by
+  have hpos : ∀ {w : ℕ} {h : Col 2 → ℕ} {y : Fin 2 → Fin w → Bool}, hist y = h → 0 < arrW h y := by
+    intro w h y hy
+    have hc : (0 : ℝ) < ((arrSet w h).card : ℝ) := by
+      exact_mod_cast Finset.card_pos.mpr ⟨y, mem_arrSet.mpr hy⟩
+    rw [arrW, ite_eq_left hy]
+    exact div_pos zero_lt_one hc
+  simp only [mu, Fintype.sum_bool]
+  exact add_pos_of_pos_of_nonneg
+    (div_pos (mul_pos (hpos hist_Apos) (hpos hist_Bpos)) (by norm_num))
+    (div_nonneg (mul_nonneg (arrW_nonneg _ _) (arrW_nonneg _ _)) (by norm_num))
+
+/-- The barred entry `[B̄_0 B_1]` of `enc` at these samples has `3` all-ones columns. -/
+example :
+    hist (entry (encMat 2 1 Z1 (fun _ => (Apos, Bpos))) (.inr (q01, true))) (allOnes 2) = 3 := by
+  decide
+
+/-- Its histogram is `barH (bHist 2 1 b_0) + bHist 2 1 b_1` (here `b_0 = b_1 = true`), as given by
+`encHist`, and it differs from `barH (bHist 2 1 b_0 + bHist 2 1 b_1)`, which has `2` all-ones
+columns: complementing the whole concatenation would give a different distribution. -/
+example : hist (entry (encMat 2 1 Z1 (fun _ => (Apos, Bpos))) (.inr (q01, true))) =
+      encHist 2 1 Z1 (fun _ => true) (.inr (q01, true)) ∧
+    encHist 2 1 Z1 (fun _ => true) (.inr (q01, true)) =
+      barH (bHist 2 1 true) + bHist 2 1 true ∧
+    barH (bHist 2 1 true) + bHist 2 1 true ≠ barH (bHist 2 1 true + bHist 2 1 true) := by
+  refine ⟨?_, rfl, fun h => ?_⟩
+  · rw [hist_entry_encMat]
+    simp only [encHist, encH, hist_Bpos]
+  · have h1 := congrFun h (allOnes 2)
+    have h2 : (barH (bHist 2 1 true) + bHist 2 1 true) (allOnes 2) = 3 := by decide
+    have h3 : barH (bHist 2 1 true + bHist 2 1 true) (allOnes 2) = 2 := by decide
+    omega
 
 /-! ### `corr` as an expectation over `μ` samples -/
 

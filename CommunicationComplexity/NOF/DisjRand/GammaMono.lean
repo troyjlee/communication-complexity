@@ -13,7 +13,8 @@ argument").
 A `μ_{k,m+s}` sample is a `μ_{k,m}` sample with `H'_{k,2s}` appended to `A` and `H_{k,s}` to `B`,
 re-permuted. On histograms (`Sim.encHist_add`): every entry of `enc` gains the bit-independent
 histogram `Sim.extH k s Z e`, which is `2s • H'_k` on the `A` entries and `2s • H_k` on `[B B']`
-and on its bar (`H̄_k = H_k`, [She13] (4.8)). The widths differ accordingly:
+and on `[B̄ B']` (the barred `B̄` gains `H̄_{k,s} = H_{k,s}`, [She13] (4.8)). The widths differ
+accordingly:
 `gammaLen k (2(m+s)) = gammaLen k (2m) + 2s (2^k − 1)` and `2 bLen k (m+s) = 2 bLen k m + 2s 2^k`;
 they are matched by the explicit equalities `encWidth k (m+s) Z e = encWidth k m Z e + W e`
 (`W e = size (extH k s Z e)`, from `P1.size_encHist`) and `Fin.cast`, never by rewriting types.
@@ -42,7 +43,8 @@ variable {k d n : ℕ}
 
 /-- The columns that the entries of `enc` gain when `m` grows by `s`: `2s` copies of `H'_k` in
 the `A` entries (`H'_{k,2(m+s)} = H'_{k,2m} + H'_{k,2s}`), and `2s` copies of `H_k` in
-`[B B']` (each `B` gains `H_{k,s}`) and in its bar (`H̄_{k,2s} = H_{k,2s}`, (4.8)). -/
+`[B B']` and in `[B̄ B']` (each `B` gains `H_{k,s}`, and `B̄` gains `H̄_{k,s} = H_{k,s}`,
+(4.8)). -/
 def extH (k s : ℕ) (Z : Fin n → Finset (Fin d → Bool)) : EIdx Z → Col k → ℕ
   | .inl _ => (2 * s) • hcube' k
   | .inr _ => (2 * s) • hcube k

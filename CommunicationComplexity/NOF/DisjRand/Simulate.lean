@@ -85,8 +85,9 @@ applying the lemma once per step, or once for the composite map with the product
 
 ## `enc` on matrices
 
-* `P1.encMat k m Z x`: [She13]'s `enc` on pairs of `r`-row matrices: `A_a`; `[B_z B_{z'}]`, cast
-  from width `bLen k m + bLen k m` to `2 · bLen k m`; its first-row complement.
+* `P1.encMat k m Z x`: [She13]'s `enc` on pairs of `r`-row matrices (p. 46): `A_a`;
+  `[B_z B_{z'}]`, cast from width `bLen k m + bLen k m` to `2 · bLen k m`; and `[B̄_z B_{z'}]`,
+  where only `B_z` has its first row complemented (`matBar`), cast likewise.
 * `P1.hist_entry_encMat`: the entry histograms are `P1.encH` of the pair histograms;
   `P1.encMat_rowSel`: `enc` commutes with selecting rows when row `0` goes to row `0`, with
   `Sim.rowsA_encMat` and `Sim.rowsB_encMat` (`r ≥ 2`).
@@ -387,10 +388,11 @@ theorem exists_cylSlices_split {C : Type*} (hk : 1 ≤ k) {χ : Set (Fin k → C
 
 /-! ### `enc` on matrices -/
 
-/-- **[She13]'s `enc` on matrices**, for any number `r` of rows: entry `inl a` is the `A` of the
-pair at `a`; entry `inr (q, false)` is the concatenation `[B_{q.fst} B_{q.snd}]` (width
-`2 · bLen k m`, via a cast of `bLen k m + bLen k m`); entry `inr (q, true)` is its first-row
-complement (`matBar`). -/
+/-- **[She13]'s `enc` on matrices** (p. 46), for any number `r` of rows: entry `inl a` is the `A`
+of the pair at `a`; entry `inr (q, false)` is the concatenation `[B_{q.fst} B_{q.snd}]` (width
+`2 · bLen k m`, via a cast of `bLen k m + bLen k m`); entry `inr (q, true)` is
+`[B̄_{q.fst} B_{q.snd}]`, where only `B_{q.fst}` has its first row complemented (`matBar`), cast
+likewise. -/
 def encMat (k m : ℕ) {r : ℕ} (Z : Fin n → Finset (Fin d → Bool))
     (x : AIdx Z → (Fin r → Fin (gammaLen k (2 * m)) → Bool) × (Fin r → Fin (bLen k m) → Bool)) :
     LInp r (encWidth k m Z) :=
@@ -399,7 +401,7 @@ def encMat (k m : ℕ) {r : ℕ} (Z : Fin n → Finset (Fin d → Bool))
     | ⟨.inr (q, false), u⟩ =>
       concat (x q.fst).2 (x q.snd).2 p (Fin.cast (two_mul (bLen k m)) u)
     | ⟨.inr (q, true), u⟩ =>
-      matBar (concat (x q.fst).2 (x q.snd).2) p (Fin.cast (two_mul (bLen k m)) u)
+      concat (matBar (x q.fst).2) (x q.snd).2 p (Fin.cast (two_mul (bLen k m)) u)
 
 theorem encMat_def (k m : ℕ) {r : ℕ} (Z : Fin n → Finset (Fin d → Bool))
     (x : AIdx Z → (Fin r → Fin (gammaLen k (2 * m)) → Bool) × (Fin r → Fin (bLen k m) → Bool)) :
@@ -408,7 +410,7 @@ theorem encMat_def (k m : ℕ) {r : ℕ} (Z : Fin n → Finset (Fin d → Bool))
       | ⟨.inr (q, false), u⟩ =>
         concat (x q.fst).2 (x q.snd).2 p (Fin.cast (two_mul (bLen k m)) u)
       | ⟨.inr (q, true), u⟩ =>
-        matBar (concat (x q.fst).2 (x q.snd).2) p (Fin.cast (two_mul (bLen k m)) u) :=
+        concat (matBar (x q.fst).2) (x q.snd).2 p (Fin.cast (two_mul (bLen k m)) u) :=
   rfl
 
 theorem hist_entry_encMat (k m : ℕ) {r : ℕ} (Z : Fin n → Finset (Fin d → Bool))
@@ -419,8 +421,8 @@ theorem hist_entry_encMat (k m : ℕ) {r : ℕ} (Z : Fin n → Finset (Fin d →
   · rfl
   · exact (Sim.hist_cast (concat (x q.fst).2 (x q.snd).2) (two_mul (bLen k m))).trans
       (hist_concat _ _)
-  · exact (Sim.hist_cast (matBar (concat (x q.fst).2 (x q.snd).2)) (two_mul (bLen k m))).trans
-      ((hist_matBar _).trans (congrArg barH (hist_concat _ _)))
+  · exact (Sim.hist_cast (concat (matBar (x q.fst).2) (x q.snd).2) (two_mul (bLen k m))).trans
+      ((hist_concat _ _).trans (congrArg (· + hist (x q.snd).2) (hist_matBar _)))
 
 /-- **`enc` commutes with selecting rows**, provided row `0` goes to row `0` (the bar complements
 row `0`). -/
@@ -433,8 +435,7 @@ theorem encMat_rowSel (k m : ℕ) {r r' : ℕ} (Z : Fin n → Finset (Fin d → 
   rcases c with ⟨a | ⟨q, _ | _⟩, u⟩
   · rfl
   · rfl
-  · simp only [encMat, matBar, hf p]
-    rfl
+  · simp only [encMat, concat, matBar_def, hf p]
 
 /-! ### `corr` as an expectation over `μ_{k,m}` samples -/
 
