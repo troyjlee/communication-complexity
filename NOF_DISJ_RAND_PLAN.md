@@ -652,6 +652,39 @@ list.
   monotonicity of Stage 8, (4.30) and §2.1.
 - **Checks:** the bound at `n = 1` and small `k`; `t = 0`.
 
+**As built.** `NOF/DisjRand/BlockMono.lean` and `NOF/DisjRand/Discrepancy.lean` (helpers in
+`DisjRand.Disc`) prove `gammaXorDiscBound_of (h : GammaRecurrence) : GammaXorDiscBound` through
+`Disc.gammaXorDiscBound_explicit`: if `c > 0` satisfies the body of `GammaRecurrence` (written
+inline; `Disc.RecBody c` is the same body, `gammaRecurrence_iff_recBody`), the body of
+`GammaXorDiscBound` holds with `c₀ = 40000 / c + 1` (`40960001` at `c = 1/1024`). `BlockMono.lean`:
+the block game on lists of `n` matrices (`toBlock`, `ofBlock`, `blockEquiv`, `blockFn`,
+`sum_block_eq`, `blockFn_eq`); **monotonicity in `t`** `abs_sum_block_succ_le` (every correlation
+at `t + 1` is bounded by any bound on those at `t`; via `abs_sum_blockFn_succ_le`: append a fixed
+arrangement of `H'_k` to every block and re-permute, `Sim.listArrW_append_eq` and
+`Sim.abs_sum_indicator_le_of_pushforward_rowwise`); **block game versus `Γ`**
+`abs_sum_le_Gamma_half` (for every `t`, `|E| ≤ Γ(k, ⌊t/2⌋, 0, 1, …, 1)`: `abs_sum_le_Gamma` for
+even `t`, plus the monotonicity for odd `t`) and `abs_sum_block_le_one`. `Discrepancy.lean`: the
+parameters `prodP` (`P_k`), `alphaK` (`(3/4)^k`), `mK μ k = ⌈2^k μ / P_k⌉₊` (real `μ > 0`), `pK`,
+`qK`, with `one_le_mK` (all `k`), `two_pow_mul_le_mK`, `mK_step`
+(`m_{k−1} ≤ ⌈(1 − α_k) m_k / 2⌉₊`), `pK_pos`, `qK_pos`; **Theorem 4.18** `gamma_sq_le`
+(`recurrence_bound` with `A k d ℓ = Γ(k, m_k, d, ℓ)`; the recurrence from `GammaRecurrence` at
+`α = α_k`, `m = m_k` and `Gamma_antitone` on the domain, `Gamma_of_lt` and `M i j ≥ 0` off it);
+**the base estimate** `base_le` (`k ≥ 1`, `c μ ≥ 4k²`: base at `d = 0` `≤ 10 k / √(c μ)`, from
+`qK_le` (`q_i ≤ 2^{i − cμ}`), `sqrt_part_le`, `le_two_rpow` and `two_rpow_neg_le`
+(`2^{−v} ≤ 1/v`)); `gammaLen_le` (`ℓ ≤ 2^k (2⌊t/2⌋ + 2)`). Departures: `μ` is real and chosen as
+`⌊t/2⌋ / (100 · 2^k)` (so `m_k ≤ ⌊t/2⌋`), not the largest admissible `μ`; the base estimate uses
+only `α_i² m_i ≥ μ` and the regime `c μ ≥ 4k²` (outside it, and for `t ≤ 1`, the target's base
+is `≥ 1`); `|E| ≤ 1` comes from `Γ ≤ 1` rather than `Σ ∏ γ = 1`; `gamma_sq_le` needs no
+`0 < c`. Checks (`CommunicationComplexityChecks/DisjRandDiscrepancy.lean`): `P_1 = 1/4`,
+`P_2 = 7/64`, `m_1 = 8`, `m_2 = 37` at `μ = 1` and the step `8 ≤ 9`, `mK_step` at other `μ`, `k`,
+`m_0 ≥ 1`, `p_0, q_0 > 0`; `le_two_rpow`, `two_rpow_neg_le`, the base estimate at `k = 2`,
+`c = 1`, `μ = 16` (`≤ 5`) and at `k = 1`; Theorem 4.18 at one block and at the empty list; the
+monotonicity in `t` from `t = 0` to `1` and from `2` to `3`; the block game versus `Γ` at `t = 0`
+and the odd `t = 3`; Corollary 4.19 at one block for `k = 2, 3`, `t = 0` and odd `t`, the trivial
+base at `t = 0`, a base `< 1` at `k = 2`, `t = 10^{10}`, `c = 1/1024` (not vacuous), `m = 0`; and
+`nofDisjRand_lowerBound_of (gammaXorDiscBound_of h) parityApprox : NofDisjRandLowerBound` for
+`h : GammaRecurrence`.
+
 ### Stage 11: integration
 
 - **File:** `NOF/DisjRand/Main.lean`: `gammaXorDiscBound`, `nofDisjRandLowerBound` without
