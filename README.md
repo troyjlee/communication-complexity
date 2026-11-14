@@ -280,6 +280,25 @@ Theorem 4.1.
     `blockPairEstimate`) and generalized discrepancy. The bound is linear in `n`, and for
     deterministic protocols it exceeds the randomized bound above (`nofDisj_explicit_lt_det`).
     `disjDetTargets` collects the three targets of `NOF/DisjDet/Interfaces.lean`.
+  - **Randomized disjointness** ([plan](NOF_DISJ_RAND_PLAN.md), Sherstov in Rao–Yehudayoff's
+    form): for `k ≥ 2` players and error `ε ≤ 1/3`, every public-coin protocol costs
+    `Ω(√n / (k 2^k))` (`nofDisjRandLowerBound`); explicitly, `c ≥ √n / (2^{77} k 2^k) − 1`
+    (`nofDisjRand_lowerBound_explicit`). The proof has two parts.
+    - Sherstov's discrepancy bound for `m` blocks drawn from Rao–Yehudayoff's distribution `γ`:
+      `(correlation)⁴ ≤ (c₀ k² 4^k / ℓ)^m` with `c₀ = 40960001` (`gammaXorDiscBound`,
+      `gammaXorDiscBound_explicit`). It comes from Sherstov's induction on the number of players:
+      the decomposition of `λ` (`lambdaDecomposition`, Theorem 4.12, constant `1/1024`),
+      Claim 4.16 (`claim416`), the recurrence for `Γ` (`gammaRecurrence`, Lemma 4.15) and its
+      solution (Lemma 4.17, Theorem 4.18).
+    - Rao–Yehudayoff's approximation argument: a symmetrization, a polynomial approximation from
+      small correlations with parities (`parityApprox`), and the dual witness for `OR`.
+
+    Also [She12]'s earlier `c ≥ (n / 4^k)^{1/4} / 500 − 3` (`nofDisjQuarterLowerBound`). The new
+    bound exceeds the Lee–Shraibman bound above for every `k ≥ 2` once `n ≥ 2^{324}`, and for
+    every `n` when `k ≥ 6` (`nofDisj_explicit_lt_rand`, `nofDisj_explicit_lt_rand_of_six_le`); it
+    exceeds [She12]'s once `n ≥ 2^{308} k⁴ 4^k` (`nofDisjQuarter_explicit_lt_rand`).
+    `disjRandTargets` and `disjRandPartOneTargets` collect the targets of
+    `NOF/DisjRand/Interfaces.lean` and `NOF/DisjRand/PartOneInterfaces.lean`.
   - **Exact-`N`** (Chandra–Furst–Lipton): three players decide whether their numbers in
     `{0, …, N}` sum to `N`. No protocol of cost `c` works once `N` passes the corners-theorem
     threshold (`exactNLowerBound`), and `35 √(log₂ N)` bits suffice for `N ≥ 2` through

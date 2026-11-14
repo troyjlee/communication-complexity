@@ -482,6 +482,36 @@ not yet implemented.
   without square roots or divisions. Weights `1 / |A(x)|` and `1 / |Q|` appear only where the
   denominator is proved positive, and comparisons of square roots are done by comparing squares.
 
+## Randomized NOF disjointness (`NOF_DISJ_RAND_PLAN.md`)
+
+- `NOF/DisjRand/Interfaces.lean` pins the four targets (`GammaXorDiscBound`, `ParityApprox`,
+  `NofDisjRandLowerBound`, `NofDisjQuarterLowerBound`), and `NOF/DisjRand/PartOneInterfaces.lean`
+  pins the three statements inside Sherstov's induction (`GammaRecurrence`, `LambdaDecomposition`,
+  `Claim416`), all with `Iff.rfl` theorems. The conditional steps `gammaRecurrence_of_claim416`,
+  `gammaXorDiscBound_of` and `nofDisjRand_lowerBound_of` take pinned statements as hypotheses.
+  `NOF/DisjRand/Main.lean` discharges them; `disjRandTargets` and `disjRandPartOneTargets`
+  collect all seven.
+- **Explicit forms.** Each conditional step also has an explicit form
+  (`St.lambdaDecomposition_explicit`, `Ind.gammaRecurrence_explicit`,
+  `Disc.gammaXorDiscBound_explicit`, `LB.lowerBound_explicit`, `Quarter.lowerBound_explicit`). It
+  takes the body of the hypothesis at a given constant, written out inline, and concludes with a
+  closed-form constant, with no existentials. `Main.lean` chains them: `c = 1/1024`,
+  `c₀ = 40960001`, and `√n / (2^{77} k 2^k) − 1 ≤ c` (`nofDisjRand_lowerBound_explicit`).
+- **Helpers** live in sub-namespaces of `CommunicationComplexity.NOF.DisjRand`: `Sym` (the
+  symmetrization), `PA` (`ParityApprox`), `LB` (the lower bound), `P1` (part one's definitions:
+  histograms, the distributions and `Γ`; and the Cauchy–Schwarz step), `An` (analytic estimates
+  and Lemma 4.17), `St` (the statistics of Theorem 4.12), `Sim` (the simulation layer), `Ind`
+  (Lemma 4.15), `C416` (Claim 4.16), `Disc` (Theorem 4.18 and Corollary 4.19) and `Quarter`
+  (Stage A).
+- **The block game.** Inputs are player-major, `Fin k → Fin m × Fin ℓ → Bool`, and
+  `block x i` is the `i`-th block. Expectations under `γ^m` are weighted finite sums
+  `Σ_x 1_C(x) ∏ᵢ γ(block x i) ∏ᵢ disjSign(block x i)`, with no probability monad. `disjSign` is
+  `1` when the sets meet and `−1` when they are disjoint ([She13]'s `DISJ`).
+- **Powers.** Statements avoid real exponents where they can. `GammaXorDiscBound` is a fourth
+  power, and `GammaRecurrence` concludes a square. `Real.rpow` appears only with base `2` or a
+  nonnegative base (`2^{c α² m}`, `n^{1/(k+1)}`, `(n / 4^k)^{1/4}`). ℕ subtraction in
+  `GammaRecurrence` is the paper's `max{0, ·}`.
+
 ## Probability and entropy
 
 - Where a distribution is uniform, interfaces avoid entropy. The entropy `ℍ(A)` of a uniform

@@ -28,10 +28,28 @@ Stage A also proves [She12]'s weaker `Ω((n / 4^k)^{1/4})` from tools the librar
 block discrepancy bound of NOF_DISJ_DET_PLAN.md and the dual witness for `OR`). It gives an
 unconditional randomized improvement early, independent of part 1.
 
-**Status.** Stage 1 states the definitions and the four targets (`NOF/DisjRand/Interfaces.lean`),
-with checks in `CommunicationComplexityChecks/DisjRandInterfaces.lean`. Every later stage is done
-exactly when its subsection in §4 ends with an **As built** paragraph naming its files and main
-declarations. Stage 11 replaces this paragraph with a final summary.
+**Status: complete.** Every stage, including Stage A, ends with an **As built** paragraph in §4
+naming its files, main declarations and departures. `NOF/DisjRand/Main.lean` (Stage 11) proves the
+four targets of `NOF/DisjRand/Interfaces.lean` and the three of
+`NOF/DisjRand/PartOneInterfaces.lean` without hypotheses (`disjRandTargets`,
+`disjRandPartOneTargets`), using only `propext`, `Classical.choice` and `Quot.sound`.
+- **Lower bound** (`nofDisjRandLowerBound`, explicitly `nofDisjRand_lowerBound_explicit`): for
+  `k ≥ 2` and `ε ≤ 1/3`, a public-coin protocol of cost `c` for `nofDisj k n` has
+  `√n / (2^{77} k 2^k) − 1 ≤ c`.
+- **Discrepancy bound** (`gammaXorDiscBound`, explicitly `gammaXorDiscBound_explicit`): Sherstov's
+  discrepancy bound holds with `c₀ = 40960001`.
+- **Comparison with [LS09]** (`nofDisj_lowerBound_explicit`): the new bound is larger for every
+  `k ≥ 2` once `n ≥ 2^{324}`, and for every `n` when `k ≥ 6` (`nofDisj_explicit_lt_rand`,
+  `nofDisj_explicit_lt_rand_of_six_le`).
+- **Comparison with Stage A's** `(n / 4^k)^{1/4} / 500 − 3`: the new bound is larger once
+  `n ≥ 2^{308} k⁴ 4^k` (`nofDisjQuarter_explicit_lt_rand`).
+
+The constants actually proved are in §6. The main departures from the papers:
+- the per-block tail bound of Lemmas 4.10–4.11 is false for small `α² m`, so Theorem 4.12 splits
+  into cases;
+- Corollary 4.19 handles odd `t` by monotonicity in `t`;
+- the three steps of Claim 4.16 that the paper leaves implicit are written out;
+- [RY15]'s block length is too small (§1.3).
 
 **Sources.**
 - [She13] A. Sherstov, *Communication lower bounds using directional derivatives*, STOC 2013;
@@ -214,7 +232,8 @@ Notation: [She13]'s `m` is `t` above; `m' = ⌈(1 − α) m / 2⌉`.
 2. **Statistics** (pp. 38–44).
    - Lemma 4.8: `H(α_{m,j}, β_m) ≤ 1.5 / √m` for hypergeometric laws. Prove it through the closed
      form of `χ²(α‖β)` (the ratio `α/β` is a cubic), which is a polynomial inequality in `m`.
-   - Lemma 4.9: `‖λ_{k,m} − ν^i_{k,m}‖₁ ≤ 5 √(2^k / m)`, through Fact 2.1 (Hellinger tensorizes;
+   - Lemma 4.9: `‖λ_{k,m} − ν^i_{k,m}‖₁ ≤ √(27 · 2^k / m)` (as built; first estimated as
+     `5 √(2^k / m)`), through Fact 2.1 (Hellinger tensorizes;
      `‖·‖₁ ≤ 2√2 H`).
    - Lemmas 4.10–4.11: `λ` and `ν` put mass at most `2^{−c α² m + k}` on bad pairs. These need an
      elementary Chernoff bound for binomial sums (`Σ_{i ≤ s} C(n, i) ≤ x^{−s} (1 + x)^n`) and a
@@ -753,6 +772,44 @@ base at `t = 0`, a base `< 1` at `k = 2`, `t = 10^{10}`, `c = 1/1024` (not vacuo
   explicit threshold.
 - Update the README, `docs/CONVENTIONS.md` and this plan.
 
+**As built.** `NOF/DisjRand/Main.lean` collects the results without hypotheses:
+- **Part one.** `gammaRecurrence : GammaRecurrence` is
+  `gammaRecurrence_of_claim416 lambdaDecomposition claim416`, and
+  `gammaXorDiscBound : GammaXorDiscBound` is `gammaXorDiscBound_of gammaRecurrence`.
+  `gammaXorDiscBound_explicit` is the body of `GammaXorDiscBound` with `c₀ = 40960001`: the
+  explicit forms `St.lambdaDecomposition_explicit` (`c = 1/1024`), `Ind.gammaRecurrence_explicit`
+  and `Disc.gammaXorDiscBound_explicit` (`c₀ = 40000 / c + 1`), chained.
+- **The lower bound.** `nofDisjRand_lowerBound_explicit` gives `√n / (2^{77} k 2^k) − 1 ≤ c`. It
+  applies `LB.lowerBound_explicit` at `c₀ = 40960001`, whose coefficient
+  `1 / (2^{64} √40960002)` is rounded down via `√40960002 ≤ 2^{13}`. Then
+  `nofDisjRandLowerBound : NofDisjRandLowerBound` holds with `c₀ = 2^{−77}`, `C₀ = 1`.
+- **The targets.** `disjRandTargets` collects the four targets of `Interfaces.lean`;
+  `disjRandPartOneTargets` collects the three of `PartOneInterfaces.lean`.
+- **The comparisons**, of the right-hand sides of the explicit bounds:
+  - `nofDisj_explicit_lt_rand` (`k ≥ 2`, `n ≥ 2^{324}`): use `n^{1/(k+1)} ≤ n^{1/3}`,
+    `√n = n^{1/3} n^{1/6}` with `n^{1/6} ≥ 2^{54}`, and `2^{23} k 2^k ≤ 5 · 10⁶ · 2^{2^k}`;
+  - `nofDisj_explicit_lt_rand_of_six_le` (`k ≥ 6`, every `n`): `2^{77} k 2^k ≤ 5 · 10⁶ · 2^{2^k}`;
+  - `nofDisjQuarter_explicit_lt_rand` (`n ≥ 2^{308} k⁴ 4^k`): with `Y = (n / 4^k)^{1/4}`,
+    `√n = 2^k Y²` and `Y ≥ 2^{77} k`.
+
+Departure: the plan asked for one comparison, with `nofDisjLowerBound`; Stage 11 adds the
+comparison with Stage A and the threshold-free one for `k ≥ 6`. Neither threshold is optimized. At
+`k = 2` the [LS09] coefficient is `2^{77} / 10⁷ ≈ 2^{53.7}` times the new one, so there the two
+right-hand sides cross near `n = 2^{322}`, and a threshold of that order is needed.
+
+Checks (`CommunicationComplexityChecks/DisjRandMain.lean`):
+- both conditional routes;
+- the explicit discrepancy base `< 1` at `k = 2`, `t = 10^{10}`, with one block, and the bound `1`
+  at `m = 0`;
+- no protocol of cost `1000` for `nofDisj 2 (2^{180})` (the bound is `1023`);
+- the trivial protocol for `nofDisj 2 16` satisfies the explicit bound and the target;
+- a protocol satisfies all three explicit bounds, and the comparisons apply at `k = 6`, `n = 0`;
+- the thresholds are not vacuous: at `k = 2`, `n = 2^{240}` the [LS09] right-hand side is the
+  larger one, and at `k = 2`, `n = 16 · 2000⁴` Stage A's is;
+- the targets unpack.
+README and `docs/CONVENTIONS.md` (new section "Randomized NOF disjointness") are updated, and §6
+lists the constants as built (Stage 7 audit, MINOR F1).
+
 ### Stage A: [She12]'s `Ω((n / 4^k)^{1/4})`
 
 - **File:** `NOF/DisjRand/Quarter.lean`. Proves
@@ -812,18 +869,21 @@ Dependencies:
 
 ## 6. Constants
 
-| Quantity | Value |
-| --- | --- |
-| Hellinger, Lemma 4.8 | `H(α_{m,j}, β_m) ≤ 1.5 / √m` (true supremum `0.75 / √m`) |
-| Lemma 4.9 | `‖λ − ν^i‖₁ ≤ 5 √(2^k / m)` |
-| tails, Lemmas 4.10–4.11 | `2^{−c α² m + k}`, `c ≈ 0.05–0.1` analytically (`0.6` numerically) |
-| Theorem 4.12 | `c ≈ 0.04` |
-| Lemma 4.17 | `8` |
-| Corollary 4.19 | `c ≈ 3 · 10²` with careful bookkeeping, up to `10⁶` following the paper's bounds |
-| `GammaXorDiscBound` | `c₀ = 3c/2` |
-| block length | `ℓ = 2^{k−1} + t (2^k − 1)` with `t = ⌈2^{112} c₀ k² 4^k / (2^k − 1)⌉` |
-| degree bound | `deg g > √m / 65 − 1` at `ε' ≤ 11/24` |
-| lower bound | `c ≥ c₀' √n / (k 2^k) − C₀` with `c₀'` astronomically small (about `2^{−67}`); the target is existential |
+The values proved (Stage 11 chains them), with the plan's first estimates where they differ.
+
+| Quantity | As built | First estimate |
+| --- | --- | --- |
+| Hellinger, Lemma 4.8 | `Σ (√α − √β)² ≤ 9 / (2m)`, i.e. `H(α_{m,j}, β_m) ≤ 1.5 / √m` (true supremum `0.75 / √m`) | same |
+| Lemma 4.9 | `‖λ − ν^i‖₁ ≤ √(27 · 2^k / m)` for `m ≥ 2` | `5 √(2^k / m)` |
+| tails, Lemmas 4.10–4.11 | `2^{k+1} e^{−α² m / 24}` when `8 ≤ α m` | `2^{−c α² m + k}`, `c ≈ 0.05–0.1` |
+| Theorem 4.12 | `c = 1/1024` | `c ≈ 0.04` |
+| Lemma 4.17 | `8` (inner claim with `4`) | `8` |
+| Corollary 4.19, `GammaXorDiscBound` | `c₀ = 40000 / c + 1 = 40960001` | `c₀ ≈ 3 · 10²` to `10⁶` |
+| block length | `ℓ = 2^{k−1} + t (2^k − 1)` with `t = ⌈2^{112} c₀ k² 4^k / (2^k − 1)⌉` | same |
+| degree bound | `deg g > √m / 65` at `ε' = 11/24` | `√m / 65 − 1` |
+| lower bound | `c ≥ √n / (2^{77} k 2^k) − 1` (`c₀' = 1 / (2^{64} √(c₀ + 1)) ≥ 2^{−77}`, `C₀ = 1`) | `c₀'` about `2^{−67}` |
+| Stage A | `c ≥ (n / 4^k)^{1/4} / 500 − 3` | — |
+| comparisons | above [LS09] for `k ≥ 2`, `n ≥ 2^{324}` and for `k ≥ 6`, all `n`; above Stage A for `n ≥ 2^{308} k⁴ 4^k` | — |
 
 ## 7. Validation and completion gates
 
