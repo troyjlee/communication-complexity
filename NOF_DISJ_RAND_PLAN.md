@@ -645,6 +645,35 @@ list.
 - **Checks:** the table of Step II on one concrete good pair at `k = 2`; the count of `ι`'s; the
   base case `k = 1`.
 
+**As built (9a).** `NOF/DisjRand/CauchySchwarz.lean` and `NOF/DisjRand/Induction.lean` (helpers
+in `DisjRand.Ind`): `gammaRecurrence_of_claim416 : LambdaDecomposition → Claim416 →
+GammaRecurrence` through `Ind.gammaRecurrence_explicit` (the body of `LambdaDecomposition` at a
+constant `c` gives the recurrence with the same `c`). `CauchySchwarz.lean`:
+`P1.corr_sq_le_phiInner` ([She13] (4.32), `k ≥ 2`; `C = S ∩ χ'` by `exists_cylSlices_split`,
+witness `χ = {X | rowsA X ∈ χ' ∧ rowsB X ∈ χ'}`), from `Ind.sq_sum_le_fibre` (weighted
+Cauchy–Schwarz over the fibres of a map `T`, for `|s| ≤ 1` constant on the fibres, with the pair
+kernel `Ind.fibreKer T w = w(x) w(x') / W(T x)`, guarded by `0 < W = Ind.fibreW`),
+`Ind.indicator_listPerm_encMat_eq` and `Ind.encMat_row_eq` (`1_S(σ · enc x)` depends only on `σ`
+and the tops `Ind.tops`), and `Ind.sum_fibreKer_eq_sum_lam` (pairs with equal tops are `λ`
+samples: the bijection `X ↦ (vw₁ ∘ X, vw₂ ∘ X)` with inverse `Ind.mergeP`/`Ind.mergeRows`, and
+`Ind.prod_lam_eq_fibreKer` with `Ind.fibreW_tops`, `W(tops x) = ∏_a μ_top(x a)`).
+`Induction.lean`: `Ind.phiInner_sum` (multilinearity over `ι : AIdx Z → U`), `Ind.cnt` (the
+counts `i_t`, `j_t`), `Ind.card_fin3_filter` (`C(|α|, i) C(|α| − i, j)` maps `α → {0, 1, 2}` with
+`i` ones and `j` twos, via pairs of disjoint sets), `Ind.card_iota` (the product over `t`, via
+`Equiv.piCurry`), `Ind.sum_iota_eq` (regrouping the `ι` by their counts), `Ind.prod_pick_eq`
+(`∏_a (1, p, q)(ι a) = ∏_t p^{i_t} q^{j_t}`); the decomposition of `λ` is chosen once per parity
+bit, and `Γ² ≤ RHS` follows from `|corr| ≤ √RHS` (`P1.Gamma_le_of`) and `RHS ≥ 0` (it bounds
+`corr(univ)²` for an admissible `Z`, which exists since `ℓ_t ≤ 2^d`). Departures: none in
+substance; the conditioning of (4.31) is the abstract fibre lemma with a guarded kernel rather
+than conditional expectations, and the sum over pairs `(x, x')` is moved to `λ` samples by an
+explicit bijection. Checks (`CommunicationComplexityChecks/DisjRandInduction.lean`): the fibre
+lemma on two fibres (both sides computed, and the equality case); `mergeRows` on a concrete
+matrix; `C(3, i) C(3 − i, j)` for all `i, j ≤ 3` and the count of the `ι` at `n = 1`,
+`|Z_0| = 2` (`decide`); the multilinear identity with `Fin 3` and one or two indices,
+`phiInner_sum`, `prod_pick_eq`; `corr_sq_le_phiInner` at `k = 2, 3`;
+`gammaRecurrence_explicit` at `c = 1/1024` via `St.lambdaDecomposition_explicit`, with the
+`k = 1` end (`Gamma_one_eq_zero`) at `k = 2`; `gammaRecurrence_of_claim416 lambdaDecomposition`.
+
 ### Stage 10: [She13] Theorem 4.18 and Corollary 4.19
 
 - **File:** `NOF/DisjRand/Discrepancy.lean`. Proves
