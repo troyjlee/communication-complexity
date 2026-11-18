@@ -1,0 +1,145 @@
+import CommunicationComplexity
+
+/-!
+# Axiom checks
+
+Each headline theorem below depends on exactly `propext`, `Classical.choice` and `Quot.sound`,
+the axioms of ordinary classical mathematics in Lean. `#guard_msgs` turns any change, such as a
+new axiom or a `sorry` (`sorryAx`), into a build error. The `…Targets` theorems collect the target
+statements of the `Interfaces.lean` files.
+-/
+
+/-- info: 'CommunicationComplexity.GraphConnectivity.theorem41' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GraphConnectivity.theorem41
+
+/-- info: 'CommunicationComplexity.GraphConnectivity.lemma46' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GraphConnectivity.lemma46
+
+/-- info: 'CommunicationComplexity.GraphConnectivity.bconn_lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GraphConnectivity.bconn_lowerBound
+
+/-- info: 'CommunicationComplexity.GraphConnectivity.conn_lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GraphConnectivity.conn_lowerBound
+
+/-- info: 'CommunicationComplexity.GraphConnectivity.conn_upperBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GraphConnectivity.conn_upperBound
+
+/-- info: 'CommunicationComplexity.GraphConnectivity.conn_certComplexity_isTheta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GraphConnectivity.conn_certComplexity_isTheta
+
+/-- info: 'CommunicationComplexity.GraphConnectivity.conn_lowerBound_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GraphConnectivity.conn_lowerBound_threshold
+
+/-- info: 'CommunicationComplexity.GraphConnectivity.bconnRandomizedLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GraphConnectivity.bconnRandomizedLowerBound
+
+/-- info: 'CommunicationComplexity.GraphConnectivity.connRandomizedLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GraphConnectivity.connRandomizedLowerBound
+
+/-- info: 'CommunicationComplexity.GraphConnectivity.conn_publicCoin_lowerBound_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GraphConnectivity.conn_publicCoin_lowerBound_inv
+
+/-- info: 'CommunicationComplexity.Rounds.ipPcLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Rounds.ipPcLowerBound
+
+/-- info: 'CommunicationComplexity.Rounds.connRoundLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Rounds.connRoundLowerBound
+
+/-- info: 'CommunicationComplexity.Rounds.bipartiteRoundLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Rounds.bipartiteRoundLowerBound
+
+/-- info: 'CommunicationComplexity.Rounds.acyclicRoundLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Rounds.acyclicRoundLowerBound
+
+/-- info: 'CommunicationComplexity.Rounds.eulerianRoundLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Rounds.eulerianRoundLowerBound
+
+/-- info: 'CommunicationComplexity.Rounds.hamiltonianRoundLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Rounds.hamiltonianRoundLowerBound
+
+/-- info: 'CommunicationComplexity.Rounds.streamingConnLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Rounds.streamingConnLowerBound
+
+/-- info: 'CommunicationComplexity.Rounds.roundsTargets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Rounds.roundsTargets
+
+/-- info: 'CommunicationComplexity.Examples.disjointness_detComplexity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Examples.disjointness_detComplexity
+
+/-- info: 'CommunicationComplexity.Examples.disjointness_publicCoin_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Examples.disjointness_publicCoin_linear
+
+/-- info: 'CommunicationComplexity.disjInformationLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.disjInformationLowerBound
+
+/-- info: 'CommunicationComplexity.indexOneWayLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.indexOneWayLowerBound
+
+/-- info: 'CommunicationComplexity.index_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.index_separation
+
+/-- info: 'CommunicationComplexity.exists_hasProtocol_sqrt_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.exists_hasProtocol_sqrt_rank
+
+/-- info: 'CommunicationComplexity.GreaterThan.gt_publicCoin_theta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GreaterThan.gt_publicCoin_theta
+
+/-- info: 'CommunicationComplexity.GreaterThan.gt_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GreaterThan.gt_separation
+
+/-- info: 'CommunicationComplexity.GreaterThan.gtTargets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.GreaterThan.gtTargets
+
+/-- info: 'CommunicationComplexity.Partition.gpwTheorem1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Partition.gpwTheorem1
+
+/-- info: 'CommunicationComplexity.Partition.gpwTheorem2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Partition.gpwTheorem2
+
+/-- info: 'CommunicationComplexity.Partition.simulationTheorem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Partition.simulationTheorem
+
+/-- info: 'CommunicationComplexity.Partition.partitionTargets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Partition.partitionTargets
+
+/-- info: 'CommunicationComplexity.NOF.gip_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.gip_bounds
+
+/-- info: 'CommunicationComplexity.NOF.nofDisj_lowerBound_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.nofDisj_lowerBound_explicit
+
+/-- info: 'CommunicationComplexity.NOF.exactNLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.exactNLowerBound
+
+/-- info: 'CommunicationComplexity.NOF.exactNUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.exactNUpperBound
+
+/-- info: 'CommunicationComplexity.NOF.nofEquality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.nofEquality
+
+/-- info: 'CommunicationComplexity.NOF.nofTargets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.nofTargets
+
+/-- info: 'CommunicationComplexity.NOF.nofDisjDetLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.nofDisjDetLowerBound
+
+/-- info: 'CommunicationComplexity.NOF.nofDisjDet_lowerBound_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.nofDisjDet_lowerBound_explicit
+
+/-- info: 'CommunicationComplexity.NOF.disjDetTargets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.disjDetTargets
+
+/-- info: 'CommunicationComplexity.NOF.nofDisjRandLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.nofDisjRandLowerBound
+
+/-- info: 'CommunicationComplexity.NOF.nofDisjRand_lowerBound_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.nofDisjRand_lowerBound_explicit
+
+/-- info: 'CommunicationComplexity.NOF.nofDisj_explicit_lt_rand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.nofDisj_explicit_lt_rand
+
+/-- info: 'CommunicationComplexity.NOF.disjRandTargets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.disjRandTargets
+
+/-- info: 'CommunicationComplexity.NOF.disjRandPartOneTargets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.disjRandPartOneTargets

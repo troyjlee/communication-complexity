@@ -1,7 +1,7 @@
 # Conventions
 
 These conventions bind every module of the library. They were fixed in Milestone 0 of
-[`COMMUNICATION_COMPLEXITY_PLAN.md`](../COMMUNICATION_COMPLEXITY_PLAN.md). A change requires
+[`COMMUNICATION_COMPLEXITY_PLAN.md`](plans/COMMUNICATION_COMPLEXITY_PLAN.md). A change requires
 updating this file and saying why. Sections marked *(Milestone N)* fix interfaces that are
 not yet implemented.
 
@@ -458,9 +458,9 @@ not yet implemented.
   Asymptotic targets quantify their constants existentially (`NofDisjLowerBound`,
   `ExactNUpperBound`).
 - **Approximate degree.** `ApproxDegree/` holds material ported from the approximate-degree
-  library `ApproxDegOr` (`~/TEX/APPROX/lean`, commit `22c5777`). Each module records its source
-  file. It is copied and adapted to the pinned toolchain, never imported from the sibling
-  directory. It does not mention communication.
+  library `ApproxDegOr` (commit `22c5777`). Each module records its source
+  file. It is copied and adapted to the pinned toolchain, never imported as a Lake
+  dependency. It does not mention communication.
 
 ## Deterministic NOF disjointness (`NOF_DISJ_DET_PLAN.md`)
 

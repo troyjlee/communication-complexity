@@ -9,7 +9,7 @@ import CommunicationComplexity.Probability.Events
 # Target statements for randomized connectivity (Zhang, Section 5)
 
 This file states, but does not prove, the results of `RANDOMIZED_CONNECTIVITY_PLAN.md`: Zhang's
-Theorem 5.1 (`docs/nondeterministic.pdf`, printed pages 14–21 = PDF pages 16–24), its
+Theorem 5.1 ([Zha26] = ECCC TR26-269, printed pages 14–21 = PDF pages 16–24), its
 ingredients, and its graph form, Theorem 1.2.
 
 * `ShrinkFiberBound`: equation (5). Shrinking at `(u, v)` is at most `(n+1)`-to-one on all of

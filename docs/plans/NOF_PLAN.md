@@ -12,8 +12,8 @@ The plan covers four things:
    Babai–Nisan–Szegedy cube bound, applied to generalized inner product: `Ω(n / 4^k)`. Grolmusz's
    protocol shows the bound is close to tight: `O(k n / 2^k)`.
 3. **Disjointness** ([LS09] Theorem 8.9): `R(DISJ_{k,n}) ≥ Ω(n^{1/(k+1)} / 2^{2^k})`, through
-   pattern tensors. The dual polynomial for `OR` is ported from the local approximate-degree
-   library `~/TEX/APPROX/lean` (§2.7).
+   pattern tensors. The dual polynomial for `OR` is ported from the author's approximate-degree
+   library `ApproxDegOr` (§2.7).
 4. **Exact-`N` (Chandra–Furst–Lipton), optional.** Three players hold numbers in `{0, …, N}` and
    decide whether they sum to `N`. The cost tends to infinity, by Mathlib's corners theorem, and it
    is `O(√log N)`, by Mathlib's Behrend construction.
@@ -33,7 +33,7 @@ the axioms `propext`, `Classical.choice` and `Quot.sound`. The headline constant
 
 **Sources.**
 - [LS09] T. Lee and A. Shraibman, *Lower Bounds in Communication Complexity*, Foundations and
-  Trends in TCS 3(4), 2009, Chapters 8–9 (`~/TEX/FAMOUS/papers/adi-book.pdf`). Uses:
+  Trends in TCS 3(4), 2009, Chapters 8–9. Uses:
   - the model and Theorem 8.2 (the NOF partition bound);
   - Theorem 8.4 in its dual form (generalized discrepancy);
   - Theorem 8.6 (the cube bound, the variant of [Cha07]);
@@ -49,13 +49,13 @@ the axioms `propext`, `Classical.choice` and `Quot.sound`. The headline constant
 - [LS09a] T. Lee and A. Shraibman, *Disjointness is hard in the multiparty number-on-the-forehead
   model*, Computational Complexity 18 (2009); [CA08] A. Chattopadhyay and A. Ada, *Multiparty
   communication complexity of disjointness*, ECCC TR08-002.
-- **APPROX:** `~/TEX/APPROX/lean` (Lake project `ApproxDegOr`, Lean `v4.32.0`, HEAD `22c5777`; the
+- **APPROX:** the approximate-degree library `ApproxDegOr` (Lean `v4.32.0`, HEAD `22c5777`; the
   files used were last changed in `2a78e54`). It contains a sorry-free proof that `OR_m` has
   approximate degree `Ω(√m)`, through an explicit dual witness (`or_approx.tex`).
 - Mathlib: `corners_theorem_nat` (`Combinatorics/Additive/Corner/Roth.lean`) and
   `Behrend.roth_lower_bound` (`Combinatorics/Additive/AP/Three/Behrend.lean`).
 
-[BNS92], [Gro94] and [CFL83] are not in `~/TEX/FAMOUS/papers`. The routes in §2 are
+[BNS92], [Gro94] and [CFL83] were not consulted directly. The routes in §2 are
 self-contained and follow [LS09] where it covers the material.
 
 **Scope choices.**

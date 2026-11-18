@@ -4,7 +4,7 @@ import CommunicationComplexity.Probability.FiberEntropy
 /-!
 # Virtual messages and the full history (Section 7.2; Stage 4 of `BOUNDED_ROUNDS_PLAN.md`)
 
-The first half of the proof of Theorem 7.1 in Section 7.2 of `docs/nondeterministic.pdf`:
+The first half of the proof of Theorem 7.1 in Section 7.2 of [Zha26]:
 virtual messages, the refined history, Lemma 7.8, Equation (15) and Lemma 7.9.1. The second half
 (the thresholds, Lemmas 7.9.2 and 7.9.3, the chaining and the constants) is in
 `Rounds/IpPcFull.lean`.

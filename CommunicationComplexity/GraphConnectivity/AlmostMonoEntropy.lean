@@ -8,7 +8,7 @@ import CommunicationComplexity.Probability.ConditioningEntropy
 # Lemma 5.3: entropy of a product distribution close to 1-monochromatic
 
 This file proves the target statement `Lemma53` of `RandomizedInterfaces.lean`, Zhang's
-Lemma 5.3 (`docs/nondeterministic.pdf`, printed pages 18–20 = PDF pages 20–22), with constant
+Lemma 5.3 ([Zha26], printed pages 18–20 = PDF pages 20–22), with constant
 `K = 7`. It is Stage 4 of `RANDOMIZED_CONNECTIVITY_PLAN.md`. For `n ≥ 1`, `δ ≥ 0` and
 distributions `μ, ν` on `Perm (Fin (n + 1))` with `Δ(μ ⊗ ν) ≤ δ`, with `(A, B) ∼ μ ⊗ ν`,
 `Y_u = (A(u), B_{(u, A(u))})` and `u` uniform,

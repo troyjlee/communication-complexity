@@ -3,7 +3,7 @@
 The aim is to build a reusable Lean 4 library for two-party communication
 complexity, with the nondeterministic lower bound in
 [Zhijun Zhang, *Settling Nondeterministic Communication Complexity of Graph
-Connectivity*](docs/nondeterministic.pdf) as the first substantial application.
+Connectivity*](https://eccc.weizmann.ac.il/report/2026/269/) (ECCC TR26-269) as the first substantial application.
 The immediate target is Theorem 4.1, particularly its lower-bound direction;
 the relevant proof is in Sections 4 and 4.1, printed pages 8–14. The library
 should also define deterministic and randomized communication and establish

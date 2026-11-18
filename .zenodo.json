@@ -1,0 +1,26 @@
+{
+  "title": "Communication complexity in Lean",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Lee, Troy",
+      "orcid": "0000-0001-6912-2338",
+      "affiliation": "University of Technology Sydney"
+    }
+  ],
+  "description": "<p>A machine-checked Lean 4 library, over Mathlib, for communication complexity. It covers the two-party model (deterministic, nondeterministic, randomized, one-way and bounded-round protocols, and information complexity) and the multiparty number-on-the-forehead model.</p><p>For graph connectivity it formalizes Zhang's results (ECCC TR26-269): nondeterministic complexity &Theta;(N log N), randomized complexity &Omega;(N log min(1/&epsilon;, N)), and &Omega;(N/r &middot; log N) for r-round protocols, with the same round bound for bipartiteness, cycle-freeness, and Eulerian and Hamiltonian graphs. Two-party results include disjointness by Razborov's corruption lemma and by information complexity, the one-way bound for INDEX, greater-than, Lovett's square-root-rank bound, and the G&ouml;&ouml;s&ndash;Pitassi&ndash;Watson separation of deterministic communication from the partition number with the Raz&ndash;McKenzie simulation theorem.</p><p>In the number-on-the-forehead model it proves the cube bound and the bounds for generalized inner product, the Lee&ndash;Shraibman and Chattopadhyay&ndash;Ada bound for disjointness, the Rao&ndash;Yehudayoff deterministic bound n/4<sup>k+1</sup>, and Sherstov's randomized bound &radic;n/(2<sup>77</sup> k 2<sup>k</sup>) &minus; 1. The Lean sources are sorry-free; a checks file in the default build verifies with <code>#guard_msgs</code> that the headline theorems depend on exactly [propext, Classical.choice, Quot.sound].</p>",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formalized mathematics",
+    "interactive theorem proving",
+    "communication complexity",
+    "number-on-the-forehead",
+    "set disjointness",
+    "graph connectivity",
+    "lower bounds",
+    "theoretical computer science"
+  ]
+}

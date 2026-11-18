@@ -11,7 +11,8 @@ import Mathlib.Combinatorics.SimpleGraph.Trails
 
 This file states, but does not prove, the results of `BOUNDED_ROUNDS_PLAN.md`: Theorems 6.1, 6.2
 and 7.1, Corollary 6.3, the weaker bound of Section 7.1, Lemma 7.3 and Claim 7.4 of
-`docs/nondeterministic.pdf` (printed pages 21–36).
+[Zha26] (Z. Zhang, *Settling Nondeterministic Communication Complexity of Graph Connectivity*,
+ECCC TR26-269, printed pages 21–36).
 
 ## The model
 

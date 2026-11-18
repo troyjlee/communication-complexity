@@ -4,7 +4,7 @@ import CommunicationComplexity.Rounds.Interfaces
 # The reduction from `IP∘PC` to connectivity (Zhang, Section 6.1)
 
 This file is Stage 2c of `BOUNDED_ROUNDS_PLAN.md`. It proves the reduction of Section 6.1 of
-`docs/nondeterministic.pdf` in permutation form (plan §2 item 7), and derives the connectivity
+[Zha26] in permutation form (plan §2 item 7), and derives the connectivity
 targets of Theorem 6.1 from the `IP∘PC` targets of Section 7.
 
 ## Closure of the round model

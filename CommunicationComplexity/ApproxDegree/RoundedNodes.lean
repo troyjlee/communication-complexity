@@ -16,9 +16,9 @@ with a purely algebraic argument (interpolation exactness), which combined with
 the Markov-at-the-nodes estimate gives the explicit bound `b ≤ λa` of
 `thm:sandwich`.
 
-Ported from the approximate-degree library `ApproxDegOr` (`~/TEX/APPROX/lean`, commit `22c5777`,
+Ported from the approximate-degree library `ApproxDegOr` (commit `22c5777`,
 file `ApproxDegOr/Univariate/RoundedNodes.lean`), for Stage 8 of `NOF_PLAN.md` (§2.7).
-Labels such as `thm:dual` refer to `~/TEX/APPROX/or_approx.tex`.
+Labels such as `thm:dual` refer to `or_approx.tex`, the note accompanying `ApproxDegOr`.
 
 **Changes from the source.** The namespace is `CommunicationComplexity.ApproxDegree` (was
 `ApproxDegOr`); the option `linter.style.header` is no longer set. In the proofs: an unused `simp`

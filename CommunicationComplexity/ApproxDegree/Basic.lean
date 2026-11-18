@@ -5,7 +5,7 @@ import Mathlib.Basic.Real.Basic
 /-!
 # Dual witnesses for approximate degree
 
-Definitions from the approximate-degree library `ApproxDegOr` (`~/TEX/APPROX/lean`, commit
+Definitions from the approximate-degree library `ApproxDegOr` (commit
 `22c5777`, file `ApproxDegOr/Cube.lean`), moved here so that `NOF/Interfaces.lean` can state the
 target `OrDualWitness`. Stage 8 of `NOF_PLAN.md` ports the rest of the chain that constructs the
 witness for `OR`. The definitions are unchanged apart from the namespace.

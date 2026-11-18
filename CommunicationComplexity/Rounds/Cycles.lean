@@ -7,7 +7,7 @@ import Mathlib.Analysis.MeanInequalitiesPow
 
 The single-round inequalities of `BOUNDED_ROUNDS_PLAN.md` (§2 item 4, Stage 2b), as statements
 about permutations of `Fin n`, bit vectors and finite distributions. Paper references are to
-`docs/nondeterministic.pdf`.
+[Zha26].
 
 ## Counting by cycles
 

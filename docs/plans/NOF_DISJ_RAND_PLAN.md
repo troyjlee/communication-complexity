@@ -53,13 +53,13 @@ The constants actually proved are in §6. The main departures from the papers:
 
 **Sources.**
 - [She13] A. Sherstov, *Communication lower bounds using directional derivatives*, STOC 2013;
-  J. ACM 61(6), 2014; ECCC TR13-005 (`~/TEX/FAMOUS/papers/dl-she13/she13.pdf`). Uses §2 (the DISJ
+  J. ACM 61(6), 2014; ECCC TR13-005. Uses §2 (the DISJ
   convention, cylinder intersections, Fact 2.1 on the Hellinger distance) and §4.1–4.3 up to
   Corollary 4.19. §3 (directional derivatives), Definition 4.1 and Theorems 4.2 and 4.20 are not
   needed.
 - [RY15] A. Rao and A. Yehudayoff, *Simplified lower bounds on the multiparty communication
-  complexity of disjointness*, CCC 2015; ECCC TR14-060 rev. 1
-  (`~/TEX/FAMOUS/papers/rao-yehudayoff-disj.pdf`). Uses Figure 2 (`γ`), Theorem 6 (statement),
+  complexity of disjointness*, CCC 2015; ECCC TR14-060 rev. 1.
+  Uses Figure 2 (`γ`), Theorem 6 (statement),
   Lemmas 8–9, Theorem 3 with Lemmas 10–11, and the proof of Theorem 2.
 - [She12] A. Sherstov, *The multiparty communication complexity of set disjointness*, STOC 2012:
   only for Stage A (`Ω((n / 4^k)^{1/4})`).

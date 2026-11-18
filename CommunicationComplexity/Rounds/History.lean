@@ -6,7 +6,7 @@ import CommunicationComplexity.Rectangle.Basic
 /-!
 # Round transcripts and rectangle histories (Stage 2a of `BOUNDED_ROUNDS_PLAN.md`)
 
-The infrastructure for the conditionings of Section 7 of `docs/nondeterministic.pdf` (plan §2
+The infrastructure for the conditionings of Section 7 of [Zha26] (plan §2
 items 1–3). Section 7 conditions on nested histories `Γ_{i−1}`, `M_i`, revealed inputs and, in
 Section 7.2, virtual messages. Each such event is a rectangle of Alice's and Bob's inputs, and
 under the uniform prior its conditional law is uniform on a product set. This file proves that

@@ -120,8 +120,9 @@ Hypotheses are a cost-`c`, error-`ε` protocol, `0 ≤ ε`, `0 < δ`,
 The inequality holds for every positive `δ`; the useful parameter choices
 make its left side positive.
 
-**Source correction.** Theorem 4.12 in the supplied
-[Lee–Shraibman book, §4.5](../../papers/adi-book.pdf), printed pp. 60–61,
+**Source correction.** Theorem 4.12 in the
+[Lee–Shraibman book](https://doi.org/10.1561/0400000040), §4.5 (preprint version, printed
+pp. 60–61),
 has a missing logarithm in its displayed communication lower bound and
 uses the wrong error parameter in the denominator. Its proof gives (1),
 with `M = δ-mono_ν(f)`. When `q = ν(f=b)-ε-ε/δ > 0` and `M > 0`, derive

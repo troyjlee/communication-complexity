@@ -5,7 +5,7 @@ import CommunicationComplexity.Combinatorics.PermGraph
 # Other graph properties: Theorem 6.2 (Zhang, Section 6.2)
 
 This file is Stage 5 of `BOUNDED_ROUNDS_PLAN.md` (plan §2 item 8). It proves Theorem 6.2 of
-`docs/nondeterministic.pdf` for bipartiteness (`G.Colorable 2`), cycle-freeness (`G.IsAcyclic`),
+[Zha26] for bipartiteness (`G.Colorable 2`), cycle-freeness (`G.IsAcyclic`),
 Eulerian graphs (`HasEulerianCircuit G`) and Hamiltonian graphs (`G.IsHamiltonian`), conditional
 on the `IP∘PC` bound of Theorem 7.1 (`IpPcLowerBound`).
 

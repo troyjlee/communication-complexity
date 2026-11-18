@@ -1,7 +1,7 @@
 # Randomized connectivity with small error (Zhang, Theorem 5.1): formalization plan
 
 Formalize Section 5 of Zhang, *Settling Nondeterministic Communication Complexity of Graph
-Connectivity* (`docs/nondeterministic.pdf`, printed pages 14–21 = PDF pages 16–24). The result is
+Connectivity* ([ECCC TR26-269](https://eccc.weizmann.ac.il/report/2026/269/), printed pages 14–21 = PDF pages 16–24). The result is
 `R_ε(bConn_N) = Ω(N · log min(1/ε, N))` for every error `ε ∈ (0, 1/3)`, with any number of
 rounds. The same bound for `N`-vertex graph connectivity is the paper's Theorem 1.2. Together
 with the existing `Θ(N log N)` deterministic upper bound, this settles the small-error randomized

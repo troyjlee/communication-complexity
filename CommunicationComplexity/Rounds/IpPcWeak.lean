@@ -6,7 +6,7 @@ import CommunicationComplexity.Rounds.Reduction
 
 `ipPcWeakLowerBound : IpPcWeakLowerBound`: every `r`-round public-coin protocol for
 `IP∘PC_{n,r}` with error `ε < 1/2` costs at least `n log₂ n / (4r)`, for `n ≥ n₀(ε)` and
-`1 ≤ r ≤ (log₂ n)/28`. Paper references are to `docs/nondeterministic.pdf`.
+`1 ≤ r ≤ (log₂ n)/28`. Paper references are to [Zha26].
 
 ## The histories
 

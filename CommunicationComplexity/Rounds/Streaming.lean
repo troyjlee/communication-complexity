@@ -4,7 +4,7 @@ import CommunicationComplexity.Rounds.Interfaces
 # Streaming lower bound for connectivity (Zhang, Corollary 6.3)
 
 This file is Stage 6 of `BOUNDED_ROUNDS_PLAN.md` (plan §2 item 9). It derives Corollary 6.3 of
-`docs/nondeterministic.pdf` (Section 6), the `Ω(N log₂ N / p²)` memory bound for `p`-pass
+[Zha26] (Section 6), the `Ω(N log₂ N / p²)` memory bound for `p`-pass
 streaming algorithms for connectivity, from Theorem 6.1 (`ConnRoundLowerBound`).
 
 ## Sending a block of bits

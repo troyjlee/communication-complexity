@@ -5,7 +5,7 @@ import CommunicationComplexity.Probability.FiberConditioning
 /-!
 # The events `E_i`, `E'_i` and Lemmas 7.6–7.7 (Stage 3 of `BOUNDED_ROUNDS_PLAN.md`)
 
-The one-round lemmas of Section 7.1 of `docs/nondeterministic.pdf`, for a general family of
+The one-round lemmas of Section 7.1 of [Zha26], for a general family of
 histories, so that Section 7.2 (Stage 4) can reuse them with refined histories (virtual
 messages) and with thresholds that depend on the history.
 

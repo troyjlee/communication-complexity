@@ -1,8 +1,8 @@
 name = "CommunicationComplexity"
 version = "0.1.0"
-description = "Two-party communication complexity, with the nondeterministic lower bound for graph connectivity"
+description = "Communication complexity in Lean 4: two-party and number-on-the-forehead models, with lower bounds for graph connectivity and disjointness"
 license = "Apache-2.0"
-keywords = ["communication-complexity", "rectangles", "nondeterminism", "graph-connectivity", "formalization", "mathlib"]
+keywords = ["communication-complexity", "number-on-the-forehead", "lower-bounds", "disjointness", "graph-connectivity", "formalization", "mathlib"]
 defaultTargets = ["CommunicationComplexity", "CommunicationComplexityChecks"]
 
 [[require]]

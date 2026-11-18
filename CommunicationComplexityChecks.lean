@@ -68,6 +68,7 @@ import CommunicationComplexityChecks.DisjRandSymmetrize
 import CommunicationComplexityChecks.DisjRandAnalytic
 import CommunicationComplexityChecks.DisjRandPartOne
 import CommunicationComplexityChecks.DisjRandMain
+import CommunicationComplexityChecks.Axioms
 import CommunicationComplexityChecks.NOFGrolmusz
 import CommunicationComplexityChecks.NOFExactN
 import CommunicationComplexityChecks.NOFDisj

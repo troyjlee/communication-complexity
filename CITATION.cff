@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this library, please cite it using this metadata and the release or commit used."
+title: "Communication complexity in Lean"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Lee
+    given-names: Troy
+    orcid: "https://orcid.org/0000-0001-6912-2338"
+    affiliation: "University of Technology Sydney"
+license: Apache-2.0
+repository-code: "https://github.com/troyjlee/communication-complexity"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalized mathematics
+  - communication complexity
+  - number-on-the-forehead
+  - lower bounds
+abstract: >-
+  A Lean 4 and Mathlib library for communication complexity: the two-party
+  model (deterministic, nondeterministic, randomized, one-way and
+  bounded-round protocols, and information complexity) and the multiparty
+  number-on-the-forehead model. It proves Zhang's bounds for graph
+  connectivity, randomized lower bounds for disjointness by corruption and by
+  information complexity, Lovett's square-root-rank bound, the
+  Göös–Pitassi–Watson separation of deterministic communication from the
+  partition number, and lower bounds for multiparty disjointness, including
+  Sherstov's Ω(√n/(k 2^k)) bound for randomized protocols.

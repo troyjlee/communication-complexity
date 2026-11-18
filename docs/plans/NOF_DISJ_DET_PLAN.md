@@ -31,8 +31,8 @@ in `CommunicationComplexityChecks/DisjDet*.lean`. Each stage's subsection in §4
 
 **Sources.**
 - [RY15] A. Rao and A. Yehudayoff, *Simplified lower bounds on the multiparty communication
-  complexity of disjointness*, CCC 2015 (LIPIcs 33, 88–101); ECCC TR14-060, revision 1
-  (`~/TEX/FAMOUS/papers/rao-yehudayoff-disj.pdf`). Uses: Figure 1 (the distribution `µ`),
+  complexity of disjointness*, CCC 2015 (LIPIcs 33, 88–101); ECCC TR14-060, revision 1.
+  Uses: Figure 1 (the distribution `µ`),
   Theorem 5 and its proof in Appendix B (inequalities (7)–(14)), and the proof of Theorem 1.
 - [She12] A. Sherstov, *The multiparty communication complexity of set disjointness*, STOC 2012,
   Theorem 4.2: the original discrepancy bound. Not local; [RY15] Appendix B is self-contained.

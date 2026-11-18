@@ -7,7 +7,7 @@ import CommunicationComplexity.GraphConnectivity.Operational
 # Bounded-round lower bounds: the unconditional theorems
 
 Stage 7 of `BOUNDED_ROUNDS_PLAN.md`. This file discharges the remaining targets of
-`Rounds/Interfaces.lean` (Sections 6 and 7 of `docs/nondeterministic.pdf`) and adds the matching
+`Rounds/Interfaces.lean` (Sections 6 and 7 of [Zha26]) and adds the matching
 upper bounds. The other targets are proved in their own files:
 
 * `cycleMomentBound` (Claim 7.4) and `collisionGainBound` (Lemma 7.3), in `Rounds/Cycles.lean`;

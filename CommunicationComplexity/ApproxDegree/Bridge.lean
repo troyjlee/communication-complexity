@@ -17,9 +17,9 @@ of a subset-containment, and orthogonality reduces to the counting identity
 `C(n,k)·C(k,s) = C(n,s)·C(n−s,k−s)` and the fact that `k ↦ C(k,s)` is a
 polynomial of degree `s` (the `descPochhammer`).
 
-Ported from the approximate-degree library `ApproxDegOr` (`~/TEX/APPROX/lean`, commit `22c5777`,
+Ported from the approximate-degree library `ApproxDegOr` (commit `22c5777`,
 file `ApproxDegOr/Bridge.lean`), for Stage 8 of `NOF_PLAN.md` (§2.7).
-Labels such as `thm:dual` refer to `~/TEX/APPROX/or_approx.tex`.
+Labels such as `thm:dual` refer to `or_approx.tex`, the note accompanying `ApproxDegOr`.
 
 **Changes from the source.** The namespace is `CommunicationComplexity.ApproxDegree` (was
 `ApproxDegOr`); it also imports `Mathlib.Algebra.BigOperators.Field` (for `Finset.sum_div`, which

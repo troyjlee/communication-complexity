@@ -4,7 +4,7 @@ import CommunicationComplexity.Probability.Uniform
 /-!
 # Conditioning a uniform law on the fiber of an outcome
 
-Tools for the conditionings of Section 7 of `docs/nondeterministic.pdf` (Stage 3 of
+Tools for the conditionings of Section 7 of [Zha26] (Stage 3 of
 `BOUNDED_ROUNDS_PLAN.md`), stated for any finite uniform probability space and any history
 `H : Ω → ι`.
 

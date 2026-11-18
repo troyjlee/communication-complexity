@@ -25,9 +25,9 @@ The certificate is `v(z) = (−1)^{n−z}·C(n,z)·u(z)` with
 
 This is the entire "LP duality" content of the lower bound: no strong duality.
 
-Ported from the approximate-degree library `ApproxDegOr` (`~/TEX/APPROX/lean`, commit `22c5777`,
+Ported from the approximate-degree library `ApproxDegOr` (commit `22c5777`,
 file `ApproxDegOr/Univariate/Certificate.lean`), for Stage 8 of `NOF_PLAN.md` (§2.7).
-Labels such as `thm:dual` refer to `~/TEX/APPROX/or_approx.tex`.
+Labels such as `thm:dual` refer to `or_approx.tex`, the note accompanying `ApproxDegOr`.
 
 **Changes from the source.** The namespace is `CommunicationComplexity.ApproxDegree` (was
 `ApproxDegOr`); the deprecated import `Mathlib.Data.Real.Basic` is `Mathlib.Basic.Real.Basic`; the

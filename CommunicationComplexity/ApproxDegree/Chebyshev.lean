@@ -29,9 +29,9 @@ Chebyshev extremal points:
   approximating `OR_n` on `{0,…,n}` has error at least `2/(1 + λa)`,
   `a = cosh(d·ln((√n+1)/(√n−1)))`, `λ = (n−1)/(n−1−d²)`.
 
-Ported from the approximate-degree library `ApproxDegOr` (`~/TEX/APPROX/lean`, commit `22c5777`,
+Ported from the approximate-degree library `ApproxDegOr` (commit `22c5777`,
 file `ApproxDegOr/Univariate/Chebyshev.lean`), for Stage 8 of `NOF_PLAN.md` (§2.7).
-Labels such as `thm:dual` refer to `~/TEX/APPROX/or_approx.tex`.
+Labels such as `thm:dual` refer to `or_approx.tex`, the note accompanying `ApproxDegOr`.
 
 **Changes from the source.** The namespace is `CommunicationComplexity.ApproxDegree` (was
 `ApproxDegOr`); the option `linter.style.header` is no longer set. The unused hypothesis of

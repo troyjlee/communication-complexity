@@ -5,7 +5,7 @@ import CommunicationComplexity.Rounds.IpPcFullHist
 
 `ipPcLowerBound : IpPcLowerBound`: every `r`-round public-coin protocol for `IP∘PC_{n,r}` with
 error `ε < 1/2` costs at least `a · n log₂ n`, with `a = (1 − 2ε)/32`, for `n ≥ n₀(ε)` and
-`1 ≤ r ≤ (log₂ n)/28`. Paper references are to `docs/nondeterministic.pdf`. The virtual messages,
+`1 ≤ r ≤ (log₂ n)/28`. Paper references are to [Zha26]. The virtual messages,
 the full history `(Γ_{i−1}, M'_i)` (`ipPcFullHist`), Equation (15) and Lemma 7.9.1 are in
 `Rounds/IpPcFullHist.lean`; the one-round lemmas are Stage 3's, for any round history
 (`Rounds/IpPcWeakEvents.lean`).

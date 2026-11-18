@@ -11,7 +11,7 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 This file states, but does not prove, the results of `NOF_PLAN.md`. Sources: [LS09] T. Lee and
 A. Shraibman, *Lower Bounds in Communication Complexity*, Chapters 8–9; [BNS92] Babai, Nisan and
 Szegedy; [Gro94] Grolmusz; [CFL83] Chandra, Furst and Lipton; and the approximate-degree library
-`ApproxDegOr` (`~/TEX/APPROX/lean`).
+`ApproxDegOr`.
 
 ## Problems
 

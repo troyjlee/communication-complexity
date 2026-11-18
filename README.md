@@ -1,318 +1,166 @@
 # Communication complexity in Lean
 
-A Lean 4 library for two-party communication complexity, with a multiparty extension in the
-number-on-the-forehead model. Its first substantial application is the
-nondeterministic lower bound of Zhijun Zhang, *Settling Nondeterministic Communication Complexity
-of Graph Connectivity* (ECCC TR26-269, [`docs/nondeterministic.pdf`](docs/nondeterministic.pdf)),
-Theorem 4.1.
+[![CI](https://github.com/troyjlee/communication-complexity/actions/workflows/ci.yml/badge.svg)](https://github.com/troyjlee/communication-complexity/actions/workflows/ci.yml)
 
-- Plan: [`COMMUNICATION_COMPLEXITY_PLAN.md`](COMMUNICATION_COMPLEXITY_PLAN.md)
-- Conventions: [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md)
-- Reuse audit: [`docs/REUSE_AUDIT.md`](docs/REUSE_AUDIT.md)
+A Lean 4 and Mathlib library for communication complexity. It covers the two-party model
+(deterministic, nondeterministic, randomized, one-way and bounded-round protocols, and information
+complexity) and the multiparty number-on-the-forehead model, and proves lower bounds from classic
+and recent papers. Its first application was Zhijun Zhang's *Settling Nondeterministic
+Communication Complexity of Graph Connectivity* [Zha26]. Its latest is Sherstov's lower bound for
+randomized multiparty disjointness [She13], in the form given by Rao and Yehudayoff [RY15].
 
-## Status
+- [`docs/RESULTS.md`](docs/RESULTS.md) lists the results with their Lean names.
+- [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) fixes the models, the encodings and the
+  conventions for constants.
+- [`docs/plans/`](docs/plans/) holds one plan per group of results. Each plan states its target
+  theorems with their constants, follows a source proof, and records where the formalization
+  departs from it.
 
-- **Milestone 0** (audit and specification) is done. The conventions are fixed, and the target
-  statements are stated in `CommunicationComplexity/GraphConnectivity/Interfaces.lean`: the
-  lower and upper bounds of Theorem 4.1 for the permutation problem `BConn n`, and Lemma 4.6.
-- **Milestone 1** (rectangle foundation) covers problems and local reductions, monochromatic
-  rectangles and covers, and certificate systems. The following are proved:
-  - certificates are equivalent to covers, so `N_b = ⌈log₂ C_b⌉`;
-  - complement duality;
-  - the counting and fooling-set bounds;
-  - deterministic public-output protocol trees, whose transcripts are rectangles, so `N_b ≤ D`;
-  - for equality on `m` bits, `N₁ = m` and `C₁ = 2^m`, `N₀ ≤ ⌈log₂ 2m⌉`, and
-    `m ≤ D ≤ m + 1`.
-- **Risk prototypes** (plan §7) cover two pieces of the later proof:
-  - the matching-uniqueness lemma behind the reconstruction step of Lemma 4.6, in an abstract
-    integer-rank form and a full-cycle form that handles the wraparound at the witness;
-  - a self-written finite Shannon entropy in bits: uniform entropy, the support bound,
-    invariance under injective maps, conditional entropy, the chain rule, and the fiber bound
-    `H(X | F(X)) ≤ E log₂ |fiber|`.
+## Main results
 
-- **Milestone 3** (permutation application) proves the following:
-  - full cycles: inverse and relabeling invariance, no fixed points, and the rotation,
-    exclusivity and totality of cyclic order;
-  - there are `(n − 1)!` full cycles, so `BConn n` has `T_n = n!(n − 1)!` accepting inputs;
-  - deleting a vertex from a full cycle leaves a full cycle;
-  - Lemma 4.4 (shrinking a 1-rectangle), with `b(u) ≠ v`;
-  - three-cycle surgery;
-  - Lemma 4.5 (collision multiplicity `≤ |𝒲| + 1`);
-  - the boundary case of one vertex per side.
+All names are in the `CommunicationComplexity` namespace.
 
-- **Milestone 4** (entropy and colouring) proves the following:
-  - the remaining entropy facts: Gibbs' inequality, concavity, subadditivity for pairs and
-    finite tuples, conditioning reduces entropy, and uniform-distribution facts;
-  - hitting tuples, by a counting union bound;
-  - the dyadic colouring of potential edges;
-  - reconstruction of each cycle from its colours;
-  - **Lemma 4.6**, proved as `lemma46 : Lemma46` with `K = 4`.
+**Graph connectivity** (Zhang [Zha26]). Alice and Bob each hold some of the edges of an
+`N`-vertex graph and decide whether the graph is connected.
 
-- **Milestone 5** (main lower bound) proves Lemma 4.3 (the rectangle recurrence), solves the
-  recurrence, establishes the factorial and counting bounds, and proves **Theorem 4.1's lower
-  bound** for the permutation problem. This is `bconn_lowerBound : BConnLowerBound`, with
-  `c = 1/5`, together with `bconn_certComplexity_ge` (the bound on the minimal certificate
-  length) and `bconn_certComplexity_isBigO`, which says `n log₂ n = O(N₁(BConn n))`.
+- The nondeterministic complexity is `Θ(N log N)` (Theorem 1.1:
+  `GraphConnectivity.conn_lowerBound`, `conn_upperBound`, `conn_certComplexity_isTheta`), through
+  Theorem 4.1 for a permutation problem (`theorem41`). Explicitly, every certificate system has
+  length at least `(1/80) N log₂ N` once `N ≥ 2^162` (`conn_lowerBound_threshold`).
+- Randomized protocols with error `ε ∈ (0, 1/3)` cost `Ω(N log min(1/ε, N))` (Theorem 1.2,
+  `GraphConnectivity.connRandomizedLowerBound`), so the complexity at error `1/N` is
+  `Θ(N log N)`.
+- `r`-round protocols cost `Ω(N/r · log N)` for `r = O(log N)` (Theorem 1.3,
+  `Rounds.connRoundLowerBound`). The same holds for bipartiteness, cycle-freeness, and Eulerian
+  and Hamiltonian graphs (Theorem 6.2), and `p`-pass streaming algorithms need
+  `Ω(N/p² · log N)` bits of memory (Corollary 6.3, `Rounds.streamingConnLowerBound`). The
+  underlying bound for the composed problem `IP∘PC` is Theorem 1.4 (`Rounds.ipPcLowerBound`).
 
-- **Milestone 6** (graph interpretation and upper bounds) proves:
-  - **Theorem 4.1** for `BConn`, as `theorem41`, `bconn_upperBound` and
-    `bconn_certComplexity_isTheta` (`n log₂ n =Θ N₁(BConn n)`);
-  - the matching-union graph is connected iff `b⁻¹a` is a full cycle;
-  - the port-gadget reduction to ordinary connectivity with disjoint edge ownership, and
-    padding;
-  - **Theorem 1.1**: the nondeterministic communication complexity of `N`-vertex graph
-    connectivity is `Θ(N log N)` (`conn_lowerBound`, `conn_upperBound` (a deterministic
-    protocol), and `conn_certComplexity_isTheta`).
+**Two-party classics.**
 
-- **Explicit constants.** The lower bounds also have forms with no hidden constants.
-  - `bconn_lowerBound_explicit`: for every `n ≥ 1`,
-    `(2/5) n log₂ n − 2n/ln 2 − log₂ n − (16/5) n E(n) ≤ k`, with `E(n) = 1 + log₂ log₂ (n+2)`.
-    `conn_lowerBound_explicit` is the same at `n = ⌊N/4⌋`.
-  - `bconn_lowerBound_threshold`: `(1/5) n log₂ n ≤ k` for `n ≥ 2^160`.
-  - `conn_lowerBound_threshold`: `(1/80) N log₂ N ≤ k` for `N ≥ 2^162`.
-  - Numerically (not formalized), the explicit inequality is negative for every `n ≤ 2^63`, and
-    `c = 1/5` first holds near `n = 2^146`. The paper's `O(log log n)` term, which becomes
-    `4 E(n)` here, is dominated by the `(2/5) n log₂ n` margin only for astronomically large `n`.
+- Foundations: rectangles, covers, certificates and protocol trees; amplification; the log-rank
+  and discrepancy bounds; Yao's minimax principle; Newman's theorem; and the
+  Aho–Ullman–Yannakakis bound `D ≤ (N₀ + 1)(N₁ + 2)`.
+- Disjointness: `D(DISJ_n) = n + 1` (`Examples.disjointness_detComplexity`). Randomized
+  protocols cost `Ω(n)`, by Razborov's corruption lemma (`Examples.disjointness_publicCoin_linear`)
+  and, independently, at least `n (1 − 2ε)² / 16` by information complexity
+  (`disjInformationLowerBound`, Bar-Yossef–Jayram–Kumar–Sivakumar).
+- INDEX: one-way protocols cost at least `n (1 − h(ε))` (`indexOneWayLowerBound`,
+  Kremer–Nisan–Ron), against `⌈log₂ n⌉ + 1` bits for two-way protocols (`index_separation`).
+- Greater-than: `D(GT_n) = n + 1`, and `Θ(log n)` with public coins
+  (`GreaterThan.gt_publicCoin_theta`, `GreaterThan.gt_separation`).
+- Lovett's bound: every Boolean matrix whose `±1` form has real rank `r` has a deterministic
+  protocol of depth at most `2881 √(r + 1) log₂ (r + 2)` (`exists_hasProtocol_sqrt_rank`).
+- Deterministic communication against the partition number (Göös–Pitassi–Watson):
+  `D ≥ Ω̃(log^{1.5} χ)` and `D ≥ Ω̃(log² χ₁)` for explicit families (`Partition.gpwTheorem1`,
+  `Partition.gpwTheorem2`), with the Raz–McKenzie simulation theorem
+  (`Partition.simulationTheorem`).
 
-- **Milestone 2** (broader models) adds:
-  - **operational nondeterministic protocols**, which charge guessed and communicated bits. They
-    match certificates up to `+2`, and the lower bounds hold there too
-    (`conn_nondet_lowerBound_threshold`);
-  - receiver-output and one-way protocols, with the one-way upper bounds for `BConn` and
-    connectivity;
-  - public-coin, private-coin, one-sided and distributional randomized models, with the
-    simulations and coin fixing (the easy direction of Yao's principle);
-  - monotonicity, reduction, swap and complement laws for every new model;
-  - **randomized equality**: cost `t + 1`, one-sided error `≤ (1/2)^t`.
+**Number on the forehead.** `k` players each see every input but their own and write on a shared
+blackboard.
 
-- **Milestone 7** (the textbook library) adds:
-  - sequential composition and i.i.d. seeds;
-  - **amplification**: one-sided (`ε ↦ ε^k`) and majority (`ε ↦ 2ε(4ε(1-ε))^t`);
-  - the **log-rank bound** over any field;
-  - the **discrepancy bound**, with Lindsey's lemma for inner product (`(1-2ε)² 2^m ≤ 4^c`);
-  - **Yao's minimax principle** for finite inputs, via Hahn–Banach;
-  - **Newman's theorem**, giving private-coin equality in `O(log m)` bits;
-  - the **Aho–Ullman–Yannakakis** bound `D ≤ (N₀+1)(N₁+2)` for total problems.
+- The model, the cube bound and generalized discrepancy, after Lee–Shraibman [LS09]. Generalized
+  inner product costs at least `n / 4^{k−1} + log₂ (1 − 2ε)`, and Grolmusz's protocol costs
+  `(k − 1)(⌈n / (2^{k−1} − 1)⌉ + 1)` (`NOF.gip_bounds`).
+- Randomized disjointness: every public-coin protocol with error `ε ≤ 1/3` costs at least
+  `√n / (2^77 k 2^k) − 1`, which is `Ω(√n / (k 2^k))` (Sherstov [She13]:
+  `NOF.nofDisjRand_lowerBound_explicit`, `NOF.nofDisjRandLowerBound`). The library also proves
+  the earlier bounds `n^{1/(k+1)} / (5 · 10⁶ · 2^{2^k}) − 4` (Lee–Shraibman and
+  Chattopadhyay–Ada, `NOF.nofDisj_lowerBound_explicit`) and `(n / 4^k)^{1/4} / 500 − 3`
+  (Sherstov [She12]), and compares them with the new bound.
+- Deterministic disjointness costs at least `n / 4^{k+1}` (Rao–Yehudayoff [RY15],
+  `NOF.nofDisjDetLowerBound`).
+- Exact-`N` for three players (Chandra–Furst–Lipton): the cost tends to infinity with `N`, by the
+  corners theorem, and `35 √(log₂ N)` bits suffice (`NOF.exactNLowerBound`,
+  `NOF.exactNUpperBound`).
 
-- **Disjointness** (deterministic):
-  - `disjointness_detComplexity`: `D(DISJ_n) = n + 1` for `n ≥ 1`, with subsets of `Fin n` and
-    value `true` meaning disjoint;
-  - `N₁(DISJ_n) = n`, `C₁(DISJ_n) = 2^n` and `N₀(DISJ_n) = ⌈log₂ n⌉`;
-  - the lower bound comes from a fooling-set bound on protocol leaves
-    (`IsFoolingSet.card_add_one_le_two_pow`): a `b`-fooling set `S` and one input of value `!b`
-    force `|S| + 1 ≤ 2^c`. The same bound gives `D(EQ_m) = m + 1` for `m ≥ 1`.
+One statement of these papers is not formalized: Theorem 6.2 for planarity, since Mathlib has no
+planar graphs.
 
-- **Corruption and randomized Disjointness** ([plan](CORRUPTION_DISJOINTNESS_PLAN.md)):
-  - finite event probabilities (`FinDist.eventMass`) and the **corruption bound**
-    `ν(f = b) - ε - ε/δ ≤ 2^c · M` for distributional, public-coin and private-coin protocols
-    (`HasPublicCoinProtocol.corruption_le`), with the finite-maximum form `maxAlmostMonoMass`;
-  - **Razborov's rectangle lemma** `μ₁(R) ≥ μ₀(R)/18 - 2^(-κk)` on `Fin (4k-1)`
-    (`Disjointness.razborov`), from exact sampling identities over random partitions and an
-    entropy estimate for dense families of `k`-sets;
-  - the corruption witness for Disjointness (`Disjointness.corruptionBound_hardDist`);
-  - **`disjointness_publicCoin_linear`**: there are `a > 0` and `n₀` with `a·n ≤ c` for every
-    public-coin protocol of cost `c` and error `1/3` for `DISJ_n`, `n ≥ n₀`; the same for private
-    coins, and `n + 1` bits suffice.
+## Dependencies
 
-- **Lovett's square-root-rank bound** ([plan](LOVETT_RANK_PLAN.md)):
-  - **`exists_hasProtocol_sqrt_rank`**: one constant `C` (explicitly `2881`) such that every
-    `f : Fin m → Fin n → Bool` has a deterministic protocol of depth at most
-    `C √(r + 1) log₂ (r + 2)`, where `r` is the real rank of the `±1` sign matrix of `f`;
-    corollaries without shifts for `r ≥ 2`, for `detComplexity`, for arbitrary finite types and
-    for the `0/1` rank;
-  - its ingredients, each proved for all finite types: the elementary amplification (3) with
-    the sharp exponent (`SqrtRank.amplificationBound`), the rank–discrepancy bound `1/(8√r)` via a
-    weighted factorization and the Gaussian sign identity (`SqrtRank.rankDiscrepancyBound`),
-    Lovett's `1/8` cleanup, the slab-rank inequality and distinct-row compression
-    (`Bounds/LowRankCleanup.lean`), and a rank-sensitive Nisan–Wigderson protocol with
-    binary-search exits (`SqrtRank.nisanWigdersonBound`).
+Lean `v4.35.0-rc2` and Mathlib, pinned to commit `0653561` in [`lean-toolchain`](lean-toolchain),
+[`lakefile.toml`](lakefile.toml) and [`lake-manifest.json`](lake-manifest.json). There are no
+other dependencies. The modules in `CommunicationComplexity/ApproxDegree/` are ported from the
+author's approximate-degree library `ApproxDegOr` and adapted to this toolchain; each records
+its source file.
 
-- **Randomized connectivity** ([plan](RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:
-  - **`bconnRandomizedLowerBound`** (Theorem 5.1): there are `a > 0` and `n₀` such that every
-    public-coin protocol for `BConn n`, `n ≥ n₀`, with error `ε ∈ (0, 1/3)` costs at least
-    `a · n · log₂ min(1/ε, n)`. That is, `R_ε(bConn_N) = Ω(N log min(1/ε, N))`, and `ε` may
-    depend on `n`.
-  - **`connRandomizedLowerBound`** (Theorem 1.2): the same bound for `N`-vertex connectivity.
-  - Private-coin forms. With the zero-error upper bound, the public-coin complexity at error
-    `1/N` is `Θ(N log N)` (`conn_publicCoin_lowerBound_inv`, `conn_publicCoin_upperBound`).
-  - The ingredients, each proved:
-    - equation (5) (`shrinkFiberBound`);
-    - Lemma 4.6 for arbitrary distributions (`lemma46Weighted`);
-    - Lemma 5.3 (`lemma53`, `K = 7`);
-    - Lemma 5.2 (`lemma52`), for every product distribution;
-    - the corruption witness under the uniform distribution (`corruptionBound_bconn`);
-    - an explicit small-error bound (`bconn_smallError_explicit`).
-  - The final step uses the corruption bound in place of the paper's mutual-information
-    argument.
+## Build
 
-- **Information complexity** ([plan](INFORMATION_COMPLEXITY_PLAN.md)):
-  - **`disjInformationLowerBound`** (Bar-Yossef, Jayram, Kumar and Sivakumar): every public-coin
-    protocol for `DISJ_n` with error `ε ≤ 1/2` costs at least `n (1 − 2ε)² / 16`, which is
-    `n/144` at `ε = 1/3`, for every `n`. The same holds for private coins. This proof is
-    independent of the corruption proof above and has an explicit constant.
-  - **`disj_infoCost_ge`**: the information cost behind it. Under the hard distribution, the
-    transcript reveals `I((X, Y); T | D) ≥ n (1 − 2ε)² / 16` bits about the inputs.
-  - **`indexOneWayLowerBound`** (Kremer, Nisan and Ron): every one-way public-coin protocol for
-    INDEX with error `ε ∈ [0, 1/2]` costs at least `n (1 − h(ε))`. Two-way, `⌈log₂ n⌉ + 1` bits
-    suffice, so the gap is exponential (`index_separation`; at `ε = 1/3` the one-way cost is at
-    least `n/15`).
-  - The ingredients, each proved:
-    - mutual information and conditional mutual information, with the chain rule,
-      superadditivity over independent coordinates, and binary Fano
-      (`Probability/MutualInformation.lean`);
-    - Hellinger and total-variation distance, cut-and-paste, `I ≥ h²/2` for a uniform bit,
-      KL divergence and Pinsker's inequality (`Probability/Divergence.lean`);
-    - transcripts as random variables: their laws factor into a part for each player
-      (`transcriptRectangle`), and information is at most communication
-      (`infoLeCommunication`);
-    - the single-coordinate AND estimate `(1 − 2ε)² / 16` (`andInfoBound`).
-
-- **Bounded-round lower bounds** ([plan](BOUNDED_ROUNDS_PLAN.md)), the paper's Sections 6–7. In the
-  paper's round model (Alice speaks first, and the receiver of the last round outputs):
-  - **`ipPcLowerBound`** (Theorem 7.1, Theorem 1.4): for every error `ε < 1/2`, `r`-round
-    public-coin protocols for `IP∘PC_{n,r}` cost at least `(1 − 2ε)/32 · n log₂ n` for
-    `1 ≤ r ≤ (log₂ n)/28` and `n ≥ n₀(ε)`. The weaker bound of Section 7.1,
-    `n log₂ n / (4r)`, is `ipPcWeakLowerBound`.
-  - **`connRoundLowerBound`** (Theorem 6.1, Theorem 1.3) and `bconnRoundLowerBound`: `r`-round
-    protocols for connectivity of `N`-vertex graphs cost `Ω(N/r · log N)` for `r = O(log N)`. With
-    the one-round protocol of cost `N ⌈log₂ N⌉`, the one-round complexity is `Θ(N log N)`
-    (`conn_oneRound_tight`).
-  - **Theorem 6.2**: the same bound for deciding whether a graph is bipartite, cycle-free,
-    Eulerian or Hamiltonian (`bipartiteRoundLowerBound`, `acyclicRoundLowerBound`,
-    `eulerianRoundLowerBound`, `hamiltonianRoundLowerBound`), for every large `N`, odd or even.
-  - **`streamingConnLowerBound`** (Corollary 6.3): `p`-pass streaming algorithms for connectivity
-    need `Ω(N/p² · log N)` bits of memory.
-  - `roundsTargets` collects all eleven targets of `Rounds/Interfaces.lean` (eight target
-    definitions, with `GraphPropRoundLowerBound` at four properties), without hypotheses. Their
-    hypotheses are satisfiable: every problem on finite input sets has a protocol with exactly `r`
-    rounds for each `r ≥ 1` (`hasRoundProtocol_of_fintype`, `ipPC_hasRoundProtocol`).
-  - The ingredients, each proved:
-    - Claim 7.4 and Lemma 7.3 (`cycleMomentBound`, `collisionGainBound`), through
-      `∑_σ q^{cyc σ} = q (q + 1) ⋯ (q + n − 1)` and the power-mean inequality;
-    - round transcripts, rectangle histories and the rule that refining by one party leaves the
-      other party's laws unchanged (`Rounds/History.lean`, `Rounds/IpPcWeakEvents.lean`);
-    - Lemmas 7.5–7.7 for any round history, and the virtual messages of Section 7.2 with
-      Equation (15) and Lemma 7.9 (`Rounds/IpPcFullHist.lean`, `Rounds/IpPcFull.lean`);
-    - the reduction from `IP∘PC` to connectivity in permutation form (layered full cycles),
-      padding, and the graphs of Section 6.2 (`Rounds/Reduction.lean`,
-      `Rounds/GraphProperties.lean`).
-  - Constant error needs no amplification: the event `∑ D₁ > T` uses `T ∝ 1/(1/2 − ε)`.
-    Lemma 7.9.1 uses the entropy chain rule over all inputs given all messages in place of the
-    paper's Fact A.3.
-
-- **Greater-than** ([plan](GREATER_THAN_PLAN.md)): Alice and Bob hold `n`-bit numbers `x` and
-  `y` and decide whether `x > y`. This is the textbook exponential gap between deterministic and
-  randomized communication.
-  - **Deterministic and nondeterministic** (`gtDetComplexity`, `gtCoverNumber`,
-    `gtCertComplexity`): `D(GT_n) = n + 1` for `n ≥ 1`; `C₀ = 2^n` and `C₁ = 2^n − 1`, so
-    `N₀ = n`, and `N₁ = n` for `n ≥ 2`.
-  - **Public coins, upper bound** (`gt_hasPublicCoin_explicit`): error `2^{−k}` at cost
-    `72 ⌈log₂ (n + 1)⌉ + 96k + 145`, by noisy binary search for the longest common prefix with
-    one-sided hashed prefix tests and backtracking (Feige, Raghavan, Peleg and Upfal). The tail
-    bound `E[2^{#bad}] ≤ (1 + p)^T` holds for any process driven by independent seeds
-    (`Probability/BadSteps.lean`).
-  - **Public coins, lower bound** (`gtPublicCoinLowerBound`): error `ε ≤ 1/2` and cost `c` force
-    `(1 − 2ε)² n ≤ 4^{c+1}`, through discrepancy at most `2/√n` under the distribution that puts
-    the first differing bit at a uniformly random depth (`gt_discBound`). For `n > 0` and
-    `ε < 1/2` this is `c ≥ (log₂ n)/2 + log₂ (1 − 2ε) − 1` (`gt_publicCoin_lowerBound_log`).
-  - **`Θ(log n)`** (`gt_publicCoin_theta`): at error `1/3`, every public-coin protocol costs at
-    least `(log₂ n)/2 − 1 − log₂ 3`, and one costs at most `72 log₂ n + 409`.
-  - **Private coins** (`gt_hasPrivateCoin_explicit`): error `1/3` at cost
-    `73 ⌈log₂ (n + 1)⌉ + 347`, by Newman's theorem; the lower bound holds for private coins too
-    (`gt_privateCoin_lowerBound`).
-  - **`gt_separation`**: `D(GT_n) = n + 1` against `O(log n)`, with the private-coin cost below
-    `n + 1` once `n ≥ 2048`.
-  - `gtTargets` collects the six targets of `GreaterThan/Interfaces.lean`, without hypotheses.
-
-- **Deterministic communication vs. partition number** ([plan](PARTITION_PLAN.md)): Theorems 1
-  and 2 of Göös, Pitassi and Watson. `χ_b(F)` is the least number of rectangles partitioning
-  `F⁻¹(b)`, and `χ = χ₀ + χ₁`. Yao's bound `χ_b ≤ 2^D` gives `log₂ χ ≤ D + 1` for every `F`;
-  the theorems show that `D` can be much larger. Decision trees, unambiguous certificates and
-  partition numbers are defined in `Query/` and `Rectangle/Partition.lean`.
-  - **Theorem 1** (`gpwTheorem1`): for every `K` some total `F` has `K ≤ log₂ χ(F)` and
-    `(1/20000) (log₂ χ(F))^{3/2} ≤ D(F) (log₂ log₂ χ(F))²`, i.e. `D(F) ≥ Ω̃(log^{1.5} χ(F))`. So
-    `log χ` does not determine `D` up to constant factors (Kushilevitz–Nisan, Open Problem 2.10).
-    `F` lifts `AND_k ∘ pointer_k`, `k = 2^j`, encoded in bits (`andPointerLift_explicit`).
-  - **Theorem 2** (`gpwTheorem2`): for every `K` some total `F` has `K ≤ log₂ χ₁(F)` and
-    `(1/200000) (log₂ χ₁(F))² ≤ D(F) (log₂ log₂ χ₁(F))³`, i.e. `D(F) ≥ Ω̃(log² χ₁(F))`. `F` lifts
-    the pointer function `pointer_k`, `k = 2^j`, encoded in bits (`pointerLift_explicit`).
-  - **The families, explicitly**: `F₂` (Theorem 2) and `F₁` (Theorem 1) have
-    `s_k = ⌈log₂ (2k² + 2)⌉` bits per symbol, `N = k² s_k` (resp. `k³ s_k`) variables and the
-    index gadget on `m = N^20` values. For `k ≥ 2`:
-    `D(F₂) ≥ (1/2) k² log₂ N` and `20 log₂ N ≤ log₂ χ₁(F₂) ≤ 22 s_k (2k − 1) log₂ N`;
-    `D(F₁) ≥ (1/2) k³ log₂ N` and `20 log₂ N ≤ log₂ χ(F₁) ≤ 1 + 66 k² s_k log₂ N`.
-  - **Theorem 3** (`simulationTheorem`, Raz–McKenzie): for `N ≥ 5` variables and every `f`,
-    `(1/2) P^dt(f) log₂ N ≤ D(f ∘ g^N) ≤ P^dt(f) (⌈log₂ N^20⌉ + 1)` for the index gadget on
-    `m = N^20` values. The lower bound turns a protocol into a decision tree (Algorithm 1 as an
-    existence proof), through the Thickness Lemma (`thicknessLemma`) and the Projection Lemma
-    (`projectionLemma`, `N₀ = 5`, sampling with replacement).
-  - **Query separations** (`pointerBounds`, `andPointerBounds`): the pointer function on `k × k`
-    matrices has `P^dt = k²` and `UP^dt ≤ 2k − 1`; `AND_q ∘ pointer_k` has `P^dt = q k²`,
-    `UP^dt ≤ q (2k − 1)` and `coUP^dt ≤ (q − 1)(2k − 1) + k²`. Encoding in bits does not lower
-    `P^dt` and multiplies `UP^dt` by at most the bits per symbol.
-  - **Lifting**: `χ_b(f ∘ g^N) ≤ (2Nm + 1)^w` for an unambiguous `b`-family of width `w`, and
-    `χ_b(f ∘ g^N) ≥ m` for nonconstant `f`.
-  - `partitionTargets` collects the seven targets of `Partition/Interfaces.lean`, without
-    hypotheses.
-
-- **Number on the forehead** ([plan](NOF_PLAN.md)): `k` players, where player `i` sees every
-  input except its own `x_i`, and writes on a shared blackboard (`NOF/`, after Lee and
-  Shraibman, Chapters 8–9).
-  - **The model**: deterministic and public-coin protocols, cylinder intersections, and the
-    partition bound (`nofPartitionBound`); with two players it is the two-party model
-    (`nofTwoParty`); the discrepancy method and its generalized (dual) form
-    (`nofDiscrepancyMethod`, `nofGeneralizedDiscrepancy`).
-  - **The cube bound** (`cubeBound`, Babai–Nisan–Szegedy in Chattopadhyay's form): the
-    `2^{k−1}`-th power of a cylinder intersection's correlation is at most a cube average.
-  - **Generalized inner product**, for `k ≥ 2` players: every public-coin protocol with error
-    `ε < 1/2` costs at least `n / 4^{k−1} + log₂ (1 − 2ε)` (`gipLowerBound`,
-    Babai–Nisan–Szegedy), and Grolmusz's protocol costs `(k − 1)(⌈n / (2^{k−1} − 1)⌉ + 1)`
-    (`gipUpperBound`); side by side in `gip_bounds`.
-  - **Disjointness** (`nofDisjLowerBound`, Lee–Shraibman and Chattopadhyay–Ada): at error `1/3`,
-    `c ≥ n^{1/(k+1)} / (5 · 10⁶ · 2^{2^k}) − 4` for every `k ≥ 2` and `n`
-    (`nofDisj_lowerBound_explicit`), through pattern tensors (`patternTensorBound`) and the dual
-    witness for `OR` (`orDualWitness`, ported from the approximate-degree library `ApproxDegOr`).
-  - **Deterministic disjointness** ([plan](NOF_DISJ_DET_PLAN.md), Rao–Yehudayoff after
-    Sherstov): for `k ≥ 2` players, every deterministic protocol costs at least `n / 4^{k+1}`
-    (`nofDisjDetLowerBound`), and at least `⌊n / (16 (2^{k−1} − 1)²)⌋ + 1` when `n ≥ 1`
-    (`nofDisjDet_lowerBound_explicit`). The proof is Sherstov's block discrepancy bound
-    (`disjBlockDiscBound`, by induction on the number of players, with the per-block estimate
-    `blockPairEstimate`) and generalized discrepancy. The bound is linear in `n`, and for
-    deterministic protocols it exceeds the randomized bound above (`nofDisj_explicit_lt_det`).
-    `disjDetTargets` collects the three targets of `NOF/DisjDet/Interfaces.lean`.
-  - **Randomized disjointness** ([plan](NOF_DISJ_RAND_PLAN.md), Sherstov in Rao–Yehudayoff's
-    form): for `k ≥ 2` players and error `ε ≤ 1/3`, every public-coin protocol costs
-    `Ω(√n / (k 2^k))` (`nofDisjRandLowerBound`); explicitly, `c ≥ √n / (2^{77} k 2^k) − 1`
-    (`nofDisjRand_lowerBound_explicit`). The proof has two parts.
-    - Sherstov's discrepancy bound for `m` blocks drawn from Rao–Yehudayoff's distribution `γ`:
-      `(correlation)⁴ ≤ (c₀ k² 4^k / ℓ)^m` with `c₀ = 40960001` (`gammaXorDiscBound`,
-      `gammaXorDiscBound_explicit`). It comes from Sherstov's induction on the number of players:
-      the decomposition of `λ` (`lambdaDecomposition`, Theorem 4.12, constant `1/1024`),
-      Claim 4.16 (`claim416`), the recurrence for `Γ` (`gammaRecurrence`, Lemma 4.15) and its
-      solution (Lemma 4.17, Theorem 4.18).
-    - Rao–Yehudayoff's approximation argument: a symmetrization, a polynomial approximation from
-      small correlations with parities (`parityApprox`), and the dual witness for `OR`.
-
-    Also [She12]'s earlier `c ≥ (n / 4^k)^{1/4} / 500 − 3` (`nofDisjQuarterLowerBound`). The new
-    bound exceeds the Lee–Shraibman bound above for every `k ≥ 2` once `n ≥ 2^{324}`, and for
-    every `n` when `k ≥ 6` (`nofDisj_explicit_lt_rand`, `nofDisj_explicit_lt_rand_of_six_le`); it
-    exceeds [She12]'s once `n ≥ 2^{308} k⁴ 4^k` (`nofDisjQuarter_explicit_lt_rand`).
-    `disjRandTargets` and `disjRandPartOneTargets` collect the targets of
-    `NOF/DisjRand/Interfaces.lean` and `NOF/DisjRand/PartOneInterfaces.lean`.
-  - **Exact-`N`** (Chandra–Furst–Lipton): three players decide whether their numbers in
-    `{0, …, N}` sum to `N`. No protocol of cost `c` works once `N` passes the corners-theorem
-    threshold (`exactNLowerBound`), and `35 √(log₂ N)` bits suffice for `N ≥ 2` through
-    Behrend's construction (`exactNUpperBound`).
-  - **Equality**: `2` bits for `k ≥ 3` players, and at least `n` for two (`nofEquality`).
-  - `nofTargets` collects the thirteen targets of `NOF/Interfaces.lean`, without hypotheses.
-
-**Still open:** planarity in Theorem 6.2 (Mathlib has no planar graphs).
-
-## Building
+Install [elan](https://lean-lang.org/install/), then run from the repository root:
 
 ```sh
 lake exe cache get
 lake build --wfail
 ```
 
-Lean `v4.35.0-rc2` with a pinned mathlib commit; see `lakefile.toml`.
+The cache command fetches compiled Mathlib. The default build compiles the
+`CommunicationComplexity` library and the `CommunicationComplexityChecks` examples and treats
+warnings as errors. `LEAN_NUM_THREADS=1` helps on machines with limited memory.
+
+## Verification
+
+The library has no `sorry` and no axioms of its own.
+[`CommunicationComplexityChecks/Axioms.lean`](CommunicationComplexityChecks/Axioms.lean), part of
+the default build, uses `#guard_msgs` to require that each headline theorem depends on exactly
+`[propext, Classical.choice, Quot.sound]`, so a new axiom or a `sorry` fails the build. CI runs
+the build on every push.
+
+Most groups state their targets first, as definitions in an `Interfaces.lean` file (for example
+`NOF.NofDisjRandLowerBound`), and prove them in other files. Theorems such as
+`NOF.disjRandTargets` collect the proved targets without hypotheses. The checks library applies
+the results to small cases, which shows that their hypotheses can be met and their bounds are not
+vacuous.
+
+Lean checks the statements and the proofs. Whether a statement says what the paper says is a
+matter of interpretation; the plans and the docstrings record each choice.
+
+## How this was built
+
+Troy Lee directed the work. The Lean code was written by Claude (Anthropic) in Claude Code and
+audited by Codex (OpenAI), between 4 and 15 November 2026.
+
+- **Plans.** Each group of results began with a plan in [`docs/plans/`](docs/plans/): the target
+  statements with their constants, the route through the source proof, the Mathlib API to reuse,
+  and a division into stages. Most plans were audited by Codex before work began.
+- **Protected statements.** Once a target statement was written, a later change to it needed the
+  author's explicit approval. This is why the `Interfaces.lean` files restate their definitions as
+  theorems by `Iff.rfl`: the statement text itself is checked.
+- **A write–audit loop for each stage**, run by the author's `lean-loop` tool. Claude writes the
+  stage. A gate then checks the build with `--wfail`, the axioms, a list of banned constructs, and
+  that no protected statement changed. Codex then audits the stage adversarially: it reads the
+  changes against the papers and the plan, writes and runs its own Lean probes (for example, that
+  a hypothesis can be met), and either approves or lists findings. Claude fixes or disputes each
+  finding. A stage gets at most three audits; anything still open goes to the author.
+- **Parallel stages.** Independent stages were written in parallel by Claude subagents in
+  separate git worktrees, and merged after their audits.
+- **Records.** Each plan's status and "As built" paragraphs record what was proved and where the
+  formalization departs from the plan or the paper, including errors found in sources. The audit
+  reports are not part of this repository.
+
+## References
+
+Each plan lists its sources in full. The main ones:
+
+- [Zha26] Z. Zhang, *Settling Nondeterministic Communication Complexity of Graph Connectivity*,
+  [ECCC TR26-269](https://eccc.weizmann.ac.il/report/2026/269/).
+- [LS09] T. Lee and A. Shraibman, *Lower Bounds in Communication Complexity*, Foundations and
+  Trends in TCS 3(4), 2009, [doi:10.1561/0400000040](https://doi.org/10.1561/0400000040).
+- [She12] A. Sherstov, *The multiparty communication complexity of set disjointness*, STOC 2012.
+- [She13] A. Sherstov, *Communication lower bounds using directional derivatives*, J. ACM 61(6),
+  2014; ECCC TR13-005.
+- [RY15] A. Rao and A. Yehudayoff, *Simplified lower bounds on the multiparty communication
+  complexity of disjointness*, CCC 2015; ECCC TR14-060.
+- S. Lovett, *Communication is bounded by root of rank*, J. ACM 63(1), 2016,
+  [arXiv:1306.1877](https://arxiv.org/abs/1306.1877).
+- M. Göös, T. Pitassi and T. Watson, *Deterministic communication vs. partition number*, FOCS 2015.
+- A. Razborov, *On the distributional complexity of disjointness*, Theoretical Computer Science
+  106(2), 1992.
+- Z. Bar-Yossef, T. S. Jayram, R. Kumar and D. Sivakumar, *An information statistics approach to
+  data stream and communication complexity*, JCSS 68(4), 2004.
+
+## License and attribution
+
+Apache License 2.0. Formalization by Troy Lee, with AI-assisted development using Claude and
+Codex. [`CITATION.cff`](CITATION.cff) provides citation metadata for the software; please also
+cite the papers above for the mathematical results.

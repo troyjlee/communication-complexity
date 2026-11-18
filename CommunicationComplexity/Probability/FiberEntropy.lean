@@ -4,7 +4,7 @@ import CommunicationComplexity.Probability.MutualInformation
 /-!
 # Entropy on the fibers of a history
 
-Generic tools for Section 7.2 of `docs/nondeterministic.pdf` (Stage 4 of
+Generic tools for Section 7.2 of [Zha26] (Stage 4 of
 `BOUNDED_ROUNDS_PLAN.md`), stated for any finite uniform probability space and any history
 `H : Ω → ι`. The values of a history (transcripts, lists of virtual messages) need not form a
 finite type, so conditional entropies are taken given the fiber of the history instead.

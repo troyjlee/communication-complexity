@@ -1,7 +1,7 @@
 # Bounded-round lower bounds for connectivity: formalization plan
 
 Formalize Sections 6 and 7 of Zhijun Zhang, *Settling Nondeterministic Communication Complexity
-of Graph Connectivity* (ECCC TR26-269, [`docs/nondeterministic.pdf`](docs/nondeterministic.pdf),
+of Graph Connectivity* ([ECCC TR26-269](https://eccc.weizmann.ac.il/report/2026/269/),
 printed pages 21–36). With the earlier plans this completes the paper's four headline results
 (Theorems 1.1–1.4). The results:
 

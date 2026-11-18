@@ -40,10 +40,11 @@ were checked in Lean in a temporary file.
 
 ## 1. Comparison of the supplied proofs
 
-References are the supplied copies of
-[Lovett, *Communication is bounded by root of rank*](../../papers/lovett-rank.pdf)
-and
-[Shraibman, *The Corruption Bound, Log-Rank, and Communication Complexity*](../../papers/adi-rank.pdf).
+References are to the arXiv versions of
+[Lovett, *Communication is bounded by root of rank*](https://arxiv.org/abs/1306.1877v2)
+(J. ACM 63(1), 2016) and
+[Shraibman, *The Corruption Bound, Log-Rank, and Communication Complexity*](https://arxiv.org/abs/1409.4035v2)
+(Inf. Process. Lett. 141, 2019).
 
 | Route | Main additional machinery | Bound obtained |
 | --- | --- | --- |

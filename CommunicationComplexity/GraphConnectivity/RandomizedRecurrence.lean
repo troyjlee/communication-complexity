@@ -4,7 +4,7 @@ import CommunicationComplexity.GraphConnectivity.AlmostMonoEntropy
 # Lemma 5.2: the entropy recurrence for almost 1-monochromatic product distributions
 
 This file proves the target statement `Lemma52` of `RandomizedInterfaces.lean`, Zhang's
-Lemma 5.2 (`docs/nondeterministic.pdf`, printed pages 20–21 = PDF pages 22–23), from Lemma 5.3
+Lemma 5.2 ([Zha26], printed pages 20–21 = PDF pages 22–23), from Lemma 5.3
 with the same constant. It is Stage 5 of `RANDOMIZED_CONNECTIVITY_PLAN.md`. For `n ≥ 1`, `δ ≥ 0`
 and distributions `μ, ν` on `Perm (Fin n)` with `Δ(μ ⊗ ν) ≤ δ`,
 `H(μ ⊗ ν) ≤ S'_{n,δ} = connRecBound K δ n`.
