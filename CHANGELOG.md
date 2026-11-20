@@ -13,3 +13,6 @@ First public release. The results are listed in [`docs/RESULTS.md`](docs/RESULTS
   square-root-rank bound, and Göös–Pitassi–Watson with the Raz–McKenzie simulation theorem;
 - the number-on-the-forehead model: generalized inner product, Exact-`N`, and deterministic and
   randomized lower bounds for disjointness.
+
+It also includes a reader's guide to Zhang's paper, [`papers/Zha26/`](papers/Zha26/README.md),
+with a Lean file that CI compiles to check the statements it shows.

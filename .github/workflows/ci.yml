@@ -24,3 +24,5 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           build-args: "--wfail"
+      - name: Check the statements shown in the Zhang reader (papers/Zha26)
+        run: lake env lean -DwarningAsError=true papers/Zha26/VerifyHeadlineTheorems.lean

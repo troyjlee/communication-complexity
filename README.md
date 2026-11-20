@@ -9,6 +9,9 @@ and recent papers. Its first application was Zhijun Zhang's *Settling Nondetermi
 Communication Complexity of Graph Connectivity* [Zha26]. Its latest is Sherstov's lower bound for
 randomized multiparty disjointness [She13], in the form given by Rao and Yehudayoff [RY15].
 
+- [`papers/Zha26/`](papers/Zha26/README.md) is a reader's guide to Zhang's paper. It shows the
+  Lean statements of the main theorems with every definition they use, explains each in ordinary
+  mathematical language, and says where the Lean statements differ from the paper.
 - [`docs/RESULTS.md`](docs/RESULTS.md) lists the results with their Lean names.
 - [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) fixes the models, the encodings and the
   conventions for constants.
@@ -104,7 +107,10 @@ The library has no `sorry` and no axioms of its own.
 [`CommunicationComplexityChecks/Axioms.lean`](CommunicationComplexityChecks/Axioms.lean), part of
 the default build, uses `#guard_msgs` to require that each headline theorem depends on exactly
 `[propext, Classical.choice, Quot.sound]`, so a new axiom or a `sorry` fails the build. CI runs
-the build on every push.
+the build on every push. It also compiles
+[`papers/Zha26/VerifyHeadlineTheorems.lean`](papers/Zha26/VerifyHeadlineTheorems.lean), which
+restates each theorem shown in the Zhang reader word for word and proves it by citing the
+library, so the reader cannot drift from what the library proves.
 
 Most groups state their targets first, as definitions in an `Interfaces.lean` file (for example
 `NOF.NofDisjRandLowerBound`), and prove them in other files. Theorems such as
