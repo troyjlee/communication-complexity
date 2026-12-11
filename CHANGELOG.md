@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (2026-11-19)
+## 0.1.0 (2026-12-11)
 
 First public release. The results are listed in [`docs/RESULTS.md`](docs/RESULTS.md):
 
