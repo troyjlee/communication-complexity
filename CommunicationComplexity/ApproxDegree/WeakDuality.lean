@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Weak duality for approximate degree
 
-Ported from the approximate-degree library `ApproxDegOr` (commit `22c5777`,
+Ported from the approximate-degree library `approx-degree-or` (version 0.1.0,
 file `ApproxDegOr/Cube.lean`, "Part A"), for Stage 8 of `NOF_PLAN.md` (§2.7).
 
 * `Approximates p f ε`: the polynomial `p` approximates `f` within `ε` pointwise on the cube.

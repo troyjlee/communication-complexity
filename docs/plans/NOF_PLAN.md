@@ -49,9 +49,10 @@ the axioms `propext`, `Classical.choice` and `Quot.sound`. The headline constant
 - [LS09a] T. Lee and A. Shraibman, *Disjointness is hard in the multiparty number-on-the-forehead
   model*, Computational Complexity 18 (2009); [CA08] A. Chattopadhyay and A. Ada, *Multiparty
   communication complexity of disjointness*, ECCC TR08-002.
-- **APPROX:** the approximate-degree library `ApproxDegOr` (Lean `v4.32.0`, HEAD `22c5777`; the
-  files used were last changed in `2a78e54`). It contains a sorry-free proof that `OR_m` has
-  approximate degree `Ω(√m)`, through an explicit dual witness (`or_approx.tex`).
+- **APPROX:** the approximate-degree library `ApproxDegOr`, published as
+  [`approx-degree-or`](https://github.com/troyjlee/approx-degree-or) (Lean `v4.32.0`; the files used are as in version 0.1.0). It
+  contains a sorry-free proof that `OR_m` has approximate degree `Ω(√m)`, through an explicit dual
+  witness.
 - Mathlib: `corners_theorem_nat` (`Combinatorics/Additive/Corner/Roth.lean`) and
   `Behrend.roth_lower_bound` (`Combinatorics/Additive/AP/Three/Behrend.lean`).
 
@@ -189,7 +190,7 @@ structure DualWitness (f : (Fin n → Bool) → ℝ) (ε : ℝ) (d : ℕ) where
 | `NofEquality` | `HasNOFProtocol (nofEq k n) 2` for `k ≥ 3`; for `k = 2` every protocol costs at least `n` | [LS09] §8 intro |
 | `GipLowerBound` | for `k ≥ 2` and `ε ≤ 1/2`: `(1 − 2ε)^{2^{k−1}} ≤ 2^{c·2^{k−1}} (1 − 2^{1−k})^n`, and `n / 4^{k−1} + log₂ (1 − 2ε) ≤ c` when `ε < 1/2` | [BNS92] |
 | `GipUpperBound` | for `k ≥ 2`: `HasNOFProtocol (gip k n) ((k − 1)(⌈n / (2^{k−1} − 1)⌉ + 1))`, the ceiling written `(n + 2^{k−1} − 2) / (2^{k−1} − 1)` | [Gro94], [LS09] Remark 9.1 |
-| `OrDualWitness` | for `m ≥ 1` and `0 < ε < 1/2`: `Nonempty (DualWitness ORf ε ⌊(1 − 2ε)/(10(1 − ε)) · √m⌋₊)` | APPROX, `or_approx.tex` |
+| `OrDualWitness` | for `m ≥ 1` and `0 < ε < 1/2`: `Nonempty (DualWitness ORf ε ⌊(1 − 2ε)/(10(1 − ε)) · √m⌋₊)` | APPROX |
 | `PatternTensorBound` | the pattern-tensor bound, below | [LS09] Lemma 8.2 |
 | `NofDisjLowerBound` | `∃ c₀ > 0, ∃ C₀, ∀ k ≥ 2, ∀ n`, error `≤ 1/3` and cost `c` give `c₀ n^{1/(k+1)} / 2^{2^k} − C₀ ≤ c` | [LS09] Thm 8.9 |
 | `ExactNLowerBound` | `∀ c, ∃ N₀, ∀ N ≥ N₀, ¬ HasNOFProtocol (exactN N) c` | [CFL83] |
@@ -784,7 +785,7 @@ holds for every `N`, including `0` and `1`. The constant is **`C = 35`**
 - **Checks:** the witness's correlation at `m = 1`, and `chi` as a polynomial of degree `|T|`.
 
 **As built.** `ApproxDegree/{Certificate,RoundedNodes,Chebyshev,Upper,Bridge}.lean` are APPROX's
-files (commit `22c5777`) with the namespace renamed and only mechanical fixes: `p.coeff m`;
+files (as in `approx-degree-or` version 0.1.0) with the namespace renamed and only mechanical fixes: `p.coeff m`;
 `ite_eq_left`/`ite_eq_right` for the deprecated `if_pos`/`if_neg`; one unused `simp` argument
 dropped; the unused hypothesis of `tNode_lt` renamed `_hpos`; `Mathlib.Basic.Real.Basic` for the
 deprecated `Mathlib.Data.Real.Basic`; and `Mathlib.Algebra.BigOperators.Field` for `sum_div`.

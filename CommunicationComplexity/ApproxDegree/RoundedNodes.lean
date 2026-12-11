@@ -11,14 +11,14 @@ nodes is exact,
 `T(n) = ∑ₖ T(t k)·L_k(n)`, and `lem:bpos` gives `sign L_k(n) = (−1)^(d−k)`, so
 every term is at least `|L_k(n)|/λ`; summing yields `B_P ≤ λ·T(n)`.
 
-This replaces the root-counting comparison `lem:compare` of `or_approx.tex`
+This replaces the root-counting comparison `lem:compare` of the manuscript
 with a purely algebraic argument (interpolation exactness), which combined with
 the Markov-at-the-nodes estimate gives the explicit bound `b ≤ λa` of
 `thm:sandwich`.
 
-Ported from the approximate-degree library `ApproxDegOr` (commit `22c5777`,
+Ported from the approximate-degree library `approx-degree-or` (version 0.1.0,
 file `ApproxDegOr/Univariate/RoundedNodes.lean`), for Stage 8 of `NOF_PLAN.md` (§2.7).
-Labels such as `thm:dual` refer to `or_approx.tex`, the note accompanying `ApproxDegOr`.
+Labels such as `thm:dual` refer to the manuscript accompanying `approx-degree-or`.
 
 **Changes from the source.** The namespace is `CommunicationComplexity.ApproxDegree` (was
 `ApproxDegOr`); the option `linter.style.header` is no longer set. In the proofs: an unused `simp`

@@ -3,7 +3,7 @@ import CommunicationComplexity.ApproxDegree.Bridge
 /-!
 # The dual witness for `OR`, and approximate degree `Ω(√n)`
 
-Ported from the approximate-degree library `ApproxDegOr` (commit `22c5777`,
+Ported from the approximate-degree library `approx-degree-or` (version 0.1.0,
 file `ApproxDegOr/Headline.lean`), for Stage 8 of `NOF_PLAN.md` (§2.7, step 3).
 
 For `0 < ε < 1/2` put `c(ε) = (1 − 2ε)/(10(1 − ε))` and `D = ⌊c(ε) √n⌋₊`.

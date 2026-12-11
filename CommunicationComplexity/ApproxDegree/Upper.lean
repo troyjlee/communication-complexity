@@ -15,9 +15,9 @@ total degree ≤ `d` that `(1/(1+a))`-approximates the 0/1-valued `ORf` on the
 Boolean cube — the same object the headline lower bound speaks about.  (The
 factor-2 between the conventions: ±1-error `2ε` ⟺ 0/1-error `ε`.)
 
-Ported from the approximate-degree library `ApproxDegOr` (commit `22c5777`,
+Ported from the approximate-degree library `approx-degree-or` (version 0.1.0,
 file `ApproxDegOr/Upper.lean`), for Stage 8 of `NOF_PLAN.md` (§2.7).
-Labels such as `thm:dual` refer to `or_approx.tex`, the note accompanying `ApproxDegOr`.
+Labels such as `thm:dual` refer to the manuscript accompanying `approx-degree-or`.
 
 Only the Hamming weight `wt` is used downstream (by `Bridge.lean`); the upper bound itself is not
 needed for the dual witness, but the file is ported whole, as part of the source chain.

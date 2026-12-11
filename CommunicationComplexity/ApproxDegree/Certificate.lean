@@ -5,7 +5,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
-# The univariate dual certificate (`thm:dual` of `or_approx.tex`)
+# The univariate dual certificate (`thm:dual` of the manuscript)
 
 For every set `P ⊆ {0,…,n−1}` of `d+1` integers, every polynomial `q` of degree
 at most `d` incurs error at least `ε_P = 2/(1+B_P)` in approximating
@@ -25,9 +25,9 @@ The certificate is `v(z) = (−1)^{n−z}·C(n,z)·u(z)` with
 
 This is the entire "LP duality" content of the lower bound: no strong duality.
 
-Ported from the approximate-degree library `ApproxDegOr` (commit `22c5777`,
+Ported from the approximate-degree library `approx-degree-or` (version 0.1.0,
 file `ApproxDegOr/Univariate/Certificate.lean`), for Stage 8 of `NOF_PLAN.md` (§2.7).
-Labels such as `thm:dual` refer to `or_approx.tex`, the note accompanying `ApproxDegOr`.
+Labels such as `thm:dual` refer to the manuscript accompanying `approx-degree-or`.
 
 **Changes from the source.** The namespace is `CommunicationComplexity.ApproxDegree` (was
 `ApproxDegOr`); the deprecated import `Mathlib.Data.Real.Basic` is `Mathlib.Basic.Real.Basic`; the
@@ -38,7 +38,7 @@ namespace CommunicationComplexity.ApproxDegree
 
 open Polynomial Finset
 
-/-- OR on `{0,…,n}` in the ±1 convention of `or_approx.tex` (§2): `−1` (true) on
+/-- OR on `{0,…,n}` in the ±1 convention of the manuscript (§2): `−1` (true) on
 `0,…,n−1`, `+1` (false) at `n`.  Here `z` counts the *false* inputs. -/
 def ORu (n z : ℕ) : ℝ := if z = n then 1 else -1
 
@@ -339,7 +339,7 @@ lemma sum_abs_vFn (hPn : ∀ p ∈ P, p < n) :
   rw [h2]
   ring
 
-/-- **`thm:dual` of `or_approx.tex` (univariate certificate bound).**
+/-- **`thm:dual` of the manuscript (univariate certificate bound).**
 For every `P ⊆ {0,…,n−1}` and every real polynomial `q` with
 `deg q < |P|`, the approximation error of `q` against `OR_n` on `{0,…,n}` is at
 least `ε_P = 2/(1+B_P)` at some point. -/
