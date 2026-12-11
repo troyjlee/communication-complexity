@@ -1,6 +1,7 @@
 # Communication complexity in Lean
 
 [![CI](https://github.com/troyjlee/communication-complexity/actions/workflows/ci.yml/badge.svg)](https://github.com/troyjlee/communication-complexity/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25091158.svg)](https://doi.org/10.5281/zenodo.25091158)
 
 A Lean 4 and Mathlib library for communication complexity. It covers the two-party model
 (deterministic, nondeterministic, randomized, one-way and bounded-round protocols, and information
@@ -169,4 +170,7 @@ Each plan lists its sources in full. The main ones:
 
 Apache License 2.0. Formalization by Troy Lee, with AI-assisted development using Claude and
 Codex. [`CITATION.cff`](CITATION.cff) provides citation metadata for the software; please also
-cite the papers above for the mathematical results.
+cite the papers above for the mathematical results. Releases are archived on Zenodo: version 0.1.0
+is [doi:10.5281/zenodo.25091159](https://doi.org/10.5281/zenodo.25091159), and
+[doi:10.5281/zenodo.25091158](https://doi.org/10.5281/zenodo.25091158) always resolves to the latest
+version.
