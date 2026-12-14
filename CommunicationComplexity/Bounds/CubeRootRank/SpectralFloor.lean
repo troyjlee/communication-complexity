@@ -5,8 +5,9 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 # The comparison step of the spectral floor
 
 Part (b) of Song–Zhang's lemma "A regular marginal law on the rows or columns of a sign matrix"
-asserts `B ⪰ n^{-16} I` for the second moment `B = E_λ[z z^*]` of the minimizing pair
-`(E, λ)`. The paper argues by contradiction: if `B` has `h ≥ 1` eigenvalues below `n^{-16}`,
+states `‖e(i)‖ ≤ n^{10}`. Its proof first derives the intermediate claim `B ⪰ n^{-16} I` for the
+second moment `B = E_λ[z z^*]` of the minimizing pair `(E, λ)`, called the spectral floor here.
+The paper argues for the floor by contradiction: if `B` has `h ≥ 1` eigenvalues below `n^{-16}`,
 then for `E' = {i : ‖P z_i‖² ≤ n^{-2}}` (`P` the spectral projection onto the small
 eigenvectors) and `λ' = λ(· | E')` the objective `KL(· ‖ π) + (V_E(·) + 2Φ(E)) / V` is
 strictly smaller at `(E', λ')`. This file proves that strict decrease, as statements about
@@ -36,9 +37,11 @@ matrices and finite laws, with no lattices.
 * `log_det_gram_le`: `log det(R^T R) ≤ w log s + r log(1 + d̄/(s r))`, `r = d - h`. The paper
   counts `(h - l)₊` positive eigenvalues of `C` below `n^{-2}`; here
   `R^T R ≤ s I + W^T W` with `W` of `r` rows, and `det(s I + W^T W) = s^w det(I + s⁻¹ W W^T)`.
-  The resulting lower bound for `Φ(E) - Φ(E')` (`drop_core`) is the paper's
-  `(6ℓ - 1) l + (2 log n - 1)(h - l)₊`, up to an additive `s d ≤ 2/N` and with `12 ℓ l` in
-  place of `(6ℓ - 1) l` because the hypothesis on `Φ - Φ'` is used twice.
+  The paper bounds `D = Φ(E) - Φ(E')` below by `(6ℓ - 1) l + (2 log n - 1)(h - l)₊`. Here
+  `drop_core` bounds the quantity that enters the corrected objective,
+  `2D + log det(R^T R)`, below; the hypothesis on `D` is used twice there, which gives a term
+  `12 ℓ l`, and there is an additive error `s d ≤ 2/N`. No lower bound of this size is claimed
+  for `D` itself.
 * `klSum_condLaw_le`: `KL(λ(· | E') ‖ π) ≤ (KL(λ ‖ π) - δ log δ) / (1 - δ) - log(1 - δ)`.
 * `corrected_potential_drop_le`: with `N ≥ 1000`, `d ≤ N + 1`, `ε = N^{-100}`, `η = N^{-16}`,
   `s = N^{-2}`, `ℓ = log(2N + 2)`: `λ(E') ≥ 1/2` and
@@ -51,11 +54,11 @@ matrices and finite laws, with no lattices.
 * "`n` sufficiently large" is `N ≥ 1000`; the paper's `V = n/k` enters only through
   `0 < V ≤ N`; the paper's `KL(λ ‖ π) = O(k log 2n)` (Part (a), not formalized) enters only
   through the hypothesis `KL(λ ‖ π) ≤ N²`.
-* The contradiction itself needs the minimization over supports, which is not formalized. So
-  `B ⪰ n^{-16} I` is **not** a theorem here; `VarianceBound.lean` still takes the floor as a
-  hypothesis. Also not proved: the bound `‖z_i‖² ≤ d` in normalized coordinates (it is
-  `IsDetMax.dotProduct_inv_mulVec_le` in lattice coordinates), the identification of `R`, `Φ`
-  with the lattice objects, and `‖e(i)‖ ≤ n^{10}`.
+* The contradiction itself needs the minimization over supports. That, the bound
+  `‖z_i‖² ≤ d` in normalized coordinates and the identification of `R`, `Φ` with the lattice
+  objects are in `SupportMin.lean`, where `B ⪰ n^{-16} I` is proved for a minimizing pair
+  (`IsSupportMin.posSemidef_moment_sub`), still under the hypothesis `KL(λ ‖ π) ≤ N²`. Not
+  proved: `‖e(i)‖ ≤ n^{10}`.
 -/
 
 namespace CommunicationComplexity.CubeRootRank
@@ -128,8 +131,9 @@ theorem posDef_gram {T : Matrix n m ℝ} (hT : Function.Injective T.mulVec) :
 omit [Fintype ι] [Fintype m] [DecidableEq m] in
 /-- For `Y ≥ c I`, `c > 0`, and an injective `T` with `l` fewer columns than rows:
 `det(T^T T) c^l ≤ det(T^T Y⁻¹ T) det Y`. For square `T` both sides are `det(T)²`; a missing
-column is supplied by a vector `u` orthogonal to the columns, which multiplies the left side by
-`‖u‖²` and the right side by at most `u^T Y⁻¹ u ≤ ‖u‖² / c`. -/
+column is supplied by a vector `u` orthogonal to the columns. This multiplies `det(T^T T)` by
+`‖u‖²` and lowers `l` by one, so the left side changes by the factor `‖u‖² / c`; the right
+side is multiplied by at most `u^T Y⁻¹ u ≤ ‖u‖² / c`. -/
 theorem det_gram_mul_pow_le {Y : Matrix n n ℝ} (hY : Y.PosDef) {c : ℝ} (hc : 0 < c)
     (hfloor : (Y - c • (1 : Matrix n n ℝ)).PosSemidef) {κ : Type*} [Fintype κ] [DecidableEq κ]
     (T : Matrix n κ ℝ) (hT : Function.Injective T.mulVec) :
@@ -482,7 +486,7 @@ theorem isLaw_condLaw {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {E : Finset
       Finset.sum_congr rfl fun i hi => condLaw_of_mem lam hi
     rw [h1, h2, ← Finset.sum_div, div_self hq.ne', add_zero]
 
-/-- `-δ log δ ≤ ∑_{i ∈ S} lam_i log(lam_i / π_i)` for `δ = lam(S)` and a sub-probability `π`
+/-- `δ log δ ≤ ∑_{i ∈ S} lam_i log(lam_i / π_i)` for `δ = lam(S)` and a sub-probability `π`
 (the removed atoms, grouped). -/
 theorem mul_log_le_sum_mul_log_div {π lam : ι → ℝ} (hπ : ∀ i, 0 < π i) (hπ1 : ∑ i, π i ≤ 1)
     (hlam : ∀ i, 0 ≤ lam i) (S : Finset ι) :
@@ -1123,7 +1127,8 @@ theorem corrected_potential_drop_le {N : ℕ} (hN : 1000 ≤ N) (hcard : Fintype
 
 /-- **The comparison step of the spectral floor.** With the paper's parameters (`N ≥ 1000`,
 `d ≤ N + 1`, `ε = N^{-100}`, `η = N^{-16}`, `s = N^{-2}`, `ℓ = log(2N + 2)`, `0 < V ≤ N`), a
-positive prior `π` of total mass at most one and `KL(lam ‖ π) ≤ N²`: if `B = E_lam[z z^T]` has
+positive prior `π` of total mass at most one, `KL(lam ‖ π) ≤ N²`, and vectors with
+`‖z_i‖² ≤ d` (the conclusion can fail without this bound): if `B = E_lam[z z^T]` has
 an eigenvalue below `η`, then passing to `E' = {i : ‖P z_i‖² ≤ s}` and `lam' = lam(· | E')`
 strictly decreases `KL(· ‖ π) + (V_E(·) + 2Φ(E)) / V`, for any coordinates `z'`, `R`, `τ` of
 `E'` and any values `Φ`, `Φ'` of the potential with

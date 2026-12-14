@@ -257,3 +257,33 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.floor_step_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.floor_step_lt
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_supportFrame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_supportFrame
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_isSupportMin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_isSupportMin
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.isObjMin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.isObjMin
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.pos
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.posSemidef_moment_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.posSemidef_moment_sub
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.posSemidef_moment_restrict_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.posSemidef_moment_restrict_sub
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.variance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.variance_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.trace_mul_sub_two_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.trace_mul_sub_two_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SupportFrame.vec_dotProduct_vec_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SupportFrame.vec_dotProduct_vec_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SupportFrame.dim_le_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SupportFrame.dim_le_card

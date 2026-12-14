@@ -32,8 +32,9 @@ Results:
 
 ## Out of scope
 
-The spectral floor itself (Part (b)), the minimization over supports, the bound on
-`KL(lam ‖ π)` of Part (a), the bound `‖e(i)‖ ≤ n^{10}`, and the large-`n` estimates.
+The spectral floor itself and the minimization over supports (they are in `SpectralFloor.lean`
+and `SupportMin.lean`, which also restates Parts (c) and (d) for a minimizing pair), the bound
+on `KL(lam ‖ π)` of Part (a), the bound `‖e(i)‖ ≤ n^{10}`, and the large-`n` estimates.
 -/
 
 namespace CommunicationComplexity.CubeRootRank
@@ -67,8 +68,8 @@ theorem trace_mul_sq_le (X : Matrix n m ℝ) (Y : Matrix m n ℝ) :
   simpa [sq] using this
 
 omit [Fintype ι] in
-/-- If `A^T A ≤ c I` with `c ≥ 0` then `A A^T ≤ c I`. (For `c < 0` and `A` with no columns
-the premise holds and the conclusion fails.) -/
+/-- If `A^T A ≤ c I` with `c ≥ 0` then `A A^T ≤ c I`. (For `c < 0` and a `1 × 0`
+matrix `A` the premise holds and the conclusion fails.) -/
 theorem posSemidef_smul_one_sub_mul_transpose {A : Matrix n m ℝ} {c : ℝ} (hc : 0 ≤ c)
     (h : (c • (1 : Matrix m m ℝ) - Aᵀ * A).PosSemidef) :
     (c • (1 : Matrix n n ℝ) - A * Aᵀ).PosSemidef := by

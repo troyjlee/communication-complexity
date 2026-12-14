@@ -8,7 +8,8 @@ These examples test `CommunicationComplexity.Bounds.CubeRootRank.SpectralFloor`:
 * the compression of a determinant for `T = 1`, `X = Y` reads `det X ≤ det X`;
 * conditioning on the whole index set changes nothing, and the entropy bound is then sharp;
 * the determinant ratio for `a = 1`, `b = ε`, `K = 1` reads `0 ≤ r ε / η`;
-* the scalar inequalities at their equality cases;
+* the scalar inequalities at special values: `neg_sub_le_mul_log_sub_mul_log` at `δ = w`, where
+  both sides are zero, and `neg_mul_log_le` at `δ = u`, where the two sides differ by `u > 0`;
 * the weight on the small eigenvectors vanishes when there are none;
 * **a concrete instance** of `floor_step_lt` in dimension one (`N = 1000`, one index,
   `z = N^{-30}`, so `B = N^{-60} < η`), which shows that its hypotheses can hold together. Only

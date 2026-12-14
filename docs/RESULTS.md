@@ -174,16 +174,31 @@ Milestones 0–7 are those of the first plan,
     `tr[(E_ρ[e e^*] - 2I)₊]` is the case of the positive spectral projection, an
     identification that is not formalized). **The comparison step of the spectral floor**
     (`Bounds/CubeRootRank/SpectralFloor.lean`, matrices and finite laws only): for `N ≥ 1000`,
-    dimension `d ≤ N + 1`, `ε = N^{-100}`, `η = N^{-16}`, `s = N^{-2}`, `0 < V ≤ N` and
-    `KL(λ ‖ π) ≤ N²`, if `B = E_λ[z z^T]` has an eigenvalue below `η` then conditioning `λ` on
+    dimension `d ≤ N + 1`, `ε = N^{-100}`, `η = N^{-16}`, `s = N^{-2}`, `0 < V ≤ N`,
+    `KL(λ ‖ π) ≤ N²` and vectors with `‖z_i‖² ≤ d`, if `B = E_λ[z z^T]` has an eigenvalue below `η` then conditioning `λ` on
     `E' = {i : ‖P z_i‖² ≤ s}` strictly decreases `KL(· ‖ π) + (V_E(·) + 2Φ(E)) / V`
     (`floor_step_lt`; `corrected_potential_drop_le` gives the drop `-h log(N)/2` of
     `V_E + 2Φ`). The coordinates of `E'` and the two values of `Φ` enter as hypotheses: an
     injective `R` with `z_i = R z'_i` on `E'`, a law `τ` on `E'` with `E_τ[z' z'^T] = I`, and
-    `Φ - Φ' ≥ 6 l ℓ + w log(d/w) - log det(R^T R)`. Not formalized: the minimization over
-    supports (so the contradiction, and `B ⪰ n^{-16} I` as a theorem), the identification of
-    `R`, `Φ` with the lattice objects of `SupportChange.lean`, the bound on `KL(λ ‖ π)`, and
-    `‖e(i)‖ ≤ n^{10}`; so the lemma is not yet proved in the paper's form.
+    `Φ - Φ' ≥ 6 l ℓ + w log(d/w) - log det(R^T R)`. **The minimization over supports and the
+    spectral floor** (`Bounds/CubeRootRank/SupportMin.lean`). For a finite nonempty family of
+    integer vectors `u_i` (the index set is the support of a prior with all `π_i > 0`) every
+    nonempty subset `E` has a frame (`exists_supportFrame`): lattice coordinates, a
+    determinant-maximizing moment `A_E`, and `S` with `S A_E S^T = I`; `z_i = S v_i` on `E`,
+    `Φ(E) = log det(d A_E) + 6 d ℓ`, and `‖z_i‖² ≤ d`
+    (`SupportFrame.vec_dotProduct_vec_le`). For every choice of frames and `V, ε > 0` a pair
+    `(E, λ)` minimizing `KL(λ ‖ π) + (V_E(λ) + 2Φ(E)) / V` over nonempty subsets and laws
+    vanishing outside them exists (`exists_isSupportMin`); `λ` restricted to `E` minimizes the
+    fixed-support objective (`IsSupportMin.isObjMin`) and is positive on `E`
+    (`IsSupportMin.pos`). With `N ≥ 1000`, at most `N + 1` coordinates, `ε = N^{-100}`,
+    `ℓ = log(2N + 2)`, `0 < V ≤ N`, `∑ π_i ≤ 1`, **and the hypothesis `KL(λ ‖ π) ≤ N²`**:
+    `E_λ[z z^T] ⪰ N^{-16} I` (`IsSupportMin.posSemidef_moment_sub`), and Parts (c) and (d)
+    hold for the minimizing pair without a floor hypothesis (`IsSupportMin.variance_le`,
+    `IsSupportMin.trace_mul_sub_two_le`). The hypothesis on `KL` stands for the paper's Part
+    (a) bound, which is not formalized (it needs `0 ≤ Φ ≤ 8 d ℓ`). Also not formalized:
+    `‖e(i)‖ ≤ n^{10}`, the positive-part form of Part (d), uniqueness of `A_E` and independence
+    of `Φ(E)` from the lattice basis (the theorems hold for every choice of frames), and the
+    assembly; so the lemma is not yet proved in the paper's form.
   - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
     unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
     points is positive definite for `a > 0` (`gaussGram_posDef`); the features are the columns of
