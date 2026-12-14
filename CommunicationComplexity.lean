@@ -193,6 +193,7 @@ import CommunicationComplexity.Bounds.CubeRootRank.Interfaces
 import CommunicationComplexity.Bounds.CubeRootRank.Reduction
 import CommunicationComplexity.Bounds.CubeRootRank.GramExpansion
 import CommunicationComplexity.Bounds.CubeRootRank.GaussianGram
+import CommunicationComplexity.Bounds.CubeRootRank.SupportChange
 
 /-!
 # Communication complexity

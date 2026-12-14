@@ -124,7 +124,8 @@ Milestones 0–7 are those of the first plan,
 
 - **The Song–Zhang cube-root rank bound, conditionally** ([plan](plans/CUBE_ROOT_RANK_PLAN.md)).
   Done so far: the first milestone (rectangles ⇒ protocols), analytic milestone 4 (the Gram
-  expansion) and the second early prototype (the finite Gaussian Gram representation). The
+  expansion), the second early prototype (the finite Gaussian Gram representation) and the
+  comparison of two supports from the first early prototype. The
   rectangle lemma itself (`PreparedRectBound`) is **not** proved:
   - `CubeRootRank.MainBound` (the target): one constant `C` with `D(f) ≤ C r^{1/3} (ln 2r)^7` and
     a monochromatic rectangle of mass `≥ exp(-C r^{1/3} (ln 2r)^7)` under every product
@@ -137,6 +138,20 @@ Milestones 0–7 are those of the first plan,
     `N i ≤ P · N 0` and
     `N (i+1) ≤ N 0 + k (N i)^{∘2} + k² (N i)^{∘3}`, and `8^h ≥ P^{2l+1}`,
     `N l ≤ exp_ent(2 · 64 k (2h + 1) · N 0)` with the entrywise product and exponential.
+  - **Changing the support in the preparation lemma** (`Bounds/CubeRootRank/SupportChange.lean`,
+    unconditional). For a finite family of integer vectors, coordinates in a basis of its
+    integer span exist (`exists_latticeCoords`), and for a subfamily the two coordinate systems
+    differ by an integer matrix `T` with independent columns
+    (`LatticeCoords.exists_transition`). A determinant-maximizing second moment `A` exists
+    (`exists_isDetMax`), is positive definite, and satisfies `v_i^T A⁻¹ v_i ≤ d`
+    (`IsDetMax.dotProduct_inv_mulVec_le`). With `Φ(A) = log det(d A) + 6 d ℓ`, a family of
+    dimension `d` and a subfamily of dimension `w` satisfy
+    `Φ(A) - Φ(A') ≥ 6 (d - w) ℓ + w log(d / w) - log(det(T^T A⁻¹ T) det A')`
+    (`phi_sub_phi_ge`, `LatticeCoords.phi_sub_phi_ge`), from
+    `det(T^T A⁻¹ T) d^{d-w} det A ≥ 1` (`one_le_det_compress_mul`). The paper writes the last
+    determinant as the product `det₊(C)` of the positive eigenvalues of a `d × d` matrix; that
+    identification, the bounds `0 ≤ Φ ≤ 8 d ℓ` and the rest of the preparation lemma are not
+    formalized.
   - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
     unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
     points is positive definite for `a > 0` (`gaussGram_posDef`); the features are the columns of

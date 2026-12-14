@@ -179,3 +179,33 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.sum_sq_sqrt_weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.sum_sq_sqrt_weighted_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_isDetMax' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_isDetMax
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsDetMax.posDef' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsDetMax.posDef
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsDetMax.dotProduct_inv_mulVec_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsDetMax.dotProduct_inv_mulVec_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.one_le_det_compress_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.one_le_det_compress_mul
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_latticeCoords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_latticeCoords
+
+/-- info: 'CommunicationComplexity.CubeRootRank.LatticeCoords.exists_transition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.LatticeCoords.exists_transition
+
+/-- info: 'CommunicationComplexity.CubeRootRank.LatticeCoords.card_eq_finrank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.LatticeCoords.card_eq_finrank
+
+/-- info: 'CommunicationComplexity.CubeRootRank.phi_sub_phi_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.phi_sub_phi_ge
+
+/-- info: 'CommunicationComplexity.CubeRootRank.LatticeCoords.phi_sub_phi_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.LatticeCoords.phi_sub_phi_ge
+
+/-- info: 'CommunicationComplexity.CubeRootRank.LatticeCoords.phi_sub_phi_ge_trace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.LatticeCoords.phi_sub_phi_ge_trace
