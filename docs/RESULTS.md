@@ -124,8 +124,8 @@ Milestones 0–7 are those of the first plan,
 
 - **The Song–Zhang cube-root rank bound, conditionally** ([plan](plans/CUBE_ROOT_RANK_PLAN.md)).
   Done so far: the first milestone (rectangles ⇒ protocols), analytic milestone 4 (the Gram
-  expansion), the second early prototype (the finite Gaussian Gram representation) and the
-  comparison of two supports from the first early prototype. The
+  expansion), the second early prototype (the finite Gaussian Gram representation), and from the
+  preparation lemma the comparison of two supports and the variational core on a fixed support. The
   rectangle lemma itself (`PreparedRectBound`) is **not** proved:
   - `CubeRootRank.MainBound` (the target): one constant `C` with `D(f) ≤ C r^{1/3} (ln 2r)^7` and
     a monochromatic rectangle of mass `≥ exp(-C r^{1/3} (ln 2r)^7)` under every product
@@ -142,16 +142,28 @@ Milestones 0–7 are those of the first plan,
     unconditional). For a finite family of integer vectors, coordinates in a basis of its
     integer span exist (`exists_latticeCoords`), and for a subfamily the two coordinate systems
     differ by an integer matrix `T` with independent columns
-    (`LatticeCoords.exists_transition`). A determinant-maximizing second moment `A` exists
-    (`exists_isDetMax`), is positive definite, and satisfies `v_i^T A⁻¹ v_i ≤ d`
+    (`LatticeCoords.exists_transition`). For a nonempty family a determinant-maximizing second
+    moment `A` of the coordinate vectors exists (`exists_isDetMax`), is positive definite (in the
+    coordinates of the span), and satisfies `v_i^T A⁻¹ v_i ≤ d`
     (`IsDetMax.dotProduct_inv_mulVec_le`). With `Φ(A) = log det(d A) + 6 d ℓ`, a family of
-    dimension `d` and a subfamily of dimension `w` satisfy
+    dimension `d` and a nonempty subfamily of dimension `w` satisfy (the term `w log(d / w)` is
+    zero at `w = 0`)
     `Φ(A) - Φ(A') ≥ 6 (d - w) ℓ + w log(d / w) - log(det(T^T A⁻¹ T) det A')`
     (`phi_sub_phi_ge`, `LatticeCoords.phi_sub_phi_ge`), from
     `det(T^T A⁻¹ T) d^{d-w} det A ≥ 1` (`one_le_det_compress_mul`). The paper writes the last
     determinant as the product `det₊(C)` of the positive eigenvalues of a `d × d` matrix; that
-    identification, the bounds `0 ≤ Φ ≤ 8 d ℓ` and the rest of the preparation lemma are not
-    formalized.
+    identification and the bounds `0 ≤ Φ ≤ 8 d ℓ` are not formalized.
+  - **The variational core of the preparation lemma on a fixed support**
+    (`Bounds/CubeRootRank/MarginalVariation.lean`, unconditional). For weights `π_i > 0`,
+    vectors `z_i`, `V, ε > 0`, the objective `KL(λ ‖ π) + (1/V) log det(I + ε⁻¹ E_λ[z z^T])` has
+    a minimizer over the probability laws (`exists_isObjMin`). A minimizer has full support
+    (`IsObjMin.pos`), satisfies the first variation `log(λ_i/π_i) + l_i/V = KL(λ ‖ π) + E_λ[l]/V`
+    with `l_i = z_i^T (B + εI)⁻¹ z_i` (`IsObjMin.log_div_add_lev_eq`), hence
+    `log(λ_i/π_i) ≤ KL(λ ‖ π) + d/V` (`IsObjMin.log_div_le`), and the tangent-deficit inequality
+    `tr[M⁻¹(M_ρ - M)] - log det M_ρ + log det M ≤ V · KL(ρ ‖ λ)` for every law `ρ`, `M = B + εI`
+    (`IsObjMin.trace_sub_log_det_le`). Not formalized: the minimization over supports, the bound
+    on `KL(λ ‖ π)`, the spectral floor `B ⪰ n^{-16} I`, the second variation, and so none of
+    parts (a)–(d) of the lemma in the paper's form.
   - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
     unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
     points is positive definite for `a > 0` (`gaussGram_posDef`); the features are the columns of

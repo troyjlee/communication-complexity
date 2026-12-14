@@ -209,3 +209,21 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.LatticeCoords.phi_sub_phi_ge_trace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.LatticeCoords.phi_sub_phi_ge_trace
+
+/-- info: 'CommunicationComplexity.CubeRootRank.log_det_sub_log_det_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.log_det_sub_log_det_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_isObjMin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_isObjMin
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsObjMin.pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsObjMin.pos
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsObjMin.log_div_add_lev_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsObjMin.log_div_add_lev_eq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsObjMin.log_div_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsObjMin.log_div_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsObjMin.trace_sub_log_det_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsObjMin.trace_sub_log_det_le

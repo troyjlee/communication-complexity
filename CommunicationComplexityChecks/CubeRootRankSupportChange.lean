@@ -32,6 +32,20 @@ example : IsDetMax (fun _ : Unit => fun _ : Unit => (1 : ℝ)) 1 := by
   · have h1 : σ () = 1 := by simpa using hσ.2
     simp [moment_def, vecMulVec_apply, h1]
 
+/-- The first-variation bound is attained there: `v^T A⁻¹ v = 1 = d`. -/
+example : (fun _ : Unit => (1 : ℝ)) ⬝ᵥ (1 : Matrix Unit Unit ℝ)⁻¹ *ᵥ (fun _ : Unit => (1 : ℝ)) =
+    Fintype.card Unit := by
+  simp [dotProduct]
+
+example {A : Matrix Unit Unit ℝ} (h : IsDetMax (fun _ : Unit => fun _ : Unit => (1 : ℝ)) A) :
+    (fun _ : Unit => (1 : ℝ)) ⬝ᵥ A⁻¹ *ᵥ (fun _ : Unit => (1 : ℝ)) ≤ Fintype.card Unit := by
+  refine h.dotProduct_inv_mulVec_le ?_ ()
+  rw [eq_top_iff]
+  intro x _
+  have : x = x () • (fun _ : Unit => (1 : ℝ)) := by ext; simp
+  rw [this]
+  exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨(), rfl⟩)
+
 /-- The determinant comparison with no column, `A = 1` and `d = 1` reads `1 ≤ 1`. -/
 example : (1 : ℝ) ≤ ((castMat (0 : Matrix Unit Empty ℤ))ᵀ * (1 : Matrix Unit Unit ℝ)⁻¹ *
     castMat 0).det * (Fintype.card Unit : ℝ) ^ (Fintype.card Unit - Fintype.card Empty) *

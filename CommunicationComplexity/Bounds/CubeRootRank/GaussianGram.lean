@@ -926,7 +926,9 @@ theorem trace_compress_weighted_le [Fintype X] [DecidableEq X] {a : ℝ} (ha : 0
 
 /-- **The truncation estimate for the weighted square root** (the paper's
 `‖R (I - P)‖_HS² ≤ exp((e-1) A - s)` with `R = K^{1/2}`): if `2a ‖z_i‖² ≤ A` for all `i` and the
-squared weights sum to one, then `∑_{ij} (K^{1/2} (1-P))_{ij}² ≤ exp((e-1) A - s)`. -/
+squared weights sum to one, then `∑_{ij} (K^{1/2} (1-P))_{ij}² ≤ exp((e-1) A - s)`. Here `P` is
+an orthogonal projection whose range contains the range of the weighted low-degree part
+`vecMulVec w w ⊙ gaussGramLow a z (s + 1)` (hypothesis `hlow`). -/
 theorem sum_sq_sqrt_weighted_le [Fintype X] [DecidableEq X] {a : ℝ} (ha : 0 ≤ a) (z : X → E)
     (w : X → ℝ) (hw : ∑ i, w i ^ 2 = 1) (s : ℕ) {P : Matrix X X ℝ} (hPt : Pᵀ = P)
     (hP : P * P = P) (hlow : (vecMulVec w w ⊙ gaussGramLow a z (s + 1)) * (1 - P) = 0) {A : ℝ}

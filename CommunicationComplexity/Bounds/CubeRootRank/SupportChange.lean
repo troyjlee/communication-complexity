@@ -55,7 +55,7 @@ formalized. The sum `∑_{c > 0} (c - 1 - log c)` over the positive eigenvalues 
 The bounds `0 ≤ Φ(E) ≤ 8 d ℓ`, uniqueness of the maximizing moment, the eigenvalue form of
 `det₊(C)`, the variations at the optimizing weights, the spectral floor, and parts (a)–(d) of
 the lemma. Independence of `Φ` from the choice of lattice basis is not needed: the theorems
-hold for every choice.
+hold for every choice. The variational core on a fixed support is in `MarginalVariation.lean`.
 -/
 
 namespace CommunicationComplexity.CubeRootRank
@@ -639,7 +639,10 @@ maximizer for integer vectors `v` spanning `ℝ^n` (dimension `d`), `A'` is any 
 positive determinant on `κ` (dimension `w`), and `T` is an integer `n × κ` matrix with
 independent columns. Then
 `Φ(A) - Φ(A') ≥ 6 (d - w) ℓ + w log(d / w) - log(det(T^T A⁻¹ T) det A')`.
-The last determinant is the paper's `det₊(C)`; see the module docstring. -/
+When `A'` is the maximizing moment of the subfamily in its own lattice coordinates, as in
+`LatticeCoords.phi_sub_phi_ge`, the last determinant is the paper's `det₊(C)`; see the module
+docstring. For other `A'` (for instance one that is not positive semidefinite) it need not be
+a product of positive eigenvalues. At `w = 0` the term `w log(d / w)` is zero. -/
 theorem phi_sub_phi_ge [Fintype ι] [Fintype n] [DecidableEq n] [Fintype κ] [DecidableEq κ]
     (ℓ : ℝ) {A : Matrix n n ℝ} {A' : Matrix κ κ ℝ} (v : ι → n → ℤ)
     (hv : Submodule.span ℝ (Set.range fun i => castVec (v i)) = ⊤)
