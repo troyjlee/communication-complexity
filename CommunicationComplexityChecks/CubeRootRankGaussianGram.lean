@@ -13,13 +13,14 @@ These examples test `CommunicationComplexity.Bounds.CubeRootRank.GaussianGram`:
   square on the real line;
 * the interpolation equation determines the value at the anchor: `(R J v)_i = s_i^* v`;
 * the paper's form of the upper norm bound, with `z_h = W s_h / 2` and `q = 2 W⁻¹ v`, for `W = 1`;
-* the Poisson tail at `s = 0` and at `t = 0`.
+* the Poisson tail at `s = 0` and at `t = 0`;
+* the weighted truncation estimate with the weights `√μ_i` of a probability vector.
 -/
 
 namespace CommunicationComplexityChecks.CubeRootRankGaussianGram
 
 open Matrix CommunicationComplexity.CubeRootRank
-open scoped InnerProductSpace
+open scoped InnerProductSpace MatrixOrder
 
 example (a x : ℝ) : gaussKernel a x x = 1 := gaussKernel_self a x
 
@@ -93,5 +94,16 @@ example (t : ℝ) (ht : 0 ≤ t) : Real.exp t - 1 ≤ Real.exp (Real.exp 1 * t) 
 example (s : ℕ) : Real.exp 0 - ∑ m ∈ Finset.range (s + 1), (0 : ℝ) ^ m / (m.factorial : ℝ) = 0 := by
   rw [Finset.sum_range_succ', Finset.sum_eq_zero fun m _ => by simp]
   simp
+
+/-- The weighted truncation estimate with the paper's weights `w_i = √μ_i` for a probability
+vector `μ`: the squared weights sum to one. -/
+example {X E : Type*} [Fintype X] [DecidableEq X] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (μ : X → ℝ) (hμ : ∀ i, 0 ≤ μ i) (hsum : ∑ i, μ i = 1) {a : ℝ} (ha : 0 ≤ a) (z : X → E)
+    (s : ℕ) {P : Matrix X X ℝ} (hPt : Pᵀ = P) (hP : P * P = P)
+    (hlow : (vecMulVec (fun i => Real.sqrt (μ i)) (fun i => Real.sqrt (μ i)) ⊙
+      gaussGramLow a z (s + 1)) * (1 - P) = 0) {A : ℝ} (hA : ∀ i, 2 * a * ‖z i‖ ^ 2 ≤ A) :
+    ∑ i, ∑ j, (CFC.sqrt (vecMulVec (fun i => Real.sqrt (μ i)) (fun i => Real.sqrt (μ i)) ⊙
+      gaussGram a z) * (1 - P)) i j ^ 2 ≤ Real.exp ((Real.exp 1 - 1) * A - s) :=
+  sum_sq_sqrt_weighted_le ha z _ (by simp [Real.sq_sqrt (hμ _), hsum]) s hPt hP hlow hA
 
 end CommunicationComplexityChecks.CubeRootRankGaussianGram

@@ -147,7 +147,7 @@ Milestones 0–7 are those of the first plan,
     isometries `V_x` and co-isometries `A_i` (`interp_factor`), and
     `J_{i,a}^* J_{i,a} ≤ J_{i,b}^* J_{i,b}` (`interp_gram_antitone`). Also the degree-two test
     vector (`vecMulVec_le_gaussGram_quadratic`) and the truncation tail
-    (`gaussGram_tail_diag_le`, `trace_compress_gaussGram_le`) of the lemma "Simultaneous
+    (`gaussGram_tail_diag_le`, `trace_compress_weighted_le`, `sum_sq_sqrt_weighted_le`) of the lemma "Simultaneous
     conditional-variance bounds". Not yet used by a later milestone.
 
 - **Randomized connectivity** ([plan](plans/RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:

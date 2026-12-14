@@ -33,7 +33,9 @@ matrix, so the feature space is `ℝ^X`.
 * The truncation of that lemma: `gaussGramLow a z N` keeps the degrees below `N`; the remainder
   is positive semidefinite with diagonal at most the Poisson tail (`gaussGram_tail_diag_le`),
   which bounds the trace of the compression of `gaussGram a z` to the orthogonal complement of
-  the low-degree part (`trace_compress_gaussGram_le`).
+  the low-degree part (`trace_compress_gaussGram_le`). The paper's matrix is the weighted
+  `K = D G D` with `D = diag(√μ)`, and its projection is taken for the weighted low-degree part;
+  that case is `trace_compress_weighted_le` and, for `K^{1/2}`, `sum_sq_sqrt_weighted_le`.
 
 ## The factorization
 
@@ -504,7 +506,9 @@ omit [InnerProductSpace ℝ E] in
 theorem gaussFeat_inv_transpose (a : ℝ) (z : X → E) : ((gaussFeat a z)⁻¹)ᵀ = (gaussFeat a z)⁻¹ := by
   rw [transpose_nonsing_inv, gaussFeat_transpose]
 
-/-- The squared norm of the preimage of `y` under the feature matrix is `y^T G⁻¹ y`. -/
+/-- `‖R⁻¹ y‖² = y^T G⁻¹ y` for the feature matrix `R` and the Gram matrix `G = R²`. When `R` is
+invertible (`a > 0` and distinct points), `R⁻¹ y` is the preimage of `y` under `R`; otherwise `⁻¹`
+is Mathlib's total inverse and the identity has no such reading. -/
 theorem dotProduct_gaussFeat_inv {a : ℝ} (ha : 0 ≤ a) (z : X → E) (y : X → ℝ) :
     ((gaussFeat a z)⁻¹ *ᵥ y) ⬝ᵥ ((gaussFeat a z)⁻¹ *ᵥ y) = y ⬝ᵥ (gaussGram a z)⁻¹ *ᵥ y := by
   rw [← gaussFeat_mul_self ha z, Matrix.mul_inv_rev, ← mulVec_mulVec, dotProduct_mulVec y,
@@ -892,5 +896,71 @@ theorem trace_compress_gaussGram_eq [Fintype X] [DecidableEq X] {a : ℝ} (ha : 
   simp only [Matrix.trace, Matrix.diag_apply,
     Matrix.mul_apply (M := (gaussFeat a z * (1 - P))ᵀ), transpose_apply, sq]
   exact Finset.sum_comm
+
+/-- **The weighted truncation estimate.** For weights `w` (in the paper `w_i = √μ_i`) and
+`K = D G D` with `D = diag(w)`: if the orthogonal projection `P` contains the range of the
+weighted low-degree part `D G_{≤s} D`, then
+`tr((1-P) K (1-P)) ≤ ∑_i w_i² exp((e-1) 2a ‖z_i‖² - s)`. -/
+theorem trace_compress_weighted_le [Fintype X] [DecidableEq X] {a : ℝ} (ha : 0 ≤ a) (z : X → E)
+    (w : X → ℝ) (s : ℕ) {P : Matrix X X ℝ} (hPt : Pᵀ = P) (hP : P * P = P)
+    (hlow : (vecMulVec w w ⊙ gaussGramLow a z (s + 1)) * (1 - P) = 0) :
+    ((1 - P) * (vecMulVec w w ⊙ gaussGram a z) * (1 - P)).trace ≤
+      ∑ i, w i ^ 2 * Real.exp ((Real.exp 1 - 1) * (2 * a * ‖z i‖ ^ 2) - s) := by
+  have hKL : vecMulVec w w ⊙ gaussGramLow a z (s + 1) ≤ vecMulVec w w ⊙ gaussGram a z :=
+    hadamard_le_hadamard_left (vecMulVec_self_nonneg _) (gaussGramLow_le ha z (s + 1))
+  have hsplit : (1 - P) * (vecMulVec w w ⊙ gaussGram a z) * (1 - P) =
+      (1 - P) * (vecMulVec w w ⊙ gaussGram a z - vecMulVec w w ⊙ gaussGramLow a z (s + 1)) *
+        (1 - P) := by
+    rw [Matrix.mul_sub (1 - P) (vecMulVec w w ⊙ gaussGram a z)
+        (vecMulVec w w ⊙ gaussGramLow a z (s + 1)),
+      Matrix.sub_mul ((1 - P) * (vecMulVec w w ⊙ gaussGram a z))
+        ((1 - P) * (vecMulVec w w ⊙ gaussGramLow a z (s + 1))) (1 - P),
+      Matrix.mul_assoc (1 - P) (vecMulVec w w ⊙ gaussGramLow a z (s + 1)), hlow, Matrix.mul_zero,
+      sub_zero]
+  rw [hsplit]
+  refine (trace_compress_le (sub_nonneg.2 hKL) hPt hP).trans ?_
+  refine Finset.sum_le_sum fun i _ => ?_
+  have h := mul_le_mul_of_nonneg_left (gaussGram_tail_diag_le ha z s i) (sq_nonneg (w i))
+  simpa only [diag_apply, Matrix.sub_apply, hadamard_apply, vecMulVec_apply, ← sq, ← mul_sub]
+    using h
+
+/-- **The truncation estimate for the weighted square root** (the paper's
+`‖R (I - P)‖_HS² ≤ exp((e-1) A - s)` with `R = K^{1/2}`): if `2a ‖z_i‖² ≤ A` for all `i` and the
+squared weights sum to one, then `∑_{ij} (K^{1/2} (1-P))_{ij}² ≤ exp((e-1) A - s)`. -/
+theorem sum_sq_sqrt_weighted_le [Fintype X] [DecidableEq X] {a : ℝ} (ha : 0 ≤ a) (z : X → E)
+    (w : X → ℝ) (hw : ∑ i, w i ^ 2 = 1) (s : ℕ) {P : Matrix X X ℝ} (hPt : Pᵀ = P)
+    (hP : P * P = P) (hlow : (vecMulVec w w ⊙ gaussGramLow a z (s + 1)) * (1 - P) = 0) {A : ℝ}
+    (hA : ∀ i, 2 * a * ‖z i‖ ^ 2 ≤ A) :
+    ∑ i, ∑ j, (CFC.sqrt (vecMulVec w w ⊙ gaussGram a z) * (1 - P)) i j ^ 2 ≤
+      Real.exp ((Real.exp 1 - 1) * A - s) := by
+  have hK : 0 ≤ vecMulVec w w ⊙ gaussGram a z :=
+    hadamard_nonneg (vecMulVec_self_nonneg _) (gaussGram_nonneg ha z)
+  have hRt : (CFC.sqrt (vecMulVec w w ⊙ gaussGram a z))ᵀ =
+      CFC.sqrt (vecMulVec w w ⊙ gaussGram a z) := by
+    have h := (Matrix.nonneg_iff_posSemidef.1
+      (CFC.sqrt_nonneg (vecMulVec w w ⊙ gaussGram a z))).1
+    rwa [IsHermitian, conjTranspose_eq_transpose_of_trivial] at h
+  have hRR := CFC.sqrt_mul_sqrt_self (vecMulVec w w ⊙ gaussGram a z) hK
+  have hM : (CFC.sqrt (vecMulVec w w ⊙ gaussGram a z) * (1 - P))ᵀ *
+      (CFC.sqrt (vecMulVec w w ⊙ gaussGram a z) * (1 - P)) =
+      (1 - P) * (vecMulVec w w ⊙ gaussGram a z) * (1 - P) := by
+    rw [transpose_mul, transpose_sub, transpose_one, hPt, hRt]
+    conv_rhs => rw [← hRR]
+    simp only [Matrix.mul_assoc]
+  have he : 0 ≤ Real.exp 1 - 1 := sub_nonneg.2 (Real.one_le_exp zero_le_one)
+  calc ∑ i, ∑ j, (CFC.sqrt (vecMulVec w w ⊙ gaussGram a z) * (1 - P)) i j ^ 2
+      = ((1 - P) * (vecMulVec w w ⊙ gaussGram a z) * (1 - P)).trace := by
+        rw [← hM]
+        simp only [Matrix.trace, Matrix.diag_apply,
+          Matrix.mul_apply (M := (CFC.sqrt (vecMulVec w w ⊙ gaussGram a z) * (1 - P))ᵀ),
+          transpose_apply, sq]
+        exact Finset.sum_comm
+    _ ≤ ∑ i, w i ^ 2 * Real.exp ((Real.exp 1 - 1) * (2 * a * ‖z i‖ ^ 2) - s) :=
+        trace_compress_weighted_le ha z w s hPt hP hlow
+    _ ≤ ∑ i, w i ^ 2 * Real.exp ((Real.exp 1 - 1) * A - s) :=
+        Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left
+          (Real.exp_le_exp.2 (sub_le_sub_right (mul_le_mul_of_nonneg_left (hA i) he) _))
+          (sq_nonneg _)
+    _ = Real.exp ((Real.exp 1 - 1) * A - s) := by rw [← Finset.sum_mul, hw, one_mul]
 
 end CommunicationComplexity.CubeRootRank

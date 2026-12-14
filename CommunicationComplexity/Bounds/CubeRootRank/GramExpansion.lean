@@ -19,7 +19,8 @@ The paper expands `N l` into a sum over ordered trees and counts the trees. This
 paper's depth-first expansion, uses a cutoff of the same kind, and replaces the count by a
 weight. The cutoff is not literally the paper's, which stops after `h` branchings: here a budget
 is charged one unit at a binary branching and two units at a ternary one (truncated at zero),
-and a factor reached with budget zero is cut. In some expansions this cuts earlier than the
+and a factor of positive level reached with budget zero is cut (a factor `N 0` is always a
+complete term of degree one). In some expansions this cuts earlier than the
 paper does. Only the three bounds listed under `exists_gen_level` below are used.
 
 * A *combination* (`Gen`) is a sum of complete terms `c E^{∘m}` and cut terms `c P^j E^{∘m}`,

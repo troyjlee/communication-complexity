@@ -176,3 +176,6 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.trace_compress_gaussGram_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.trace_compress_gaussGram_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.sum_sq_sqrt_weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.sum_sq_sqrt_weighted_le
