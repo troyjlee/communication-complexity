@@ -197,6 +197,7 @@ import CommunicationComplexity.Bounds.CubeRootRank.SupportChange
 import CommunicationComplexity.Bounds.CubeRootRank.MarginalVariation
 import CommunicationComplexity.Bounds.CubeRootRank.SecondVariation
 import CommunicationComplexity.Bounds.CubeRootRank.VarianceBound
+import CommunicationComplexity.Bounds.CubeRootRank.SpectralFloor
 
 /-!
 # Communication complexity

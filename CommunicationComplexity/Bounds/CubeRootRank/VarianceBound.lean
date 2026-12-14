@@ -67,7 +67,8 @@ theorem trace_mul_sq_le (X : Matrix n m ℝ) (Y : Matrix m n ℝ) :
   simpa [sq] using this
 
 omit [Fintype ι] in
-/-- If `A^T A ≤ c I` then `A A^T ≤ c I`. -/
+/-- If `A^T A ≤ c I` with `c ≥ 0` then `A A^T ≤ c I`. (For `c < 0` and `A` with no columns
+the premise holds and the conclusion fails.) -/
 theorem posSemidef_smul_one_sub_mul_transpose {A : Matrix n m ℝ} {c : ℝ} (hc : 0 ≤ c)
     (h : (c • (1 : Matrix m m ℝ) - Aᵀ * A).PosSemidef) :
     (c • (1 : Matrix n n ℝ) - A * Aᵀ).PosSemidef := by

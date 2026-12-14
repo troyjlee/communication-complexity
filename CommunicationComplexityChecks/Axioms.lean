@@ -239,3 +239,21 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.IsObjMin.trace_mul_sub_two_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsObjMin.trace_mul_sub_two_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.det_mul_det_gram_mul_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.det_mul_det_gram_mul_pow_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.log_det_gram_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.log_det_gram_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.klSum_condLaw_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.klSum_condLaw_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.regPot_condLaw_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.regPot_condLaw_sub_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.corrected_potential_drop_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.corrected_potential_drop_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.floor_step_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.floor_step_lt
