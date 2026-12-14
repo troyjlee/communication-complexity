@@ -35,8 +35,8 @@ leverage `l_i = z_i^T M⁻¹ z_i` (`lev`):
 ## Out of scope
 
 The minimization over supports and the comparison with `π` that bounds `KL(λ ‖ π)`, the
-spectral floor `B ⪰ n^{-16} I` and Part (b), the second variation and the variance bound of
-Part (c), Part (d), and every estimate that needs `n` large. So no part of the lemma is proved
+spectral floor `B ⪰ n^{-16} I` and Part (b), the variance bound of Part (c) (the second
+variation behind it is in `SecondVariation.lean`), Part (d), and every estimate that needs `n` large. So no part of the lemma is proved
 here in the paper's form.
 -/
 

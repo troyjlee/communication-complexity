@@ -227,3 +227,9 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.IsObjMin.trace_sub_log_det_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsObjMin.trace_sub_log_det_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_spectral_sums' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_spectral_sums
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsObjMin.trace_inv_mul_moment_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsObjMin.trace_inv_mul_moment_sq_le

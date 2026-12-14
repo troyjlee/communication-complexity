@@ -195,6 +195,7 @@ import CommunicationComplexity.Bounds.CubeRootRank.GramExpansion
 import CommunicationComplexity.Bounds.CubeRootRank.GaussianGram
 import CommunicationComplexity.Bounds.CubeRootRank.SupportChange
 import CommunicationComplexity.Bounds.CubeRootRank.MarginalVariation
+import CommunicationComplexity.Bounds.CubeRootRank.SecondVariation
 
 /-!
 # Communication complexity

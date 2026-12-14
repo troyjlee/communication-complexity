@@ -162,8 +162,12 @@ Milestones 0–7 are those of the first plan,
     with `l_i = z_i^T (B + εI)⁻¹ z_i` (`IsObjMin.log_div_add_lev_eq`), hence
     `log(λ_i/π_i) ≤ KL(λ ‖ π) + d/V` (`IsObjMin.log_div_le`), and the tangent-deficit inequality
     `tr[M⁻¹(M_ρ - M)] - log det M_ρ + log det M ≤ V · KL(ρ ‖ λ)` for every law `ρ`, `M = B + εI`
-    (`IsObjMin.trace_sub_log_det_le`). Not formalized: the minimization over supports, the bound
-    on `KL(λ ‖ π)`, the spectral floor `B ⪰ n^{-16} I`, the second variation, and so none of
+    (`IsObjMin.trace_sub_log_det_le`). The second variation
+    (`Bounds/CubeRootRank/SecondVariation.lean`): for every `f` with `E_λ[f] = 0` and
+    `H = ∑ λ_i f_i z_i z_i^T`, `tr[M⁻¹ H M⁻¹ H] ≤ V E_λ[f²]`
+    (`IsObjMin.trace_inv_mul_moment_sq_le`); the left-hand side is the paper's
+    `‖M^{-1/2} E_λ[f z z^T] M^{-1/2}‖_HS²`. Not formalized: the minimization over supports, the
+    bound on `KL(λ ‖ π)`, the spectral floor `B ⪰ n^{-16} I`, the variance bound, and so none of
     parts (a)–(d) of the lemma in the paper's form.
   - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
     unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
