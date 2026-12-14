@@ -6,36 +6,43 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 # The Gram expansion
 
 Analytic milestone 4 of `docs/plans/CUBE_ROOT_RANK_PLAN.md`: the lemma "Expansion by number of
-branchings" of Song–Zhang (`gramExpansion`). For real positive semidefinite matrices
-`N 0, …, N l` with `N i ≤ P · N 0` and `N (i+1) ≤ N 0 + k (N i)^{∘2} + k² (N i)^{∘3}`, and an
-integer `h` with `8^h ≥ P^{2l+1}`, it gives `N l ≤ exp_ent(2t · N 0)` with `t = 64 k (2h + 1)`.
+branchings" of Song–Zhang (`gramExpansion`). For real numbers `P, k ≥ 1` and real positive
+semidefinite matrices `N 0, …, N l` with `N i ≤ P · N 0` and
+`N (i+1) ≤ N 0 + k (N i)^{∘2} + k² (N i)^{∘3}`, and an integer `h` with `8^h ≥ P^{2l+1}`, it gives
+`N l ≤ exp_ent(2t · N 0)` with `t = 64 k (2h + 1)`.
 Here `∘` is the entrywise product, `exp_ent` the entrywise exponential, and `≤` the positive
 semidefinite order. `N 0` may be singular.
 
 ## The proof
 
 The paper expands `N l` into a sum over ordered trees and counts the trees. This file keeps the
-paper's depth-first expansion and its cutoff, but replaces the count by a weight.
+paper's depth-first expansion, uses a cutoff of the same kind, and replaces the count by a
+weight. The cutoff is not literally the paper's, which stops after `h` branchings: here a budget
+is charged one unit at a binary branching and two units at a ternary one (truncated at zero),
+and a factor reached with budget zero is cut. In some expansions this cuts earlier than the
+paper does. Only the three bounds listed under `exists_gen_level` below are used.
 
 * A *combination* (`Gen`) is a sum of complete terms `c E^{∘m}` and cut terms `c P^j E^{∘m}`,
   where `E = N 0`. Its weight is `∑ c ρ^m` with `ρ = 1/(8k)`.
 * `Gen.seq` multiplies a combination for one factor by a second factor: next to a complete term
   of degree `j` the second factor is expanded with a budget that depends on `j`, and next to a
   cut term it is replaced by a power of `P · N 0`. This is the left-to-right expansion that
-  completes each descendant before the next sibling. Weights multiply.
+  completes each descendant before the next sibling. The weight of the result is at most the
+  product of the two weight bounds.
 * `exists_gen_level`: every `N i` is below a combination of weight at most `2ρ`, for every
   budget `d`. All its terms have degree at most `2d + 1`, its cut terms have degree at least
   `d + 1`, and `P` occurs with exponent at most `2i + 1` (the paper's bound on the number of
   unfinished factors). The weight bound is `ρ + k (2ρ)² + k² (2ρ)³ ≤ 2ρ`.
 * `Gen.le_smul_expEnt`: a term of weight `w` is `w/(2ρ)` times a term with coefficient
-  `2ρ (8k)^m` or `2ρ (8k)^m P^j`. For budget `d = h` each such coefficient is at most
+  `2ρ (8k)^m` (complete) or `2ρ (8k)^m P^j` (cut; the factor `P^j` is not part of the weight). For budget `d = h` each such coefficient is at most
   `(128 k)^m ≤ (2t)^m / m!`, using `P^j ≤ P^{2l+1} ≤ 8^h ≤ 8^m` on cut terms and `m ≤ 2h + 1`.
   One term of the entrywise exponential series is below the whole series
   (`smul_hpow_le_expEnt`), because every term is positive semidefinite and the cone is closed.
   So the combination is below `(W/(2ρ)) · exp_ent(2t · N 0) ≤ exp_ent(2t · N 0)`.
 
 The weight replaces the paper's count `3^{2m-1} ≤ 16^m` of trees with `m` leaves: a combination
-of weight at most `2ρ` has total coefficient at most `2ρ (8k)^m` in degree `m`.
+of weight at most `2ρ` has total coefficient at most `2ρ (8k)^m` in degree `m`, before the
+factors `P^j` of its cut terms.
 -/
 
 namespace CommunicationComplexity.CubeRootRank

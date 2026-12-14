@@ -123,7 +123,9 @@ Milestones 0–7 are those of the first plan,
     binary-search exits (`SqrtRank.nisanWigdersonBound`).
 
 - **The Song–Zhang cube-root rank bound, conditionally** ([plan](plans/CUBE_ROOT_RANK_PLAN.md)).
-  Only the first milestone is done; the rectangle lemma itself is **not** proved:
+  Done so far: the first milestone (rectangles ⇒ protocols), analytic milestone 4 (the Gram
+  expansion) and the second early prototype (the finite Gaussian Gram representation). The
+  rectangle lemma itself (`PreparedRectBound`) is **not** proved:
   - `CubeRootRank.MainBound` (the target): one constant `C` with `D(f) ≤ C r^{1/3} (ln 2r)^7` and
     a monochromatic rectangle of mass `≥ exp(-C r^{1/3} (ln 2r)^7)` under every product
     distribution, where `r ≥ 1` is the real rank of the `0/1` matrix;
@@ -131,9 +133,22 @@ Milestones 0–7 are those of the first plan,
     target follows from the rectangle lemma for large rank bounds (`WeightedRectBound`), or from
     its form for full-support marginals and distinct rows and columns (`PreparedRectBound`).
   - **`CubeRootRank.gramExpansion`** (the paper's "Expansion by number of branchings", proved
-    unconditionally): for positive semidefinite `N 0, …, N l` with `N i ≤ P · N 0` and
+    unconditionally): for `P, k ≥ 1` and positive semidefinite `N 0, …, N l` with
+    `N i ≤ P · N 0` and
     `N (i+1) ≤ N 0 + k (N i)^{∘2} + k² (N i)^{∘3}`, and `8^h ≥ P^{2l+1}`,
     `N l ≤ exp_ent(2 · 64 k (2h + 1) · N 0)` with the entrywise product and exponential.
+  - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
+    unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
+    points is positive definite for `a > 0` (`gaussGram_posDef`); the features are the columns of
+    its square root and the paper's interpolation maps `J_{i,a}` are the matrices `interp a z S i`.
+    Finite forms of the lemma "Comparison of two interpolation maps": the interpolation equation
+    (`gaussFeat_mul_interp`), the norm bounds (`sq_le_interp`, `interp_le_of_affine`), the
+    factorization `g_c(z_i, z_x) J_{i,a} = A_i V_x J_{x,b}` for `a > b > 0`, `c = ab/(a-b)`, with
+    isometries `V_x` and co-isometries `A_i` (`interp_factor`), and
+    `J_{i,a}^* J_{i,a} ≤ J_{i,b}^* J_{i,b}` (`interp_gram_antitone`). Also the degree-two test
+    vector (`vecMulVec_le_gaussGram_quadratic`) and the truncation tail
+    (`gaussGram_tail_diag_le`, `trace_compress_gaussGram_le`) of the lemma "Simultaneous
+    conditional-variance bounds". Not yet used by a later milestone.
 
 - **Randomized connectivity** ([plan](plans/RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:
   - **`bconnRandomizedLowerBound`** (Theorem 5.1): there are `a > 0` and `n₀` such that every

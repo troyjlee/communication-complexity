@@ -158,3 +158,21 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.hasProtocol_depth_of_forall_hasWeightedMonoRect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.hasProtocol_depth_of_forall_hasWeightedMonoRect
+
+/-- info: 'CommunicationComplexity.CubeRootRank.gaussGram_posDef' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.gaussGram_posDef
+
+/-- info: 'CommunicationComplexity.CubeRootRank.interp_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.interp_factor
+
+/-- info: 'CommunicationComplexity.CubeRootRank.interp_gram_antitone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.interp_gram_antitone
+
+/-- info: 'CommunicationComplexity.CubeRootRank.interp_le_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.interp_le_of_affine
+
+/-- info: 'CommunicationComplexity.CubeRootRank.vecMulVec_le_gaussGram_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.vecMulVec_le_gaussGram_quadratic
+
+/-- info: 'CommunicationComplexity.CubeRootRank.trace_compress_gaussGram_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.trace_compress_gaussGram_le
