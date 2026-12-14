@@ -25,7 +25,8 @@ and lets `t → 0`. Here the limit is replaced by explicit third-order remainder
   `tr S² = ∑ μ_j²` and `det(1 + tS) = ∏ (1 + t μ_j)` for all `t`;
 * `sub_log_one_add_ge`, `one_add_mul_log_le`: for `|x| ≤ 1/2`,
   `x - log(1 + x) ≥ x²/2 - 2|x|³` and `(1 + x) log(1 + x) ≤ x + x²/2 + 4|x|³`;
-* `trace_sub_log_det_ge`: `t tr S - log det(1 + tS) ≥ t² tr(S²)/2 - 2 t³ ∑|μ_j|³` for small
+* `trace_sub_log_det_ge`: `t tr S - log det(1 + tS) ≥ t² tr(S²)/2 - 2 t³ A₃` for some
+  `A₃ ≥ 0` depending on `S` (the proof takes `A₃ = ∑|μ_j|³`) and all small
   `t > 0`;
 * `klSum_tilt_le`: `KL((1 + tf) λ ‖ λ) ≤ t² E_λ[f²]/2 + 4 t³ E_λ[|f|³]` for small `t > 0`.
 

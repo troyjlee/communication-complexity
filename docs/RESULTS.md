@@ -166,9 +166,15 @@ Milestones 0–7 are those of the first plan,
     (`Bounds/CubeRootRank/SecondVariation.lean`): for every `f` with `E_λ[f] = 0` and
     `H = ∑ λ_i f_i z_i z_i^T`, `tr[M⁻¹ H M⁻¹ H] ≤ V E_λ[f²]`
     (`IsObjMin.trace_inv_mul_moment_sq_le`); the left-hand side is the paper's
-    `‖M^{-1/2} E_λ[f z z^T] M^{-1/2}‖_HS²`. Not formalized: the minimization over supports, the
-    bound on `KL(λ ‖ π)`, the spectral floor `B ⪰ n^{-16} I`, the variance bound, and so none of
-    parts (a)–(d) of the lemma in the paper's form.
+    `‖M^{-1/2} E_λ[f z z^T] M^{-1/2}‖_HS²`. Parts (c) and (d) **assuming the spectral floor**
+    `B ⪰ εI` as a hypothesis (`Bounds/CubeRootRank/VarianceBound.lean`), for evaluation vectors
+    `e(i) = F^T z_i` with `F^T B F = I`: `Var_λ(e^T A e) ≤ 4V tr(A²)` for symmetric `A`
+    (`IsObjMin.variance_le`), and `tr[Π (E_ρ[e e^T] - 2I)] ≤ 10 V · KL(ρ ‖ λ)` for every law `ρ`
+    and every `0 ≤ Π ≤ I` (`IsObjMin.trace_mul_sub_two_le`; the paper's left-hand side
+    `tr[(E_ρ[e e^*] - 2I)₊]` is the case of the positive spectral projection, an
+    identification that is not formalized). Not formalized: the minimization over supports, the
+    bound on `KL(λ ‖ π)`, and the spectral floor `B ⪰ n^{-16} I` itself (Part (b)); so the lemma
+    is not yet proved in the paper's form.
   - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
     unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
     points is positive definite for `a > 0` (`gaussGram_posDef`); the features are the columns of
