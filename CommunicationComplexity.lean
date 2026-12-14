@@ -191,6 +191,7 @@ import CommunicationComplexity.Bounds.SqrtRank
 import CommunicationComplexity.Bounds.SqrtRankMain
 import CommunicationComplexity.Bounds.CubeRootRank.Interfaces
 import CommunicationComplexity.Bounds.CubeRootRank.Reduction
+import CommunicationComplexity.Bounds.CubeRootRank.GramExpansion
 
 /-!
 # Communication complexity

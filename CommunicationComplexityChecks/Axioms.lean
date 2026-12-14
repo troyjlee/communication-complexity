@@ -152,3 +152,9 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.hasWeightedMonoRect_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.hasWeightedMonoRect_of_rank
+
+/-- info: 'CommunicationComplexity.CubeRootRank.gramExpansion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.gramExpansion
+
+/-- info: 'CommunicationComplexity.CubeRootRank.hasProtocol_depth_of_forall_hasWeightedMonoRect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.hasProtocol_depth_of_forall_hasWeightedMonoRect

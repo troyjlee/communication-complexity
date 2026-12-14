@@ -130,6 +130,10 @@ Milestones 0–7 are those of the first plan,
   - **`CubeRootRank.mainBound_of_weightedRectBound`**, `mainBound_of_preparedRectBound`: the
     target follows from the rectangle lemma for large rank bounds (`WeightedRectBound`), or from
     its form for full-support marginals and distinct rows and columns (`PreparedRectBound`).
+  - **`CubeRootRank.gramExpansion`** (the paper's "Expansion by number of branchings", proved
+    unconditionally): for positive semidefinite `N 0, …, N l` with `N i ≤ P · N 0` and
+    `N (i+1) ≤ N 0 + k (N i)^{∘2} + k² (N i)^{∘3}`, and `8^h ≥ P^{2l+1}`,
+    `N l ≤ exp_ent(2 · 64 k (2h + 1) · N 0)` with the entrywise product and exponential.
 
 - **Randomized connectivity** ([plan](plans/RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:
   - **`bconnRandomizedLowerBound`** (Theorem 5.1): there are `a > 0` and `n₀` such that every

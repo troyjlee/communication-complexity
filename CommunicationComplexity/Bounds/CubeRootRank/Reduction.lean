@@ -492,6 +492,22 @@ theorem two_le_depth_one {C : ℝ} (hC : 0 < C) : 2 ≤ depth (18 * (4 * C + 25)
 
 /-! ### The main bound, conditionally -/
 
+/-- **The protocol, with its explicit depth.** Given rectangles at all rank bounds with constant
+`C`, a function whose `0/1` matrix has rank `r` has a protocol of depth
+`depth (18 (4C + 25)) (r + 1) = ⌈18 (4C + 25) · rate (r + 2)⌉`: its sign matrix has rank at most
+`r + 1`, and `SqrtRank.nisanWigdersonBound` applies with `q = rectExponent C`. -/
+theorem hasProtocol_depth_of_forall_hasWeightedMonoRect {C : ℝ} (hC : 0 < C)
+    (H : ∀ (X : Type u) (Y : Type v) [Fintype X] [Fintype Y] (f : X → Y → Bool) (n : ℕ),
+      1 ≤ n → (boolMatrix ℝ f).rank ≤ n →
+        ∀ (μ : FinDist X) (ν : FinDist Y),
+          HasWeightedMonoRect f μ ν (Real.exp (-(C * rate n))))
+    {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] (f : X → Y → Bool) :
+    HasProtocol (Problem.total f) (depth (18 * (4 * C + 25)) ((boolMatrix ℝ f).rank + 1)) :=
+  nisanWigdersonBound.{u, v} (rectExponent C) (depth (18 * (4 * C + 25)))
+    (isMonoRectExponent_rectExponent hC H) (two_le_depth_one hC)
+    (fun _ hk => depth_recurrence hC hk) X Y f ((boolMatrix ℝ f).rank + 1)
+    (rank_signMatrix_le_rank_boolMatrix_add_one f)
+
 /-- **The main bound from rectangles at all ranks.** The rectangle conclusion is the hypothesis
 at `n = r`. The protocol comes from `SqrtRank.nisanWigdersonBound` at sign-matrix rank at most
 `r + 1`, of depth `⌈B · rate (r + 2)⌉ ≤ (B + 1) · 4374 · rate r` with `B = 18 (4C + 25)`. -/
@@ -505,10 +521,7 @@ theorem mainBound_of_forall_hasWeightedMonoRect {C : ℝ} (hC : 0 < C)
   intro X Y _ _ _ _ f r hr
   have hrate : 0 ≤ rate r := rate_nonneg r
   constructor
-  · have hproto := nisanWigdersonBound.{u, v} (rectExponent C) (depth (18 * (4 * C + 25)))
-      (isMonoRectExponent_rectExponent hC H) (two_le_depth_one hC)
-      (fun k hk => depth_recurrence hC hk) X Y f (r + 1)
-      (rank_signMatrix_le_rank_boolMatrix_add_one f)
+  · have hproto := hasProtocol_depth_of_forall_hasWeightedMonoRect hC H f
     have h1 : (detComplexity (Problem.total f) : ℝ) ≤ depth (18 * (4 * C + 25)) (r + 1) := by
       exact_mod_cast detComplexity_le hproto
     have hB : (0 : ℝ) ≤ 18 * (4 * C + 25) := by linarith
