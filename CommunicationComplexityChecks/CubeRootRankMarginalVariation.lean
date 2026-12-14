@@ -54,7 +54,12 @@ example {π lam : Fin 3 → ℝ} (hπ : ∀ i, 0 < π i) (hsum : ∑ i, π i = 1
   rw [h3, mul_one] at this
   exact this
 
-/-- The likelihood bound at such a minimizer. -/
+/-- A minimizer exists on a nonempty support. -/
+example {π : Fin 3 → ℝ} (hπ : ∀ i, 0 < π i) (z : Fin 3 → Fin 2 → ℝ) :
+    ∃ lam, IsObjMin π 1 1 z lam :=
+  exists_isObjMin hπ one_pos one_pos z
+
+/-- The likelihood bound at a minimizer. -/
 example {π lam : Fin 3 → ℝ} (hπ : ∀ i, 0 < π i) {V ε : ℝ} (hV : 0 < V) (hε : 0 < ε)
     (z : Fin 3 → Fin 2 → ℝ) (h : IsObjMin π V ε z lam) (i : Fin 3) :
     Real.log (lam i / π i) ≤ klSum lam π + 2 / V := by

@@ -154,7 +154,8 @@ Milestones 0–7 are those of the first plan,
     determinant as the product `det₊(C)` of the positive eigenvalues of a `d × d` matrix; that
     identification and the bounds `0 ≤ Φ ≤ 8 d ℓ` are not formalized.
   - **The variational core of the preparation lemma on a fixed support**
-    (`Bounds/CubeRootRank/MarginalVariation.lean`, unconditional). For weights `π_i > 0`,
+    (`Bounds/CubeRootRank/MarginalVariation.lean`, unconditional). For a finite nonempty index
+    set, weights `π_i > 0`,
     vectors `z_i`, `V, ε > 0`, the objective `KL(λ ‖ π) + (1/V) log det(I + ε⁻¹ E_λ[z z^T])` has
     a minimizer over the probability laws (`exists_isObjMin`). A minimizer has full support
     (`IsObjMin.pos`), satisfies the first variation `log(λ_i/π_i) + l_i/V = KL(λ ‖ π) + E_λ[l]/V`

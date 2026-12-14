@@ -9,7 +9,8 @@ sign matrix". The paper minimizes `KL(λ ‖ π) + 𝒱_E(λ) / V` over supports
 `λ` on `E`, where `𝒱_E(λ) = V_E(λ) + 2 Φ(E)` and
 `V_E(λ) = log det(I + ε⁻¹ E_λ[z z^T])`. On a fixed support `Φ(E)` is a constant, so the
 minimizing `λ` minimizes `objective π V ε z λ = KL(λ ‖ π) + V_E(λ) / V`. This file studies
-that minimization for a finite index type `ι` (the support `E`), weights `π_i > 0`, arbitrary
+that minimization for a finite nonempty index type `ι` (the support `E`; on an empty type there
+is no probability law), weights `π_i > 0`, arbitrary
 vectors `z_i ∈ ℝ^n` and `V, ε > 0`. With `B = E_λ[z z^T]`, `M = B + ε I` (`regMoment`) and the
 leverage `l_i = z_i^T M⁻¹ z_i` (`lev`):
 
@@ -18,7 +19,8 @@ leverage `l_i = z_i^T M⁻¹ z_i` (`lev`):
 * `exists_isObjMin`: a minimizer exists.
 * `IsObjMin.pos`: a minimizer has full support. Moving weight `t` to a missing atom `j` changes
   the entropy by at most `t log(t / π_j) - t KL` (`klSum_mixAt_le_of_eq_zero`) and the
-  potential by `O(t)`, which is negative for small `t`.
+  potential by `O(t)`; the total change of the objective is negative for sufficiently small
+  positive `t`.
 * `IsObjMin.log_div_add_lev_eq`: the first variation `log(λ_i / π_i) + l_i / V = c` with
   `c = KL(λ ‖ π) + E_λ[l] / V`. The proof moves weight `t` to a present atom
   (`klSum_mixAt_le_of_pos`), which gives `≥ c` at each atom; the `λ`-average of the left-hand
@@ -184,9 +186,11 @@ theorem mul_log_div_eq (x : ℝ) {p : ℝ} (hp : p ≠ 0) :
   · simp [hx]
   · rw [Real.log_div hx hp]; ring
 
-/-- A minimizer exists: the objective is continuous on the compact set of laws. -/
-theorem exists_isObjMin [Nonempty ι] {π : ι → ℝ} (hπ : ∀ i, 0 < π i) (V : ℝ) {ε : ℝ}
-    (hε : 0 < ε) (z : ι → n → ℝ) : ∃ lam, IsObjMin π V ε z lam := by
+/-- A minimizer exists: the objective is continuous on the compact set of laws. The proof does
+not use `0 < V`; the hypothesis excludes `V = 0`, where division by zero would erase the
+potential from the objective. -/
+theorem exists_isObjMin [Nonempty ι] {π : ι → ℝ} (hπ : ∀ i, 0 < π i) {V : ℝ} (_hV : 0 < V)
+    {ε : ℝ} (hε : 0 < ε) (z : ι → n → ℝ) : ∃ lam, IsObjMin π V ε z lam := by
   classical
   have hkl : Continuous fun lam : ι → ℝ => klSum lam π := by
     refine continuous_finsetSum _ fun i _ => ?_
@@ -331,8 +335,10 @@ namespace IsObjMin
 
 variable {π : ι → ℝ} {V ε : ℝ} {z : ι → n → ℝ} {lam : ι → ℝ}
 
-/-- Comparing the minimizer with `(1 - t) lam + t δ_j`. -/
-theorem step (h : IsObjMin π V ε z lam) (hV : 0 < V) (hε : 0 < ε) (j : ι) {t : ℝ}
+/-- Comparing the minimizer with `(1 - t) lam + t δ_j`. The proof does not use `π_i > 0`; the
+hypothesis excludes priors with a zero weight, where `klSum` is not the relative entropy. -/
+theorem step (h : IsObjMin π V ε z lam) (_hπ : ∀ i, 0 < π i) (hV : 0 < V) (hε : 0 < ε) (j : ι)
+    {t : ℝ}
     (ht0 : 0 < t) (ht1 : t < 1) :
     0 ≤ klSum (mixAt t lam j) π - klSum lam π +
       t * (lev ε z lam j - ∑ i, lam i * lev ε z lam i) / V := by
@@ -353,7 +359,7 @@ theorem pos (h : IsObjMin π V ε z lam) (hπ : ∀ i, 0 < π i) (hV : 0 < V) (h
   set t := min (1 / 2) (π j * Real.exp (K - 1)) with ht
   have ht0 : 0 < t := lt_min (by norm_num) hpos
   have ht1 : t < 1 := (min_le_left _ _).trans_lt (by norm_num)
-  have h1 := h.step hV hε j ht0 ht1
+  have h1 := h.step hπ hV hε j ht0 ht1
   have h2 := klSum_mixAt_le_of_eq_zero hπ h.1 hj.symm ht0 ht1
   have h3 : Real.log (t / π j) ≤ K - 1 := by
     rw [← Real.log_exp (K - 1)]
@@ -387,7 +393,7 @@ theorem le_log_div_add_lev (h : IsObjMin π V ε z lam) (hπ : ∀ i, 0 < π i) 
   have hthalf : t ≤ 1 / 2 := min_le_left _ _
   have ht1 : t < 1 := hthalf.trans_lt (by norm_num)
   have ht2 : t ≤ -Q * lam j / 4 := min_le_right _ _
-  have h1 := h.step hV hε j ht0 ht1
+  have h1 := h.step hπ hV hε j ht0 ht1
   have h2 := klSum_mixAt_le_of_pos hπ h.1 hj ht0 ht1
   have hden : 0 < (1 - t) * lam j := mul_pos (by linarith) hj
   have h3 : 0 ≤ t * (Q + t / ((1 - t) * lam j)) := by
