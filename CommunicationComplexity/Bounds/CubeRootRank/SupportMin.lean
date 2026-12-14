@@ -31,8 +31,8 @@ Part (b), from the comparison step `floor_step_lt` of `SpectralFloor.lean`.
 
 * `exists_supportFrame`: every nonempty subset has a frame.
 * `exists_isSupportMin`: a minimizing pair exists.
-* `IsSupportMin.isObjMin`: the restriction of `lam` to `E` minimizes the fixed-support
-  objective of `MarginalVariation.lean`, so the results there and in `SecondVariation.lean`,
+* `IsSupportMin.isObjMin`: for `π_i > 0`, `V > 0`, `ε > 0`, the restriction of `lam` to `E`
+  minimizes the fixed-support objective of `MarginalVariation.lean`, so the results there and in `SecondVariation.lean`,
   `VarianceBound.lean` apply to it. In particular `lam_i > 0` on `E` (`IsSupportMin.pos`), so
   `E` is the support of `lam`.
 * `SupportFrame.vec_dotProduct_vec_le`: `‖z_i‖² ≤ d`. `SupportFrame.dim_le_card`: `d` is at
@@ -309,8 +309,11 @@ variable {u : ι → m → ℤ} {Fr : ∀ E : Finset ι, E.Nonempty → SupportF
   {V ε ℓ : ℝ} {E : Finset ι} {hE : E.Nonempty} {lam : ι → ℝ}
 
 /-- The restriction of a minimizing law to its subset minimizes the fixed-support objective of
-`MarginalVariation.lean`. -/
-theorem isObjMin (g : IsSupportMin Fr π V ε ℓ E hE lam) :
+`MarginalVariation.lean`. The proof does not use `π_i > 0`, `V > 0` or `ε > 0`; the hypotheses
+exclude zero prior weights, where `klSum` is not the relative entropy, and `V = 0` or `ε = 0`,
+where division by zero changes the objective. -/
+theorem isObjMin (g : IsSupportMin Fr π V ε ℓ E hE lam) (_hπ : ∀ i, 0 < π i) (_hV : 0 < V)
+    (_hε : 0 < ε) :
     IsObjMin (fun i : E => π i) V ε (fun i : E => (Fr E hE).vec i) (fun i : E => lam i) := by
   refine ⟨isLaw_restrict g.1 g.2.1, fun rho hrho => ?_⟩
   have h := g.2.2 E hE (extendZero E rho) (isLaw_extendZero hrho)
@@ -323,7 +326,7 @@ theorem isObjMin (g : IsSupportMin Fr π V ε ℓ E hE lam) :
 /-- A minimizing law is positive on its subset, which is therefore its support. -/
 theorem pos (g : IsSupportMin Fr π V ε ℓ E hE lam) (hπ : ∀ i, 0 < π i) (hV : 0 < V)
     (hε : 0 < ε) {i : ι} (hi : i ∈ E) : 0 < lam i :=
-  g.isObjMin.pos (fun i => hπ i) hV hε ⟨i, hi⟩
+  (g.isObjMin hπ hV hε).pos (fun i => hπ i) hV hε ⟨i, hi⟩
 
 /-- **The spectral floor.** The paper's parameters: `N ≥ 1000`, at most `N + 1` coordinates,
 `ε = N^{-100}`, `η = N^{-16}`, `ℓ = log(2N + 2)`, `0 < V ≤ N`; a positive prior of total mass
@@ -487,7 +490,7 @@ theorem posSemidef_moment_restrict_sub [Fintype m] {N : ℕ} (hN : 1000 ≤ N)
   exact h.add (PosSemidef.one.smul (sub_nonneg.2 hle))
 
 /-- **Part (c) for a minimizing pair.** Evaluation vectors `e(i) = G^T z_i`, `i ∈ E`, with
-`E_lam[e e^T] = I`, and a symmetric `A`: `Var_lam(e^T A e) ≤ 4 V tr(A²)`. -/
+`E_lam[e e^T] = G^T B G = I`, and a symmetric `A`: `Var_lam(e^T A e) ≤ 4 V tr(A²)`. -/
 theorem variance_le [Fintype m] {k : Type*} [Fintype k] [DecidableEq k] {N : ℕ}
     (hN : 1000 ≤ N) (hcard : Fintype.card m ≤ N + 1) (hε : ε = (N : ℝ)⁻¹ ^ 100)
     (hℓ : ℓ = Real.log (2 * N + 2)) (hπ : ∀ i, 0 < π i) (hπ1 : ∑ i, π i ≤ 1) (hV : 0 < V)
@@ -502,10 +505,11 @@ theorem variance_le [Fintype m] {k : Type*} [Fintype k] [DecidableEq k] {N : ℕ
     rw [hε]
     have : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
     positivity
-  exact g.isObjMin.variance_le (fun i => hπ i) hV hε0
+  exact (g.isObjMin hπ hV hε0).variance_le (fun i => hπ i) hV hε0
     (g.posSemidef_moment_restrict_sub hN hcard hε hℓ hπ hπ1 hV hVN hKL) G hG A hA
 
-/-- **Part (d) for a minimizing pair.** For a law `ρ` on `E` and `0 ≤ Π ≤ I`:
+/-- **Part (d) for a minimizing pair.** Evaluation vectors `e(i) = G^T z_i`, `i ∈ E`, with
+`E_lam[e e^T] = G^T B G = I`. For a law `ρ` on `E` and `0 ≤ Π ≤ I`:
 `tr[Π (E_ρ[e e^T] - 2I)] ≤ 10 V KL(ρ ‖ lam)`. -/
 theorem trace_mul_sub_two_le [Fintype m] {k : Type*} [Fintype k] [DecidableEq k] {N : ℕ}
     (hN : 1000 ≤ N) (hcard : Fintype.card m ≤ N + 1) (hε : ε = (N : ℝ)⁻¹ ^ 100)
@@ -522,7 +526,7 @@ theorem trace_mul_sub_two_le [Fintype m] {k : Type*} [Fintype k] [DecidableEq k]
     rw [hε]
     have : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
     positivity
-  exact g.isObjMin.trace_mul_sub_two_le (fun i => hπ i) hV hε0
+  exact (g.isObjMin hπ hV hε0).trace_mul_sub_two_le (fun i => hπ i) hV hε0
     (g.posSemidef_moment_restrict_sub hN hcard hε hℓ hπ hπ1 hV hVN hKL) G hG hrho Pi hP0 hP1
 
 end IsSupportMin

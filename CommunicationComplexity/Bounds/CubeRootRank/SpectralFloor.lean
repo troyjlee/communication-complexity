@@ -38,10 +38,11 @@ matrices and finite laws, with no lattices.
   counts `(h - l)₊` positive eigenvalues of `C` below `n^{-2}`; here
   `R^T R ≤ s I + W^T W` with `W` of `r` rows, and `det(s I + W^T W) = s^w det(I + s⁻¹ W W^T)`.
   The paper bounds `D = Φ(E) - Φ(E')` below by `(6ℓ - 1) l + (2 log n - 1)(h - l)₊`. Here
-  `drop_core` bounds the quantity that enters the corrected objective,
-  `2D + log det(R^T R)`, below; the hypothesis on `D` is used twice there, which gives a term
-  `12 ℓ l`, and there is an additive error `s d ≤ 2/N`. No lower bound of this size is claimed
-  for `D` itself.
+  `drop_core` is a statement about `L = log det(R^T R)` alone: it bounds
+  `12 l ℓ + w log(d/w) - L` below, with an additive error `s d ≤ 2/N`. Its caller
+  `corrected_potential_drop_le` combines it with the hypothesis on `D`, used twice, to bound
+  the quantity `2D + L` that enters the corrected objective. No lower bound of this size is
+  claimed for `D` itself.
 * `klSum_condLaw_le`: `KL(λ(· | E') ‖ π) ≤ (KL(λ ‖ π) - δ log δ) / (1 - δ) - log(1 - δ)`.
 * `corrected_potential_drop_le`: with `N ≥ 1000`, `d ≤ N + 1`, `ε = N^{-100}`, `η = N^{-16}`,
   `s = N^{-2}`, `ℓ = log(2N + 2)`: `λ(E') ≥ 1/2` and

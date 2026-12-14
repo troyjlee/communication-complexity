@@ -174,8 +174,9 @@ Milestones 0–7 are those of the first plan,
     `tr[(E_ρ[e e^*] - 2I)₊]` is the case of the positive spectral projection, an
     identification that is not formalized). **The comparison step of the spectral floor**
     (`Bounds/CubeRootRank/SpectralFloor.lean`, matrices and finite laws only): for `N ≥ 1000`,
-    dimension `d ≤ N + 1`, `ε = N^{-100}`, `η = N^{-16}`, `s = N^{-2}`, `0 < V ≤ N`,
-    `KL(λ ‖ π) ≤ N²` and vectors with `‖z_i‖² ≤ d`, if `B = E_λ[z z^T]` has an eigenvalue below `η` then conditioning `λ` on
+    dimension `d ≤ N + 1`, `ε = N^{-100}`, `η = N^{-16}`, `s = N^{-2}`, `ℓ = log(2N + 2)`,
+    `0 < V ≤ N`, `KL(λ ‖ π) ≤ N²` and vectors with `‖z_i‖² ≤ d`, if `B = E_λ[z z^T]` has an
+    eigenvalue below `η` then conditioning `λ` on
     `E' = {i : ‖P z_i‖² ≤ s}` strictly decreases `KL(· ‖ π) + (V_E(·) + 2Φ(E)) / V`
     (`floor_step_lt`; `corrected_potential_drop_le` gives the drop `-h log(N)/2` of
     `V_E + 2Φ`). The coordinates of `E'` and the two values of `Φ` enter as hypotheses: an
@@ -189,7 +190,7 @@ Milestones 0–7 are those of the first plan,
     (`SupportFrame.vec_dotProduct_vec_le`). For every choice of frames and `V, ε > 0` a pair
     `(E, λ)` minimizing `KL(λ ‖ π) + (V_E(λ) + 2Φ(E)) / V` over nonempty subsets and laws
     vanishing outside them exists (`exists_isSupportMin`); `λ` restricted to `E` minimizes the
-    fixed-support objective (`IsSupportMin.isObjMin`) and is positive on `E`
+    fixed-support objective (`IsSupportMin.isObjMin`, for `π_i > 0`, `V, ε > 0`) and is positive on `E`
     (`IsSupportMin.pos`). With `N ≥ 1000`, at most `N + 1` coordinates, `ε = N^{-100}`,
     `ℓ = log(2N + 2)`, `0 < V ≤ N`, `∑ π_i ≤ 1`, **and the hypothesis `KL(λ ‖ π) ≤ N²`**:
     `E_λ[z z^T] ⪰ N^{-16} I` (`IsSupportMin.posSemidef_moment_sub`), and Parts (c) and (d)
