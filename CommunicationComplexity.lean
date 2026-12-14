@@ -189,6 +189,8 @@ import CommunicationComplexity.Bounds.RankDiscrepancy
 import CommunicationComplexity.Bounds.LowRankRectangles
 import CommunicationComplexity.Bounds.SqrtRank
 import CommunicationComplexity.Bounds.SqrtRankMain
+import CommunicationComplexity.Bounds.CubeRootRank.Interfaces
+import CommunicationComplexity.Bounds.CubeRootRank.Reduction
 
 /-!
 # Communication complexity

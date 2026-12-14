@@ -143,3 +143,12 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.NOF.disjRandPartOneTargets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.NOF.disjRandPartOneTargets
+
+/-- info: 'CommunicationComplexity.CubeRootRank.mainBound_of_weightedRectBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.mainBound_of_weightedRectBound
+
+/-- info: 'CommunicationComplexity.CubeRootRank.mainBound_of_preparedRectBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.mainBound_of_preparedRectBound
+
+/-- info: 'CommunicationComplexity.CubeRootRank.hasWeightedMonoRect_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.hasWeightedMonoRect_of_rank

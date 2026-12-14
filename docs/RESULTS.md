@@ -122,6 +122,15 @@ Milestones 0–7 are those of the first plan,
     (`Bounds/LowRankCleanup.lean`), and a rank-sensitive Nisan–Wigderson protocol with
     binary-search exits (`SqrtRank.nisanWigdersonBound`).
 
+- **The Song–Zhang cube-root rank bound, conditionally** ([plan](plans/CUBE_ROOT_RANK_PLAN.md)).
+  Only the first milestone is done; the rectangle lemma itself is **not** proved:
+  - `CubeRootRank.MainBound` (the target): one constant `C` with `D(f) ≤ C r^{1/3} (ln 2r)^7` and
+    a monochromatic rectangle of mass `≥ exp(-C r^{1/3} (ln 2r)^7)` under every product
+    distribution, where `r ≥ 1` is the real rank of the `0/1` matrix;
+  - **`CubeRootRank.mainBound_of_weightedRectBound`**, `mainBound_of_preparedRectBound`: the
+    target follows from the rectangle lemma for large rank bounds (`WeightedRectBound`), or from
+    its form for full-support marginals and distinct rows and columns (`PreparedRectBound`).
+
 - **Randomized connectivity** ([plan](plans/RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:
   - **`bconnRandomizedLowerBound`** (Theorem 5.1): there are `a > 0` and `n₀` such that every
     public-coin protocol for `BConn n`, `n ≥ n₀`, with error `ε ∈ (0, 1/3)` costs at least
