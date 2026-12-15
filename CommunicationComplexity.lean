@@ -208,6 +208,9 @@ import CommunicationComplexity.Bounds.CubeRootRank.NuclearNorm
 import CommunicationComplexity.Bounds.CubeRootRank.TraceSeparation
 import CommunicationComplexity.Bounds.CubeRootRank.AnchorFamily
 import CommunicationComplexity.Bounds.CubeRootRank.AnchorEstimate
+import CommunicationComplexity.Bounds.CubeRootRank.Interpolation
+import CommunicationComplexity.Bounds.CubeRootRank.ProjectionOverlap
+import CommunicationComplexity.Bounds.CubeRootRank.OverlapScale
 
 /-!
 # Communication complexity
