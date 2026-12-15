@@ -45,8 +45,8 @@ sign matrix", and from them Part (a): the divergence `KL(λ ‖ π)` and the log
 
 ## Not proved
 
-`‖e(i)‖ ≤ n^{10}`, the fact that functions in the span of the rows are `F^T z`, the
-positive-part form of Part (d), uniqueness of `A_E`, and the assembly of the lemma.
+The positive-part form of Part (d), uniqueness of `A_E`, and the assembly of the lemma. The
+bound `‖e(i)‖ ≤ n^{10}` and the representation `e = F^T z` are in `Evaluation.lean`.
 -/
 
 namespace CommunicationComplexity.CubeRootRank

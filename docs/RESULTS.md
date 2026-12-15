@@ -152,7 +152,8 @@ Milestones 0–7 are those of the first plan,
     (`phi_sub_phi_ge`, `LatticeCoords.phi_sub_phi_ge`), from
     `det(T^T A⁻¹ T) d^{d-w} det A ≥ 1` (`one_le_det_compress_mul`). The paper writes the last
     determinant as the product `det₊(C)` of the positive eigenvalues of a `d × d` matrix; that
-    identification and the bounds `0 ≤ Φ ≤ 8 d ℓ` are not formalized.
+    identification is not formalized (the bounds `0 ≤ Φ ≤ 8 d ℓ` are proved in
+    `PotentialBounds.lean`, below).
   - **The variational core of the preparation lemma on a fixed support**
     (`Bounds/CubeRootRank/MarginalVariation.lean`, unconditional). For a finite nonempty index
     set, weights `π_i > 0`,
@@ -207,10 +208,21 @@ Milestones 0–7 are those of the first plan,
     `N ≥ 1000` and `1 ≤ V ≤ N` this gives `KL(λ ‖ π) ≤ N²`, so the floor
     `E_λ[z z^T] ⪰ N^{-16} I` holds with no hypothesis on `KL`
     (`IsSupportMin.posSemidef_moment_sub_of_sign`). The paper's `V = n^{2/3} / 10^4` is at
-    least one only for `n ≥ 10^6`. Not formalized:
-    `‖e(i)‖ ≤ n^{10}`, the positive-part form of Part (d), uniqueness of `A_E` and independence
-    of `Φ(E)` from the lattice basis (the theorems hold for every choice of frames), and the
-    assembly; so the lemma is not yet proved in the paper's form.
+    least one only for `n ≥ 10^6`. **Evaluation vectors**
+    (`Bounds/CubeRootRank/Evaluation.lean`): for a real `m × k` matrix `C`,
+    `spanEval u C i = C^T u_i` is a `k`-tuple of real combinations of the coordinate functions
+    `i ↦ u_i(a)`; for a frame of `E` it equals `G^T z_i` on `E` with `G = F.evalMat C`
+    (`SupportFrame.evalMat_transpose_mulVec_vec`). For a minimizing pair, sign vectors in at
+    most `N + 1` coordinates, `N ≥ 1000`, `ε = N^{-100}`, `ℓ = log(2N + 2)`, `1 ≤ V ≤ N`, a
+    prior with `π_i > 0`, `∑ π_i = 1`, and evaluation vectors with `E_λ[e e^T] = I`:
+    `‖e(i)‖² ≤ N^{20}` on `E` (Part (b), `IsSupportMin.spanEval_dotProduct_le`),
+    `Var_λ(e^T A e) ≤ 4 V tr(A²)` for symmetric `A` (Part (c),
+    `IsSupportMin.spanEval_variance_le`), and `tr[Π (E_ρ[e e^T] - 2I)] ≤ 10 V · KL(ρ ‖ λ)` for
+    laws `ρ` on `E` and `0 ≤ Π ≤ I` (Part (d), `IsSupportMin.spanEval_trace_mul_sub_two_le`).
+    Not formalized: the choice of at most `n + 1` coordinates that cover every opposite input,
+    the positive-part form of Part (d), uniqueness of `A_E` and independence of `Φ(E)` from
+    the lattice basis (the theorems hold for every choice of frames), and the assembly into
+    one existence statement; so the lemma is not yet proved in the paper's form.
   - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
     unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
     points is positive definite for `a > 0` (`gaussGram_posDef`); the features are the columns of

@@ -311,3 +311,18 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.posSemidef_moment_sub_of_sign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.posSemidef_moment_sub_of_sign
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SupportFrame.evalMat_transpose_mulVec_vec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SupportFrame.evalMat_transpose_mulVec_vec
+
+/-- info: 'CommunicationComplexity.CubeRootRank.dotProduct_transpose_mulVec_le_of_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.dotProduct_transpose_mulVec_le_of_floor
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.spanEval_dotProduct_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.spanEval_dotProduct_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.spanEval_variance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.spanEval_variance_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.spanEval_trace_mul_sub_two_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.spanEval_trace_mul_sub_two_le
