@@ -202,6 +202,8 @@ import CommunicationComplexity.Bounds.CubeRootRank.SupportMin
 import CommunicationComplexity.Bounds.CubeRootRank.PotentialBounds
 import CommunicationComplexity.Bounds.CubeRootRank.Evaluation
 import CommunicationComplexity.Bounds.CubeRootRank.RegularMarginal
+import CommunicationComplexity.Bounds.CubeRootRank.Prediction
+import CommunicationComplexity.Bounds.CubeRootRank.PredictionInformation
 
 /-!
 # Communication complexity
