@@ -348,6 +348,15 @@ statements of the `Interfaces.lean` files.
 /-- info: 'CommunicationComplexity.CubeRootRank.trace_transpose_mul_mul_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.trace_transpose_mul_mul_sq_le
 
+/-- info: 'CommunicationComplexity.CubeRootRank.signMat_transpose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.signMat_transpose
+
+/-- info: 'CommunicationComplexity.CubeRootRank.signMat_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.signMat_mul_self
+
+/-- info: 'CommunicationComplexity.CubeRootRank.trace_sub_mul_sub_le_trace_signMat_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.trace_sub_mul_sub_le_trace_signMat_mul
+
 /-- info: 'CommunicationComplexity.CubeRootRank.exists_sign_trace_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_sign_trace_le
 

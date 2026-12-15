@@ -9,7 +9,11 @@ These examples test `CommunicationComplexity.Bounds.CubeRootRank.Interpolation`,
 * **a concrete instance of the norm bounds** (`interp_anchor_bounds`): two rows `s = (1)`,
   `s = (-1)` in dimension one, `W = 1`, scale `a = 1`;
 * the nuclear-norm product inequality at `U = 1` is the Cauchy–Schwarz inequality for the trace,
-  and the trace pairing holds with `Σ = 1` when `Y = 0`;
+  and it applies to a rectangular product (`2 × 4` times `4 × 3`, test matrix `2 × 3`);
+* the sign matrix of the trace pairing: `signMat 0 = 1`, `signMat 1 = 1`, `signMat (-1) = -1`;
+  for `X = diag(5, 1)`, `Y = diag(4, 0)` the sign of `X - Y = 1` is `1`, while `diag(1, -1)` is
+  another symmetric orthogonal matrix satisfying the trace inequality, so the existential form
+  `exists_sign_trace_le` does not determine the sign;
 * the spectral projection of a multiple `r • 1` of the identity is `1` if `c ≤ r` and `0`
   otherwise; for `B = 0` and the threshold `c = 0` no `H` has `H B = P`, so the hypothesis
   `c > 0` of `exists_mul_eq_specProj` cannot be dropped;
@@ -56,6 +60,67 @@ example (A : Matrix (Fin 2) (Fin 3) ℝ) (B : Matrix (Fin 3) (Fin 2) ℝ) :
   have h := trace_transpose_mul_mul_sq_le (U := (1 : Matrix (Fin 2) (Fin 2) ℝ))
     (by simp) A B
   simpa using h
+
+/-- A rectangular product: `A` is `2 × 4`, `B` is `4 × 3` and the test matrix is `2 × 3`. -/
+example (U : Matrix (Fin 2) (Fin 3) ℝ) (hU : U * Uᵀ ≤ 1)
+    (A : Matrix (Fin 2) (Fin 4) ℝ) (B : Matrix (Fin 4) (Fin 3) ℝ) :
+    (Uᵀ * (A * B)).trace ^ 2 ≤ frob A * frob B :=
+  trace_transpose_mul_mul_sq_le hU A B
+
+/-- The sign of a multiple of the identity: `1` for `r ≥ 0` and `-1` for `r < 0`. -/
+theorem signMat_smul_one {n : Type*} [Fintype n] [DecidableEq n] (r : ℝ) :
+    signMat (r • (1 : Matrix n n ℝ)) = if 0 ≤ r then 1 else -1 := by
+  rw [signMat, ← Algebra.algebraMap_eq_smul_one, cfc_algebraMap]
+  split_ifs <;> simp
+
+/-- The convention `sign 0 = 1`. -/
+example : signMat (0 : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by
+  have := signMat_smul_one (n := Fin 2) 0
+  simpa using this
+
+example : signMat (1 : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by
+  have := signMat_smul_one (n := Fin 2) 1
+  simpa using this
+
+example : signMat (-1 : Matrix (Fin 2) (Fin 2) ℝ) = -1 := by
+  have := signMat_smul_one (n := Fin 2) (-1)
+  rw [neg_smul, one_smul] at this
+  rw [this]
+  norm_num
+
+/-- The fixed-sign form of the trace pairing. -/
+example {X Y : Matrix (Fin 3) (Fin 3) ℝ} (hX : X.PosSemidef) (hY : Y.PosSemidef) :
+    ((X - Y) * (X - Y)).trace ≤ (signMat (X - Y) * (X * X - Y * Y)).trace :=
+  trace_sub_mul_sub_le_trace_signMat_mul hX hY
+
+/-- The existential form does not determine the sign: for `X = diag(5, 1)`, `Y = diag(4, 0)`,
+`X - Y = 1` has the sign `1`, and `Z = diag(1, -1) ≠ 1` is symmetric, orthogonal and satisfies
+the trace inequality. -/
+example :
+    signMat (Matrix.diagonal ![(5 : ℝ), 1] - Matrix.diagonal ![(4 : ℝ), 0]) = 1 ∧
+      (Matrix.diagonal ![(1 : ℝ), -1] : Matrix (Fin 2) (Fin 2) ℝ) ≠ 1 ∧
+      (Matrix.diagonal ![(1 : ℝ), -1])ᵀ = Matrix.diagonal ![(1 : ℝ), -1] ∧
+      Matrix.diagonal ![(1 : ℝ), -1] * (Matrix.diagonal ![(1 : ℝ), -1])ᵀ = 1 ∧
+      ((Matrix.diagonal ![(5 : ℝ), 1] - Matrix.diagonal ![(4 : ℝ), 0]) *
+          (Matrix.diagonal ![(5 : ℝ), 1] - Matrix.diagonal ![(4 : ℝ), 0])).trace ≤
+        (Matrix.diagonal ![(1 : ℝ), -1] *
+          (Matrix.diagonal ![(5 : ℝ), 1] * Matrix.diagonal ![(5 : ℝ), 1] -
+            Matrix.diagonal ![(4 : ℝ), 0] * Matrix.diagonal ![(4 : ℝ), 0])).trace := by
+  have hXY : Matrix.diagonal ![(5 : ℝ), 1] - Matrix.diagonal ![(4 : ℝ), 0] = 1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [Matrix.diagonal, Matrix.one_apply]
+  refine ⟨?_, ?_, diagonal_transpose _, ?_, ?_⟩
+  · rw [hXY]
+    have := signMat_smul_one (n := Fin 2) 1
+    simpa using this
+  · intro h
+    have he := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M 1 1) h
+    norm_num [Matrix.diagonal] at he
+  · rw [diagonal_transpose, diagonal_mul_diagonal]
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [Matrix.diagonal, Matrix.one_apply]
+  · norm_num [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_two,
+      Matrix.diagonal]
 
 example {X Y : Matrix (Fin 3) (Fin 3) ℝ} (hX : X.PosSemidef) (hY : Y.PosSemidef) :
     ∃ Sg : Matrix (Fin 3) (Fin 3) ℝ, Sgᵀ = Sg ∧ Sg * Sgᵀ = 1 ∧

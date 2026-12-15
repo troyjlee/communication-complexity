@@ -13,22 +13,28 @@ The choice of the scale and the tail estimate are in `OverlapScale.lean`.
 
 All matrices are real and finite. `frob A = ∑ A_{ij}²` is the squared Hilbert–Schmidt norm.
 Operators on the direct sum of `|X|` copies of `ℝ^ι` are matrices indexed by `ι × X`:
-`blk F` has blocks `F i x`, `bdiag P` is block diagonal and `bkron R = R ⊗ 1`. The nuclear norm is
-not defined; a bound `‖M‖_* ≤ c` is used in the dual form
+`blk F` has blocks `F i x`, `bdiag P` is Mathlib's `Matrix.blockDiagonal P` (its product,
+transpose, identity and subtraction rules are Mathlib's) and `bkron R = R ⊗ 1`. The nuclear norm
+is not defined; a bound `‖M‖_* ≤ c` is used in the dual form
 `∀ U, U U^T ≤ 1 → tr(U^T M) ≤ c`.
 
-`specProj M c` is the spectral projection of a symmetric matrix `M` for the eigenvalues at least
-`c`, by the continuous functional calculus. `levelProj a z S U lam i` is the right singular
-projection of `B = J_{i,a} U = interp a z S i * U` for the singular values at least `lam`, that
-is `specProj (B^T B) lam²`. `couplingKernel μ c z` is `K_{ix} = √μ_i √μ_x g_c(z_i, z_x)` and
+`signMat M` is the sign of a symmetric matrix `M` with the convention `sign 0 = 1`, by the
+continuous functional calculus. `specProj M c` is the spectral projection of a symmetric matrix
+`M` for the eigenvalues at least `c`, by the continuous functional calculus.
+`levelProj a z S U lam i` is the right singular projection of
+`B = J_{i,a} U = interp a z S i * U` for the singular values at least `lam ≥ 0`, that is
+`specProj (B^T B) lam²`. `couplingKernel μ c z` is `K_{ix} = √μ_i √μ_x g_c(z_i, z_x)` and
 `coupling μ c z i x = ((K^{1/2})_{ix})²`.
 
 ## Results
 
 * `trace_transpose_mul_mul_sq_le`: the nuclear-norm product inequality
-  `‖A B‖_* ≤ ‖A‖_HS ‖B‖_HS`, in dual form.
-* `exists_sign_trace_le`: the trace pairing `tr((X - Y)²) ≤ tr(Σ (X² - Y²))` for positive
-  semidefinite `X`, `Y`, with `Σ` a symmetric orthogonal matrix.
+  `‖A B‖_* ≤ ‖A‖_HS ‖B‖_HS`, in dual form, for rectangular `A : m × k`, `B : k × n` and test
+  matrices `U : m × n`.
+* `trace_sub_mul_sub_le_trace_signMat_mul`: the trace pairing
+  `tr((X - Y)²) ≤ tr(Σ (X² - Y²))` for positive semidefinite `X`, `Y` and `Σ = signMat (X - Y)`.
+  `signMat_transpose`, `signMat_mul_self`: `Σ` is symmetric and `Σ² = 1`.
+  `exists_sign_trace_le` is the corollary with an unspecified symmetric orthogonal `Σ`.
 * `frob_sub_half_le_frob_compress`: `‖S P‖_HS² - c/2 ≤ ‖P S P‖_HS²` when `‖P S² (1 - P)‖_* ≤ c`.
 * `overlap_ge_of_factor`: the overlap estimate for abstract projections `P_i`, `Q_i`, a positive
   semidefinite `R` in place of `K^{1/2}`, and a factorization of the blocks
@@ -48,8 +54,8 @@ is `specProj (B^T B) lam²`. `couplingKernel μ c z` is `K_{ix} = √μ_i √μ_
 
 * The nuclear norm appears only in the dual form above, with test matrices `U`, `U U^T ≤ 1`.
   The polar decomposition is not used.
-* In the trace pairing `Σ` is the sign of `X - Y` with the convention `sign 0 = 1`, so `Σ` is
-  orthogonal.
+* In the trace pairing `Σ = signMat (X - Y)` is the sign of `X - Y` with the convention
+  `sign 0 = 1`, so `Σ` is orthogonal.
 * `overlap_ge_of_factor` is stated for an arbitrary positive semidefinite `R` and
   `μ_i = (R²)_{ii}`; the paper has `R = K^{1/2}`. Its hypotheses are consequences of the paper's
   setting: `(1 - Q_i) P_i (1 - Q_i) ≤ 1/64` is `‖P_i (1 - Q_i)‖_op ≤ 1/8`, the hypothesis
@@ -178,9 +184,10 @@ theorem sqrt_frob_add_le (A B : Matrix m n ℝ) :
   nlinarith [Real.sq_sqrt hA, Real.sq_sqrt hB]
 
 /-- **The nuclear-norm product inequality**, `‖A B‖_* ≤ ‖A‖_HS ‖B‖_HS`, in dual form: for every
-`U` with `U U^T ≤ 1`, `tr(U^T A B)² ≤ ‖A‖_HS² ‖B‖_HS²`. -/
-theorem trace_transpose_mul_mul_sq_le [DecidableEq n] {U : Matrix n n ℝ}
-    (hU : U * Uᵀ ≤ 1) (A : Matrix n k ℝ) (B : Matrix k n ℝ) :
+`U` with `U U^T ≤ 1`, `tr(U^T A B)² ≤ ‖A‖_HS² ‖B‖_HS²`. The factors are rectangular: `A` is
+`m × k`, `B` is `k × n` and the test matrix `U` is `m × n`. -/
+theorem trace_transpose_mul_mul_sq_le [DecidableEq m] {U : Matrix m n ℝ}
+    (hU : U * Uᵀ ≤ 1) (A : Matrix m k ℝ) (B : Matrix k n ℝ) :
     (Uᵀ * (A * B)).trace ^ 2 ≤ frob A * frob B := by
   have h1 := trace_mul_sq_le (Uᵀ * A) B
   rw [← Matrix.mul_assoc]
@@ -212,14 +219,63 @@ section Pairing
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The trace pairing.** For positive semidefinite `X`, `Y` there is a symmetric orthogonal
-matrix `Σ` (the sign of `X - Y` in an eigenbasis) with `tr((X - Y)²) ≤ tr(Σ (X² - Y²))`. -/
-theorem exists_sign_trace_le {X Y : Matrix n n ℝ} (hX : X.PosSemidef) (hY : Y.PosSemidef) :
-    ∃ Sg : Matrix n n ℝ, Sgᵀ = Sg ∧ Sg * Sgᵀ = 1 ∧
-      ((X - Y) * (X - Y)).trace ≤ (Sg * (X * X - Y * Y)).trace := by
-  obtain ⟨O, hO1, hO2, hΔ⟩ := exists_orthogonal_diag (hX.1.sub hY.1)
-  generalize (hX.1.sub hY.1).eigenvalues = δ at hΔ
-  set s : n → ℝ := fun k => if 0 ≤ δ k then 1 else -1 with hs
+/-- The sign of a real symmetric matrix `M`, by the functional calculus with the convention
+`sign 0 = 1`: in an orthonormal eigenbasis it is diagonal with the entry `1` at an eigenvalue
+`≥ 0` and `-1` at an eigenvalue `< 0`. (For a matrix that is not symmetric the value is `0`.) -/
+noncomputable def signMat (M : Matrix n n ℝ) : Matrix n n ℝ :=
+  cfc (fun x : ℝ => if 0 ≤ x then (1 : ℝ) else -1) M
+
+/-- An orthonormal eigenbasis `O` with eigenvalues `δ` of a symmetric matrix, in which its sign
+is diagonal. -/
+theorem exists_signMat_frame {M : Matrix n n ℝ} (hM : M.IsHermitian) :
+    ∃ (O : Matrix n n ℝ) (δ : n → ℝ), Oᵀ * O = 1 ∧ O * Oᵀ = 1 ∧ M = O * diagonal δ * Oᵀ ∧
+      signMat M = O * diagonal (fun k => if 0 ≤ δ k then (1 : ℝ) else -1) * Oᵀ := by
+  have hstar : star (hM.eigenvectorUnitary : Matrix n n ℝ) =
+      (hM.eigenvectorUnitary : Matrix n n ℝ)ᵀ := by
+    rw [Matrix.star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial]
+  refine ⟨(hM.eigenvectorUnitary : Matrix n n ℝ), hM.eigenvalues, ?_, ?_, ?_, ?_⟩
+  · rw [← hstar]; exact Unitary.coe_star_mul_self _
+  · rw [← hstar]; exact Unitary.coe_mul_star_self _
+  · have := hM.spectral_theorem
+    rw [Unitary.conjStarAlgAut_apply] at this
+    rw [← hstar]
+    simpa using this
+  · rw [signMat, hM.cfc_eq, IsHermitian.cfc, Unitary.conjStarAlgAut_apply, hstar]
+    rfl
+
+/-- The sign of a symmetric matrix is symmetric. -/
+theorem signMat_transpose {M : Matrix n n ℝ} (hM : M.IsHermitian) :
+    (signMat M)ᵀ = signMat M := by
+  obtain ⟨O, δ, -, -, -, hS⟩ := exists_signMat_frame hM
+  rw [hS]
+  simp only [transpose_mul, transpose_transpose, diagonal_transpose, Matrix.mul_assoc]
+
+/-- The sign of a symmetric matrix squares to the identity (the convention `sign 0 = 1`). -/
+theorem signMat_mul_self {M : Matrix n n ℝ} (hM : M.IsHermitian) :
+    signMat M * signMat M = 1 := by
+  obtain ⟨O, δ, hO1, hO2, -, hS⟩ := exists_signMat_frame hM
+  rw [hS]
+  calc O * diagonal (fun k => if 0 ≤ δ k then (1 : ℝ) else -1) * Oᵀ *
+        (O * diagonal (fun k => if 0 ≤ δ k then (1 : ℝ) else -1) * Oᵀ)
+      = O * (diagonal (fun k => if 0 ≤ δ k then (1 : ℝ) else -1) * (Oᵀ * O) *
+          diagonal (fun k => if 0 ≤ δ k then (1 : ℝ) else -1)) * Oᵀ := by
+        simp only [Matrix.mul_assoc]
+    _ = 1 := by
+      rw [hO1, Matrix.mul_one, diagonal_mul_diagonal]
+      have : (fun k => (if 0 ≤ δ k then (1 : ℝ) else -1) * (if 0 ≤ δ k then (1 : ℝ) else -1)) =
+          fun _ => (1 : ℝ) := by
+        funext k
+        split_ifs <;> norm_num
+      rw [this, diagonal_one, Matrix.mul_one, hO2]
+
+/-- **The trace pairing.** For positive semidefinite `X`, `Y` and `Σ = signMat (X - Y)`, the
+sign of `X - Y`: `tr((X - Y)²) ≤ tr(Σ (X² - Y²))`. -/
+theorem trace_sub_mul_sub_le_trace_signMat_mul {X Y : Matrix n n ℝ} (hX : X.PosSemidef)
+    (hY : Y.PosSemidef) :
+    ((X - Y) * (X - Y)).trace ≤ (signMat (X - Y) * (X * X - Y * Y)).trace := by
+  obtain ⟨O, δ, hO1, hO2, hΔ, hsign⟩ := exists_signMat_frame (hX.1.sub hY.1)
+  rw [hsign]
+  set s : n → ℝ := fun k => if 0 ≤ δ k then (1 : ℝ) else -1 with hs
   have hss : ∀ k, s k * s k = 1 := fun k => by
     simp only [hs]
     split_ifs <;> norm_num
@@ -230,8 +286,6 @@ theorem exists_sign_trace_le {X Y : Matrix n n ℝ} (hX : X.PosSemidef) (hY : Y.
     · rw [abs_of_neg (not_le.1 h)]
       ring
   set Sg := O * diagonal s * Oᵀ with hSg
-  have hSgt : Sgᵀ = Sg := by
-    simp only [hSg, transpose_mul, transpose_transpose, diagonal_transpose, Matrix.mul_assoc]
   have hSgΔ : Sg * (X - Y) = O * diagonal (fun k => |δ k|) * Oᵀ := by
     rw [hΔ, hSg]
     calc O * diagonal s * Oᵀ * (O * diagonal δ * Oᵀ)
@@ -246,63 +300,66 @@ theorem exists_sign_trace_le {X Y : Matrix n n ℝ} (hX : X.PosSemidef) (hY : Y.
       _ = O * diagonal (fun k => |δ k|) * Oᵀ := by
         rw [hO1, Matrix.mul_one, diagonal_mul_diagonal]
         simp only [mul_comm (δ _), hsδ]
-  refine ⟨Sg, hSgt, ?_, ?_⟩
-  · rw [hSgt, hSg]
-    calc O * diagonal s * Oᵀ * (O * diagonal s * Oᵀ)
-        = O * (diagonal s * (Oᵀ * O) * diagonal s) * Oᵀ := by simp only [Matrix.mul_assoc]
-      _ = 1 := by
-        rw [hO1, Matrix.mul_one, diagonal_mul_diagonal]
-        simp only [hss, diagonal_one, Matrix.mul_one, hO2]
-  · -- the diagonal entries in the eigenbasis
-    have hXd : ∀ k, 0 ≤ (Oᵀ * X * O) k k := fun k => by
-      have := (hX.conjTranspose_mul_mul_same O).diag_nonneg (i := k)
-      rwa [conjTranspose_eq_transpose_of_trivial] at this
-    have hYd : ∀ k, 0 ≤ (Oᵀ * Y * O) k k := fun k => by
-      have := (hY.conjTranspose_mul_mul_same O).diag_nonneg (i := k)
-      rwa [conjTranspose_eq_transpose_of_trivial] at this
-    have hδd : ∀ k, δ k = (Oᵀ * X * O) k k - (Oᵀ * Y * O) k k := fun k => by
-      have h1 : Oᵀ * (X - Y) * O = diagonal δ := by
-        rw [hΔ]
-        calc Oᵀ * (O * diagonal δ * Oᵀ) * O = (Oᵀ * O) * diagonal δ * (Oᵀ * O) := by
-              simp only [Matrix.mul_assoc]
-          _ = diagonal δ := by rw [hO1, Matrix.one_mul, Matrix.mul_one]
-      have h2 := congrFun (congrFun h1 k) k
-      rw [diagonal_apply_eq] at h2
-      rw [← h2, Matrix.mul_sub, Matrix.sub_mul, Matrix.sub_apply]
-    have habs : ∀ k, |δ k| ≤ (Oᵀ * (X + Y) * O) k k := fun k => by
-      rw [Matrix.mul_add, Matrix.add_mul, Matrix.add_apply, hδd k, abs_le]
-      constructor <;> linarith [hXd k, hYd k]
-    have hpair : (O * diagonal (fun k => |δ k|) * Oᵀ * (X + Y)).trace =
-        ∑ k, |δ k| * (Oᵀ * (X + Y) * O) k k := by
-      rw [Matrix.mul_assoc, Matrix.mul_assoc, Matrix.trace_mul_comm, Matrix.mul_assoc,
-        Matrix.mul_assoc, ← Matrix.mul_assoc Oᵀ]
-      simp only [Matrix.trace, Matrix.diag_apply, diagonal_mul]
-    have hsq : ((X - Y) * (X - Y)).trace = ∑ k, δ k ^ 2 := by
-      have h1 : (X - Y) * (X - Y) = O * diagonal (fun k => δ k ^ 2) * Oᵀ := by
-        rw [hΔ]
-        calc O * diagonal δ * Oᵀ * (O * diagonal δ * Oᵀ)
-            = O * (diagonal δ * (Oᵀ * O) * diagonal δ) * Oᵀ := by simp only [Matrix.mul_assoc]
-          _ = O * diagonal (fun k => δ k ^ 2) * Oᵀ := by
-            rw [hO1, Matrix.mul_one, diagonal_mul_diagonal]
-            simp only [sq]
-      rw [h1, Matrix.mul_assoc, Matrix.trace_mul_comm, Matrix.mul_assoc, hO1, Matrix.mul_one,
-        Matrix.trace_diagonal]
-    have hid : (X - Y) * (X + Y) + (X + Y) * (X - Y) = (2 : ℝ) • (X * X - Y * Y) := by
-      rw [two_smul]
-      noncomm_ring
-    have h2 : 2 * (Sg * (X * X - Y * Y)).trace =
-        2 * ∑ k, |δ k| * (Oᵀ * (X + Y) * O) k k := by
-      have e1 : (Sg * ((2 : ℝ) • (X * X - Y * Y))).trace = 2 * (Sg * (X * X - Y * Y)).trace := by
-        rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
-      rw [← e1, ← hid, Matrix.mul_add, Matrix.trace_add, ← Matrix.mul_assoc, hSgΔ, hpair,
-        ← Matrix.mul_assoc, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hΔSg, hpair]
-      ring
-    have h3 : ∑ k, δ k ^ 2 ≤ ∑ k, |δ k| * (Oᵀ * (X + Y) * O) k k :=
-      Finset.sum_le_sum fun k _ => by
-        rw [← sq_abs, sq]
-        exact mul_le_mul_of_nonneg_left (habs k) (abs_nonneg _)
-    rw [hsq]
-    linarith
+  -- the diagonal entries in the eigenbasis
+  have hXd : ∀ k, 0 ≤ (Oᵀ * X * O) k k := fun k => by
+    have := (hX.conjTranspose_mul_mul_same O).diag_nonneg (i := k)
+    rwa [conjTranspose_eq_transpose_of_trivial] at this
+  have hYd : ∀ k, 0 ≤ (Oᵀ * Y * O) k k := fun k => by
+    have := (hY.conjTranspose_mul_mul_same O).diag_nonneg (i := k)
+    rwa [conjTranspose_eq_transpose_of_trivial] at this
+  have hδd : ∀ k, δ k = (Oᵀ * X * O) k k - (Oᵀ * Y * O) k k := fun k => by
+    have h1 : Oᵀ * (X - Y) * O = diagonal δ := by
+      rw [hΔ]
+      calc Oᵀ * (O * diagonal δ * Oᵀ) * O = (Oᵀ * O) * diagonal δ * (Oᵀ * O) := by
+            simp only [Matrix.mul_assoc]
+        _ = diagonal δ := by rw [hO1, Matrix.one_mul, Matrix.mul_one]
+    have h2 := congrFun (congrFun h1 k) k
+    rw [diagonal_apply_eq] at h2
+    rw [← h2, Matrix.mul_sub, Matrix.sub_mul, Matrix.sub_apply]
+  have habs : ∀ k, |δ k| ≤ (Oᵀ * (X + Y) * O) k k := fun k => by
+    rw [Matrix.mul_add, Matrix.add_mul, Matrix.add_apply, hδd k, abs_le]
+    constructor <;> linarith [hXd k, hYd k]
+  have hpair : (O * diagonal (fun k => |δ k|) * Oᵀ * (X + Y)).trace =
+      ∑ k, |δ k| * (Oᵀ * (X + Y) * O) k k := by
+    rw [Matrix.mul_assoc, Matrix.mul_assoc, Matrix.trace_mul_comm, Matrix.mul_assoc,
+      Matrix.mul_assoc, ← Matrix.mul_assoc Oᵀ]
+    simp only [Matrix.trace, Matrix.diag_apply, diagonal_mul]
+  have hsq : ((X - Y) * (X - Y)).trace = ∑ k, δ k ^ 2 := by
+    have h1 : (X - Y) * (X - Y) = O * diagonal (fun k => δ k ^ 2) * Oᵀ := by
+      rw [hΔ]
+      calc O * diagonal δ * Oᵀ * (O * diagonal δ * Oᵀ)
+          = O * (diagonal δ * (Oᵀ * O) * diagonal δ) * Oᵀ := by simp only [Matrix.mul_assoc]
+        _ = O * diagonal (fun k => δ k ^ 2) * Oᵀ := by
+          rw [hO1, Matrix.mul_one, diagonal_mul_diagonal]
+          simp only [sq]
+    rw [h1, Matrix.mul_assoc, Matrix.trace_mul_comm, Matrix.mul_assoc, hO1, Matrix.mul_one,
+      Matrix.trace_diagonal]
+  have hid : (X - Y) * (X + Y) + (X + Y) * (X - Y) = (2 : ℝ) • (X * X - Y * Y) := by
+    rw [two_smul]
+    noncomm_ring
+  have h2 : 2 * (Sg * (X * X - Y * Y)).trace =
+      2 * ∑ k, |δ k| * (Oᵀ * (X + Y) * O) k k := by
+    have e1 : (Sg * ((2 : ℝ) • (X * X - Y * Y))).trace = 2 * (Sg * (X * X - Y * Y)).trace := by
+      rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
+    rw [← e1, ← hid, Matrix.mul_add, Matrix.trace_add, ← Matrix.mul_assoc, hSgΔ, hpair,
+      ← Matrix.mul_assoc, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hΔSg, hpair]
+    ring
+  have h3 : ∑ k, δ k ^ 2 ≤ ∑ k, |δ k| * (Oᵀ * (X + Y) * O) k k :=
+    Finset.sum_le_sum fun k _ => by
+      rw [← sq_abs, sq]
+      exact mul_le_mul_of_nonneg_left (habs k) (abs_nonneg _)
+  rw [hsq]
+  linarith
+
+/-- The trace pairing with an unspecified sign matrix: for positive semidefinite `X`, `Y` there
+is a symmetric orthogonal matrix `Σ` with `tr((X - Y)²) ≤ tr(Σ (X² - Y²))`. The witness is
+`signMat (X - Y)`; see `trace_sub_mul_sub_le_trace_signMat_mul`. -/
+theorem exists_sign_trace_le {X Y : Matrix n n ℝ} (hX : X.PosSemidef) (hY : Y.PosSemidef) :
+    ∃ Sg : Matrix n n ℝ, Sgᵀ = Sg ∧ Sg * Sgᵀ = 1 ∧
+      ((X - Y) * (X - Y)).trace ≤ (Sg * (X * X - Y * Y)).trace :=
+  ⟨signMat (X - Y), signMat_transpose (hX.1.sub hY.1),
+    by rw [signMat_transpose (hX.1.sub hY.1), signMat_mul_self (hX.1.sub hY.1)],
+    trace_sub_mul_sub_le_trace_signMat_mul hX hY⟩
 
 /-- `M - R M R = 2 (P M P' + P' M P)` for `R = P' - P` and `P + P' = 1`. -/
 theorem sub_reflect_mul_mul {P P' : Matrix n n ℝ} (h : P + P' = 1) (M : Matrix n n ℝ) :
@@ -339,7 +396,12 @@ theorem frob_sub_half_le_frob_compress {P S : Matrix n n ℝ} (hPt : Pᵀ = P) (
   have hY : (R * S * R).PosSemidef := by
     have := hS.conjTranspose_mul_mul_same R
     rwa [conjTranspose_eq_transpose_of_trivial, hRt] at this
-  obtain ⟨Sg, hSgt, hSg1, hpair⟩ := exists_sign_trace_le hS hY
+  have hD : (S - R * S * R).IsHermitian := hS.1.sub hY.1
+  set Sg := signMat (S - R * S * R) with hSg_def
+  have hSgt : Sgᵀ = Sg := signMat_transpose hD
+  have hSg1 : Sg * Sgᵀ = 1 := by rw [hSgt, hSg_def, signMat_mul_self hD]
+  have hpair := trace_sub_mul_sub_le_trace_signMat_mul hS hY
+  rw [← hSg_def] at hpair
   have hYY : R * S * R * (R * S * R) = R * (S * S) * R := by
     calc R * S * R * (R * S * R) = R * S * (R * R) * S * R := by simp only [Matrix.mul_assoc]
       _ = R * (S * S) * R := by rw [hRR, Matrix.mul_one]; simp only [Matrix.mul_assoc]
@@ -431,13 +493,18 @@ theorem frob_blk_smul [Fintype I] [Fintype J] [Fintype m] [Fintype n] (R : Matri
 
 variable [DecidableEq I]
 
-/-- The block diagonal matrix with diagonal blocks `P i`. -/
-def bdiag (P : I → Matrix m n ℝ) : Matrix (m × I) (n × I) ℝ :=
-  blk fun i j => if i = j then P i else 0
+/-- The block diagonal matrix with diagonal blocks `P i`: Mathlib's `Matrix.blockDiagonal`. -/
+abbrev bdiag (P : I → Matrix m n ℝ) : Matrix (m × I) (n × I) ℝ :=
+  Matrix.blockDiagonal P
+
+theorem bdiag_eq_blk (P : I → Matrix m n ℝ) :
+    bdiag P = blk fun i j => if i = j then P i else 0 := by
+  ext ⟨a, i⟩ ⟨b, j⟩
+  by_cases h : i = j <;> simp [blk, Matrix.blockDiagonal_apply, h]
 
 theorem bdiag_mul_blk [Fintype I] [Fintype n] (P : I → Matrix m n ℝ)
     (G : I → K → Matrix n k ℝ) : bdiag P * blk G = blk fun i l => P i * G i l := by
-  rw [bdiag, blk_mul]
+  rw [bdiag_eq_blk, blk_mul]
   refine congrArg blk ?_
   funext i l
   rw [Finset.sum_eq_single i]
@@ -448,7 +515,7 @@ theorem bdiag_mul_blk [Fintype I] [Fintype n] (P : I → Matrix m n ℝ)
 
 theorem blk_mul_bdiag [Fintype I] [Fintype n] (F : J → I → Matrix m n ℝ)
     (Q : I → Matrix n k ℝ) : blk F * bdiag Q = blk fun i l => F i l * Q l := by
-  rw [bdiag, blk_mul]
+  rw [bdiag_eq_blk, blk_mul]
   refine congrArg blk ?_
   funext i l
   rw [Finset.sum_eq_single l]
@@ -458,34 +525,18 @@ theorem blk_mul_bdiag [Fintype I] [Fintype n] (F : J → I → Matrix m n ℝ)
   · simp
 
 theorem bdiag_mul_bdiag [Fintype I] [Fintype n] (P : I → Matrix m n ℝ) (Q : I → Matrix n k ℝ) :
-    bdiag P * bdiag Q = bdiag fun i => P i * Q i := by
-  rw [show bdiag Q = blk (fun i j => if i = j then Q i else 0) from rfl, bdiag_mul_blk]
-  refine congrArg blk ?_
-  funext i l
-  split_ifs with h
-  · rfl
-  · rw [Matrix.mul_zero]
+    bdiag P * bdiag Q = bdiag fun i => P i * Q i :=
+  (Matrix.blockDiagonal_mul P Q).symm
 
-theorem bdiag_transpose (P : I → Matrix m n ℝ) : (bdiag P)ᵀ = bdiag fun i => (P i)ᵀ := by
-  ext ⟨a, i⟩ ⟨b, j⟩
-  simp only [bdiag, transpose_apply, blk_apply]
-  by_cases h : i = j
-  · subst h
-    simp
-  · simp [h, Ne.symm h]
+theorem bdiag_transpose (P : I → Matrix m n ℝ) : (bdiag P)ᵀ = bdiag fun i => (P i)ᵀ :=
+  Matrix.blockDiagonal_transpose P
 
-theorem bdiag_one [DecidableEq m] : bdiag (fun _ : I => (1 : Matrix m m ℝ)) = 1 := by
-  ext ⟨a, i⟩ ⟨b, j⟩
-  simp only [bdiag, blk_apply, Matrix.one_apply, Prod.mk.injEq]
-  by_cases h : i = j
-  · simp [h, Matrix.one_apply]
-  · simp [h]
+theorem bdiag_one [DecidableEq m] : bdiag (fun _ : I => (1 : Matrix m m ℝ)) = 1 :=
+  Matrix.blockDiagonal_one
 
 theorem bdiag_sub (P Q : I → Matrix m n ℝ) :
-    bdiag P - bdiag Q = bdiag fun i => P i - Q i := by
-  ext ⟨a, i⟩ ⟨b, j⟩
-  simp only [bdiag, blk_apply, Matrix.sub_apply]
-  split_ifs <;> simp
+    bdiag P - bdiag Q = bdiag fun i => P i - Q i :=
+  (Matrix.blockDiagonal_sub P Q).symm
 
 theorem one_sub_bdiag [DecidableEq m] (Q : I → Matrix m m ℝ) :
     1 - bdiag Q = bdiag fun i => 1 - Q i := by
@@ -875,15 +926,14 @@ theorem exists_mul_eq_specProj {m : Type*} [Fintype m] (B : Matrix m ι ℝ) {c 
     rwa [conjTranspose_eq_transpose_of_trivial] at this
   obtain ⟨O, d, hO1, hO2, hd, hMd, hP⟩ := exists_specProj_frame hM
   set e : ι → ℝ := fun k => if c ≤ d k then (1 : ℝ) else 0 with he
-  set N := O * diagonal (fun k => e k / d k) * Oᵀ with hN
+  set N := O * diagonal (fun k => if c ≤ d k then (d k)⁻¹ else 0) * Oᵀ with hN
   have hNM : N * (Bᵀ * B) = O * diagonal e * Oᵀ := by
     rw [hMd, hN, conjDiag_mul hO1]
     congr 3
     funext k
     simp only [he]
     split_ifs with h
-    · have : 0 < d k := hc.trans_le h
-      field_simp
+    · exact inv_mul_cancel₀ (hc.trans_le h).ne'
     · simp
   refine ⟨N * Bᵀ, ?_, ?_⟩
   · rw [Matrix.mul_assoc, hNM, hP]
@@ -895,9 +945,8 @@ theorem exists_mul_eq_specProj {m : Type*} [Fintype m] (B : Matrix m ι ℝ) {c 
     refine Finset.sum_le_sum fun k _ => ?_
     simp only [he]
     split_ifs with h
-    · have : 0 < d k := hc.trans_le h
-      rw [one_mul, div_le_div_iff₀ this hc]
-      linarith
+    · rw [one_mul, one_div]
+      exact inv_anti₀ hc h
     · simp
 
 end Spectral
@@ -914,8 +963,9 @@ noncomputable def levelGram (a : ℝ) (z : X → E) (S : Matrix X ι ℝ) (U : M
     Matrix κ κ ℝ :=
   (interp a z S i * U)ᵀ * (interp a z S i * U)
 
-/-- The right singular projection of `B = J_{i,a} U` for the singular values at least `lam`: the
-spectral projection of `B^* B` for the eigenvalues at least `lam²`. -/
+/-- The right singular projection of `B = J_{i,a} U` for the singular values at least `lam`, for
+`0 ≤ lam`: the spectral projection of `B^* B` for the eigenvalues at least `lam²`. (The definition
+squares `lam`, so for any real `lam` the cutoff for the singular values is `|lam|`.) -/
 noncomputable def levelProj (a : ℝ) (z : X → E) (S : Matrix X ι ℝ) (U : Matrix ι κ ℝ) (lam : ℝ)
     (i : X) : Matrix κ κ ℝ :=
   specProj (levelGram a z S U i) (lam ^ 2)
