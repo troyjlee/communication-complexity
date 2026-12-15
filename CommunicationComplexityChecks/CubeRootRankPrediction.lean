@@ -183,4 +183,22 @@ example (w : Unit → ℝ) : excMass (fun _ : Unit => (1 : ℝ)) w 1 1 = 0 := by
   simp only [Finset.univ_unique, Finset.sum_singleton] at h
   simp [excMass, h]
 
+/-! ### The coupling of the observation is the coupling of the comparison of anchors -/
+
+/-- Across `obsCoupling_eq_coupling`, the marginal identity of the observation
+(`sum_obsCoupling`) is that of the coupling of `ProjectionOverlap.lean` at `c = 1 / (2L)`. -/
+example {Y : Type*} [Fintype Y] [DecidableEq Y] {μ : Y → ℝ} (hμ : ∀ y, 0 ≤ μ y)
+    (w : Y → EuclideanSpace ℝ (Fin 2)) {L : ℝ} (hL : 0 < L) (x : Y) :
+    ∑ y, coupling μ (1 / (2 * L)) w x y = μ x := by
+  rw [← obsCoupling_eq_coupling]
+  exact sum_obsCoupling w hL (hμ x)
+
+/-- The same identity from the other side: `sum_coupling_right` at `c = 1 / (2L)`, read as a
+statement about `obsCoupling`. -/
+example {Y : Type*} [Fintype Y] [DecidableEq Y] {μ : Y → ℝ} (hμ : ∀ y, 0 ≤ μ y)
+    (w : Y → EuclideanSpace ℝ (Fin 2)) {L : ℝ} (hL : 0 < L) (x : Y) :
+    ∑ y, obsCoupling μ w L x y = μ x := by
+  rw [obsCoupling_eq_coupling]
+  exact sum_coupling_right hμ (by positivity) w x
+
 end CommunicationComplexityChecks.CubeRootRankPrediction

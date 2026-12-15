@@ -65,7 +65,9 @@ Also proved: `GoodAnchor.of_fintype` (inequality (7) for lists indexed by any fi
   the set of mean matrices of all families is convex and is separated from the open set
   `{F : ∃ δ > 0, F ⪯ (1/(Lr) - δ) I}` by `geometric_hahn_banach_open`; no compactness is used.
 * **The mixture.** The paper's `\widehat{μ}_X` is an `AnchorFamily`: a finite type of atoms
-  with weights, each atom carrying a row, a list and a polar factor. Domination by `4 μ` is
+  with weights, each atom carrying a row, a list and a contraction `R` (the polar factor in the
+  families constructed here; the structure itself only asks for the listed conditions).
+  Domination by `4 μ` is
   stated for averages of nonnegative functions of the row.
 * **Centering.** The paper centers `v v^T` at `G = E_{\widehat{μ}_Y}[v v^T] ⪯ 4I`. Here it is
   centered at `I`: `E_ν[F_x(v v^T)] = F_x(I)`, so the mean squared deviation from `F_x(I)`

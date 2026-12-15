@@ -963,7 +963,7 @@ a quadratic form in `z`. With `𝒜 c = (C c, √ρ Σ⁺ M_1)`, `C^T C = k N^{�
 `ℬ z = (0, √ρ Σ⁺ z)`, the minimum is `‖(1 - 𝒫) ℬ z‖²` for the orthogonal projection `𝒫` onto
 the range of `𝒜`, and `F' = W^T W + ℬ^T (1 - 𝒫) ℬ`. Here `Σ⁺ = diag(pinvDiag σ)` is the guarded
 coordinatewise pseudoinverse of `residCost` (the inverse `Σ⁻¹` for a positive diagonal); the
-construction divides by no entry of `σ`. -/
+construction takes reciprocals only of nonzero diagonal entries. -/
 theorem exists_anchorStep {k ρ : ℝ} (hk : 0 ≤ k) (hρ : 0 ≤ ρ) (W : Matrix ι ι ℝ) (σ : ι → ℝ)
     (a : T → ι → ℝ) {F : Matrix ι ι ℝ} (hF : 0 ≤ F) :
     ∃ F' : Matrix ι ι ℝ, 0 ≤ F' ∧ F'ᵀ = F' ∧ ∀ z : ι → ℝ,

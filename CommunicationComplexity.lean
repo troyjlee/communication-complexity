@@ -215,6 +215,7 @@ import CommunicationComplexity.Bounds.CubeRootRank.Prediction
 import CommunicationComplexity.Bounds.CubeRootRank.PredictionInformation
 import CommunicationComplexity.Bounds.CubeRootRank.ObservationCompose
 import CommunicationComplexity.Bounds.CubeRootRank.RecursivePrediction
+import CommunicationComplexity.Bounds.CubeRootRank.CouplingBridge
 
 /-!
 # Communication complexity

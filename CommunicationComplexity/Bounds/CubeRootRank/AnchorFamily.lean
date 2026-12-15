@@ -19,11 +19,15 @@ the columns.)
   `‖B_x‖_*² ≤ 10^5 (V tr Y_x + tr[Σ^{-1} Y_x] + r ∑_i tr[A_{xi} J A_{xi}])`.
 * `AnchorFamily σ w μ V`: a finite type `W` of atoms with weights `p` (a probability law), a
   point `pt a` of `Ω` for each atom, a coefficient list `c a` at that point and a matrix
-  `R a` (the polar factor of `B`), such that the law of the points is dominated by `4 μ`,
+  `R a`, such that the law of the points is dominated by `4 μ`,
   `R a` is a contraction on both sides, `M_a = B^T R` is positive semidefinite of trace one,
   `10^5 V tr M_a² ≤ 1` and `10^5 tr[Σ^{-1} M_a²] ≤ 1`. This is the paper's law
-  `\widehat{μ}_X` together with the lists and polar factors chosen at its atoms.
-* `AnchorFamily.Joint`: the paper's (9), `E[∑_i A_i²] ⪯ Σ² / (10^5 r)`, as a quadratic form.
+  `\widehat{μ}_X` together with the lists chosen at its atoms. The structure asks of `R a` only
+  that it be a contraction satisfying these conditions; it need not be the polar factor (with
+  `B = [2]`, `R = [1/2]` the fields hold but `M² ≠ B^T B`). The families built by
+  `exists_family_of_not_good` take for `R a` the polar factor of `exists_polar`, for which also
+  `M_a² = B^T B` and `tr M_a = ‖B‖_*`.
+* `AnchorFamily.Joint`: the paper's (8), `E[∑_i A_i²] ⪯ Σ² / (10^5 r)`, as a quadratic form.
 * `AnchorFamily.meanMat`: the mean of `Σ^{-1} (∑_i A_i²) Σ^{-1}` (the paper's `K_Q`).
 
 ## Results
@@ -40,7 +44,7 @@ For a family `E` and an isotropic family `(ν, w')` on the opposite margin
   variance step for the map `F_x`;
 * `AnchorFamily.Joint.sum_Gam_le`: `E[Γ_a] ≤ 10^{-5}` under `Joint`;
 * `AnchorFamily.Joint.sum_dotProduct_gvec_sq_le`: `E[(b · g_a)²] ≤ 10^{-5} ‖b‖²` for
-  `g_a = F_a(I)` (the paper's (10)–(11) with `G = I`).
+  `g_a = F_a(I)` (the paper's (9)–(10) with `G = I`).
 
 General tools: `variance_quadForm_le` (the variance bound for a non-symmetric coefficient
 matrix), `two_mul_dotProduct_mulVec_le` (Cauchy–Schwarz for a positive semidefinite form, in
@@ -180,8 +184,9 @@ noncomputable def polarMat (σ : Fin r → ℝ) (w : Ω → Fin r → ℝ) (x : 
 
 /-! ### Anchor families -/
 
-/-- A finite mixture of anchors on one margin, each with a coefficient list and a polar
-factor: the paper's law `\widehat{μ}_X` with the data chosen at its atoms. -/
+/-- A finite mixture of anchors on one margin, each with a coefficient list and a contraction
+`R` (the polar factor in the families built by `exists_family_of_not_good`): the paper's law
+`\widehat{μ}_X` with the data chosen at its atoms. -/
 structure AnchorFamily (σ : Fin r → ℝ) (w : Ω → Fin r → ℝ) (μ : Ω → ℝ) (V : ℝ) where
   /-- The atoms. -/
   W : Type u
@@ -195,7 +200,9 @@ structure AnchorFamily (σ : Fin r → ℝ) (w : Ω → Fin r → ℝ) (μ : Ω 
   m : W → ℕ
   /-- The coefficient list of an atom. -/
   c : (a : W) → Fin (m a) → Ω → ℝ
-  /-- The polar factor of an atom. -/
+  /-- A contraction attached to an atom, subject to the conditions below (for the families
+  built by `exists_family_of_not_good` it is the polar factor of `B`; the fields alone do not
+  force that). -/
   R : (a : W) → Matrix (Fin (m a)) (Fin r) ℝ
   p_nonneg : ∀ a, 0 ≤ p a
   p_sum : ∑ a, p a = 1

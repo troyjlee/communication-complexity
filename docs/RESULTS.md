@@ -126,8 +126,10 @@ Milestones 0–7 are those of the first plan,
   Done so far: the first milestone (rectangles ⇒ protocols), analytic milestone 1 (the
   preparation lemma, assembled as `exists_isRegularMarginal`, with Part (d) in a test-matrix
   form), analytic milestone 2 (singular coordinates, the mixed identity and the anchor lemma
-  `exists_goodAnchors`), analytic milestone 4 (the Gram expansion), and the second
-  early prototype (the finite Gaussian Gram representation). The rectangle lemma itself
+  `exists_goodAnchors`), analytic milestone 3 (one observation for all binary linear tests and
+  `recursivePrediction`), analytic milestone 4 (the Gram expansion), analytic milestone 5
+  except its potential (`interp_anchor_bounds`, `scaleProj_overlap_ge`), and the second early
+  prototype (the finite Gaussian Gram representation). The rectangle lemma itself
   (`PreparedRectBound`) is **not** proved:
   - `CubeRootRank.MainBound` (the target): one constant `C` with `D(f) ≤ C r^{1/3} (ln 2r)^7` and
     a monochromatic rectangle of mass `≥ exp(-C r^{1/3} (ln 2r)^7)` under every product
@@ -263,9 +265,9 @@ Milestones 0–7 are those of the first plan,
     (`GoodAnchor`), where `Y_x = B_x^T B_x` and `‖·‖_*` is the nuclear norm (`nuclearNorm`, the
     sum of the square roots of the eigenvalues of `B^T B`). Tools proved on the way:
     `exists_polar` (the polar factor `R` with `B^T R = (B^T B)^{1/2}`), and the minimax step
-    `exists_mem_quadForm_le` (a nonempty convex set of symmetric matrices that contains, for every
-    trace-one positive semidefinite `Q`, some `K` with `tr[Q K] < c`, contains some
-    `K ⪯ (c - δ) I`). Differences from the paper: the singular coordinates are a structure, built
+    `exists_mem_quadForm_le` (for `c > 0`, a nonempty convex set of symmetric matrices that
+    contains, for every trace-one positive semidefinite `Q`, some `K` with `tr[Q K] < c`,
+    contains some `K` with `K ⪯ (c - δ) I` for some `δ > 0`). Differences from the paper: the singular coordinates are a structure, built
     from the eigendecomposition of `G^T G`, and `r = rank S` is not proved; the compactness and
     closest-pair argument is replaced by the Hahn–Banach theorem; `v v^T` is centered at `I`
     rather than at its mean under the mixture, and Cauchy–Schwarz is used without square roots,
@@ -284,7 +286,81 @@ Milestones 0–7 are those of the first plan,
     `J_{i,a}^* J_{i,a} ≤ J_{i,b}^* J_{i,b}` (`interp_gram_antitone`). Also the degree-two test
     vector (`vecMulVec_le_gaussGram_quadratic`) and the truncation tail
     (`gaussGram_tail_diag_le`, `trace_compress_weighted_le`, `sum_sq_sqrt_weighted_le`) of the lemma "Simultaneous
-    conditional-variance bounds". Not yet used by a later milestone.
+    conditional-variance bounds". Used by the comparison of anchors and the prediction lemmas
+    below.
+  - **Comparison of anchors** (`Bounds/CubeRootRank/Interpolation.lean`, `ProjectionOverlap.lean`,
+    `OverlapScale.lean`; the paper's Definition "Gaussian interpolation maps" and Lemmas
+    "Comparison of two interpolation maps" and "A scale with overlapping row projections").
+    For the points `z_h = W s_h / 2` with `W` symmetric and invertible,
+    **`interp_anchor_bounds`** gives `(s_i^* v)² ≤ ‖J_{i,a} v‖² ≤ (s_i^* v)² + 2 ‖W⁻¹ v‖² / a`;
+    with `GaussianGram.lean` this completes parts (a)–(d) of the comparison lemma in the finite
+    Gram realization. `trace_transpose_mul_mul_sq_le` is the nuclear-norm product inequality in
+    dual form (`A : m × k`, `B : k × n`, `U : m × n` with `U U^T ⪯ I`:
+    `tr(U^T A B)² ≤ ‖A‖_HS² ‖B‖_HS²`); `trace_sub_mul_sub_le_trace_signMat_mul` is the trace
+    pairing `tr((X - Y)²) ≤ tr(sign(X - Y)(X² - Y²))` for positive semidefinite `X`, `Y`;
+    **`overlap_ge_of_factor`** is the overlap estimate from a block factorization;
+    **`levelProj_overlap_ge`** is the estimate for the right singular projections of `J_{i,a} U`
+    and `J_{i,b} U` at thresholds `λ`, `λ/8`. With `L = ⌈log₂(4d)⌉`, `a_j = t(2 - j/L)`,
+    `λ_j = 8^{-j}/(16d)`, `r_j = ∑_i μ_i tr P_{ij}`: **`scaleProj_overlap_ge`** shows that for a
+    probability law `μ` with `r_0 > 1/2`, every `j ≤ L` maximizing `2^{-j} r_j` satisfies
+    `j < L` and `∑_{i,x} π_{ix} tr(P_{ij} P_{x,j+1}) ≥ r_j / 5`, where `π_{ix} = ((K^{1/2})_{ix})²`,
+    `K_{ix} = √(μ_i μ_x) g_c(z_i, z_x)`, `c = a_j a_{j+1}/(a_j - a_{j+1})`, and both marginals of
+    `π` are `μ` (`sum_coupling_right`, `sum_coupling_left`); **`exists_scale_overlap`** bundles
+    this with the existence of a maximizer; `inv_scaleLam_le` is `λ_L⁻¹ ≤ 2^{13} d^4`.
+    Differences from the paper: stated for arbitrary distinct points `z`, any `S`, any `U` (the
+    paper's `D^{-1/2}`, `D ⪰ I`) and `t > 0`; the paper's hypothesis `μ{P_{i0} ≠ 0} > 1/2`
+    enters through its consequence `r_0 > 1/2` (`half_lt_scaleRank_zero`); the nuclear norm
+    appears only in dual form; spectral projections are taken with `cfc`. Not proved: the
+    potential `F(μ_X, D)` and the bounds `(log 2) R ≤ F ≲ R log²(2n) + 1`.
+  - **One observation for all binary linear tests** (`Bounds/CubeRootRank/Prediction.lean`,
+    `PredictionInformation.lean`; the paper's lemma "Simultaneous conditional-variance bounds").
+    For nonnegative weights `μ` on a finite set, points `w_y` and a scale `L > 0`,
+    `obsCoupling μ w L x y = ((K^{1/2})_{xy})²` with
+    `K_{xy} = √(μ_x μ_y) exp(-‖w_x - w_y‖² / (2L))` has both marginals equal to `μ`
+    (**`sum_obsCoupling`**, **`sum_obsCoupling_left`**); it is the coupling
+    `coupling μ (1/(2L)) w` of the comparison of anchors (`obsCoupling_eq_coupling`).
+    `binCoupling bin μ w L` is the joint law of `Y` and the observation `(B, Z_B)` for a
+    partition into bins. Part (b), **`condVar_binCoupling_le`**: for vectors `g_j` with
+    `⟨g_j, w_y⟩ ∈ {0, 1}`, scalars `c_j` and any `m`,
+    `E[Var(⟨∑ c_j g_j, w_Y⟩ ∣ B, Z_B)] ≤ 4 L² E[‖X(w_Y - m, ·, ·)‖_HS²]` with
+    `X = ∑ c_j g_j^{⊗3}`, for every `L > 0`, every finite partition and repeated points. Part
+    (a), **`mutualInfo_dyadic_le`**: for `r ≥ 2`, a probability law on at most `2^r` points in
+    dimension at most `r + 1` with `‖w_y‖ ≤ r^{10}` and `L ≥ 1`, the dyadic observation
+    satisfies `I(Y; B, Z_B) ≤ 28 (1 + E‖w‖² / L) log²(2r)` (nats; on joint probability laws
+    `mutualInfo` is `ln 2` times the library's `FinDist.mutualInfo`). The chain rule for the
+    bins is **`mutualInfo_binCoupling`** (a Shannon identity when `μ` is a probability law).
+    Differences from the paper: the constant `28` is explicit; the information bound splits the
+    defining sum over an exceptional set instead of using data processing and a general chain
+    rule; weights may vanish; the bin alphabet is `Fin (20r + 1)`; the paper's isometry argument
+    is replaced by `exists_mulVec_eq_of_vecMulVec_le_sq`.
+  - **Recursive prediction at one anchor** (`Bounds/CubeRootRank/ObservationCompose.lean`,
+    `RecursivePrediction.lean`; the paper's lemma of that name). `fiberCompose`, `refineObs`
+    and `recObs` compose the observation with dyadic bins on the fibers of the previous
+    observations. **`mutualInfo_fiberCompose`** is the chain rule
+    `I(Y; Z, U) = I(Y; Z) + ∑_z Pr[Z = z] I(Y; U ∣ Z = z)` (an identity for nonnegative
+    weights, a Shannon identity for total mass one), `condVar_fiberCompose_le` says that
+    refinement does not increase the averaged conditional variance, and
+    **`condVar_recObs_le`** is the iteration `E_n ≤ (q^n E_0 + 2δ ∑_{i<n} q^i) ‖u‖²`,
+    `q = 8 L² κ`. `IsAnchorRec k ρ W σ a F` is the recursion for the matrices `F_i`
+    (`F_0 = W²`, `z^T F_{i+1} z = ‖W z‖² + min_c {k c^T N_i^{∘2} c + k² c^T N_i^{∘3} c +
+    ρ ‖Σ⁻¹(z - ∑_t c_t a_t)‖²}`, `N_i = (a_t^T F_i a_{t'})`, minimum attained);
+    **`exists_isAnchorRec`** (least squares as an orthogonal projection) and
+    `IsAnchorRec.unique` give existence and uniqueness, and `F_{i+1} ⪰ F_i ⪰ I`.
+    **`recursivePrediction`**: with `k = 10^4 r^{1/3}`, `D = 10^8 r / k`, `L = D / k`,
+    `ρ = r^{10}`, for `r ≥ 2`, a probability law on at most `2^r` points, `d ≤ r + 1`,
+    `E[v v^T] = I`, `‖v_y‖ ≤ r^{10}`, `⟨s_t, v_y⟩ = ±1`, `W ⪰ I`, `0 < σ ≤ 1`, roots
+    `R_i^T R_i = F_i`, `w_i = S (R_i⁻¹)^T v` and `tr F_1⁻¹ ≤ D`, the observation `Z` after
+    `⌈log r⌉` steps has `I(Y; Z) ≤ 112 k log³(2r)` and `E[Var(⟨u, w_{j*}⟩ ∣ Z)] ≤ 4 r^{-10} ‖u‖²`
+    for all `u`, `j* = 1 + ⌈log r⌉`; `recursivePrediction_sqrt` is the same with
+    `R_i = F_i^{1/2}`. The contraction factor `8 (L/k)² = 8 · 10^{-8}` is `cube_params`.
+    Differences from the paper: explicit constants (`r ≥ 2`, `112`); `F_i` characterized by a
+    predicate; tensor norms written through Gram matrices; arbitrary roots of `F_i`; the
+    covariance bound as a quadratic form; in `IsAnchorRec` and its existence theorem `Σ⁻¹` is
+    the guarded coordinatewise pseudoinverse `pinvDiag`, so a coordinate with `σ_α = 0` is not
+    charged (outside the paper's setting; it is the inverse for a positive diagonal,
+    `residCost_eq_of_pos`). Not proved here: the hypothesis `tr F_1⁻¹ ≤ D` in the application
+    (step 7 of the plan). The checks include an `r = 8` instance with every hypothesis proved
+    in which the constant observation fails Part (b).
 
 - **Randomized connectivity** ([plan](plans/RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:
   - **`bconnRandomizedLowerBound`** (Theorem 5.1): there are `a > 0` and `n₀` such that every

@@ -563,3 +563,9 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.exists_isAnchorRec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_isAnchorRec
+
+/-- info: 'CommunicationComplexity.CubeRootRank.obsKernel_eq_couplingKernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.obsKernel_eq_couplingKernel
+
+/-- info: 'CommunicationComplexity.CubeRootRank.obsCoupling_eq_coupling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.obsCoupling_eq_coupling
