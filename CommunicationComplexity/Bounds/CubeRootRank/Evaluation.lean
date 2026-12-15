@@ -23,7 +23,7 @@ for such vectors, for the minimizing pairs of `SupportMin.lean`.
 
 ## Results
 
-* `dotProduct_transpose_mulVec_le_of_floor`: if `B ⪰ η I` and `G^T B G = I` then
+* `dotProduct_transpose_mulVec_le_of_floor`: if `η > 0`, `B ⪰ η I` and `G^T B G = I` then
   `‖G^T x‖² ≤ ‖x‖² / η`.
 * For a minimizing pair `(E, lam)`, sign vectors in at most `N + 1` coordinates, `N ≥ 1000`,
   `ε = N^{-100}`, `ℓ = log(2N + 2)`, `1 ≤ V ≤ N`, a prior that is a probability law with
@@ -38,14 +38,15 @@ for such vectors, for the minimizing pairs of `SupportMin.lean`.
 
 * The paper's functions are obtained by fixing any opposite input. Here they are combinations
   of the coordinate functions of the chosen coordinates `m`. That the coordinates can be
-  chosen, at most `n + 1` of them, so that every opposite input is covered (the coordinate
-  projection is injective on the span of the sign vectors) is not formalized.
+  chosen, at most `n + 1` of them, so that every opposite input is covered is
+  `exists_spanning_columns` in `RegularMarginal.lean`.
 * Part (d) is stated with a test matrix `0 ≤ Π ≤ I` and the constant `10`; the paper's
   `tr[(E_ρ[e e^*] - 2I)₊]` is the case of the positive spectral projection, which is not
   formalized.
 * "`n` sufficiently large" is `N ≥ 1000`, and `V` enters through `1 ≤ V ≤ N`; the paper's
   `V = n^{2/3} / 10^4` is at least one for `n ≥ 10^6`.
-* The lemma is not assembled into one existence statement.
+* The lemma is assembled into one existence statement in `RegularMarginal.lean`
+  (`exists_isRegularMarginal`).
 -/
 
 namespace CommunicationComplexity.CubeRootRank
@@ -71,7 +72,7 @@ theorem spanEval_apply (u : ι → m → ℤ) (C : Matrix m k ℝ) (i : ι) (j :
   simp [spanEval, mulVec, dotProduct, castVec]
 
 omit [Fintype ι] [DecidableEq ι] [Fintype m] [DecidableEq m] in
-/-- If `B ⪰ η I` and `G^T B G = I` then `‖G^T x‖² ≤ ‖x‖² / η`: from `η G^T G ⪯ G^T B G = I`
+/-- If `η > 0`, `B ⪰ η I` and `G^T B G = I` then `‖G^T x‖² ≤ ‖x‖² / η`: from `η G^T G ⪯ G^T B G = I`
 and `G G^T ⪯ η⁻¹ I`. -/
 theorem dotProduct_transpose_mulVec_le_of_floor {n : Type*} [Fintype n] [DecidableEq n]
     {B : Matrix n n ℝ} {η : ℝ} (hη : 0 < η)

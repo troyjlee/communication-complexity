@@ -67,9 +67,11 @@ objective at `(E', lam(· | L))`, contradicting minimality.
   Neither fact is formalized or needed: the theorems hold for every choice `Fr` of frames.
 * "`n` sufficiently large" is `N ≥ 1000`, and the paper's `V = n/k` enters through
   `0 < V ≤ N`.
-* Not proved: `‖e(i)‖ ≤ n^{10}` (Part (b) as stated in the paper), the positive-part form of
-  Part (d), the fact that functions in the span of the rows are `F^T z`, and the assembly of
-  the lemma.
+* Not proved in this file: `‖e(i)‖ ≤ n^{10}` (Part (b) as stated in the paper) and the
+  representation `e = F^T z` of evaluation vectors in the span of the chosen coordinate
+  functions, which are in `Evaluation.lean`; the choice of the coordinates and the assembly
+  of the lemma, which are in `RegularMarginal.lean`. Not proved anywhere: the positive-part
+  form of Part (d).
 -/
 
 namespace CommunicationComplexity.CubeRootRank

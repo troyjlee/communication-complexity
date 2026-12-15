@@ -326,3 +326,9 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.spanEval_trace_mul_sub_two_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.spanEval_trace_mul_sub_two_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_spanning_columns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_spanning_columns
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_isRegularMarginal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_isRegularMarginal

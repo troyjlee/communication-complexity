@@ -219,10 +219,26 @@ Milestones 0–7 are those of the first plan,
     `Var_λ(e^T A e) ≤ 4 V tr(A²)` for symmetric `A` (Part (c),
     `IsSupportMin.spanEval_variance_le`), and `tr[Π (E_ρ[e e^T] - 2I)] ≤ 10 V · KL(ρ ‖ λ)` for
     laws `ρ` on `E` and `0 ≤ Π ≤ I` (Part (d), `IsSupportMin.spanEval_trace_mul_sub_two_le`).
-    Not formalized: the choice of at most `n + 1` coordinates that cover every opposite input,
-    the positive-part form of Part (d), uniqueness of `A_E` and independence of `Φ(E)` from
-    the lattice basis (the theorems hold for every choice of frames), and the assembly into
-    one existence statement; so the lemma is not yet proved in the paper's form.
+    **The preparation lemma, assembled** (`Bounds/CubeRootRank/RegularMarginal.lean`,
+    unconditional): **`CubeRootRank.exists_isRegularMarginal`**. For finite `X`, `Y`, a sign
+    matrix `S : X → Y → ℤ` (`|S x y| ≤ 1`) whose real matrix has rank at most `N + 1`,
+    `N ≥ 1000`, a probability law `π` on `X` (zero weights allowed) and `1 ≤ V ≤ N`, there is
+    a law `λ` on `X` vanishing where `π` vanishes with `IsRegularMarginal S π V N λ`:
+    `KL(λ ‖ π) ≤ 117 (N + 1) log(2N + 2) / V` and
+    `log(λ_x / π_x) ≤ 118 (N + 1) log(2N + 2) / V` where `λ_x > 0` (Part (a)); and for every
+    `k` and real `Y × k` matrix `C`, with `e(x) = C^T S_x` (combinations of the functions
+    `x ↦ S(x, y)` for all `y`) and `E_λ[e e^T] = I`: `‖e(x)‖² ≤ N^{20}` where `λ_x > 0` (Part
+    (b)), `Var_λ(e^T A e) ≤ 4 V tr(A²)` for symmetric `A` (Part (c)), and
+    `tr[Π (E_ρ[e e^T] - 2I)] ≤ 10 V · KL(ρ ‖ λ)` for laws `ρ` vanishing where `λ` vanishes and
+    `0 ≤ Π ≤ I` (Part (d)). The coordinates are `d ≤ N + 1` columns of which every column is a
+    real combination (`exists_spanning_columns`). The other margin is the statement for the
+    transposed matrix. Differences from the paper: `N ≥ 1000` for "`n` sufficiently large";
+    `V` is any real in `[1, N]` in place of `n / (10^4 n^{1/3})` (which lies in this range
+    for `n ≥ 10^6`); explicit constants `117`, `118`, `10`; Part (d) with a test matrix in
+    place of the positive part `tr[(E_ρ[e e^*] - 2I)₊]` (the case of the positive spectral
+    projection, not formalized). Uniqueness of `A_E` and independence of `Φ(E)` from the
+    lattice basis are not formalized and not needed. The lemma is not yet used: the later
+    sections of the paper are not formalized.
   - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
     unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
     points is positive definite for `a > 0` (`gaussGram_posDef`); the features are the columns of
