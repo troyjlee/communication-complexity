@@ -12,11 +12,10 @@ These examples test `CommunicationComplexity.Bounds.CubeRootRank.ObservationComp
   consists of the anchor alone (`a = 0`) in dimension one, with `W = 1` and `σ = 1`, the
   recursion `IsAnchorRec` is satisfied by `F_0 = 1`, `F_i = 1 + ρ` for `i ≥ 1`
   (the minimum is `ρ z²`);
-* **the pseudoinverse convention for a diagonal with zero entries** (`pinvDiag`, `residCost`):
-  in dimension one with `W = k = ρ = 1`, `a_t = 0`, the recursion forces `F_1 = 1` for `σ = 0`
-  (the coordinate is not charged) and `F_1 = 2` for `σ = 1` (the paper's setting), both
-  sequences being supplied by `exists_isAnchorRec`; for a positive diagonal the residual cost is
-  the one with the ordinary inverse;
+* **the residual cost for a positive diagonal** (`residCost`, `pinvDiag`): it is the paper's
+  `‖Σ⁻¹ (z - ∑ c_t a_t)‖²` with the inverse of the matrix `Σ`; in dimension one with
+  `W = k = ρ = 1`, `a_t = 0` and `σ = 1`, the sequence of `exists_isAnchorRec` has `F_1 = 2`;
+  `pinvDiag` is `0` at a zero entry and the inverse elsewhere;
 * refinement needs nonnegative weights: for signed weights the averaged conditional variance
   can increase;
 * least squares for `V = 0`: the projection is `0`;
@@ -87,12 +86,12 @@ example (k ρ : ℝ) :
     ring
   have hres : ∀ c : Unit → ℝ,
       residCost (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Unit) _ => 0) c z = z 0 ^ 2 := fun c => by
-    simp [residCost, pinvDiag]
+    simp [residCost]
   refine ⟨fun c => ?_, ⟨fun _ => 0, ?_⟩⟩
   · rw [hq, htc, hres, zero_add]
   · rw [hq, htc, hres, zero_add]
 
-/-! ### The pseudoinverse convention for a diagonal with zero entries -/
+/-! ### The residual cost for a positive diagonal -/
 
 namespace Diagonal
 
@@ -103,16 +102,15 @@ example : pinvDiag (fun _ : Unit => (0 : ℝ)) () = 0 ∧ pinvDiag (fun _ : Unit
 /-- The list `a_t = 0` in dimension one. -/
 def zeroList : Unit → Unit → ℝ := fun _ _ => 0
 
-/-- With `a_t = 0` and `z = 1` the residual `z - ∑ c_t a_t` is `1` for every `c`. For `σ = 0` it
-is not charged: the cost is `0`. -/
-theorem residCost_sigma_zero (c : Unit → ℝ) :
-    residCost (fun _ : Unit => (0 : ℝ)) zeroList c (fun _ => 1) = 0 :=
-  residCost_zero zeroList c _
-
-/-- For `σ = 1` the same residual is charged `1`, as in the paper. -/
+/-- With `a_t = 0` and `z = 1` the residual `z - ∑ c_t a_t` is `1` for every `c`; for `σ = 1`
+it is charged `1`, and for `σ = 2` it is charged `1/4`. -/
 theorem residCost_sigma_one (c : Unit → ℝ) :
     residCost (fun _ : Unit => (1 : ℝ)) zeroList c (fun _ => 1) = 1 := by
-  simp [residCost, pinvDiag, zeroList]
+  simp [residCost, zeroList]
+
+example (c : Unit → ℝ) :
+    residCost (fun _ : Unit => (2 : ℝ)) zeroList c (fun _ => 1) = 1 / 4 := by
+  norm_num [residCost, zeroList]
 
 /-- For a positive diagonal the cost is the paper's `‖Σ⁻¹ (z - ∑ c_t a_t)‖²` with the ordinary
 inverse of the matrix `Σ`; here `Σ = diag(2, 4)`. -/
@@ -136,22 +134,15 @@ theorem firstEntry {σ : ℝ} {x : ℝ}
     simp [tensorCost, hN, hpow_apply, dotProduct, mulVec]
   simpa [htc, hx, dotProduct, mulVec] using hc
 
-/-- **The convention is visible in the recursion.** `exists_isAnchorRec` accepts every diagonal.
-For `σ = 0` the coordinate is not charged and the recursion forces `F_1 = 1`; for `σ = 1` (the
-paper's setting, a positive diagonal) it forces `F_1 = 2`. By `IsAnchorRec.unique` these are the
-values for every sequence satisfying the recursion. -/
-theorem singular_and_regular :
-    (∃ F : ℕ → Matrix Unit Unit ℝ,
-      IsAnchorRec 1 1 1 (fun _ => 0) zeroList F ∧ F 1 () () = 1) ∧
-    (∃ F : ℕ → Matrix Unit Unit ℝ,
-      IsAnchorRec 1 1 1 (fun _ => 1) zeroList F ∧ F 1 () () = 2) := by
-  constructor
-  · obtain ⟨F, hF⟩ := exists_isAnchorRec (k := 1) (ρ := 1) zero_le_one zero_le_one
-      (W := (1 : Matrix Unit Unit ℝ)) transpose_one (fun _ => 0) zeroList
-    exact ⟨F, hF, by rw [firstEntry residCost_sigma_zero hF, add_zero]⟩
-  · obtain ⟨F, hF⟩ := exists_isAnchorRec (k := 1) (ρ := 1) zero_le_one zero_le_one
-      (W := (1 : Matrix Unit Unit ℝ)) transpose_one (fun _ => 1) zeroList
-    exact ⟨F, hF, by rw [firstEntry residCost_sigma_one hF]; norm_num⟩
+/-- **The recursion at a positive diagonal.** For `σ = 1` the sequence supplied by
+`exists_isAnchorRec` has `F_1 = 2`; by `IsAnchorRec.unique` this is the value for every sequence
+satisfying the recursion. -/
+theorem regular :
+    ∃ F : ℕ → Matrix Unit Unit ℝ,
+      IsAnchorRec 1 1 1 (fun _ => 1) zeroList F ∧ F 1 () () = 2 := by
+  obtain ⟨F, hF⟩ := exists_isAnchorRec (k := 1) (ρ := 1) zero_le_one zero_le_one
+    (W := (1 : Matrix Unit Unit ℝ)) transpose_one (σ := fun _ => 1) (fun _ => one_pos) zeroList
+  exact ⟨F, hF, by rw [firstEntry residCost_sigma_one hF]; norm_num⟩
 
 end Diagonal
 
@@ -282,7 +273,7 @@ theorem sigma_one (α : Fin 1) : 0 < (fun _ : Fin 1 => (1 : ℝ)) α ∧
 theorem exists_F2 : ∃ F : ℕ → Matrix (Fin 1) (Fin 1) ℝ,
     IsAnchorRec (cubeK 2) (((2 : ℕ) : ℝ) ^ 10) 1 (fun _ => 1) (anchorVec s2 ()) F :=
   exists_isAnchorRec (le_trans zero_le_one (cube_params (r := 2) (by norm_num)).1)
-    (by positivity) transpose_one _ _
+    (by positivity) transpose_one (fun _ => one_pos) _
 
 /-- The trace hypothesis holds in the instance: `tr F_1⁻¹ ≤ d = 1 ≤ D`. -/
 theorem trace_F2_le {F : ℕ → Matrix (Fin 1) (Fin 1) ℝ}
@@ -336,7 +327,8 @@ example : ∃ F : ℕ → Matrix (Fin 1) (Fin 1) ℝ,
         condVar (recObs 2 μ2 (fun i => anchorPoint s2 () v2 (R (i + 1))) 1 3)
             (fun y => ⟪u, anchorPoint s2 () v2 (R (3 + 1)) y⟫_ℝ) ≤ 658 * ‖u‖ ^ 2 := by
   obtain ⟨F, hF⟩ := exists_isAnchorRec (k := 1) (ρ := 1) zero_le_one zero_le_one
-    (W := (1 : Matrix (Fin 1) (Fin 1) ℝ)) transpose_one (fun _ => 1) (anchorVec s2 ())
+    (W := (1 : Matrix (Fin 1) (Fin 1) ℝ)) transpose_one (σ := fun _ => 1) (fun _ => one_pos)
+    (anchorVec s2 ())
   refine ⟨F, hF, fun R hR u => ?_⟩
   have hD : (F 1)⁻¹.trace ≤ 1 := by
     have h1 := hF.trace_inv_le_card zero_le_one zero_le_one le_rfl 1
@@ -466,7 +458,7 @@ theorem observationRequired :
   have hk : 0 ≤ cubeK 8 := by rw [cubeK_eight]; norm_num
   have hρ : (0 : ℝ) ≤ ((8 : ℕ) : ℝ) ^ 10 := by positivity
   obtain ⟨F, hF⟩ := exists_isAnchorRec hk hρ (W := (1 : Matrix (Fin 2) (Fin 2) ℝ)) transpose_one
-    (fun _ => 1) (anchorVec s 0)
+    (σ := fun _ => 1) (fun _ => one_pos) (anchorVec s 0)
   have hD : (F 1)⁻¹.trace ≤ cubeD 8 := by
     refine (hF.trace_inv_le_card hk hρ le_rfl 1).trans ?_
     norm_num [cubeD, cubeK_eight]

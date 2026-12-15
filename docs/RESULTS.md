@@ -385,7 +385,7 @@ Milestones 0–7 are those of the first plan,
     (`F_0 = W²`, `z^T F_{i+1} z = ‖W z‖² + min_c {k c^T N_i^{∘2} c + k² c^T N_i^{∘3} c +
     ρ ‖Σ⁻¹(z - ∑_t c_t a_t)‖²}`, `N_i = (a_t^T F_i a_{t'})`, minimum attained);
     **`exists_isAnchorRec`** (least squares as an orthogonal projection) gives existence for
-    `k, ρ ≥ 0` and symmetric `W`, and `IsAnchorRec.unique` uniqueness; under the same
+    `k, ρ ≥ 0`, symmetric `W` and a positive diagonal `σ`, and `IsAnchorRec.unique` uniqueness; under the same
     hypotheses `0 ⪯ F_i ⪯ F_{i+1}` (`IsAnchorRec.nonneg_and_le`, `IsAnchorRec.mono`), and if
     moreover `W ⪰ I` then `F_i ⪰ I` (`IsAnchorRec.one_le`; with `W = 0` the recursion has
     `F_0 = 0`).
@@ -401,10 +401,9 @@ Milestones 0–7 are those of the first plan,
     `R_i = F_i^{1/2}`. The contraction factor `8 (L/k)² = 8 · 10^{-8}` is `cube_params`.
     Differences from the paper: explicit constants (`r ≥ 2`, `112`); `F_i` characterized by a
     predicate; tensor norms written through Gram matrices; arbitrary roots of `F_i`; the
-    covariance bound as a quadratic form; in `IsAnchorRec` and its existence theorem `Σ⁻¹` is
-    the guarded coordinatewise pseudoinverse `pinvDiag`, so a coordinate with `σ_α = 0` is not
-    charged (outside the paper's setting; it is the inverse for a positive diagonal,
-    `residCost_eq_of_pos`). Not proved here: the hypothesis `tr F_1⁻¹ ≤ D` in the application
+    covariance bound as a quadratic form. The diagonal `Σ` is positive, as in the paper:
+    `exists_isAnchorRec` assumes `0 < σ` (its one-step lemma `exists_anchorStep` needs only
+    `σ_α ≠ 0`), and the residual cost is `‖Σ⁻¹(z - M_1)‖²` (`residCost_eq_of_pos`). Not proved here: the hypothesis `tr F_1⁻¹ ≤ D` in the application
     (step 7 of the plan). The checks include an `r = 8` instance with every hypothesis proved
     in which the constant observation fails Part (b).
   - **Truncation, choice of the next anchor and the number of updates**
@@ -430,7 +429,8 @@ Milestones 0–7 are those of the first plan,
     `B = O(n log²)`). **`exists_transport_stop`**, **`exists_transport_stop_logRatio`**: for an
     abstract state space with a step relation, the run itself is exported (a sequence from `s₀`
     of running states joined by legal updates, stopped at index `m`), `m` is at most this bound,
-    the final law is at most `ρ^m` times the initial one, and every row set `A` with positive final
+    and, for a per-update ratio `ρ ≥ 0`, the final law is at most `ρ^m` times the initial one;
+    for `ρ ≥ 1` (`exists_transport_stop_logRatio`) every row set `A` with positive final
     mass has `−log μ₀(A) ≤ (1 + 40(Λ+2) log(2B/log 2)) log ρ − log μ_final(A)`. Differences
     from the paper: the potential enters abstractly (affine in the row law, per-row bound `M`),
     and its bounds and `R > 1/2` while running are hypotheses; explicit constants (`4800`,

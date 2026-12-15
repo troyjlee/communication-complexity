@@ -69,8 +69,10 @@ the quantity `R` and a row law per state.
 The potential `F(μ_X, D)` and its bounds `(log 2) R ≤ F ≲ R log²(2n) + 1`, the bound
 `F_0 = O(n log²(2n))` on the initial potential, the bound `M = O(n log² n)` on the per-row
 contributions and the expected decrease `E_x[F(μ'_x, D'_x)] ≤ F(μ, D) - R/20` are not proved
-in this file; they are the inputs of the abstract statements, proved for `transportPot` in
-`TransportPotential.lean` and `TransportStep.lean`. The concrete states `(μ_X, D)` of the
+in this file; they are the inputs of the abstract statements. For `transportPot` the bounds
+`(log 2) R ≤ F ≤ 320 log²(2n) R + 1` are in `TransportPotential.lean`, the expected decrease in
+`TransportStep.lean`, and the per-row bound `320 log²(2n) d + 1` (which also bounds the initial
+potential) is `abs_transportRowPot_le` in `TransportRectangle.lean`. The concrete states `(μ_X, D)` of the
 iteration and the assembly of the lemma are in `TransportRectangle.lean`.
 -/
 

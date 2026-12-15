@@ -26,8 +26,9 @@ As in `TransportPotential.lean`. `D` enters through a factor `U` with `U U^T = D
   For `Q = 0` it says that the term does not increase.
 * `transportLogDet_eq`: the determinant identity on the output space,
   `log det(1 + λ^{-2} (J U)^T (J U)) = log det(1 + λ^{-2} J U U^T J^T)`
-  (Mathlib's `Matrix.det_one_add_mul_comm`); `transportPot_congr`: `F` depends on `U` only
-  through `U U^T`.
+  (Mathlib's `Matrix.det_one_add_mul_comm`); `transportPot_congr`: among factors with the same
+  number of columns, `F` depends on `U` only through `U U^T` (the number of columns fixes `L`,
+  the `a_j` and the `λ_j`; padding `U` with zero columns changes `F`).
 * `pot_mul_inv_mul_transpose_eq`: `U (1 + c U^T G U)⁻¹ U^T = (D + c G)⁻¹` when `U U^T = D⁻¹`;
   this is the paper's `D'^{-1} = U (I + λ_L^{-2} A_x)^{-1} U`.
 * `transportLogDet_le_of_mul_transpose`: the drop of one term.
@@ -40,8 +41,8 @@ As in `TransportPotential.lean`. `D` enters through a factor `U` with `U U^T = D
 ## Differences from the paper
 
 * `D` is any positive definite matrix (the paper has `D ⪰ I`, which the step does not use), and
-  `U`, `U'_x` are any factors with `U U^T = D⁻¹`, `U'_x U'_x^T = D'_x⁻¹`; the paper has
-  `U = D^{-1/2}`. The ranks `r_j` are those of the given `U`.
+  `U`, `U'_x` are any square (`d × d`) factors with `U U^T = D⁻¹`, `U'_x U'_x^T = D'_x⁻¹`; the
+  paper has `U = D^{-1/2}`. The ranks `r_j` are those of the given `U`.
 * The hypothesis `μ_X{i : P_{i0} ≠ 0} > 1/2` is replaced by its consequence `r_0 > 1/2`
   (`half_lt_scaleRank_zero`), and the maximizing index `j ≤ L` is a hypothesis, as in
   `scaleProj_overlap_ge`; `j < L` is a conclusion. `d ≥ 1` is not assumed: it follows from
