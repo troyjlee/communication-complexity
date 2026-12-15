@@ -84,9 +84,9 @@ Also proved: `GoodAnchor.of_fintype` (inequality (7) for lists indexed by any fi
 ## Not proved
 
 Nothing of the lemma is left open. Singular coordinates exist (`exists_singularCoords`) and
-their vectors are evaluation vectors (`SingularCoords.u_eq_spanEval`), but the variance
-hypotheses are not yet derived from `exists_isRegularMarginal` (the laws `μ`, `ν` would have
-to be regular marginal laws for both margins, which is part of the final assembly).
+their vectors are evaluation vectors (`SingularCoords.u_eq_spanEval`); the variance
+hypotheses are derived from Part (c) of `exists_isRegularMarginal` for both margins in the
+assembly (`exists_preparedCoords` in `PreparedCoordinates.lean`, with `4V`).
 -/
 
 namespace CommunicationComplexity.CubeRootRank

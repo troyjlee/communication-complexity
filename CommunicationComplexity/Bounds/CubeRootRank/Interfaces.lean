@@ -27,7 +27,8 @@ itself: restricting to supports and merging duplicate rows and columns can lower
 to that of a constant matrix, and the paper's parameters are functions of `n`.
 
 `Bounds/CubeRootRank/Reduction.lean` proves
-`PreparedRectBound → WeightedRectBound → MainBound`. Neither hypothesis is proved yet.
+`PreparedRectBound → WeightedRectBound → MainBound`, and `ProductRectangle.lean` proves
+`PreparedRectBound` (`preparedRectBound`), hence `MainBound` (`mainBound`).
 -/
 
 namespace CommunicationComplexity.CubeRootRank

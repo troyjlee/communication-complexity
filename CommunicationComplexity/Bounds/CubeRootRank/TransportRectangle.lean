@@ -100,8 +100,9 @@ chosen so far (repetitions allowed) and a square matrix `U` with `U U^T = D⁻¹
 
 Nothing of the lemma is left open; the threshold `2^130` for "`n` sufficiently large" is proved
 (`transport_size_of_le`), not optimized. Its hypotheses on the observations (`I(Y; Z_x) ≤ b` and the
-trace bound at every anchor `x`) are inputs, to be discharged where the lemma is applied (step 7
-of the plan: the local interpolation estimate from the prediction lemmas).
+trace bound at every anchor `x`) are inputs; the application in `ProductRectangle.lean`
+(`exists_rect_of_rowAnchors`) discharges them from the prediction lemmas (`SignRefinement.lean`,
+`AnchorInterpolation.lean`).
 -/
 
 namespace CommunicationComplexity.CubeRootRank

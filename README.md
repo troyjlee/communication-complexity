@@ -55,6 +55,11 @@ All names are in the `CommunicationComplexity` namespace.
   (`GreaterThan.gt_publicCoin_theta`, `GreaterThan.gt_separation`).
 - Lovett's bound: every Boolean matrix whose `±1` form has real rank `r` has a deterministic
   protocol of depth at most `2881 √(r + 1) log₂ (r + 2)` (`exists_hasProtocol_sqrt_rank`).
+- The cube-root rank bound (Song–Zhang,
+  [2612.01226](https://hexagonmath.org/pdf/2612.01226v1)): one absolute constant `C` such that
+  every Boolean matrix whose `0/1` form has real rank `r ≥ 1` has a deterministic protocol of
+  cost at most `C r^{1/3} log⁷(2r)` and, under every product distribution, a monochromatic
+  rectangle of mass at least `exp(−C r^{1/3} log⁷(2r))` (`CubeRootRank.mainBound`).
 - Deterministic communication against the partition number (Göös–Pitassi–Watson):
   `D ≥ Ω̃(log^{1.5} χ)` and `D ≥ Ω̃(log² χ₁)` for explicit families (`Partition.gpwTheorem1`,
   `Partition.gpwTheorem2`), with the Raz–McKenzie simulation theorem
@@ -125,7 +130,7 @@ matter of interpretation; the plans and the docstrings record each choice.
 ## How this was built
 
 Troy Lee directed the work. The Lean code was written by Claude (Anthropic) in Claude Code and
-audited by Codex (OpenAI), between 4 and 15 November 2026.
+audited by Codex (OpenAI), between 4 November and 16 December 2026.
 
 - **Plans.** Each group of results began with a plan in [`docs/plans/`](docs/plans/): the target
   statements with their constants, the route through the source proof, the Mathlib API to reuse,

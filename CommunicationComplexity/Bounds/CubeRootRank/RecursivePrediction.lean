@@ -69,9 +69,12 @@ anchor, so `S_y = ⟨s_{t₀}, v_y⟩` and `a_t = anchorVec s t₀ t = (s_{t₀}
   (`exists_anchorStep`, one step, needs only `σ_α ≠ 0`), and `IsAnchorRec.exists_step`,
   `IsAnchorRec.recObs_bounds`, `recursivePrediction` and `recursivePrediction_sqrt` assume
   `0 < σ ≤ 1`. The definitions `residCost` and `IsAnchorRec` are made for every `σ`, by the
-  formula with `/ σ_α`; for a diagonal with zero entries their values rest on Lean's `x / 0 = 0`
-  and are not used: no theorem about them has content there (`residCost_nonneg` and
-  `IsAnchorRec.unique` hold whatever the values of the cost are). The construction of
+  formula with `/ σ_α`; for a diagonal with zero entries their values rest on Lean's
+  `x / 0 = 0` (a zero entry contributes nothing to the residual cost), a case the paper does
+  not consider and the existence and prediction theorems exclude. The theorems stated for
+  every `σ` still apply under this convention: `residCost_nonneg`, and `IsAnchorRec.unique`,
+  which determines any recursion supplied for such a `σ` (for `σ = (1/2, 0)`, `W = I`, `k = 0`,
+  `ρ = 1` and the single vector `a = 0` it forces `(F_1)_{00} = 5`). The construction of
   `exists_anchorStep` takes reciprocals only of nonzero numbers: the diagonal through `pinvDiag`
   (equal to `1 / σ_α` there, `residCost_eq_of_ne_zero`), and the least-squares projection of
   `exists_proj_leastSquares` through `pinvDiag` on the eigenvalues of `V V^T`.
@@ -102,8 +105,8 @@ anchor, so `S_y = ⟨s_{t₀}, v_y⟩` and `a_t = anchorVec s t₀ t = (s_{t₀}
 
 Nothing of the lemma is missing. Not proved: the identity
 `‖(F^{1/2})^{⊗2} M_2‖² = c^T N^{∘2} c` for the quadratic tensor term and
-`(F⁻¹)^{1/2} = (F^{1/2})⁻¹` (see above); that the hypothesis `tr F_1⁻¹ ≤ D` holds in the
-application (it is discharged in the paper's Lemma 3.13; here only `tr F_i⁻¹ ≤ d`).
+`(F⁻¹)^{1/2} = (F^{1/2})⁻¹` (see above). The hypothesis `tr F_1⁻¹ ≤ D` is discharged in the
+application by `anchorRec_trace_le` (`AnchorTrace.lean`, the paper's (48)–(54)).
 -/
 
 namespace CommunicationComplexity.CubeRootRank

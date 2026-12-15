@@ -224,6 +224,12 @@ import CommunicationComplexity.Bounds.CubeRootRank.JointObservation
 import CommunicationComplexity.Bounds.CubeRootRank.PosteriorSelection
 import CommunicationComplexity.Bounds.CubeRootRank.TerminalRectangle
 import CommunicationComplexity.Bounds.CubeRootRank.TransportRectangle
+import CommunicationComplexity.Bounds.CubeRootRank.AnchorTrace
+import CommunicationComplexity.Bounds.CubeRootRank.SignRefinement
+import CommunicationComplexity.Bounds.CubeRootRank.AnchorInterpolation
+import CommunicationComplexity.Bounds.CubeRootRank.AnchorSelection
+import CommunicationComplexity.Bounds.CubeRootRank.PreparedCoordinates
+import CommunicationComplexity.Bounds.CubeRootRank.ProductRectangle
 
 /-!
 # Communication complexity

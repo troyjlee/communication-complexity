@@ -28,7 +28,7 @@ As in `TransportPotential.lean`. `D` enters through a factor `U` with `U U^T = D
   `log det(1 + λ^{-2} (J U)^T (J U)) = log det(1 + λ^{-2} J U U^T J^T)`
   (Mathlib's `Matrix.det_one_add_mul_comm`); `transportPot_congr`: among factors with the same
   number of columns, `F` depends on `U` only through `U U^T` (the number of columns fixes `L`,
-  the `a_j` and the `λ_j`; padding `U` with zero columns changes `F`).
+  the `a_j` and the `λ_j`; padding `U` with zero columns can change `F`).
 * `pot_mul_inv_mul_transpose_eq`: `U (1 + c U^T G U)⁻¹ U^T = (D + c G)⁻¹` when `U U^T = D⁻¹`;
   this is the paper's `D'^{-1} = U (I + λ_L^{-2} A_x)^{-1} U`.
 * `transportLogDet_le_of_mul_transpose`: the drop of one term.

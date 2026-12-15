@@ -122,8 +122,9 @@ Milestones 0–7 are those of the first plan,
     (`Bounds/LowRankCleanup.lean`), and a rank-sensitive Nisan–Wigderson protocol with
     binary-search exits (`SqrtRank.nisanWigdersonBound`).
 
-- **The Song–Zhang cube-root rank bound, conditionally** ([plan](plans/CUBE_ROOT_RANK_PLAN.md)).
-  Done so far: the first milestone (rectangles ⇒ protocols), analytic milestone 1 (the
+- **The Song–Zhang cube-root rank bound** ([plan](plans/CUBE_ROOT_RANK_PLAN.md)), proved:
+  **`CubeRootRank.mainBound`** (Theorem 3.1) and **`CubeRootRank.preparedRectBound`** (Lemma 3.13
+  in the prepared form). The parts: the first milestone (rectangles ⇒ protocols), analytic milestone 1 (the
   preparation lemma, assembled as `exists_isRegularMarginal`, with Part (d) in a test-matrix
   form), analytic milestone 2 (singular coordinates, the mixed identity and the anchor lemma
   `exists_goodAnchors`), analytic milestone 3 (one observation for all binary linear tests and
@@ -131,12 +132,12 @@ Milestones 0–7 are those of the first plan,
   (`interp_anchor_bounds`, `scaleProj_overlap_ge`, and the potential `transportPot` with its
   bounds), analytic milestone 6 (Lemma 3.11, `exists_transport_rectangle`, assembled from the
   one-step decrease `transportPot_step`, the truncation and update count, and the terminal
-  rectangle `exists_terminal_rectangle`), and the second early
-  prototype (the finite Gaussian Gram representation). The rectangle lemma itself
-  (`PreparedRectBound`) is **not** proved:
-  - `CubeRootRank.MainBound` (the target): one constant `C` with `D(f) ≤ C r^{1/3} (ln 2r)^7` and
-    a monochromatic rectangle of mass `≥ exp(-C r^{1/3} (ln 2r)^7)` under every product
-    distribution, where `r ≥ 1` is the real rank of the `0/1` matrix;
+  rectangle `exists_terminal_rectangle`), the second early prototype (the finite Gaussian Gram
+  representation), and analytic milestone 7 (the assembly of Lemma 3.13, last entry below):
+  - **`CubeRootRank.mainBound`**, unconditional, proves the target `CubeRootRank.MainBound`: one
+    constant `C` with `D(f) ≤ C r^{1/3} (ln 2r)^7` and a monochromatic rectangle of mass
+    `≥ exp(-C r^{1/3} (ln 2r)^7)` under every product distribution, where `r ≥ 1` is the real
+    rank of the `0/1` matrix;
   - **`CubeRootRank.mainBound_of_weightedRectBound`**, `mainBound_of_preparedRectBound`: the
     target follows from the rectangle lemma for large rank bounds (`WeightedRectBound`), or from
     its form for full-support marginals and distinct rows and columns (`PreparedRectBound`).
@@ -244,8 +245,8 @@ Milestones 0–7 are those of the first plan,
     for `n ≥ 10^6`); explicit constants `117`, `118`, `10`; Part (d) with a test matrix in
     place of the positive part `tr[(E_ρ[e e^*] - 2I)₊]` (the case of the positive spectral
     projection, not formalized). Uniqueness of `A_E` and independence of `Φ(E)` from the
-    lattice basis are not formalized and not needed. The downstream argument does not yet use
-    the regular marginal law.
+    lattice basis are not formalized and not needed. The assembly (`preparedRectBound`) uses
+    Parts (a), (b) and (c).
   - **Singular coordinates, the mixed identity and the anchor lemma**
     (`Bounds/CubeRootRank/SingularCoordinates.lean`, `SingularExistence.lean`, `NuclearNorm.lean`,
     `TraceSeparation.lean`,
@@ -276,8 +277,8 @@ Milestones 0–7 are those of the first plan,
     rather than at its mean under the mixture, and Cauchy–Schwarz is used without square roots,
     so the constants inside the proof differ (the constant `10^5` of the statement is the
     paper's). If `r ≤ 10^5 V` every anchor satisfies the inequality (`goodAnchor_of_le`). The
-    lemma is not yet used by later sections, and its variance hypotheses are not yet derived
-    from `exists_isRegularMarginal`.
+    assembly derives the variance hypotheses from Part (c) of `exists_isRegularMarginal`
+    (`exists_preparedCoords`, with `4V`).
   - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
     unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
     points is positive definite for `a > 0` (`gaussGram_posDef`); the features are the columns of
@@ -403,8 +404,8 @@ Milestones 0–7 are those of the first plan,
     predicate; tensor norms written through Gram matrices; arbitrary roots of `F_i`; the
     covariance bound as a quadratic form. The diagonal `Σ` is positive, as in the paper:
     `exists_isAnchorRec` assumes `0 < σ` (its one-step lemma `exists_anchorStep` needs only
-    `σ_α ≠ 0`), and the residual cost is `‖Σ⁻¹(z - M_1)‖²` (`residCost_eq_of_pos`). Not proved here: the hypothesis `tr F_1⁻¹ ≤ D` in the application
-    (step 7 of the plan). The checks include an `r = 8` instance with every hypothesis proved
+    `σ_α ≠ 0`), and the residual cost is `‖Σ⁻¹(z - M_1)‖²` (`residCost_eq_of_pos`). In the application the hypothesis `tr F_1⁻¹ ≤ D` is proved by
+    `anchorRec_trace_le` (the assembly, last entry below). The checks include an `r = 8` instance with every hypothesis proved
     in which the constant observation fails Part (b).
   - **Truncation, choice of the next anchor and the number of updates**
     (`Bounds/CubeRootRank/TransportTruncation.lean`, `TransportIteration.lean`; the middle of the
@@ -479,9 +480,57 @@ Milestones 0–7 are those of the first plan,
     condition; `‖s_i‖ ≤ 1` and `t ≥ 1` (the paper: unit rows, `t ∈ [1, n]`), and
     `C ≤ C_0 log^{K_0}(2n)` is not needed; `d ≥ 1` and `b ≥ 0` are derived; the Hilbert–Schmidt
     bound in squared trace form; `U` any square factor of `D⁻¹`; the per-update ratio bounded by
-    `exp(4800 (1 + C²) t log²(2n))` in place of `8 N n^{40}`. Not proved here: the hypotheses on
-    the observations, which step 7 of the plan supplies. The checks prove every hypothesis of an
+    `exp(4800 (1 + C²) t log²(2n))` in place of `8 N n^{40}`. The hypotheses on the observations
+    are supplied in the assembly (last entry below). The checks prove every hypothesis of an
     instance (`n = 1024`, `d = 1`, one row, perfect observations; the rectangle is nonempty).
+  - **Lemma 3.13 and the main theorem, assembled** (`Bounds/CubeRootRank/AnchorTrace.lean`,
+    `SignRefinement.lean`, `AnchorInterpolation.lean`, `AnchorSelection.lean`,
+    `PreparedCoordinates.lean`, `ProductRectangle.lean`; the proof of the paper's lemma "A
+    monochromatic rectangle under a product law" and of Theorem 3.1; analytic milestone 7).
+    **`anchorRec_trace_le`** ((48)–(54)): at an anchor `x₀` satisfying inequality (7)
+    (`GoodAnchor σ w V Q x₀`, `V ≥ 0`, `Q ⪰ 0`), with `σ > 0`, `∑ σ² = 1`, `W` symmetric,
+    `W² = I + Σ⁻¹QΣ⁻¹ + Σ⁻²/r`, `k > 0`, `ρ ≥ 1` and `F` the recursion `IsAnchorRec k ρ W σ a F`
+    for `a_t = (s_{x₀} - s_t)/2`, `s_t = Σ w_t`:
+    `tr F_1⁻¹ ≤ 2·10^5 (4V + 2√r + 2 + r/k) + 2`; with `V = 4n/k`, `r ≤ n + 1` and
+    `n ≥ 2^130` this is at most `D_0 = 10^8 n/k` (`cube_trace_param_le`). `GoodAnchor.comp`
+    restricts (7) to a subfamily of rows. **`signObs`** refines an observation by the sign
+    `⟨s₀, v_Y⟩ = ±1`: for nonnegative weights of total mass one it costs at most `log 2` nats
+    (`mutualInfo_signObs_le`), its averaged posterior covariance `C` satisfies `C s₀ = 0`
+    (`posteriorCov_signObs_mulVec`), and if every linear test of `⟨s_{t₀}, v⟩ (R⁻¹)^T v` has
+    averaged posterior variance at most `ε‖u‖²` (`R` invertible) then `C ⪯ ε R^T R`
+    (`dotProduct_posteriorCov_signObs_le`). **`trace_interp_le`** ((55)): for `n ≥ 2`,
+    `d = |ι| ≤ n + 1`, distinct rows, `W ⪰ I` with `∑_α (z_α/σ_α)² ≤ d ‖Wz‖²`, the recursion
+    with `k = 10^4 n^{1/3}`, `ρ = n^{10}`, and `C ⪰ 0` with `C s_{x₀} = 0` and `C ⪯ ε F_l`
+    (`l = ⌈log n⌉ + 1`, `cubeDepth`): `tr[J_{x₀,t} C J_{x₀,t}^T] ≤ 4εd` at the common scale
+    `t = 64k(2h+1)`, `h = ⌈(2l+1) log(n^{12}) / log 8⌉` (`cubeScale`, `cubeBranch`), through
+    the Gram expansion with `P = n^{12}`. `anchorW σ Q = (I + Σ⁻¹QΣ⁻¹ + Σ⁻²/r)^{1/2}` is
+    symmetric with `W ⪰ I` and `Σ⁻² ⪯ rW²`, and `‖W s_x‖² > 17` has mass at most `1/8`
+    (`sum_filter_anchorW_le`). **`exists_preparedCoords`**: for a `±1` matrix of real rank at
+    most `n + 1` and regular marginal laws of `S` and `S^T` (same `V`, `n`), the restriction to
+    their positive supports has singular coordinates with `r ≤ n + 1` coordinates
+    (`SingularCoords.le_rank`: `r` is at most the rank), the variance hypotheses of
+    `exists_goodAnchors` with `4V`, and squared norms at most `n^{20}`. A Boolean matrix of real
+    rank `r` with distinct rows (columns) has at most `2^r` of them (`card_le_two_pow_rank`,
+    `card_le_two_pow_rank_swap`). **`exists_rect_of_rowAnchors`**: for `n ≥ 2^130`, at most
+    `2^n` columns, singular coordinates with `r ≤ n + 1`, `‖v_y‖ ≤ n^{10}`, `Q ⪰ 0` of trace
+    one and good anchors (with `V = 4n/k`) of row mass at least `3/4`, some rectangle on which
+    `S` is constant has positive mass and
+    `-log(μ(A) ν(B)) ≤ 504000000 · 18 · t log⁵(2n) + 560000 (112 k log³(2n) + log 2) log³(2n)
+    + 8 + log 2` with `t = cubeScale n`. **`preparedRectBound`** proves `PreparedRectBound` with
+    `C = 10^18` and `n₀ = 2^130`: both marginals are regularized with `V = n/k`, the anchor lemma
+    chooses the margin (the column case is the row case for `S^T`, `SingularCoords.swap`), and
+    the rectangle is moved back to the original law by the log-likelihood bound of Part (a)
+    (`sum_le_exp_mul_sum`); the total is at most `10^18 n^{1/3} log⁷(2n)` (`cube_final_le`).
+    **`mainBound`** = `mainBound_of_preparedRectBound preparedRectBound`. Differences from the
+    paper: explicit constants and the threshold `n ≥ 2^130` for "n sufficiently large"; the
+    rows kept are one representative of each class of equal sign rows among the good anchors
+    with `‖W s_x‖² ≤ 17` (the paper identifies the classes), with the row law conditioned on
+    them and pushed to the classes (`classLaw`); `t = cubeScale n ≤ 5000 k log²(2n)`
+    (`cubeScale_le`) in place of `O(k log²(2n))`; the bound `Σ⁻¹ ⪯ √d W` is used only through
+    `Σ⁻² ⪯ d W²`; the covariance after the sign is revealed is bounded as a quadratic form,
+    `C ⪯ 4 n^{-10} F_l`, not through `F_l^{-1/2}`. The checks
+    (`CommunicationComplexityChecks/CubeRootRankMain.lean`) restate the headline statements and
+    apply the main theorem at `0/1` rank one.
 
 - **Randomized connectivity** ([plan](plans/RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:
   - **`bconnRandomizedLowerBound`** (Theorem 5.1): there are `a > 0` and `n₀` such that every
