@@ -504,9 +504,12 @@ Milestones 0–7 are those of the first plan,
     with `k = 10^4 n^{1/3}`, `ρ = n^{10}`, and `C ⪰ 0` with `C s_{x₀} = 0` and `C ⪯ ε F_l`
     (`l = ⌈log n⌉ + 1`, `cubeDepth`): `tr[J_{x₀,t} C J_{x₀,t}^T] ≤ 4εd` at the common scale
     `t = 64k(2h+1)`, `h = ⌈(2l+1) log(n^{12}) / log 8⌉` (`cubeScale`, `cubeBranch`), through
-    the Gram expansion with `P = n^{12}`. For `σ > 0` (assumed by every theorem about it),
-    `anchorW σ Q = (I + Σ⁻¹QΣ⁻¹ + Σ⁻²/r)^{1/2}` is symmetric with `W ⪰ I` and `Σ⁻² ⪯ rW²`, and `‖W s_x‖² > 17` has mass at most `1/8`
-    (`sum_filter_anchorW_le`). **`exists_preparedCoords`**: for a `±1` matrix of real rank at
+    the Gram expansion with `P = n^{12}`. For `σ > 0` (assumed by every theorem about it) and
+    `Q ⪰ 0`, `anchorW σ Q = (I + Σ⁻¹QΣ⁻¹ + Σ⁻²/r)^{1/2}` is symmetric with `W ⪰ I` and
+    `Σ⁻² ⪯ rW²`. For singular coordinates (`σ` their singular values, `μ` their row law,
+    `s_x = Σ u_x`) and `Q ⪰ 0` of trace one, the rows with `‖W s_x‖² > 17` have `μ`-mass at
+    most `1/8` (`sum_filter_anchorW_le`; Markov's inequality, `E_μ ‖W s_x‖² = 3`).
+    **`exists_preparedCoords`**: for a `±1` matrix of real rank at
     most `n + 1` and regular marginal laws of `S` and `S^T` (same `V`, `n`), the restriction to
     their positive supports has singular coordinates with `r ≤ n + 1` coordinates
     (`SingularCoords.le_rank`: `r` is at most the rank), the variance hypotheses of
