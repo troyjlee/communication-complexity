@@ -211,6 +211,10 @@ import CommunicationComplexity.Bounds.CubeRootRank.AnchorEstimate
 import CommunicationComplexity.Bounds.CubeRootRank.Interpolation
 import CommunicationComplexity.Bounds.CubeRootRank.ProjectionOverlap
 import CommunicationComplexity.Bounds.CubeRootRank.OverlapScale
+import CommunicationComplexity.Bounds.CubeRootRank.Prediction
+import CommunicationComplexity.Bounds.CubeRootRank.PredictionInformation
+import CommunicationComplexity.Bounds.CubeRootRank.ObservationCompose
+import CommunicationComplexity.Bounds.CubeRootRank.RecursivePrediction
 
 /-!
 # Communication complexity
