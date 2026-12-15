@@ -195,8 +195,19 @@ Milestones 0–7 are those of the first plan,
     `ℓ = log(2N + 2)`, `0 < V ≤ N`, `∑ π_i ≤ 1`, **and the hypothesis `KL(λ ‖ π) ≤ N²`**:
     `E_λ[z z^T] ⪰ N^{-16} I` (`IsSupportMin.posSemidef_moment_sub`), and Parts (c) and (d)
     hold for the minimizing pair without a floor hypothesis (`IsSupportMin.variance_le`,
-    `IsSupportMin.trace_mul_sub_two_le`). The hypothesis on `KL` stands for the paper's Part
-    (a) bound, which is not formalized (it needs `0 ≤ Φ ≤ 8 d ℓ`). Also not formalized:
+    `IsSupportMin.trace_mul_sub_two_le`). **The bounds on the potential and Part (a)**
+    (`Bounds/CubeRootRank/PotentialBounds.lean`): `6 d ℓ ≤ Φ(E)` for every frame
+    (`SupportFrame.six_mul_le_pot`), and for sign vectors (`|u_i a| ≤ 1`) in at most `N + 1`
+    coordinates with `ℓ = log(2N + 2)`, `Φ(E) ≤ 8 d ℓ` (`SupportFrame.pot_le`; the proof uses
+    the integer Gram matrix of the lattice basis in place of the paper's Hadamard bound). For
+    a minimizing pair, sign vectors, `N ≥ 1`, `ε = N^{-100}`, `V > 0` and a prior with
+    `π_i > 0`, `∑ π_i = 1`: `KL(λ ‖ π) ≤ 117 (N + 1) log(2N + 2) / V`
+    (`IsSupportMin.klSum_le`) and `log(λ_i / π_i) ≤ 118 (N + 1) log(2N + 2) / V` on `E`
+    (`IsSupportMin.log_div_le`); this is the paper's `O(k log 2n)` with `k = n / V`. For
+    `N ≥ 1000` and `1 ≤ V ≤ N` this gives `KL(λ ‖ π) ≤ N²`, so the floor
+    `E_λ[z z^T] ⪰ N^{-16} I` holds with no hypothesis on `KL`
+    (`IsSupportMin.posSemidef_moment_sub_of_sign`). The paper's `V = n^{2/3} / 10^4` is at
+    least one only for `n ≥ 10^6`. Not formalized:
     `‖e(i)‖ ≤ n^{10}`, the positive-part form of Part (d), uniqueness of `A_E` and independence
     of `Φ(E)` from the lattice basis (the theorems hold for every choice of frames), and the
     assembly; so the lemma is not yet proved in the paper's form.

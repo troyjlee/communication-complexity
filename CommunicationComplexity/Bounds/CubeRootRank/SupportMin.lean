@@ -58,9 +58,11 @@ objective at `(E', lam(· | L))`, contradicting minimality.
 ## Differences from the paper, and what is not proved
 
 * The hypothesis `KL(lam ‖ π) ≤ N²` stands for the paper's Part (a) bound
-  `KL(λ ‖ π) = O(k log 2n)`, which needs `0 ≤ Φ(E) ≤ 8 d ℓ` and is not formalized. So the
-  floor, and with it Parts (c) and (d), are proved for a minimizing pair **under this
-  hypothesis**.
+  `KL(λ ‖ π) = O(k log 2n)`, which needs `0 ≤ Φ(E) ≤ 8 d ℓ`. In this file the floor, and with
+  it Parts (c) and (d), are proved for a minimizing pair **under this hypothesis**.
+  `PotentialBounds.lean` proves the bounds on `Φ` and derives the hypothesis for sign vectors,
+  a probability prior and `V ≥ 1` (`IsSupportMin.klSum_le_sq`,
+  `IsSupportMin.posSemidef_moment_sub_of_sign`).
 * The paper's `A_E` is the unique maximizer and `Φ(E)` does not depend on the lattice basis.
   Neither fact is formalized or needed: the theorems hold for every choice `Fr` of frames.
 * "`n` sufficiently large" is `N ≥ 1000`, and the paper's `V = n/k` enters through

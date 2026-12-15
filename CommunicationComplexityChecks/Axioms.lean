@@ -287,3 +287,27 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.SupportFrame.dim_le_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SupportFrame.dim_le_card
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SupportFrame.six_mul_le_pot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SupportFrame.six_mul_le_pot
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SupportFrame.pot_le_of_sign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SupportFrame.pot_le_of_sign
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SupportFrame.pot_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SupportFrame.pot_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.regPot_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.regPot_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.klSum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.klSum_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.log_div_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.log_div_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.klSum_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.klSum_le_sq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsSupportMin.posSemidef_moment_sub_of_sign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsSupportMin.posSemidef_moment_sub_of_sign
