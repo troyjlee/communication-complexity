@@ -332,3 +332,48 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.exists_isRegularMarginal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_isRegularMarginal
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SingularCoords.sum_sigma_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SingularCoords.sum_sigma_sq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SingularCoords.sum_sigma_mul_u_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SingularCoords.sum_sigma_mul_u_sq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SingularCoords.mixed_identity_single' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SingularCoords.mixed_identity_single
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SingularCoords.mixed_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SingularCoords.mixed_identity
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_polar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_polar
+
+/-- info: 'CommunicationComplexity.CubeRootRank.nuclearNorm_eq_trace_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.nuclearNorm_eq_trace_sqrt
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_mem_quadForm_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_mem_quadForm_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.AnchorFamily.false_of_joint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.AnchorFamily.false_of_joint
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_family_of_not_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_family_of_not_good
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_joint_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_joint_family
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_goodAnchors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_goodAnchors
+
+/-- info: 'CommunicationComplexity.CubeRootRank.GoodAnchor.of_fintype' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.GoodAnchor.of_fintype
+
+/-- info: 'CommunicationComplexity.CubeRootRank.goodAnchor_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.goodAnchor_of_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_singularCoords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_singularCoords
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SingularCoords.u_eq_spanEval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SingularCoords.u_eq_spanEval

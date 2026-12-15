@@ -53,14 +53,17 @@ matrices and finite laws, with no lattices.
 ## Differences from the paper, and what is not proved
 
 * "`n` sufficiently large" is `N ≥ 1000`; the paper's `V = n/k` enters only through
-  `0 < V ≤ N`; the paper's `KL(λ ‖ π) = O(k log 2n)` (Part (a), not formalized) enters only
-  through the hypothesis `KL(λ ‖ π) ≤ N²`.
+  `0 < V ≤ N`; the paper's `KL(λ ‖ π) = O(k log 2n)` (Part (a); proved with explicit constants as
+  `IsSupportMin.klSum_le` in `PotentialBounds.lean`) enters here only through the hypothesis
+  `KL(λ ‖ π) ≤ N²`.
 * The contradiction itself needs the minimization over supports. That, the bound
   `‖z_i‖² ≤ d` in normalized coordinates and the identification of `R`, `Φ` with the lattice
   objects are in `SupportMin.lean`, where `B ⪰ n^{-16} I` is proved for a minimizing pair
   (`IsSupportMin.posSemidef_moment_sub`), there under the hypothesis `KL(λ ‖ π) ≤ N²`, which
   `PotentialBounds.lean` removes. The bound `‖e(i)‖ ≤ n^{10}` for evaluation vectors in the
-  span of the chosen coordinate functions is in `Evaluation.lean`.
+  span of the chosen coordinate functions is in `Evaluation.lean`, and the assembled lemma is
+  `exists_isRegularMarginal` in `RegularMarginal.lean` (the positive-part form of Part (d) is
+  not formalized).
 -/
 
 namespace CommunicationComplexity.CubeRootRank

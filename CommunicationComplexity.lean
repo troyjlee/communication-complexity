@@ -202,6 +202,12 @@ import CommunicationComplexity.Bounds.CubeRootRank.SupportMin
 import CommunicationComplexity.Bounds.CubeRootRank.PotentialBounds
 import CommunicationComplexity.Bounds.CubeRootRank.Evaluation
 import CommunicationComplexity.Bounds.CubeRootRank.RegularMarginal
+import CommunicationComplexity.Bounds.CubeRootRank.SingularCoordinates
+import CommunicationComplexity.Bounds.CubeRootRank.SingularExistence
+import CommunicationComplexity.Bounds.CubeRootRank.NuclearNorm
+import CommunicationComplexity.Bounds.CubeRootRank.TraceSeparation
+import CommunicationComplexity.Bounds.CubeRootRank.AnchorFamily
+import CommunicationComplexity.Bounds.CubeRootRank.AnchorEstimate
 
 /-!
 # Communication complexity

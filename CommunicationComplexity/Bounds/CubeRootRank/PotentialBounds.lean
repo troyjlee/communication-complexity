@@ -45,8 +45,9 @@ sign matrix", and from them Part (a): the divergence `KL(λ ‖ π)` and the log
 
 ## Not proved
 
-The positive-part form of Part (d), uniqueness of `A_E`, and the assembly of the lemma. The
-bound `‖e(i)‖ ≤ n^{10}` and the representation `e = F^T z` are in `Evaluation.lean`.
+The positive-part form of Part (d) and uniqueness of `A_E`. The bound `‖e(i)‖ ≤ n^{10}` and
+the representation `e = F^T z` are in `Evaluation.lean`, and the lemma is assembled in
+`RegularMarginal.lean` (`exists_isRegularMarginal`), with Part (d) in the test-matrix form.
 -/
 
 namespace CommunicationComplexity.CubeRootRank
