@@ -12,7 +12,11 @@ is in `PredictionInformation.lean`.
 `Y` is a finite index type, `μ : Y → ℝ` are nonnegative weights (a probability law when
 `IsLaw μ`), `w : Y → E` are points of a real inner product space (of `EuclideanSpace ℝ ι` where
 coordinates are needed) and `L > 0` is the scale. All probability is finite: a joint law of
-`(Y, Z)` is a function `π : Y → Z → ℝ` of nonnegative weights.
+`(Y, Z)` is a function `π : Y → Z → ℝ` of nonnegative weights. The readings below as
+probabilities (`Pr[·]`, joint and conditional laws, conditional variance, and in
+`PredictionInformation.lean` mutual information and the Shannon chain rule) need `IsLaw μ`; the
+algebraic identities and Part (b) are stated and proved for nonnegative weights. Distinct labels
+`x ≠ y` may carry equal points `w_x = w_y`, as in the paper, so `K` may be singular.
 
 * `obsKernel μ w L` is `K_xy = √μ_x √μ_y exp(-‖w_x - w_y‖² / (2L))`; it is
   `vecMulVec √μ √μ ⊙ gaussGram (1/(2L)) w` in the notation of `GaussianGram.lean`.
@@ -52,9 +56,9 @@ estimate `sum_sq_commutator_le` gives `‖R F - F R‖_HS² ≤ 2 ‖E‖_HS²`.
 
 * Weights are nonnegative, not necessarily positive, and Part (b) does not need total mass one.
   This is used for the bins: the weights restricted to a bin vanish outside it.
-* Repeated points `w_x = w_y`, `x ≠ y`, are allowed; `K` may be singular. The paper's
-  isometries `J_y`, `J` are replaced by `exists_mulVec_eq_of_vecMulVec_le_sq`: a vector `h` with
-  `h h^T ≤ κ R²` is `R e` with `‖e‖² ≤ κ`, proved in an eigenbasis of `R`.
+* The paper's isometry argument (the isometries `J_y`, `J`) is replaced by
+  `exists_mulVec_eq_of_vecMulVec_le_sq`: a vector `h` with `h h^T ≤ κ R²` is `R e` with
+  `‖e‖² ≤ κ`, proved in an eigenbasis of `R` (zero eigenvalues are allowed).
 * The feature space is the finite one of `GaussianGram.lean` (`ℝ^Y`), not the direct sum of
   tensor powers. The tensor `X` only appears through `cubicContract`, in coordinates of
   `EuclideanSpace ℝ ι`; the dimension of `ι` is arbitrary in Part (b).
@@ -68,8 +72,8 @@ estimate `sum_sq_commutator_le` gives `‖R F - F R‖_HS² ≤ 2 ‖E‖_HS²`.
 
 ## Not proved
 
-Nothing of Part (b) is missing. The lemma "Recursive prediction at one anchor" is not
-formalized.
+Nothing of Part (b) is missing. The lemma "Recursive prediction at one anchor" is in
+`ObservationCompose.lean` and `RecursivePrediction.lean`.
 -/
 
 namespace CommunicationComplexity.CubeRootRank

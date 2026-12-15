@@ -389,3 +389,54 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.mutualInfo_dyadic_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.mutualInfo_dyadic_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.mutualInfo_fiberCompose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.mutualInfo_fiberCompose
+
+/-- info: 'CommunicationComplexity.CubeRootRank.condVar_fiberCompose_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.condVar_fiberCompose_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.condVar_refineObs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.condVar_refineObs_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.condVar_refineObs_next_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.condVar_refineObs_next_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.mutualInfo_refineObs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.mutualInfo_refineObs_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.mutualInfo_recObs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.mutualInfo_recObs_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.condVar_recObs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.condVar_recObs_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_proj_leastSquares' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_proj_leastSquares
+
+/-- info: 'CommunicationComplexity.CubeRootRank.dotProduct_inv_mulVec_anti' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.dotProduct_inv_mulVec_anti
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsAnchorRec.nonneg_and_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsAnchorRec.nonneg_and_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsAnchorRec.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsAnchorRec.unique
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsAnchorRec.exists_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsAnchorRec.exists_step
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsAnchorRec.recObs_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsAnchorRec.recObs_bounds
+
+/-- info: 'CommunicationComplexity.CubeRootRank.recursivePrediction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.recursivePrediction
+
+/-- info: 'CommunicationComplexity.CubeRootRank.recursivePrediction_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.recursivePrediction_sqrt
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_anchorStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_anchorStep
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_isAnchorRec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_isAnchorRec

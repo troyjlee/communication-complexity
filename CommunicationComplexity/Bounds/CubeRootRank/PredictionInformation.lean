@@ -27,8 +27,9 @@ relative entropy `klSum` of the joint law from the product of its marginals
 * `mutualInfo_obsCoupling_le_of_bound` (the bounded case):
   `I(Y; Z) ≤ log(4 (d+1)^s) + 1 + 4 exp((e-1) A - s) log |Y|` for every `s`.
 * `mutualInfo_binCoupling`: the chain rule
-  `I(Y; B, Z_B) = H(B) + ∑_b Pr[B = b] I(Y; Z_b ∣ B = b)`, and `mutualInfo_binCoupling_le`, the
-  resulting bound for any bins.
+  `I(Y; B, Z_B) = H(B) + ∑_b Pr[B = b] I(Y; Z_b ∣ B = b)` (an identity for nonnegative weights;
+  the reading as informations needs `IsLaw μ`), and `mutualInfo_binCoupling_le`, the resulting
+  bound for any bins.
 * `mutualInfo_dyadic_le` (**Part (a)**): for `r ≥ 2`, a probability law on at most `2^r` points,
   dimension at most `r + 1`, `‖w_y‖ ≤ r^{10}` and `L ≥ 1`,
   `I(Y; B, Z_B) ≤ 28 (1 + E[‖w‖²] / L) log²(2r)`.
@@ -61,10 +62,10 @@ relative entropy `klSum` of the joint law from the product of its marginals
 
 ## Not proved
 
-Nothing of Part (a) is missing. The lemma "Recursive prediction at one anchor" is not
-formalized: the matrices `F_i`, the composition of the observations on the fibers of the
-previous one, the information bound `O(k log³(2r))` and the bound `4 r^{-10} I` on the averaged
-posterior covariance.
+Nothing of Part (a) is missing. The lemma "Recursive prediction at one anchor" (the matrices
+`F_i`, the composition of the observations on the fibers of the previous one, the information
+bound `O(k log³(2r))` and the bound `4 r^{-10} I` on the averaged posterior covariance) is in
+`ObservationCompose.lean` and `RecursivePrediction.lean`.
 -/
 
 namespace CommunicationComplexity.CubeRootRank
@@ -633,7 +634,9 @@ theorem binCoupling_eq_binMass_mul (bin : Y → β) {μ : Y → ℝ} (hμ : ∀ 
 
 /-- **The chain rule for the observation with bins**:
 `I(Y; B, Z_B) = H(B) + ∑_b Pr[B = b] I(Y; Z_b ∣ B = b)`, where the last information is that of the
-coupling built from the conditional law of `Y` given `B = b`. -/
+coupling built from the conditional law of `Y` given `B = b`. The identity is algebraic and holds
+for nonnegative weights; its reading as entropy and mutual information (the Shannon chain rule)
+needs `IsLaw μ`. For example, on a single point of weight `2` the left side is `-2 log 2`. -/
 theorem mutualInfo_binCoupling (bin : Y → β) {μ : Y → ℝ} (hμ : ∀ y, 0 ≤ μ y) (w : Y → E)
     {L : ℝ} (hL : 0 < L) :
     mutualInfo (binCoupling bin μ w L) =
