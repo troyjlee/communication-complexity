@@ -291,8 +291,8 @@ Milestones 0–7 are those of the first plan,
   - **Comparison of anchors** (`Bounds/CubeRootRank/Interpolation.lean`, `ProjectionOverlap.lean`,
     `OverlapScale.lean`; the paper's Definition "Gaussian interpolation maps" and Lemmas
     "Comparison of two interpolation maps" and "A scale with overlapping row projections").
-    For the points `z_h = W s_h / 2` with `W` symmetric and invertible,
-    **`interp_anchor_bounds`** gives `(s_i^* v)² ≤ ‖J_{i,a} v‖² ≤ (s_i^* v)² + 2 ‖W⁻¹ v‖² / a`;
+    For a scale `a > 0`, distinct rows `h ↦ s_h` (the matrix `S` injective) and the points
+    `z_h = W s_h / 2` with `W` symmetric and invertible, **`interp_anchor_bounds`** gives `(s_i^* v)² ≤ ‖J_{i,a} v‖² ≤ (s_i^* v)² + 2 ‖W⁻¹ v‖² / a`;
     with `GaussianGram.lean` this completes parts (a)–(d) of the comparison lemma in the finite
     Gram realization. `trace_transpose_mul_mul_sq_le` is the nuclear-norm product inequality in
     dual form (`A : m × k`, `B : k × n`, `U : m × n` with `U U^T ⪯ I`:
@@ -317,10 +317,13 @@ Milestones 0–7 are those of the first plan,
     For nonnegative weights `μ` on a finite set, points `w_y` and a scale `L > 0`,
     `obsCoupling μ w L x y = ((K^{1/2})_{xy})²` with
     `K_{xy} = √(μ_x μ_y) exp(-‖w_x - w_y‖² / (2L))` has both marginals equal to `μ`
-    (**`sum_obsCoupling`**, **`sum_obsCoupling_left`**); it is the coupling
-    `coupling μ (1/(2L)) w` of the comparison of anchors (`obsCoupling_eq_coupling`).
-    `binCoupling bin μ w L` is the joint law of `Y` and the observation `(B, Z_B)` for a
-    partition into bins. Part (b), **`condVar_binCoupling_le`**: for vectors `g_j` with
+    (**`sum_obsCoupling`**, **`sum_obsCoupling_left`**). For the same weights and points this
+    unbinned coupling is the coupling `coupling μ c w` of the comparison of anchors at
+    `c = 1/(2L)` (`obsCoupling_eq_coupling`); the two lemmas use it at different scales (here
+    `L ≥ 1` for Part (a), there `c = a_j a_{j+1}/(a_j - a_{j+1})`).
+    `binCoupling bin μ w L` gives the joint weights of `Y` and the observation `(B, Z_B)` for a
+    partition into bins; their total mass is `∑_y μ_y`, so they form a joint probability law,
+    and the expectations below are expectations, when `μ` is a probability law (`IsLaw μ`). Part (b), **`condVar_binCoupling_le`**: for vectors `g_j` with
     `⟨g_j, w_y⟩ ∈ {0, 1}`, scalars `c_j` and any `m`,
     `E[Var(⟨∑ c_j g_j, w_Y⟩ ∣ B, Z_B)] ≤ 4 L² E[‖X(w_Y - m, ·, ·)‖_HS²]` with
     `X = ∑ c_j g_j^{⊗3}`, for every `L > 0`, every finite partition and repeated points. Part
@@ -340,16 +343,24 @@ Milestones 0–7 are those of the first plan,
     `I(Y; Z, U) = I(Y; Z) + ∑_z Pr[Z = z] I(Y; U ∣ Z = z)` (an identity for nonnegative
     weights, a Shannon identity for total mass one), `condVar_fiberCompose_le` says that
     refinement does not increase the averaged conditional variance, and
-    **`condVar_recObs_le`** is the iteration `E_n ≤ (q^n E_0 + 2δ ∑_{i<n} q^i) ‖u‖²`,
-    `q = 8 L² κ`. `IsAnchorRec k ρ W σ a F` is the recursion for the matrices `F_i`
+    **`condVar_recObs_le`** is the iteration: if `E_0, κ, δ ≥ 0`,
+    `E[⟨u, w_0⟩²] ≤ E_0 ‖u‖²` for all `u`, and for every step `i` and direction `h` one choice
+    of coefficients `c` satisfies both `‖X_c‖_HS² ≤ κ ‖h‖²` (`X_c = ∑_j c_j g_{ij}^{⊗3}`) and
+    `E[(⟨h, w_{i+1}⟩ - ⟨∑_j c_j g_{ij}, w_i⟩)²] ≤ δ ‖h‖²`, then
+    `E[Var(⟨u, w_n⟩ ∣ Z_n)] ≤ (q^n E_0 + 2δ ∑_{i<n} q^i) ‖u‖²` for all `u`, `q = 8 L² κ`. `IsAnchorRec k ρ W σ a F` is the recursion for the matrices `F_i`
     (`F_0 = W²`, `z^T F_{i+1} z = ‖W z‖² + min_c {k c^T N_i^{∘2} c + k² c^T N_i^{∘3} c +
     ρ ‖Σ⁻¹(z - ∑_t c_t a_t)‖²}`, `N_i = (a_t^T F_i a_{t'})`, minimum attained);
-    **`exists_isAnchorRec`** (least squares as an orthogonal projection) and
-    `IsAnchorRec.unique` give existence and uniqueness, and `F_{i+1} ⪰ F_i ⪰ I`.
+    **`exists_isAnchorRec`** (least squares as an orthogonal projection) gives existence for
+    `k, ρ ≥ 0` and symmetric `W`, and `IsAnchorRec.unique` uniqueness; under the same
+    hypotheses `0 ⪯ F_i ⪯ F_{i+1}` (`IsAnchorRec.nonneg_and_le`, `IsAnchorRec.mono`), and if
+    moreover `W ⪰ I` then `F_i ⪰ I` (`IsAnchorRec.one_le`; with `W = 0` the recursion has
+    `F_0 = 0`).
     **`recursivePrediction`**: with `k = 10^4 r^{1/3}`, `D = 10^8 r / k`, `L = D / k`,
     `ρ = r^{10}`, for `r ≥ 2`, a probability law on at most `2^r` points, `d ≤ r + 1`,
-    `E[v v^T] = I`, `‖v_y‖ ≤ r^{10}`, `⟨s_t, v_y⟩ = ±1`, `W ⪰ I`, `0 < σ ≤ 1`, roots
-    `R_i^T R_i = F_i`, `w_i = S (R_i⁻¹)^T v` and `tr F_1⁻¹ ≤ D`, the observation `Z` after
+    `E[v v^T] = I`, `‖v_y‖ ≤ r^{10}`, `⟨s_t, v_y⟩ = ±1`, `W ⪰ I`, `0 < σ ≤ 1`, one anchor `t₀`
+    used both in the recursion (`a_t = (s_{t₀} - s_t)/2`, `F = IsAnchorRec` for this list) and
+    in the predicted vectors (`S_y = ⟨s_{t₀}, v_y⟩`), roots `R_i^T R_i = F_i`,
+    `w_i = S (R_i⁻¹)^T v` and `tr F_1⁻¹ ≤ D`, the observation `Z` after
     `⌈log r⌉` steps has `I(Y; Z) ≤ 112 k log³(2r)` and `E[Var(⟨u, w_{j*}⟩ ∣ Z)] ≤ 4 r^{-10} ‖u‖²`
     for all `u`, `j* = 1 + ⌈log r⌉`; `recursivePrediction_sqrt` is the same with
     `R_i = F_i^{1/2}`. The contraction factor `8 (L/k)² = 8 · 10^{-8}` is `cube_params`.

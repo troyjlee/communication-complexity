@@ -38,7 +38,8 @@ are not good for `Q` have mass more than `1/4`, and the same for the columns.
   `E[∑_i A_i²] ⪯ Σ² / (10^5 r)` (`AnchorFamily.Joint`).
 * `AnchorFamily.pointwise_le`: at a pair of atoms, the mixed identity
   (`SingularCoords.mixed_identity_single`) is applied to the coefficients combined along the
-  polar factors; this is its Hilbert–Schmidt pairing with `(R_x v_y)(T_y u_x)^T`. Each term is
+  attached contractions (for any `AnchorFamily`, not only those of
+  `exists_family_of_not_good`); this is its Hilbert–Schmidt pairing with `(R_x v_y)(T_y u_x)^T`. Each term is
   bounded pointwise by squares.
 * `AnchorFamily.false_of_joint`: averaging over both families and using the estimates of
   `AnchorFamily.lean` gives `99/100 ≤ 1632 / 10^5 + 8/600`, a contradiction.
@@ -269,7 +270,7 @@ section core
 
 variable {X Y : Type*} [Fintype X] [Fintype Y] {S : X → Y → ℤ} {μ : X → ℝ} {ν : Y → ℝ} {V : ℝ}
 
-/-- The mixed identity at a pair of atoms, paired with the polar factors, and the pointwise
+/-- The mixed identity at a pair of atoms, paired with the attached contractions, and the pointwise
 bounds for its terms: with `z = v_y`, `z' = u_x`, `M = M_a`, `N = N_{a'}`,
 `99/100 ≤ (101/2) ((z^T M z - 1)² + (z'^T N z' - 1)²) + ⋯`. -/
 theorem AnchorFamily.pointwise_le (sc : SingularCoords S μ ν r) (hV : 0 < V)

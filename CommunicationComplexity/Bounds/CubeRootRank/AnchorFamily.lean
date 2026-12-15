@@ -232,7 +232,8 @@ noncomputable def A (E : AnchorFamily σ w μ V) (a : E.W) (i : Fin (E.m a)) :
     Matrix (Fin r) (Fin r) ℝ :=
   coefMat σ w (E.pt a) (E.c a i)
 
-/-- The coefficients `∑_i (R_a z)_i c_{a,i}` combined along the polar factor. -/
+/-- The coefficients `∑_i (R_a z)_i c_{a,i}` combined along the attached contraction `R_a`
+(the polar factor in the families built by `exists_family_of_not_good`). -/
 noncomputable def comb (E : AnchorFamily σ w μ V) (a : E.W) (z : Fin r → ℝ) : Ω → ℝ :=
   fun t => ∑ i, (E.R a *ᵥ z) i * E.c a i t
 
