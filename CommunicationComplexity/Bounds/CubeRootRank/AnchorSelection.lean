@@ -7,7 +7,9 @@ import CommunicationComplexity.Bounds.CubeRootRank.Interfaces
 
 Song–Zhang, proof of Lemma 3.13 (step 7 of `docs/plans/CUBE_ROOT_RANK_PLAN.md`).
 
-* `anchorW σ Q = (I + Σ⁻¹ Q Σ⁻¹ + Σ⁻² / r)^{1/2}`: symmetric, `W ⪰ I`, `Σ⁻² ⪯ r W²`. The matrix
+* `anchorW σ Q = (I + Σ⁻¹ Q Σ⁻¹ + Σ⁻² / r)^{1/2}`, for `σ > 0` (every theorem about it assumes
+  `∀ k, 0 < σ k`; two proofs, `one_le_anchorSq` and `anchorW_transpose`, do not need the sign):
+  symmetric, `W ⪰ I`, `Σ⁻² ⪯ r W²`. The matrix
   `M` under the root is `⪰ I` (`one_le_anchorSq`), so `W = CFC.sqrt M` is symmetric with
   `W² = M`; `W ⪰ I` because the spectrum of `M` lies in `[1, ∞)` and `W = cfc √· M`. The
   quadratic form is `‖W z‖² = ‖z‖² + (Σ⁻¹z)ᵀ Q (Σ⁻¹z) + ‖Σ⁻¹z‖² / r`
@@ -33,14 +35,17 @@ section W
 
 variable {r : ℕ}
 
-/-- `W = (I + Σ⁻¹ Q Σ⁻¹ + Σ⁻² / r)^{1/2}`, with `Σ = diag(σ)`. -/
+/-- `W = (I + Σ⁻¹ Q Σ⁻¹ + Σ⁻² / r)^{1/2}`, with `Σ = diag(σ)` and `Σ⁻¹ = invDiag σ`. It is used
+only for `σ > 0`, where `invDiag σ` is the inverse of `diag(σ)`: every theorem about it assumes
+`∀ k, 0 < σ k`, so none relies on the convention `0⁻¹ = 0`. -/
 noncomputable def anchorW (σ : Fin r → ℝ) (Q : Matrix (Fin r) (Fin r) ℝ) :
     Matrix (Fin r) (Fin r) ℝ :=
   CFC.sqrt (1 + invDiag σ * Q * invDiag σ + (r : ℝ)⁻¹ • (invDiag σ * invDiag σ))
 
 /-- The matrix under the square root is at least the identity:
-`I ⪯ I + Σ⁻¹ Q Σ⁻¹ + Σ⁻² / r`. -/
-theorem one_le_anchorSq (σ : Fin r → ℝ) {Q : Matrix (Fin r) (Fin r) ℝ} (hQ : Q.PosSemidef) :
+`I ⪯ I + Σ⁻¹ Q Σ⁻¹ + Σ⁻² / r` (for `σ > 0`; the proof does not use the sign). -/
+theorem one_le_anchorSq {σ : Fin r → ℝ} (_hσ : ∀ k, 0 < σ k) {Q : Matrix (Fin r) (Fin r) ℝ}
+    (hQ : Q.PosSemidef) :
     1 ≤ 1 + invDiag σ * Q * invDiag σ + (r : ℝ)⁻¹ • (invDiag σ * invDiag σ) := by
   have hDt : (invDiag σ)ᵀ = invDiag σ := diagonal_transpose _
   have hJ : (invDiag σ * Q * invDiag σ).PosSemidef := by
@@ -51,21 +56,26 @@ theorem one_le_anchorSq (σ : Fin r → ℝ) {Q : Matrix (Fin r) (Fin r) ℝ} (h
   rw [add_assoc]
   exact le_add_of_nonneg_right (nonneg_iff_posSemidef.2 h)
 
-theorem anchorW_transpose (σ : Fin r → ℝ) (Q : Matrix (Fin r) (Fin r) ℝ) :
+/-- `W` is symmetric (for `σ > 0`; the proof does not use the sign). -/
+theorem anchorW_transpose {σ : Fin r → ℝ} (_hσ : ∀ k, 0 < σ k) (Q : Matrix (Fin r) (Fin r) ℝ) :
     (anchorW σ Q)ᵀ = anchorW σ Q := by
   have h := (nonneg_iff_posSemidef.1 (CFC.sqrt_nonneg
     (1 + invDiag σ * Q * invDiag σ + (r : ℝ)⁻¹ • (invDiag σ * invDiag σ)))).1
   rwa [IsHermitian, conjTranspose_eq_transpose_of_trivial] at h
 
-theorem anchorW_mul_self (σ : Fin r → ℝ) {Q : Matrix (Fin r) (Fin r) ℝ} (hQ : Q.PosSemidef) :
+/-- `W² = I + Σ⁻¹ Q Σ⁻¹ + Σ⁻² / r`. -/
+theorem anchorW_mul_self {σ : Fin r → ℝ} (hσ : ∀ k, 0 < σ k) {Q : Matrix (Fin r) (Fin r) ℝ}
+    (hQ : Q.PosSemidef) :
     anchorW σ Q * anchorW σ Q =
       1 + invDiag σ * Q * invDiag σ + (r : ℝ)⁻¹ • (invDiag σ * invDiag σ) :=
-  CFC.sqrt_mul_sqrt_self _ ((nonneg_iff_posSemidef.2 PosSemidef.one).trans (one_le_anchorSq σ hQ))
+  CFC.sqrt_mul_sqrt_self _
+    ((nonneg_iff_posSemidef.2 PosSemidef.one).trans (one_le_anchorSq hσ hQ))
 
-theorem one_le_anchorW (σ : Fin r → ℝ) {Q : Matrix (Fin r) (Fin r) ℝ} (hQ : Q.PosSemidef) :
-    1 ≤ anchorW σ Q := by
+/-- `W ⪰ I`. -/
+theorem one_le_anchorW {σ : Fin r → ℝ} (hσ : ∀ k, 0 < σ k) {Q : Matrix (Fin r) (Fin r) ℝ}
+    (hQ : Q.PosSemidef) : 1 ≤ anchorW σ Q := by
   set M := 1 + invDiag σ * Q * invDiag σ + (r : ℝ)⁻¹ • (invDiag σ * invDiag σ) with hM
-  have h1 : 1 ≤ M := one_le_anchorSq σ hQ
+  have h1 : 1 ≤ M := one_le_anchorSq hσ hQ
   have h0 : 0 ≤ M := (nonneg_iff_posSemidef.2 PosSemidef.one).trans h1
   have hsa : IsSelfAdjoint M := IsSelfAdjoint.of_nonneg h0
   rw [anchorW, ← hM, CFC.sqrt_eq_real_sqrt M h0, cfcₙ_eq_cfc, one_le_cfc_iff Real.sqrt M]
@@ -74,8 +84,8 @@ theorem one_le_anchorW (σ : Fin r → ℝ) {Q : Matrix (Fin r) (Fin r) ℝ} (hQ
     (by simpa using h1) x hx)
 
 /-- `‖W z‖² = ‖z‖² + (Σ⁻¹z)ᵀ Q (Σ⁻¹z) + ‖Σ⁻¹ z‖² / r`. -/
-theorem anchorW_mulVec_dotProduct (σ : Fin r → ℝ) {Q : Matrix (Fin r) (Fin r) ℝ}
-    (hQ : Q.PosSemidef) (z : Fin r → ℝ) :
+theorem anchorW_mulVec_dotProduct {σ : Fin r → ℝ} (hσ : ∀ k, 0 < σ k)
+    {Q : Matrix (Fin r) (Fin r) ℝ} (hQ : Q.PosSemidef) (z : Fin r → ℝ) :
     anchorW σ Q *ᵥ z ⬝ᵥ anchorW σ Q *ᵥ z =
       z ⬝ᵥ z + invDiag σ *ᵥ z ⬝ᵥ Q *ᵥ (invDiag σ *ᵥ z) +
         (r : ℝ)⁻¹ * (invDiag σ *ᵥ z ⬝ᵥ invDiag σ *ᵥ z) := by
@@ -83,14 +93,14 @@ theorem anchorW_mulVec_dotProduct (σ : Fin r → ℝ) {Q : Matrix (Fin r) (Fin 
     rw [dotProduct_mulVec, ← mulVec_transpose, invDiag, diagonal_transpose]
   have e : anchorW σ Q *ᵥ z ⬝ᵥ anchorW σ Q *ᵥ z = z ⬝ᵥ (anchorW σ Q * anchorW σ Q) *ᵥ z := by
     rw [← mulVec_mulVec, dotProduct_mulVec z (anchorW σ Q), ← mulVec_transpose,
-      anchorW_transpose]
-  rw [e, anchorW_mul_self σ hQ]
+      anchorW_transpose hσ]
+  rw [e, anchorW_mul_self hσ hQ]
   simp only [add_mulVec, one_mulVec, smul_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul,
     ← mulVec_mulVec, hD]
 
-/-- `Σ⁻² ⪯ r W²`. -/
-theorem sum_div_sq_le_anchorW (σ : Fin r → ℝ) {Q : Matrix (Fin r) (Fin r) ℝ}
-    (hQ : Q.PosSemidef) (z : Fin r → ℝ) :
+/-- `Σ⁻² ⪯ r W²`, for `σ > 0`. -/
+theorem sum_div_sq_le_anchorW {σ : Fin r → ℝ} (hσ : ∀ k, 0 < σ k)
+    {Q : Matrix (Fin r) (Fin r) ℝ} (hQ : Q.PosSemidef) (z : Fin r → ℝ) :
     ∑ α, (z α / σ α) ^ 2 ≤ r * (anchorW σ Q *ᵥ z ⬝ᵥ anchorW σ Q *ᵥ z) := by
   rcases Nat.eq_zero_or_pos r with rfl | hr
   · simp
@@ -101,7 +111,7 @@ theorem sum_div_sq_le_anchorW (σ : Fin r → ℝ) {Q : Matrix (Fin r) (Fin r) �
   have h2 := hQ.dotProduct_mulVec_nonneg (invDiag σ *ᵥ z)
   rw [star_trivial] at h2
   have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
-  rw [anchorW_mulVec_dotProduct σ hQ z, e, mul_add, mul_add, ← mul_assoc, mul_inv_cancel₀ hr',
+  rw [anchorW_mulVec_dotProduct hσ hQ z, e, mul_add, mul_add, ← mul_assoc, mul_inv_cancel₀ hr',
     one_mul]
   have : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   nlinarith [mul_nonneg this h1, mul_nonneg this h2]
@@ -120,7 +130,7 @@ theorem dotProduct_anchorW_sigma_mul_u {X Y : Type*} [Fintype X] [Fintype Y] {S 
   have h1 : (fun k => sc.σ k * sc.u x k) ⬝ᵥ (fun k => sc.σ k * sc.u x k) = 1 := by
     rw [← sc.sum_sigma_mul_u_sq x, dotProduct]
     exact Finset.sum_congr rfl fun k _ => (sq _).symm
-  rw [anchorW_mulVec_dotProduct sc.σ hQ, hD, h1, one_mulVec, add_assoc]
+  rw [anchorW_mulVec_dotProduct sc.σ_pos hQ, hD, h1, one_mulVec, add_assoc]
 
 /-- **Markov's inequality for the anchor norms.** For singular coordinates and a trace-one
 positive semidefinite `Q`, the rows with `‖W s_x‖² > 17`, `s_x = Σ u_x`, have mass at most

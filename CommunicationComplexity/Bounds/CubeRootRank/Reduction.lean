@@ -10,8 +10,9 @@ from the rectangle lemma, in either of the two forms pinned in
 
 `PreparedRectBound → WeightedRectBound → MainBound`.
 
-Neither hypothesis is proved here or elsewhere yet, so `MainBound` remains conditional. Nothing
-is assumed: the hypotheses are explicit arguments.
+The implications take the hypotheses as explicit arguments; nothing is assumed. The hypothesis
+`PreparedRectBound` is proved in `Bounds/CubeRootRank/ProductRectangle.lean`
+(`preparedRectBound`), which also proves `MainBound` (`mainBound`).
 
 ## Steps
 

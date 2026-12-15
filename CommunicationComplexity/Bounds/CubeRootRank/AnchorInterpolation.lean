@@ -5,7 +5,9 @@ import CommunicationComplexity.Bounds.CubeRootRank.Interpolation
 /-!
 # The interpolation bound at a common scale
 
-Song–Zhang, proof of Lemma 3.13, from the Gram recursion to (55) (step 7 of
+Song–Zhang, proof of Lemma 3.13, after (55): from the Gram recursion to the interpolation estimate
+`‖J_{x,t} C_x^{1/2}‖_HS ≤ 4 √d n^{-5}`, which uses the two parts of (55), `C_x s_x = 0` and the
+refined covariance bound (`SignRefinement.lean`), as hypotheses (step 7 of
 `docs/plans/CUBE_ROOT_RANK_PLAN.md`).
 
 ## Setting
@@ -71,8 +73,10 @@ With `L = (F_l⁻¹)^{1/2}`: `tr[F_l⁻¹ C] = ∑_j (L e_j)^T C (L e_j) ≤ ε 
   forms) for an arbitrary real `ε`, and the conclusion is `tr[J C J^T] ≤ 4 ε d`, the square of
   the paper's `‖J C^{1/2}‖_HS ≤ 2 √(ε d)`; for `ε = 4 n^{-10}` this is
   `‖J C^{1/2}‖_HS ≤ 4 √d n^{-5}`.
-* No sign condition on `σ` is used: the residual cost is evaluated only at `c = 0`, where it is
-  the left side of the hypothesis `Σ⁻² ⪯ d W²`.
+* No sign condition on `σ` is used. The minimum defining `F_{j+1}` is tested at two kinds of
+  points: at `c = 0` for the uniform bound `F_j ⪯ P W²`, where the residual cost is the left side
+  of the hypothesis `Σ⁻² ⪯ d W²`; and, for the Gram recursion, at an arbitrary list `c` with
+  `z = ∑_t c_t a_t`, where the residual `z - ∑_t c_t a_t` vanishes, so the residual cost is `0`.
 -/
 
 namespace CommunicationComplexity.CubeRootRank

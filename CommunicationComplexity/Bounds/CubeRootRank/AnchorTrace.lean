@@ -58,8 +58,8 @@ With `B = coefRows σ w x₀ c` (rows `b_i = ∑_t c_{it} a_t`), `A_i = coefMat 
   the quadratic term of `tensorCost`; the identity `c^T N^{∘2} c = ‖W A W‖_HS²` is not used.
 * `E` is formed from the columns `Z e_i` of `Z`; the symmetry of `Z` is not used. The dimension
   `d` is `r`, `ρ ≥ 1` stands for `n^{10}`, and `V ≥ 0`, `k > 0` are arbitrary (the choice
-  `V = 4n/k` and the final `z ≤ 10^8 n/k` belong to the assembly). For `r = 0` all sums are
-  empty and nothing changes.
+  `V = 4n/k` and the final `z ≤ 10^8 n/k` belong to the assembly). The normalization
+  `∑ σ² = 1` forces `r ≥ 1` (for `r = 0` the sum is empty, hence `0`).
 -/
 
 namespace CommunicationComplexity.CubeRootRank

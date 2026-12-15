@@ -10,6 +10,7 @@ revealing the sign `⟨s₀, v_Y⟩ = ±1` (`signObs`). The refinement costs at 
 information (`mutualInfo_signObs_le`), its averaged posterior covariance `C` of `v` kills `s₀`
 (`posteriorCov_signObs_mulVec`), and the covariance bound of recursive prediction for the
 transformed vector `S (R⁻¹)^T v` becomes `C ⪯ ε R^T R` (`dotProduct_posteriorCov_signObs_le`).
+These two conclusions are the paper's (55).
 
 ## Main results
 

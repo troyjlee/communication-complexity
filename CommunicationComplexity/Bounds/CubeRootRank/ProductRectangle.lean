@@ -19,7 +19,8 @@ last analytic milestone (step 7 of `docs/plans/CUBE_ROOT_RANK_PLAN.md`).
   representative `x`, the trace bound (48)–(54) (`anchorRec_trace_le`) gives the hypothesis
   `tr F_1⁻¹ ≤ D_0` of recursive prediction (`recursivePrediction_sqrt`); revealing the sign
   `s_x^T v` (`signObs`) gives an observation with information at most
-  `112 k log³(2n) + log 2` and covariance `C_x` with `C_x s_x = 0` and `C_x ⪯ 4 n^{-10} F_l`;
+  `112 k log³(2n) + log 2` and covariance `C_x` with `C_x s_x = 0` and `C_x ⪯ 4 n^{-10} F_l`
+  ((55));
   the Gram expansion then gives `tr[J_{x,t} C_x J_{x,t}^T] ≤ 16 d n^{-10}` at the common scale
   `t = cubeScale n` (`trace_interp_le`). Lemma 3.11 (`exists_transport_rectangle_of_le`, with
   `C = √17`) gives the rectangle, which is lifted back to the rows of the classes.
@@ -120,8 +121,8 @@ theorem exists_rect_of_rowAnchors {n : ℕ} (hn : 2 ^ 130 ≤ n) (hY : Fintype.c
   -- the rows `s_x = Σ u_x` and the matrix `W`
   set s : X → Fin r → ℝ := fun x i => sc.σ i * sc.u x i with hs
   set W := anchorW sc.σ Q with hWdef
-  have hWt : Wᵀ = W := anchorW_transpose _ _
-  have hW1 : 1 ≤ W := one_le_anchorW _ hQ
+  have hWt : Wᵀ = W := anchorW_transpose sc.σ_pos _
+  have hW1 : 1 ≤ W := one_le_anchorW sc.σ_pos hQ
   have hsv : ∀ x y, s x ⬝ᵥ sc.v y = S x y := fun x y => by
     rw [sc.expansion x y]
     simp only [hs, dotProduct]
@@ -159,7 +160,7 @@ theorem exists_rect_of_rowAnchors {n : ℕ} (hn : 2 ^ 130 ≤ n) (hY : Fintype.c
     have hgood : GoodAnchor sc.σ (sc.u ∘ Subtype.val) (4 * ((n : ℝ) / cubeK n)) Q a :=
       GoodAnchor.comp (e := (Subtype.val : R → X)) Subtype.val_injective (hG a (hRmem a).1)
     exact (anchorRec_trace_le sc.σ_pos sc.sum_sigma_sq (by positivity) hQ hgood hWt
-      (anchorW_mul_self sc.σ hQ) hk0 hρ (hF a)).trans (cube_trace_param_le hn hr)
+      (anchorW_mul_self sc.σ_pos hQ) hk0 hρ (hF a)).trans (cube_trace_param_le hn hr)
   -- recursive prediction at each representative
   set l := ⌈Real.log n⌉₊ with hl
   set π₀ : (a : R) → Y → RecObs n Y l → ℝ := fun a =>
@@ -194,7 +195,7 @@ theorem exists_rect_of_rowAnchors {n : ℕ} (hn : 2 ^ 130 ≤ n) (hY : Fintype.c
         (isUnit_det_sqrt hFl) (hpred a).2 u
       rwa [hRR] at h
     have h := trace_interp_le hn2 hcard hsR_inj hW1
-      (fun z => by simpa using sum_div_sq_le_anchorW sc.σ hQ z) (hF a)
+      (fun z => by simpa using sum_div_sq_le_anchorW sc.σ_pos hQ z) (hF a)
       (posteriorCov_signObs_posSemidef (hπ₀0 a) _ _)
       (posteriorCov_signObs_mulVec (hπ₀0 a) (hsign a)) hCF
     calc _ ≤ 4 * (4 / (n : ℝ) ^ 10) * Fintype.card (Fin r) := h

@@ -493,18 +493,19 @@ Milestones 0–7 are those of the first plan,
     for `a_t = (s_{x₀} - s_t)/2`, `s_t = Σ w_t`:
     `tr F_1⁻¹ ≤ 2·10^5 (4V + 2√r + 2 + r/k) + 2`; with `V = 4n/k`, `r ≤ n + 1` and
     `n ≥ 2^130` this is at most `D_0 = 10^8 n/k` (`cube_trace_param_le`). `GoodAnchor.comp`
-    restricts (7) to a subfamily of rows. **`signObs`** refines an observation by the sign
+    restricts (7) to a subfamily of rows. **`signObs`** ((55)) refines an observation by the sign
     `⟨s₀, v_Y⟩ = ±1`: for nonnegative weights of total mass one it costs at most `log 2` nats
     (`mutualInfo_signObs_le`), its averaged posterior covariance `C` satisfies `C s₀ = 0`
     (`posteriorCov_signObs_mulVec`), and if every linear test of `⟨s_{t₀}, v⟩ (R⁻¹)^T v` has
     averaged posterior variance at most `ε‖u‖²` (`R` invertible) then `C ⪯ ε R^T R`
-    (`dotProduct_posteriorCov_signObs_le`). **`trace_interp_le`** ((55)): for `n ≥ 2`,
+    (`dotProduct_posteriorCov_signObs_le`); these are the two parts of (55). **`trace_interp_le`**
+    (the interpolation estimate the paper derives from (55)): for `n ≥ 2`,
     `d = |ι| ≤ n + 1`, distinct rows, `W ⪰ I` with `∑_α (z_α/σ_α)² ≤ d ‖Wz‖²`, the recursion
     with `k = 10^4 n^{1/3}`, `ρ = n^{10}`, and `C ⪰ 0` with `C s_{x₀} = 0` and `C ⪯ ε F_l`
     (`l = ⌈log n⌉ + 1`, `cubeDepth`): `tr[J_{x₀,t} C J_{x₀,t}^T] ≤ 4εd` at the common scale
     `t = 64k(2h+1)`, `h = ⌈(2l+1) log(n^{12}) / log 8⌉` (`cubeScale`, `cubeBranch`), through
-    the Gram expansion with `P = n^{12}`. `anchorW σ Q = (I + Σ⁻¹QΣ⁻¹ + Σ⁻²/r)^{1/2}` is
-    symmetric with `W ⪰ I` and `Σ⁻² ⪯ rW²`, and `‖W s_x‖² > 17` has mass at most `1/8`
+    the Gram expansion with `P = n^{12}`. For `σ > 0` (assumed by every theorem about it),
+    `anchorW σ Q = (I + Σ⁻¹QΣ⁻¹ + Σ⁻²/r)^{1/2}` is symmetric with `W ⪰ I` and `Σ⁻² ⪯ rW²`, and `‖W s_x‖² > 17` has mass at most `1/8`
     (`sum_filter_anchorW_le`). **`exists_preparedCoords`**: for a `±1` matrix of real rank at
     most `n + 1` and regular marginal laws of `S` and `S^T` (same `V`, `n`), the restriction to
     their positive supports has singular coordinates with `r ≤ n + 1` coordinates
