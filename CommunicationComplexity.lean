@@ -216,6 +216,13 @@ import CommunicationComplexity.Bounds.CubeRootRank.PredictionInformation
 import CommunicationComplexity.Bounds.CubeRootRank.ObservationCompose
 import CommunicationComplexity.Bounds.CubeRootRank.RecursivePrediction
 import CommunicationComplexity.Bounds.CubeRootRank.CouplingBridge
+import CommunicationComplexity.Bounds.CubeRootRank.TransportPotential
+import CommunicationComplexity.Bounds.CubeRootRank.TransportStep
+import CommunicationComplexity.Bounds.CubeRootRank.TransportTruncation
+import CommunicationComplexity.Bounds.CubeRootRank.TransportIteration
+import CommunicationComplexity.Bounds.CubeRootRank.JointObservation
+import CommunicationComplexity.Bounds.CubeRootRank.PosteriorSelection
+import CommunicationComplexity.Bounds.CubeRootRank.TerminalRectangle
 
 /-!
 # Communication complexity

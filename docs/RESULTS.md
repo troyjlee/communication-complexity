@@ -128,7 +128,10 @@ Milestones 0–7 are those of the first plan,
   form), analytic milestone 2 (singular coordinates, the mixed identity and the anchor lemma
   `exists_goodAnchors`), analytic milestone 3 (one observation for all binary linear tests and
   `recursivePrediction`), analytic milestone 4 (the Gram expansion), analytic milestone 5
-  except its potential (`interp_anchor_bounds`, `scaleProj_overlap_ge`), and the second early
+  (`interp_anchor_bounds`, `scaleProj_overlap_ge`, and the potential `transportPot` with its
+  bounds), the three parts of analytic milestone 6 (the one-step decrease `transportPot_step`;
+  truncation, anchor choice and update count; the terminal rectangle
+  `exists_terminal_rectangle`), not yet assembled into one statement, and the second early
   prototype (the finite Gaussian Gram representation). The rectangle lemma itself
   (`PreparedRectBound`) is **not** proved:
   - `CubeRootRank.MainBound` (the target): one constant `C` with `D(f) ≤ C r^{1/3} (ln 2r)^7` and
@@ -312,8 +315,33 @@ Milestones 0–7 are those of the first plan,
     Differences from the paper: stated for arbitrary distinct points `z`, any `S`, any `U` (the
     paper's `D^{-1/2}`, `D ⪰ I`) and `t > 0`; the paper's hypothesis `μ{P_{i0} ≠ 0} > 1/2`
     enters through its consequence `r_0 > 1/2` (`half_lt_scaleRank_zero`); the nuclear norm
-    appears only in dual form; spectral projections are taken with `cfc`. Not proved: the
-    potential `F(μ_X, D)` and the bounds `(log 2) R ≤ F ≲ R log²(2n) + 1`.
+    appears only in dual form; spectral projections are taken with `cfc`. The potential and its
+    bounds are the next entry.
+  - **The transport potential** (`Bounds/CubeRootRank/TransportPotential.lean`,
+    `TransportStep.lean`; the potential of the paper's lemma "A scale with overlapping row
+    projections" and the first estimate of the proof of the lemma "From local predictions to a
+    rectangle"). `transportPot μ t z S U = ∑_{j ≤ L} 2^{-j} ∑_i μ_i log det(1 + λ_j^{-2}
+    B_{ij}^T B_{ij})` with `B_{ij} = J_{i,a_j} U`; it depends on `U` only through `U U^T`
+    (`transportPot_congr`), so it is `F(μ, D)` for any `U U^T = D⁻¹`.
+    **`log_two_mul_le_transportPot`**: `(log 2) 2^{-j} r_j ≤ F` for every `j ≤ L` and `μ ≥ 0`.
+    **`transportPot_le`**: for distinct points, `t > 0`, a probability law, `1 ≤ d ≤ n + 1` and
+    the operator bound `(J_{i,t} U)^T (J_{i,t} U) ⪯ 4`, every `R ≥ max_l 2^{-l} r_l` gives
+    `F ≤ 320 log²(2n) R + 1` (`transportPot_le_scale` keeps the scales). The operator bound is
+    derived from the paper's hypotheses (`z_h = W s_h/2`, `W ⪰ 1`, distinct `‖s_h‖ ≤ 1`,
+    `D ⪰ 1`, `a ≥ 1`) in `pot_levelGram_anchor_le_four`, and **`transportPot_anchor_bounds`**
+    states both bounds under them. **`transportPot_step`**: for positive definite `D`,
+    `U U^T = D⁻¹`, `t > 0`, a probability law with `r_0 > 1/2` and a maximizing `j`, with
+    `π = coupling μ c z` (`c = a_j a_{j+1}/(a_j - a_{j+1})`), `μ'_x = π_{·x}/μ_x` and any
+    `U'_x U'_x^T = (D + λ_L^{-2} J_{x,t}^T J_{x,t})⁻¹`: `j < L`, each `μ'_x` is a probability
+    law, and `∑_{μ_x > 0} μ_x F(μ'_x, U'_x) ≤ F(μ, U) - 2^{-j} r_j / 20`
+    (`exists_transportPot_step` adds the maximizer, `exists_transportStep_factor` the factors
+    `U'_x`). The matrix core is `pot_log_det_drop`: `log det(1 + λ^{-2} B Y⁻¹ B^T) ≤
+    log det(1 + λ^{-2} B B^T) - tr(Q P)/4` for a projection `Q`, `Y ⪰ 1 + Q` and the spectral
+    projection `P` of `B^T B` at `λ²`. Differences from the paper: any factor `U` of `D⁻¹`;
+    `R` is any upper bound on the `2^{-l} r_l`; explicit constant `320`; the operator bound
+    is derived with `‖s_h‖ ≤ 1` in place of `= 1`; the step needs only `D ≻ 0`; the expectation
+    over anchors is a sum over `μ_x > 0`. `scaleRank` is computed from the given factor `U`;
+    its invariance under `U ↦ U O` is not proved.
   - **One observation for all binary linear tests** (`Bounds/CubeRootRank/Prediction.lean`,
     `PredictionInformation.lean`; the paper's lemma "Simultaneous conditional-variance bounds").
     For nonnegative weights `μ` on a finite set, points `w_y` and a scale `L > 0`,
@@ -378,6 +406,54 @@ Milestones 0–7 are those of the first plan,
     `residCost_eq_of_pos`). Not proved here: the hypothesis `tr F_1⁻¹ ≤ D` in the application
     (step 7 of the plan). The checks include an `r = 8` instance with every hypothesis proved
     in which the constant observation fails Part (b).
+  - **Truncation, choice of the next anchor and the number of updates**
+    (`Bounds/CubeRootRank/TransportTruncation.lean`, `TransportIteration.lean`; the middle of the
+    proof of the lemma "From local predictions to a rectangle"). For a row law `μ`, a matrix `S`
+    whose rows and columns have squared norms `μ` (`π_ix = S_ix²`; in the paper `S = K^{1/2}`,
+    `π = coupling μ c z`), an orthogonal projection `E` and a threshold `T > 0`, the deleted
+    pairs (`π_ix > 4 μ_i E_xx`), the anchors above the threshold (`E_xx > T μ_x`) and the
+    anchors losing more than half their mass remove mass at most `4‖S(I−E)‖_HS²`, `tr E / T` and
+    `2δ` (`truncExcMass_le`, `sum_trunc_threshold_le`, `sum_trunc_lossy_le`,
+    `sum_sub_truncMass_le`). **`exists_anchor_bounded_ratio`**: for an affine potential
+    `ν ↦ ∑_i ν_i φ x i` per anchor with `|φ| ≤ M`, current potential `F₀ ≤ M`, `R > 0`,
+    `∑_{i,x} π_ix φ x i ≤ F₀ − R/20` and `80 M (12 ε + tr E / T) ≤ R` (`‖S(I−E)‖_HS² ≤ ε`),
+    some anchor with `μ_x > 0` has a conditional law `ν` of the remaining pairs with
+    `ν ≤ 8 T μ` and potential at most `F₀ − R/40`. **`exists_anchor_bounded_ratio_paper`** takes
+    the Gaussian kernel, `s = ⌈100(1 + cC² + log n)⌉`, `N = (d+1)^s`, `T = N n^{40}`,
+    `‖z_i‖ ≤ C/2`, `0 ≤ c ≤ 4tL` (the paper's `c`, `transport_coupling_scale_le`), `t ≥ 1`,
+    `d ≤ n+1`, under `80M(12n^{-90} + n^{-40}) ≤ R`, and gives ratio `≤ 8Nn^{40}` with
+    `log(8Nn^{40}) ≤ 4800(1+C²) t log²(2n)` (`trunc_log_ratio_le`).
+    **`transport_iterations_le`**: if `R_k > 1/2`, `(log 2)R_k ≤ F_k ≤ ΛR_k + 1` and
+    `F_{k+1} ≤ F_k − R_k/40` while running, `F_0 ≤ B` and `log 2 ≤ 2B`, then the number of
+    updates is at most `1 + 40(Λ+2) log(2B/log 2)` (`O(log³(2n))` for `Λ = O(log²)`,
+    `B = O(n log²)`). **`exists_transport_stop_logRatio`**: for an abstract state space, a
+    stopped state is reached within this many updates, and every row set `A` with positive final
+    mass has `−log μ₀(A) ≤ (1 + 40(Λ+2) log(2B/log 2)) log ρ − log μ_final(A)`. Differences
+    from the paper: the potential enters abstractly (affine in the row law, per-row bound `M`),
+    and its bounds and `R > 1/2` while running are hypotheses; explicit constants (`4800`,
+    contraction `1 − 1/(40(Λ+2))`); `N = (d+1)^s` in place of `(d+1)^{s+1}`.
+  - **The terminal rectangle** (`Bounds/CubeRootRank/JointObservation.lean`,
+    `PosteriorSelection.lean`, `TerminalRectangle.lean`; the end of the proof of the lemma "From
+    local predictions to a rectangle"). **`mutualInfo_jointObs_le`**: observations taken
+    conditionally independent given a positive law `μ_Y` (`jointObs`) satisfy
+    `I(Y; Z) ≤ ∑_k I(Y; Z_k)`, and the joint observation refines each one
+    (`condVar_jointObs_le`). With `C_* = posteriorCov` (`E[Cov(v_Y ∣ Z)]`),
+    **`trace_termD_mul_posteriorCov_jointObs_le`** gives `tr[(I + c ∑ J_k^T J_k) C_*] ≤ d + 1`
+    when `E[v v^T] = I`, `c ≥ 0` and `c ∑ tr[J_k C_k J_k^T] ≤ 1`. **`exists_posterior_good`**
+    picks one posterior `ρ` with `KL(ρ ‖ μ_Y) ≤ 4 I + 1` and averaged sign error at most `4B`.
+    **`exists_rect_of_termSignErr_le`** takes at most `d` basis rows and gives `A × Y'`
+    monochromatic with `ρ(Y') ≥ 3/4`. **`exists_terminal_rectangle`** (and
+    `exists_terminal_rectangle_of_scaleProj`, with the interpolation maps and
+    `G ⊆ {P_{i0} = 0}`): if `2^30 m d^9 ≤ n^10`, `I(Y; Z_{x_j}) ≤ b`,
+    `tr[J_{x_j} C_{x_j} J_{x_j}^T] ≤ 16 d n^{-10}` and `U^T (I + λ_L^{-2} ∑_j J^T J) U = I`, then
+    every `G` with `‖U^T s_i‖ ≤ 1/(16d)` contains `A` with `μ_X(A) ≥ (7/16) μ_X(G)`, and there is
+    a column set `Y'` with `S` constant on `A × Y'` and `-log μ_Y(Y') ≤ (16/3)(m b + 1)`.
+    Differences from the paper: "n sufficiently large" is the explicit `2^30 m d^9 ≤ n^10`; the
+    hypotheses are needed only at the selected anchors; `μ_X(G) ≥ 1/2` is not assumed; `U` is
+    any matrix with `U^T D U = I`; `μ_Y` is positive everywhere; explicit constants.
+    Not proved yet: Lemma 3.11 as one statement, i.e. running the iteration on the concrete
+    states `(μ_X, D)` with `transportPot` as the potential (the per-row bound `M`, `R > 1/2`
+    while running) and combining it with the terminal stage.
 
 - **Randomized connectivity** ([plan](plans/RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:
   - **`bconnRandomizedLowerBound`** (Theorem 5.1): there are `a > 0` and `n₀` such that every

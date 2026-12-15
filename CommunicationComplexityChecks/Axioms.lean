@@ -569,3 +569,153 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.obsCoupling_eq_coupling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.obsCoupling_eq_coupling
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transportPot_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transportPot_eq_sum
+
+/-- info: 'CommunicationComplexity.CubeRootRank.log_two_mul_le_transportPot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.log_two_mul_le_transportPot
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transportPot_le_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transportPot_le_scale
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transportPot_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transportPot_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.pot_levelGram_anchor_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.pot_levelGram_anchor_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.pot_levelGram_anchor_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.pot_levelGram_anchor_le_four
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transportPot_anchor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transportPot_anchor_bounds
+
+/-- info: 'CommunicationComplexity.CubeRootRank.pot_inv_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.pot_inv_le_inv
+
+/-- info: 'CommunicationComplexity.CubeRootRank.pot_log_det_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.pot_log_det_drop
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transportLogDet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transportLogDet_eq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transportPot_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transportPot_congr
+
+/-- info: 'CommunicationComplexity.CubeRootRank.pot_mul_inv_mul_transpose_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.pot_mul_inv_mul_transpose_eq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transportLogDet_le_of_mul_transpose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transportLogDet_le_of_mul_transpose
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transportPot_step_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transportPot_step_of_factor
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transportPot_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transportPot_step
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_transportStep_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_transportStep_factor
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_transportPot_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_transportPot_step
+
+/-- info: 'CommunicationComplexity.CubeRootRank.truncExcMass_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.truncExcMass_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.sum_sub_truncMass_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.sum_sub_truncMass_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.truncCond_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.truncCond_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.isLaw_truncCond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.isLaw_truncCond
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transport_expect_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transport_expect_eq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_anchor_bounded_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_anchor_bounded_ratio
+
+/-- info: 'CommunicationComplexity.CubeRootRank.trunc_proj_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.trunc_proj_exists
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_anchor_bounded_ratio_coupling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_anchor_bounded_ratio_coupling
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transport_potential_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transport_potential_le_pow
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transport_iterations_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transport_iterations_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transport_law_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transport_law_le_pow
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transport_logRatio_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transport_logRatio_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_transport_stop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_transport_stop
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transport_coupling_scale_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transport_coupling_scale_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.transport_scaleL_le_log' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.transport_scaleL_le_log
+
+/-- info: 'CommunicationComplexity.CubeRootRank.trunc_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.trunc_tail_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.trunc_log_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.trunc_log_ratio_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_anchor_bounded_ratio_paper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_anchor_bounded_ratio_paper
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_transport_stop_logRatio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_transport_stop_logRatio
+
+/-- info: 'CommunicationComplexity.CubeRootRank.mutualInfo_jointObs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.mutualInfo_jointObs_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.condVar_jointObs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.condVar_jointObs_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.trace_termD_mul_posteriorCov_jointObs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.trace_termD_mul_posteriorCov_jointObs_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.dotProduct_posteriorCov_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.dotProduct_posteriorCov_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_posterior_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_posterior_good
+
+/-- info: 'CommunicationComplexity.CubeRootRank.Terminal.mul_neg_log_sub_log_two_le_klSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.Terminal.mul_neg_log_sub_log_two_le_klSum
+
+/-- info: 'CommunicationComplexity.CubeRootRank.Terminal.neg_log_le_of_three_quarters_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.Terminal.neg_log_le_of_three_quarters_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_rect_of_termSignErr_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_rect_of_termSignErr_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.dotProduct_le_of_scaleProj_zero_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.dotProduct_le_of_scaleProj_zero_eq_zero
+
+/-- info: 'CommunicationComplexity.CubeRootRank.Terminal.specProj_eq_zero_of_dotProduct_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.Terminal.specProj_eq_zero_of_dotProduct_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_terminal_rectangle_of_channels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_terminal_rectangle_of_channels
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_terminal_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_terminal_rectangle
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_terminal_rectangle_of_scaleProj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_terminal_rectangle_of_scaleProj
+
+/-- info: 'CommunicationComplexity.CubeRootRank.dotProduct_posteriorCov_jointObs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.dotProduct_posteriorCov_jointObs_le

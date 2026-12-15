@@ -47,9 +47,9 @@ law on the finite set of rows.
 
 ## Not proved
 
-The potential `F(μ_X, D)` is not defined and the bounds
-`(log 2) R ≤ F(μ_X, D) ≲ R log²(2n) + 1` of the lemma are not proved. The other statements of
-the lemma are proved.
+Nothing in this file. The potential `F(μ_X, D)` of the lemma and its bounds
+`(log 2) R ≤ F(μ_X, D) ≲ R log²(2n) + 1` are in `TransportPotential.lean` (`transportPot`,
+`log_two_mul_le_transportPot`, `transportPot_le`, `transportPot_anchor_bounds`).
 -/
 
 namespace CommunicationComplexity.CubeRootRank
