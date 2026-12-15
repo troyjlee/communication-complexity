@@ -12,6 +12,11 @@ These examples test `CommunicationComplexity.Bounds.CubeRootRank.ObservationComp
   consists of the anchor alone (`a = 0`) in dimension one, with `W = 1` and `σ = 1`, the
   recursion `IsAnchorRec` is satisfied by `F_0 = 1`, `F_i = 1 + ρ` for `i ≥ 1`
   (the minimum is `ρ z²`);
+* **the pseudoinverse convention for a diagonal with zero entries** (`pinvDiag`, `residCost`):
+  in dimension one with `W = k = ρ = 1`, `a_t = 0`, the recursion forces `F_1 = 1` for `σ = 0`
+  (the coordinate is not charged) and `F_1 = 2` for `σ = 1` (the paper's setting), both
+  sequences being supplied by `exists_isAnchorRec`; for a positive diagonal the residual cost is
+  the one with the ordinary inverse;
 * refinement needs nonnegative weights: for signed weights the averaged conditional variance
   can increase;
 * least squares for `V = 0`: the projection is `0`;
@@ -23,6 +28,13 @@ These examples test `CommunicationComplexity.Bounds.CubeRootRank.ObservationComp
   `recursivePrediction_sqrt` for `r = 2`, the uniform law on two points with `v = ±1` in
   dimension one, the list consisting of the anchor `s = 1`, `W = 1`, `σ = 1`, with the matrices
   `F_i` given by `exists_isAnchorRec` and the trace hypothesis proved from `tr F_1⁻¹ ≤ d = 1`.
+  This instance is degenerate (the only anchor difference is zero and the transformed point is
+  constant, so a constant observation satisfies both bounds);
+* **a nondegenerate instance** (`Effective.observationRequired`): `r = 8`, two points of
+  probabilities `1 - p`, `p` with `p = 1/1000001` in dimension two, a non-anchor row that
+  disagrees with the anchor exactly on the rarer point, `W = 1`, `σ = 1`. Every hypothesis of
+  `recursivePrediction_sqrt` is proved, and for the same instance the constant observation
+  violates Part (b) strictly in the direction of the test `g = F^{1/2} a`.
 -/
 
 namespace CommunicationComplexityChecks.CubeRootRankRecursivePrediction
@@ -75,10 +87,73 @@ example (k ρ : ℝ) :
     ring
   have hres : ∀ c : Unit → ℝ,
       residCost (fun _ : Fin 1 => (1 : ℝ)) (fun (_ : Unit) _ => 0) c z = z 0 ^ 2 := fun c => by
-    simp [residCost]
+    simp [residCost, pinvDiag]
   refine ⟨fun c => ?_, ⟨fun _ => 0, ?_⟩⟩
   · rw [hq, htc, hres, zero_add]
   · rw [hq, htc, hres, zero_add]
+
+/-! ### The pseudoinverse convention for a diagonal with zero entries -/
+
+namespace Diagonal
+
+/-- The guarded pseudoinverse: `0` at a zero entry, the inverse elsewhere. -/
+example : pinvDiag (fun _ : Unit => (0 : ℝ)) () = 0 ∧ pinvDiag (fun _ : Unit => (4 : ℝ)) () = 1 / 4 :=
+  ⟨pinvDiag_of_eq_zero rfl, by rw [pinvDiag_of_ne_zero (by norm_num)]; norm_num⟩
+
+/-- The list `a_t = 0` in dimension one. -/
+def zeroList : Unit → Unit → ℝ := fun _ _ => 0
+
+/-- With `a_t = 0` and `z = 1` the residual `z - ∑ c_t a_t` is `1` for every `c`. For `σ = 0` it
+is not charged: the cost is `0`. -/
+theorem residCost_sigma_zero (c : Unit → ℝ) :
+    residCost (fun _ : Unit => (0 : ℝ)) zeroList c (fun _ => 1) = 0 :=
+  residCost_zero zeroList c _
+
+/-- For `σ = 1` the same residual is charged `1`, as in the paper. -/
+theorem residCost_sigma_one (c : Unit → ℝ) :
+    residCost (fun _ : Unit => (1 : ℝ)) zeroList c (fun _ => 1) = 1 := by
+  simp [residCost, pinvDiag, zeroList]
+
+/-- For a positive diagonal the cost is the paper's `‖Σ⁻¹ (z - ∑ c_t a_t)‖²` with the ordinary
+inverse of the matrix `Σ`; here `Σ = diag(2, 4)`. -/
+example (a : Unit → Fin 2 → ℝ) (c : Unit → ℝ) (z : Fin 2 → ℝ) :
+    residCost ![2, 4] a c z =
+      ((diagonal ![2, 4])⁻¹ *ᵥ (z - ∑ t, c t • a t)) ⬝ᵥ
+        ((diagonal ![2, 4])⁻¹ *ᵥ (z - ∑ t, c t • a t)) :=
+  residCost_eq_of_pos (fun α => by fin_cases α <;> simp) a c z
+
+/-- In dimension one with `W = k = ρ = 1` and `a_t = 0`, the recursion at `z = 1` gives
+`F_1 = 1 + residCost`. -/
+theorem firstEntry {σ : ℝ} {x : ℝ}
+    (hx : ∀ c : Unit → ℝ, residCost (fun _ : Unit => σ) zeroList c (fun _ => 1) = x)
+    {F : ℕ → Matrix Unit Unit ℝ} (hF : IsAnchorRec 1 1 1 (fun _ => σ) zeroList F) :
+    F 1 () () = 1 + x := by
+  obtain ⟨c, hc⟩ := ((hF.2 0).2 (fun _ => 1)).2
+  have hN : anchorGram zeroList (F 0) = 0 := by
+    ext i j
+    simp [anchorGram_apply, zeroList, dotProduct]
+  have htc : tensorCost 1 zeroList (F 0) c = 0 := by
+    simp [tensorCost, hN, hpow_apply, dotProduct, mulVec]
+  simpa [htc, hx, dotProduct, mulVec] using hc
+
+/-- **The convention is visible in the recursion.** `exists_isAnchorRec` accepts every diagonal.
+For `σ = 0` the coordinate is not charged and the recursion forces `F_1 = 1`; for `σ = 1` (the
+paper's setting, a positive diagonal) it forces `F_1 = 2`. By `IsAnchorRec.unique` these are the
+values for every sequence satisfying the recursion. -/
+theorem singular_and_regular :
+    (∃ F : ℕ → Matrix Unit Unit ℝ,
+      IsAnchorRec 1 1 1 (fun _ => 0) zeroList F ∧ F 1 () () = 1) ∧
+    (∃ F : ℕ → Matrix Unit Unit ℝ,
+      IsAnchorRec 1 1 1 (fun _ => 1) zeroList F ∧ F 1 () () = 2) := by
+  constructor
+  · obtain ⟨F, hF⟩ := exists_isAnchorRec (k := 1) (ρ := 1) zero_le_one zero_le_one
+      (W := (1 : Matrix Unit Unit ℝ)) transpose_one (fun _ => 0) zeroList
+    exact ⟨F, hF, by rw [firstEntry residCost_sigma_zero hF, add_zero]⟩
+  · obtain ⟨F, hF⟩ := exists_isAnchorRec (k := 1) (ρ := 1) zero_le_one zero_le_one
+      (W := (1 : Matrix Unit Unit ℝ)) transpose_one (fun _ => 1) zeroList
+    exact ⟨F, hF, by rw [firstEntry residCost_sigma_one hF]; norm_num⟩
+
+end Diagonal
 
 /-! ### Hypotheses that are needed -/
 
@@ -271,5 +346,146 @@ example : ∃ F : ℕ → Matrix (Fin 1) (Fin 1) ℝ,
   refine h.trans (le_of_eq ?_)
   simp [Finset.sum_range_succ]
   norm_num
+
+/-! ### A nondegenerate instance: the observation is needed for Part (b) -/
+
+namespace Effective
+
+/-- The probability of the rarer point. -/
+noncomputable def p : ℝ := 1 / 1000001
+
+/-- The law: probabilities `1 - p` and `p`. -/
+noncomputable def μ : Fin 2 → ℝ := ![1 - p, p]
+
+/-- The vectors `v_y ∈ ℝ²`, normalized so that `E[v v^T] = I`. -/
+noncomputable def v : Fin 2 → Fin 2 → ℝ := ![![1, -1 / 1000], ![-1, -1000]]
+
+/-- The anchor `s_0` and a second row `s_1` which disagrees with it exactly on the rarer point
+`y = 1`. -/
+noncomputable def s : Fin 2 → Fin 2 → ℝ := ![![1, 0], ![1 - 2 * p, -2000 * p]]
+
+/-- The nonzero anchor difference `a_1 = (s_0 - s_1) / 2`. -/
+noncomputable def b : Fin 2 → ℝ := anchorVec s 0 1
+
+/-- The coefficients representing `b` exactly: `∑_t c_t a_t = a_1`. -/
+noncomputable def c : Fin 2 → ℝ := ![0, 1]
+
+theorem isLaw_μ : IsLaw μ := by
+  constructor
+  · intro y
+    fin_cases y <;> norm_num [μ, p]
+  · norm_num [μ, p, Fin.sum_univ_two]
+
+theorem moment_v : moment μ v = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [moment, Matrix.sum_apply, vecMulVec_apply,
+    μ, p, v, Fin.sum_univ_two, one_apply]
+
+theorem s_sign (t y : Fin 2) : s t ⬝ᵥ v y = 1 ∨ s t ⬝ᵥ v y = -1 := by
+  fin_cases t <;> fin_cases y <;> norm_num [s, v, p, dotProduct, Fin.sum_univ_two]
+
+theorem v_sq_le (y : Fin 2) : v y ⬝ᵥ v y ≤ (((8 : ℕ) : ℝ) ^ 10) ^ 2 := by
+  fin_cases y <;> norm_num [v, dotProduct, Fin.sum_univ_two]
+
+theorem cubeK_eight : cubeK 8 = 20000 := by
+  have hx : (8 : ℝ) ^ (1 / 3 : ℝ) = 2 := by
+    rw [show (8 : ℝ) = (2 : ℝ) ^ (3 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+    norm_num
+  norm_num [cubeK, hx]
+
+/-- The disagreement probability: `‖a_1‖² = p`. -/
+theorem b_sq : b ⬝ᵥ b = p := by
+  norm_num [b, anchorVec, s, p, dotProduct, Fin.sum_univ_two]
+
+theorem tensorCost_c (A : Matrix (Fin 2) (Fin 2) ℝ) :
+    tensorCost (cubeK 8) (anchorVec s 0) A c =
+      20000 * (b ⬝ᵥ A *ᵥ b) ^ 2 + 20000 ^ 2 * (b ⬝ᵥ A *ᵥ b) ^ 3 := by
+  simp only [tensorCost, cubeK_eight]
+  have term (m : ℕ) : c ⬝ᵥ hpow (anchorGram (anchorVec s 0) A) m *ᵥ c = (b ⬝ᵥ A *ᵥ b) ^ m := by
+    unfold dotProduct
+    simp [c, Fin.sum_univ_two, hpow_apply, mulVec, dotProduct, anchorGram_apply, b]
+  rw [term, term]
+
+/-- The trial `c` has no residual at `z = a_1`. -/
+theorem residCost_c : residCost (fun _ => 1) (anchorVec s 0) c b = 0 := by
+  simp [residCost, Fin.sum_univ_two, c, b]
+
+/-- The recursion of the instance: the paper's `k`, `ρ = r^{10}` for `r = 8`, `W = 1`, `σ = 1`. -/
+def RecP (F : ℕ → Matrix (Fin 2) (Fin 2) ℝ) : Prop :=
+  IsAnchorRec (cubeK 8) (((8 : ℕ) : ℝ) ^ 10) (1 : Matrix (Fin 2) (Fin 2) ℝ) (fun _ => 1)
+    (anchorVec s 0) F
+
+/-- `a_1^T F_i a_1 ≤ 2p` at every depth: use the trial `c`, whose tensor costs stay small because
+the disagreement probability `p` is small. -/
+theorem gram_le {F : ℕ → Matrix (Fin 2) (Fin 2) ℝ} (hF : RecP F) (i : ℕ) :
+    b ⬝ᵥ (F i) *ᵥ b ≤ 2 * p := by
+  induction i with
+  | zero =>
+    rw [hF.1, Matrix.one_mul, one_mulVec, b_sq]
+    norm_num [p]
+  | succ i ih =>
+    have nonneg := dotProduct_mulVec_nonneg_of_nonneg
+      (hF.nonneg (by rw [cubeK_eight]; norm_num) (by positivity) transpose_one i) b
+    have step := ((hF.2 i).2 b).1 c
+    rw [one_mulVec, b_sq, tensorCost_c, residCost_c, mul_zero, add_zero] at step
+    refine step.trans ?_
+    calc p + (20000 * (b ⬝ᵥ F i *ᵥ b) ^ 2 + 20000 ^ 2 * (b ⬝ᵥ F i *ᵥ b) ^ 3) ≤
+          p + (20000 * (2 * p) ^ 2 + 20000 ^ 2 * (2 * p) ^ 3) := by gcongr
+      _ ≤ 2 * p := by norm_num [p]
+
+/-- `‖g‖² = a_1^T F a_1` for the test `g = R a_1`, `R^T R = F`. -/
+theorem norm_sq_anchorTest (R : Matrix (Fin 2) (Fin 2) ℝ) :
+    ‖anchorTest s 0 R 1‖ ^ 2 = b ⬝ᵥ (Rᵀ * R) *ᵥ b := by
+  rw [norm_sq_eq_dotProduct, ← mulVec_mulVec, dotProduct_mulVec _ Rᵀ, vecMul_transpose]
+  rfl
+
+/-- The variance under the constant observation, at any root: `⟨g, w⟩` is the indicator of the
+rarer point, a Bernoulli variable of parameter `p` and variance `p (1 - p)`. -/
+theorem condVar_const {R : Matrix (Fin 2) (Fin 2) ℝ} (hR : IsUnit R.det) :
+    condVar (fun (y : Fin 2) (_ : Unit) => μ y)
+      (fun y => ⟪anchorTest s 0 R 1, anchorPoint s 0 v R y⟫_ℝ) = p * (1 - p) := by
+  simp only [condVar, inner_anchorTest_anchorPoint s 0 v hR]
+  norm_num [μ, p, v, s, anchorVec, dotProduct, Fin.sum_univ_two]
+
+/-- **A nondegenerate instance of the lemma.** For `r = 8` and the two-point instance above
+(with a non-anchor row), every hypothesis of `recursivePrediction_sqrt` is proved, so the
+observation `Z` of the lemma satisfies Parts (a) and (b). For the same instance the constant
+observation violates Part (b) strictly: in the direction `g = F_{j_*}^{1/2} a_1`,
+`4 r^{-10} ‖g‖² ≤ 8 r^{-10} p < p (1 - p) = Var(⟨g, w_{j_*}⟩)`. So Part (b) is not vacuous here:
+the observation has to be informative. -/
+theorem observationRequired :
+    ∃ F : ℕ → Matrix (Fin 2) (Fin 2) ℝ, RecP F ∧
+      let n := ⌈Real.log ((8 : ℕ) : ℝ)⌉₊
+      let w := fun i => anchorPoint s 0 v (CFC.sqrt (F (i + 1)))
+      let π := recObs 8 μ w (cubeL 8) n
+      mutualInfo π ≤ 112 * cubeK 8 * Real.log (2 * ((8 : ℕ) : ℝ)) ^ 3 ∧
+        (∀ h : EuclideanSpace ℝ (Fin 2),
+          condVar π (fun y => ⟪h, w n y⟫_ℝ) ≤ 4 / ((8 : ℕ) : ℝ) ^ 10 * ‖h‖ ^ 2) ∧
+        ∃ g : EuclideanSpace ℝ (Fin 2), 4 / ((8 : ℕ) : ℝ) ^ 10 * ‖g‖ ^ 2 <
+          condVar (fun (y : Fin 2) (_ : Unit) => μ y) (fun y => ⟪g, w n y⟫_ℝ) := by
+  have hk : 0 ≤ cubeK 8 := by rw [cubeK_eight]; norm_num
+  have hρ : (0 : ℝ) ≤ ((8 : ℕ) : ℝ) ^ 10 := by positivity
+  obtain ⟨F, hF⟩ := exists_isAnchorRec hk hρ (W := (1 : Matrix (Fin 2) (Fin 2) ℝ)) transpose_one
+    (fun _ => 1) (anchorVec s 0)
+  have hD : (F 1)⁻¹.trace ≤ cubeD 8 := by
+    refine (hF.trace_inv_le_card hk hρ le_rfl 1).trans ?_
+    norm_num [cubeD, cubeK_eight]
+  have bound := recursivePrediction_sqrt (r := 8) (by decide) isLaw_μ (by decide) (by decide)
+    moment_v v_sq_le s_sign le_rfl (fun _ => ⟨one_pos, le_rfl⟩) hF hD
+  let j := ⌈Real.log ((8 : ℕ) : ℝ)⌉₊ + 1
+  let R := CFC.sqrt (F j)
+  have pd := hF.posDef hk hρ le_rfl j
+  have hroot : Rᵀ * R = F j := transpose_sqrt_mul_sqrt pd.posSemidef.nonneg
+  have unit := isUnit_det_of_transpose_mul_self hroot pd
+  refine ⟨F, hF, bound.1, bound.2, anchorTest s 0 R 1, ?_⟩
+  change 4 / ((8 : ℕ) : ℝ) ^ 10 * ‖anchorTest s 0 R 1‖ ^ 2 <
+    condVar (fun (y : Fin 2) (_ : Unit) => μ y)
+      (fun y => ⟪anchorTest s 0 R 1, anchorPoint s 0 v R y⟫_ℝ)
+  rw [condVar_const unit, norm_sq_anchorTest, hroot]
+  calc 4 / ((8 : ℕ) : ℝ) ^ 10 * (b ⬝ᵥ F j *ᵥ b) ≤ 4 / ((8 : ℕ) : ℝ) ^ 10 * (2 * p) :=
+        mul_le_mul_of_nonneg_left (gram_le hF j) (by positivity)
+    _ < _ := by norm_num [p]
+
+end Effective
 
 end CommunicationComplexityChecks.CubeRootRankRecursivePrediction

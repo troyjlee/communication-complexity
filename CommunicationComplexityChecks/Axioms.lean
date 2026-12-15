@@ -435,6 +435,15 @@ statements of the `Interfaces.lean` files.
 /-- info: 'CommunicationComplexity.CubeRootRank.recursivePrediction_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.recursivePrediction_sqrt
 
+/-- info: 'CommunicationComplexity.CubeRootRank.inv_diagonal_eq_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.inv_diagonal_eq_of_ne_zero
+
+/-- info: 'CommunicationComplexity.CubeRootRank.residCost_eq_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.residCost_eq_of_ne_zero
+
+/-- info: 'CommunicationComplexity.CubeRootRank.residCost_eq_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.residCost_eq_of_pos
+
 /-- info: 'CommunicationComplexity.CubeRootRank.exists_anchorStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_anchorStep
 

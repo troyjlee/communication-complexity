@@ -42,8 +42,8 @@ As in `Prediction.lean`: finite index types, a joint law of `(Y, Z)` is a functi
   moments of all `w_i` are at most `D`, then `I(Y; Z_n) ≤ n · 28 (1 + D / L) log²(2r)`. If
   `E_0, κ, δ ≥ 0`, the second moment of `w_0` is at most `E_0 I` and for
   every `i` and `h` there are coefficients `c` with `‖X‖_HS² ≤ κ ‖h‖²` and
-  `E[(⟨h, w_{i+1}⟩ - ⟨b, w_i⟩)²] ≤ ρ ‖h‖²`, then the averaged posterior covariance of `w_n` given
-  `Z_n` is at most `(qⁿ E_0 + 2 ρ ∑_{i<n} qⁱ) I` with `q = 8 L² κ`.
+  `E[(⟨h, w_{i+1}⟩ - ⟨b, w_i⟩)²] ≤ δ ‖h‖²`, then the averaged posterior covariance of `w_n` given
+  `Z_n` is at most `(qⁿ E_0 + 2 δ ∑_{i<n} qⁱ) I` with `q = 8 L² κ`.
 
 ## Differences from the paper
 
@@ -84,7 +84,7 @@ theorem fiberCompose_apply (ρ : Z → Y → U → ℝ) (y : Y) (z : Z) (u : U) 
     fiberCompose ρ y (z, u) = ρ z y u := rfl
 
 omit [Fintype Y] in
-/-- The marginal of `(Y, Z)` under the composite. -/
+/-- The marginal of `Y` under the composite: the sum eliminates both `Z` and `U`. -/
 theorem sum_fiberCompose (ρ : Z → Y → U → ℝ) (y : Y) :
     ∑ p, fiberCompose ρ y p = ∑ z, ∑ u, ρ z y u := by
   rw [Fintype.sum_prod_type]
@@ -311,7 +311,10 @@ theorem condVar_refineObs_le_condVar (bin : Y → β) {π : Y → Z → ℝ} (h�
 
 /-- **The chain rule for the refined observation**:
 `I(Y; Z, U) = I(Y; Z) + ∑_z Pr[Z = z] I(Y; U ∣ Z = z)`, the last information being that of the
-observation with bins built from the normalized weights `π(·, z) / Pr[Z = z]`. -/
+observation with bins built from the normalized weights `π(·, z) / Pr[Z = z]`. This is an
+identity for nonnegative weights; the interpretation of the terms as mutual informations needs
+total mass one, as for `mutualInfo_fiberCompose` (for the single weight `2` on a one-point `Y`
+and `Z` the left side is `-2 log 2`). -/
 theorem mutualInfo_refineObs (bin : Y → β) {π : Y → Z → ℝ} (hπ : ∀ y z, 0 ≤ π y z) (w : Y → E)
     {L : ℝ} (hL : 0 < L) :
     mutualInfo (refineObs bin π w L) = mutualInfo π +

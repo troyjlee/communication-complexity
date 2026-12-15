@@ -17,7 +17,9 @@ anchor, so `S_y = ⟨s_{t₀}, v_y⟩` and `a_t = anchorVec s t₀ t = (s_{t₀}
 
 * `tensorCost k a F c = k c^T N^{∘2} c + k² c^T N^{∘3} c`, `N = anchorGram a F = (a_t^T F a_t')`,
   is `k ‖(F^{1/2})^{⊗2} M_2‖² + k² ‖(F^{1/2})^{⊗3} M_3‖²` for `M_j = ∑_t c_t a_t^{⊗j}`, and
-  `residCost σ a c z = ‖Σ⁻¹ (z - M_1)‖²`.
+  `residCost σ a c z = ‖Σ⁺ (z - M_1)‖²`, where `Σ⁺ = diag(pinvDiag σ)` is the guarded
+  coordinatewise pseudoinverse (`1 / σ_α` where `σ_α ≠ 0`, and `0` where `σ_α = 0`). For a
+  positive diagonal it is the paper's `‖Σ⁻¹ (z - M_1)‖²` (`residCost_eq_of_pos`).
 * `IsAnchorRec k ρ W σ a F` is the recursion defining the matrices `F_i`: `F_0 = W²`, each
   `F_{i+1}` is symmetric and `z^T F_{i+1} z = ‖W z‖² + min_c {tensorCost k a F_i c +
   ρ residCost σ a c z}`, the minimum being attained. The paper has `ρ = r^{10}`.
@@ -34,6 +36,8 @@ anchor, so `S_y = ⟨s_{t₀}, v_y⟩` and `a_t = anchorVec s t₀ t = (s_{t₀}
   (the orthogonal projection onto the range of `V`), the minimum being attained.
 * `exists_anchorStep`, `exists_isAnchorRec`: the matrices `F_i` exist (the minimum is the
   quadratic form `ℬ^T (1 - 𝒫_i) ℬ`); `IsAnchorRec.unique`: they are determined by the recursion.
+  `residCost_eq_of_ne_zero`, `residCost_eq_of_pos`: for a diagonal without zero entries the
+  residual cost is the one with the ordinary inverse.
 * `IsAnchorRec.nonneg_and_le`, `IsAnchorRec.mono`, `IsAnchorRec.one_le`, `IsAnchorRec.posDef`:
   `F_{i+1} ⪰ F_i ⪰ I`. `dotProduct_inv_mulVec_anti`: `v^T B⁻¹ v ≤ v^T A⁻¹ v` for `0 ≺ A ⪯ B`.
   `IsAnchorRec.trace_inv_le_card`: `tr F_i⁻¹ ≤ d`.
@@ -59,6 +63,19 @@ anchor, so `S_y = ⟨s_{t₀}, v_y⟩` and `a_t = anchorVec s t₀ t = (s_{t₀}
 * The law `μ` is a probability law (`IsLaw`), not necessarily positive. `‖v_y‖ ≤ r^{10}` is
   stated as `v_y · v_y ≤ (r^{10})²`. The list `(s_t)` is nonempty because it contains the
   anchor `t₀`. `Σ` is given by its diagonal `σ` with `0 < σ ≤ 1`.
+* **Diagonals with zero entries (pseudoinverse convention).** The paper's `Σ` is a positive
+  diagonal, and `IsAnchorRec.exists_step`, `IsAnchorRec.recObs_bounds`, `recursivePrediction` and
+  `recursivePrediction_sqrt` assume `0 < σ ≤ 1`. The definitions `residCost`, `IsAnchorRec` and
+  the existence and uniqueness theorems `exists_anchorStep`, `exists_isAnchorRec`,
+  `IsAnchorRec.unique` are stated for every `σ : ι → ℝ`. There `Σ⁻¹` is replaced by the guarded
+  coordinatewise pseudoinverse `pinvDiag σ` (`1 / σ_α` if `σ_α ≠ 0`, and `0` if `σ_α = 0`), so a
+  coordinate with `σ_α = 0` is not charged in the residual cost: this is a convention of the
+  formalization outside the paper's setting, not a statement of the paper. For example in
+  dimension one with `W = k = ρ = 1` and `a_t = 0`, the recursion gives `F_1 = 1` for `σ = 0`
+  and `F_1 = 2` for `σ = 1` (both are checked in
+  `CommunicationComplexityChecks/CubeRootRankRecursivePrediction.lean`). No division by a
+  quantity that can be zero occurs in the definitions or in the constructions: the least-squares
+  projection of `exists_proj_leastSquares` also uses `pinvDiag`, on the eigenvalues of `V V^T`.
 * The matrices `F_i` are not defined by a formula but characterized by the predicate
   `IsAnchorRec` (the paper's defining identity for the quadratic form, with symmetry and
   attainment of the minimum); `recursivePrediction` holds for every sequence satisfying it.
@@ -95,6 +112,41 @@ namespace CommunicationComplexity.CubeRootRank
 open Matrix
 open scoped MatrixOrder InnerProductSpace
 
+/-! ### The guarded coordinatewise pseudoinverse -/
+
+section Pinv
+
+variable {ι : Type*}
+
+/-- **The guarded coordinatewise pseudoinverse** of the diagonal `σ`: `1 / σ_α` where
+`σ_α ≠ 0`, and `0` where `σ_α = 0`. It is the diagonal of the Moore–Penrose pseudoinverse of
+`diag(σ)`; for a diagonal without zero entries it is the diagonal of the ordinary inverse
+(`pinvDiag_of_ne_zero`, `inv_diagonal_eq_of_ne_zero`). The zero entries are handled by the
+explicit guard, not by the convention `0⁻¹ = 0`. -/
+noncomputable def pinvDiag (σ : ι → ℝ) (α : ι) : ℝ :=
+  if σ α = 0 then 0 else (σ α)⁻¹
+
+theorem pinvDiag_of_eq_zero {σ : ι → ℝ} {α : ι} (h : σ α = 0) : pinvDiag σ α = 0 := by
+  simp [pinvDiag, h]
+
+theorem pinvDiag_of_ne_zero {σ : ι → ℝ} {α : ι} (h : σ α ≠ 0) : pinvDiag σ α = (σ α)⁻¹ := by
+  simp [pinvDiag, h]
+
+theorem mul_pinvDiag_of_ne_zero {σ : ι → ℝ} {α : ι} (h : σ α ≠ 0) :
+    σ α * pinvDiag σ α = 1 := by
+  rw [pinvDiag_of_ne_zero h, mul_inv_cancel₀ h]
+
+/-- For a diagonal without zero entries, `diag(pinvDiag σ)` is the inverse of `diag(σ)`. -/
+theorem inv_diagonal_eq_of_ne_zero [Fintype ι] [DecidableEq ι] {σ : ι → ℝ}
+    (hσ : ∀ α, σ α ≠ 0) : (diagonal σ)⁻¹ = diagonal (pinvDiag σ) := by
+  refine Matrix.inv_eq_right_inv ?_
+  rw [diagonal_mul_diagonal, ← diagonal_one]
+  congr 1
+  funext α
+  exact mul_pinvDiag_of_ne_zero (hσ α)
+
+end Pinv
+
 /-! ### Least squares and the inverse of a larger matrix -/
 
 section LeastSquares
@@ -112,7 +164,9 @@ theorem eq_zero_of_mul_transpose_self_eq_zero {M : Matrix m T ℝ} (h : M * Mᵀ
 
 /-- **Least squares as an orthogonal projection.** For every matrix `V` there is a symmetric
 matrix `P` (the orthogonal projection onto the range of `V`) with
-`min_c ‖b - V c‖² = b^T (1 - P) b` for every `b`, the minimum being attained. -/
+`min_c ‖b - V c‖² = b^T (1 - P) b` for every `b`, the minimum being attained. In the proof
+`P = (V V^T) (V V^T)⁺`, the pseudoinverse being taken on the eigenvalues with the guarded
+`pinvDiag` (zero eigenvalues are sent to zero explicitly). -/
 theorem exists_proj_leastSquares (V : Matrix m T ℝ) :
     ∃ P : Matrix m m ℝ, Pᵀ = P ∧
       (∀ (b : m → ℝ) (c : T → ℝ), b ⬝ᵥ (1 - P) *ᵥ b ≤ (b - V *ᵥ c) ⬝ᵥ (b - V *ᵥ c)) ∧
@@ -121,19 +175,19 @@ theorem exists_proj_leastSquares (V : Matrix m T ℝ) :
     rw [IsHermitian, conjTranspose_eq_transpose_of_trivial, transpose_mul, transpose_transpose]
   obtain ⟨U, hUtU, hUUt, hAU⟩ := exists_orthogonal_diag hA
   set lam := hA.eigenvalues with hlam
-  set D : Matrix m m ℝ := diagonal fun i => lam i * (lam i)⁻¹ with hD
+  set D : Matrix m m ℝ := diagonal fun i => lam i * pinvDiag lam i with hD
   set P : Matrix m m ℝ := U * D * Uᵀ with hP
-  set X : Matrix m m ℝ := U * diagonal (fun i => (lam i)⁻¹) * Uᵀ with hX
+  set X : Matrix m m ℝ := U * diagonal (fun i => pinvDiag lam i) * Uᵀ with hX
   have hAX : V * Vᵀ * X = P := by
     rw [hAU, hX, hP, hD]
-    calc U * diagonal lam * Uᵀ * (U * diagonal (fun i => (lam i)⁻¹) * Uᵀ)
-        = U * (diagonal lam * (Uᵀ * U) * diagonal fun i => (lam i)⁻¹) * Uᵀ := by
+    calc U * diagonal lam * Uᵀ * (U * diagonal (fun i => pinvDiag lam i) * Uᵀ)
+        = U * (diagonal lam * (Uᵀ * U) * diagonal fun i => pinvDiag lam i) * Uᵀ := by
           simp only [Matrix.mul_assoc]
       _ = _ := by rw [hUtU, Matrix.mul_one, diagonal_mul_diagonal]
   have hPA : P * (V * Vᵀ) = V * Vᵀ := by
     rw [hAU, hP, hD]
-    calc U * (diagonal fun i => lam i * (lam i)⁻¹) * Uᵀ * (U * diagonal lam * Uᵀ)
-        = U * ((diagonal fun i => lam i * (lam i)⁻¹) * (Uᵀ * U) * diagonal lam) * Uᵀ := by
+    calc U * (diagonal fun i => lam i * pinvDiag lam i) * Uᵀ * (U * diagonal lam * Uᵀ)
+        = U * ((diagonal fun i => lam i * pinvDiag lam i) * (Uᵀ * U) * diagonal lam) * Uᵀ := by
           simp only [Matrix.mul_assoc]
       _ = _ := by
           rw [hUtU, Matrix.mul_one, diagonal_mul_diagonal]
@@ -141,7 +195,7 @@ theorem exists_proj_leastSquares (V : Matrix m T ℝ) :
           funext i
           by_cases hi : lam i = 0
           · simp [hi]
-          · rw [mul_inv_cancel₀ hi, one_mul]
+          · rw [mul_pinvDiag_of_ne_zero hi, one_mul]
   have hPP : P * P = P := by
     rw [hP]
     calc U * D * Uᵀ * (U * D * Uᵀ) = U * (D * (Uᵀ * U) * D) * Uᵀ := by
@@ -152,7 +206,7 @@ theorem exists_proj_leastSquares (V : Matrix m T ℝ) :
           funext i
           by_cases hi : lam i = 0
           · simp [hi]
-          · rw [mul_inv_cancel₀ hi, one_mul]
+          · rw [mul_pinvDiag_of_ne_zero hi, one_mul]
   have hPt : Pᵀ = P := by
     simp only [hP, hD, transpose_mul, transpose_transpose, diagonal_transpose, Matrix.mul_assoc]
   set Q : Matrix m m ℝ := 1 - P with hQ
@@ -268,9 +322,42 @@ the Gram matrix `N = anchorGram a F` as `k c^T N^{∘2} c + k² c^T N^{∘3} c`
 def tensorCost (k : ℝ) (a : T → ι → ℝ) (F : Matrix ι ι ℝ) (c : T → ℝ) : ℝ :=
   k * (c ⬝ᵥ hpow (anchorGram a F) 2 *ᵥ c) + k ^ 2 * (c ⬝ᵥ hpow (anchorGram a F) 3 *ᵥ c)
 
-/-- `‖Σ⁻¹ (z - M_1)‖²` for the diagonal matrix `Σ = diag(σ)` and `M_1 = ∑_t c_t a_t`. -/
+/-- The residual cost `‖Σ⁺ (z - M_1)‖²` for the diagonal matrix `Σ = diag(σ)` and
+`M_1 = ∑_t c_t a_t`, where `Σ⁺ = diag(pinvDiag σ)` is the guarded coordinatewise pseudoinverse.
+
+**Convention.** The paper's `Σ` is a positive diagonal, and then this is the paper's
+`‖Σ⁻¹ (z - M_1)‖²` with the ordinary inverse (`residCost_eq_of_ne_zero`,
+`residCost_eq_of_pos`). The definition is made for every `σ`: a coordinate `α` with `σ_α = 0`
+is *not charged* (its term is `0`, by the explicit guard in `pinvDiag`, whatever the residual
+`z_α - (M_1)_α` is). This is a convention outside the paper's setting; no division by `σ_α`
+occurs. -/
 noncomputable def residCost (σ : ι → ℝ) (a : T → ι → ℝ) (c : T → ℝ) (z : ι → ℝ) : ℝ :=
-  ∑ α, ((z α - ∑ t, c t * a t α) / σ α) ^ 2
+  ∑ α, (pinvDiag σ α * (z α - ∑ t, c t * a t α)) ^ 2
+
+omit [DecidableEq ι] in
+/-- For a diagonal without zero entries the residual cost is the sum of the squares of the
+quotients `(z_α - (M_1)_α) / σ_α`. -/
+theorem residCost_eq_of_ne_zero {σ : ι → ℝ} (hσ : ∀ α, σ α ≠ 0) (a : T → ι → ℝ) (c : T → ℝ)
+    (z : ι → ℝ) : residCost σ a c z = ∑ α, ((z α - ∑ t, c t * a t α) / σ α) ^ 2 :=
+  Finset.sum_congr rfl fun α _ => by rw [pinvDiag_of_ne_zero (hσ α), div_eq_inv_mul]
+
+/-- **For a positive diagonal the residual cost is the paper's** `‖Σ⁻¹ (z - ∑_t c_t a_t)‖²`,
+with the ordinary inverse of the matrix `Σ = diag(σ)`. -/
+theorem residCost_eq_of_pos {σ : ι → ℝ} (hσ : ∀ α, 0 < σ α) (a : T → ι → ℝ) (c : T → ℝ)
+    (z : ι → ℝ) :
+    residCost σ a c z = ((diagonal σ)⁻¹ *ᵥ (z - ∑ t, c t • a t)) ⬝ᵥ
+      ((diagonal σ)⁻¹ *ᵥ (z - ∑ t, c t • a t)) := by
+  rw [inv_diagonal_eq_of_ne_zero fun α => (hσ α).ne']
+  simp only [residCost, dotProduct, mulVec_diagonal, Pi.sub_apply, Finset.sum_apply,
+    Pi.smul_apply, smul_eq_mul]
+  exact Finset.sum_congr rfl fun α _ => by ring
+
+omit [DecidableEq ι] in
+/-- A coordinate with `σ_α = 0` is not charged: if `σ = 0` the residual cost vanishes. -/
+theorem residCost_zero (a : T → ι → ℝ) (c : T → ℝ) (z : ι → ℝ) :
+    residCost (fun _ => 0) a c z = 0 :=
+  Finset.sum_eq_zero fun α _ => by
+    rw [pinvDiag_of_eq_zero (σ := fun _ => 0) (α := α) rfl, zero_mul, zero_pow two_ne_zero]
 
 omit [DecidableEq ι] in
 theorem residCost_nonneg (σ : ι → ℝ) (a : T → ι → ℝ) (c : T → ℝ) (z : ι → ℝ) :
@@ -307,7 +394,13 @@ theorem tensorCost_mono {k : ℝ} (hk : 0 ≤ k) (a : T → ι → ℝ) {F F' : 
 `z^T F_{i+1} z = ‖W z‖² + min_c {k ‖(F_i^{1/2})^{⊗2} M_2‖² + k² ‖(F_i^{1/2})^{⊗3} M_3‖² +
 ρ ‖Σ⁻¹ (z - M_1)‖²}` for every `z`, the minimum over `c ∈ ℝ^T` being attained
 (`M_j = ∑_t c_t a_t^{⊗j}`, `Σ = diag(σ)`; the paper has `ρ = r^{10}`). The tensor norms are
-written through Gram matrices, see `tensorCost`. -/
+written through Gram matrices, see `tensorCost`.
+
+**Convention.** The paper's `Σ` is a positive diagonal. The predicate is defined for every `σ`,
+with `‖Σ⁻¹ (z - M_1)‖²` read as `residCost`: the guarded coordinatewise pseudoinverse
+`pinvDiag σ` replaces `Σ⁻¹`, so coordinates with `σ_α = 0` are not charged. For a diagonal with
+zero entries the predicate is therefore the recursion of the paper for the pseudoinverse, not
+for an inverse; `recursivePrediction` assumes `0 < σ ≤ 1`. -/
 def IsAnchorRec (k ρ : ℝ) (W : Matrix ι ι ℝ) (σ : ι → ℝ) (a : T → ι → ℝ)
     (F : ℕ → Matrix ι ι ℝ) : Prop :=
   F 0 = W * W ∧ ∀ i, (F (i + 1))ᵀ = F (i + 1) ∧ ∀ z : ι → ℝ,
@@ -605,7 +698,7 @@ theorem IsAnchorRec.exists_step {k ρ : ℝ} {W : Matrix ι ι ℝ} {σ : ι →
     simp only [key]
     rw [← dotProduct_moment_mulVec, hiso, one_mulVec]
     have h1 : x ⬝ᵥ x ≤ residCost σ (anchorVec s t₀) c z := by
-      unfold residCost
+      rw [residCost_eq_of_ne_zero fun α => (hσ α).1.ne']
       simp only [dotProduct]
       refine Finset.sum_le_sum fun α _ => ?_
       obtain ⟨hσ0, hσ1⟩ := hσ α
@@ -866,9 +959,11 @@ section Existence
 variable {ι T : Type*} [Fintype ι] [DecidableEq ι] [Fintype T] [DecidableEq T]
 
 /-- **One step of the recursion exists**: for positive semidefinite `F` the minimum over `c` is
-a quadratic form in `z`. With `𝒜 c = (C c, √ρ Σ⁻¹ M_1)`, `C^T C = k N^{∘2} + k² N^{∘3}`, and
-`ℬ z = (0, √ρ Σ⁻¹ z)`, the minimum is `‖(1 - 𝒫) ℬ z‖²` for the orthogonal projection `𝒫` onto
-the range of `𝒜`, and `F' = W^T W + ℬ^T (1 - 𝒫) ℬ`. -/
+a quadratic form in `z`. With `𝒜 c = (C c, √ρ Σ⁺ M_1)`, `C^T C = k N^{∘2} + k² N^{∘3}`, and
+`ℬ z = (0, √ρ Σ⁺ z)`, the minimum is `‖(1 - 𝒫) ℬ z‖²` for the orthogonal projection `𝒫` onto
+the range of `𝒜`, and `F' = W^T W + ℬ^T (1 - 𝒫) ℬ`. Here `Σ⁺ = diag(pinvDiag σ)` is the guarded
+coordinatewise pseudoinverse of `residCost` (the inverse `Σ⁻¹` for a positive diagonal); the
+construction divides by no entry of `σ`. -/
 theorem exists_anchorStep {k ρ : ℝ} (hk : 0 ≤ k) (hρ : 0 ≤ ρ) (W : Matrix ι ι ℝ) (σ : ι → ℝ)
     (a : T → ι → ℝ) {F : Matrix ι ι ℝ} (hF : 0 ≤ F) :
     ∃ F' : Matrix ι ι ℝ, 0 ≤ F' ∧ F'ᵀ = F' ∧ ∀ z : ι → ℝ,
@@ -889,7 +984,7 @@ theorem exists_anchorStep {k ρ : ℝ} (hk : 0 ≤ k) (hρ : 0 ≤ ρ) (W : Matr
     rw [h, hQ, add_mulVec, smul_mulVec, smul_mulVec, dotProduct_add, dotProduct_smul,
       dotProduct_smul]
     rfl
-  set d : ι → ℝ := fun α => √ρ / σ α with hd
+  set d : ι → ℝ := fun α => √ρ * pinvDiag σ α with hd
   set V : Matrix (T ⊕ ι) T ℝ := fromRows C (of fun α t => d α * a t α) with hV
   set B : Matrix (T ⊕ ι) ι ℝ := fromRows 0 (diagonal d) with hB
   have hcost : ∀ (z : ι → ℝ) (c : T → ℝ), (B *ᵥ z - V *ᵥ c) ⬝ᵥ (B *ᵥ z - V *ᵥ c) =
@@ -906,7 +1001,7 @@ theorem exists_anchorStep {k ρ : ℝ} (hk : 0 ≤ k) (hρ : 0 ≤ ρ) (W : Matr
         d α * ∑ t, c t * a t α := by
       simp only [mulVec, dotProduct, of_apply, Finset.mul_sum]
       exact Finset.sum_congr rfl fun t _ => by ring
-    rw [h1, h2, hd, div_pow]
+    rw [h1, h2, hd]
     have h3 := Real.mul_self_sqrt hρ
     generalize √ρ = sr at h3 ⊢
     rw [← h3]
@@ -945,7 +1040,15 @@ theorem exists_anchorStep {k ρ : ℝ} (hk : 0 ≤ k) (hρ : 0 ≤ ρ) (W : Matr
   linarith
 
 /-- **The matrices `F_i` exist**: for `k, ρ ≥ 0` and symmetric `W` there is a sequence
-satisfying the recursion `IsAnchorRec`. -/
+satisfying the recursion `IsAnchorRec`.
+
+**Convention.** The paper's setting is a positive diagonal `σ`; there `IsAnchorRec` is the
+paper's recursion with `Σ⁻¹` (`residCost_eq_of_pos`). The theorem is stated for every `σ`: for a
+diagonal with zero entries the recursion is the one with the guarded coordinatewise
+pseudoinverse `pinvDiag σ` (see `residCost`, `IsAnchorRec`), in which the coordinates with
+`σ_α = 0` are not charged, and the sequence depends on that convention. For example in
+dimension one with `W = k = ρ = 1`, `a_t = 0`: `F_1 = 1` for `σ = 0` and `F_1 = 2` for `σ = 1`.
+`recursivePrediction` assumes `0 < σ ≤ 1`. -/
 theorem exists_isAnchorRec {k ρ : ℝ} (hk : 0 ≤ k) (hρ : 0 ≤ ρ) {W : Matrix ι ι ℝ}
     (hW : Wᵀ = W) (σ : ι → ℝ) (a : T → ι → ℝ) : ∃ F, IsAnchorRec k ρ W σ a F := by
   have step : ∀ G : {G : Matrix ι ι ℝ // 0 ≤ G}, ∃ G' : {G' : Matrix ι ι ℝ // 0 ≤ G'},
