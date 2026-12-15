@@ -179,7 +179,8 @@ Each plan lists its sources in full. The main ones:
 
 Apache License 2.0. Formalization by Troy Lee, with AI-assisted development using Claude and
 Codex. [`CITATION.cff`](CITATION.cff) provides citation metadata for the software; please also
-cite the papers above for the mathematical results. Releases are archived on Zenodo: version 0.1.0
-is [doi:10.5281/zenodo.25091159](https://doi.org/10.5281/zenodo.25091159), and
+cite the papers above for the mathematical results. Releases are archived on Zenodo: version 0.2.0
+is [doi:10.5281/zenodo.25245869](https://doi.org/10.5281/zenodo.25245869), version 0.1.0 is
+[doi:10.5281/zenodo.25091159](https://doi.org/10.5281/zenodo.25091159), and
 [doi:10.5281/zenodo.25091158](https://doi.org/10.5281/zenodo.25091158) always resolves to the latest
 version.
