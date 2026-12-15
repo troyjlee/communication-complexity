@@ -129,9 +129,9 @@ Milestones 0–7 are those of the first plan,
   `exists_goodAnchors`), analytic milestone 3 (one observation for all binary linear tests and
   `recursivePrediction`), analytic milestone 4 (the Gram expansion), analytic milestone 5
   (`interp_anchor_bounds`, `scaleProj_overlap_ge`, and the potential `transportPot` with its
-  bounds), the three parts of analytic milestone 6 (the one-step decrease `transportPot_step`;
-  truncation, anchor choice and update count; the terminal rectangle
-  `exists_terminal_rectangle`), not yet assembled into one statement, and the second early
+  bounds), analytic milestone 6 (Lemma 3.11, `exists_transport_rectangle`, assembled from the
+  one-step decrease `transportPot_step`, the truncation and update count, and the terminal
+  rectangle `exists_terminal_rectangle`), and the second early
   prototype (the finite Gaussian Gram representation). The rectangle lemma itself
   (`PreparedRectBound`) is **not** proved:
   - `CubeRootRank.MainBound` (the target): one constant `C` with `D(f) ≤ C r^{1/3} (ln 2r)^7` and
@@ -321,8 +321,9 @@ Milestones 0–7 are those of the first plan,
     `TransportStep.lean`; the potential of the paper's lemma "A scale with overlapping row
     projections" and the first estimate of the proof of the lemma "From local predictions to a
     rectangle"). `transportPot μ t z S U = ∑_{j ≤ L} 2^{-j} ∑_i μ_i log det(1 + λ_j^{-2}
-    B_{ij}^T B_{ij})` with `B_{ij} = J_{i,a_j} U`; it depends on `U` only through `U U^T`
-    (`transportPot_congr`), so it is `F(μ, D)` for any `U U^T = D⁻¹`.
+    B_{ij}^T B_{ij})` with `B_{ij} = J_{i,a_j} U`; among factors with `d` columns it depends on
+    `U` only through `U U^T` (`transportPot_congr`), so it is `F(μ, D)` for any square
+    `U U^T = D⁻¹` (the number of columns fixes `L`, `a_j`, `λ_j`).
     **`log_two_mul_le_transportPot`**: `(log 2) 2^{-j} r_j ≤ F` for every `j ≤ L` and `μ ≥ 0`.
     **`transportPot_le`**: for distinct points, `t > 0`, a probability law, `1 ≤ d ≤ n + 1` and
     the operator bound `(J_{i,t} U)^T (J_{i,t} U) ⪯ 4`, every `R ≥ max_l 2^{-l} r_l` gives
@@ -337,7 +338,7 @@ Milestones 0–7 are those of the first plan,
     (`exists_transportPot_step` adds the maximizer, `exists_transportStep_factor` the factors
     `U'_x`). The matrix core is `pot_log_det_drop`: `log det(1 + λ^{-2} B Y⁻¹ B^T) ≤
     log det(1 + λ^{-2} B B^T) - tr(Q P)/4` for a projection `Q`, `Y ⪰ 1 + Q` and the spectral
-    projection `P` of `B^T B` at `λ²`. Differences from the paper: any factor `U` of `D⁻¹`;
+    projection `P` of `B^T B` at `λ²`. Differences from the paper: any square factor `U` of `D⁻¹`;
     `R` is any upper bound on the `2^{-l} r_l`; explicit constant `320`; the operator bound
     is derived with `‖s_h‖ ≤ 1` in place of `= 1`; the step needs only `D ≻ 0`; the expectation
     over anchors is a sum over `μ_x > 0`. `scaleRank` is computed from the given factor `U`;
@@ -426,8 +427,10 @@ Milestones 0–7 are those of the first plan,
     **`transport_iterations_le`**: if `R_k > 1/2`, `(log 2)R_k ≤ F_k ≤ ΛR_k + 1` and
     `F_{k+1} ≤ F_k − R_k/40` while running, `F_0 ≤ B` and `log 2 ≤ 2B`, then the number of
     updates is at most `1 + 40(Λ+2) log(2B/log 2)` (`O(log³(2n))` for `Λ = O(log²)`,
-    `B = O(n log²)`). **`exists_transport_stop_logRatio`**: for an abstract state space, a
-    stopped state is reached within this many updates, and every row set `A` with positive final
+    `B = O(n log²)`). **`exists_transport_stop`**, **`exists_transport_stop_logRatio`**: for an
+    abstract state space with a step relation, the run itself is exported (a sequence from `s₀`
+    of running states joined by legal updates, stopped at index `m`), `m` is at most this bound,
+    the final law is at most `ρ^m` times the initial one, and every row set `A` with positive final
     mass has `−log μ₀(A) ≤ (1 + 40(Λ+2) log(2B/log 2)) log ρ − log μ_final(A)`. Differences
     from the paper: the potential enters abstractly (affine in the row law, per-row bound `M`),
     and its bounds and `R > 1/2` while running are hypotheses; explicit constants (`4800`,
@@ -447,13 +450,38 @@ Milestones 0–7 are those of the first plan,
     `G ⊆ {P_{i0} = 0}`): if `2^30 m d^9 ≤ n^10`, `I(Y; Z_{x_j}) ≤ b`,
     `tr[J_{x_j} C_{x_j} J_{x_j}^T] ≤ 16 d n^{-10}` and `U^T (I + λ_L^{-2} ∑_j J^T J) U = I`, then
     every `G` with `‖U^T s_i‖ ≤ 1/(16d)` contains `A` with `μ_X(A) ≥ (7/16) μ_X(G)`, and there is
-    a column set `Y'` with `S` constant on `A × Y'` and `-log μ_Y(Y') ≤ (16/3)(m b + 1)`.
+    a column set `Y'` with `S` constant on `A × Y'` and `-log μ_Y(Y') ≤ (16/3)(m b + 1)`
+    (`‖U^T s_i‖` is the paper's `‖U s_i‖` for its symmetric `U = D^{-1/2}`).
     Differences from the paper: "n sufficiently large" is the explicit `2^30 m d^9 ≤ n^10`; the
     hypotheses are needed only at the selected anchors; `μ_X(G) ≥ 1/2` is not assumed; `U` is
     any matrix with `U^T D U = I`; `μ_Y` is positive everywhere; explicit constants.
-    Not proved yet: Lemma 3.11 as one statement, i.e. running the iteration on the concrete
-    states `(μ_X, D)` with `transportPot` as the potential (the per-row bound `M`, `R > 1/2`
-    while running) and combining it with the terminal stage.
+  - **From local predictions to a rectangle, assembled** (`Bounds/CubeRootRank/TransportRectangle.lean`;
+    the paper's Lemma 3.11 as one statement). **`exists_transport_rectangle`**: for `n ≥ 2`,
+    `d = |ι| ≤ n + 1`, distinct rows with `‖s_i‖ ≤ 1`, `W ⪰ I`, `‖W s_i / 2‖ ≤ C/2`, `t ≥ 1`, a
+    positive law `μ_Y`, `S_iy = s_i^T v_y = ±1`, `E[v v^T] = I`, for every row `x` an observation
+    with `I(Y; Z_x) ≤ b` and `tr[J_{x,t} C_x J_{x,t}^T] ≤ 16 d n^{-10}`, and the size condition
+    `2^30 (105000 log³(2n)) d^9 ≤ n^10`: every probability law `μ_X` on the rows admits a
+    rectangle `A × Y'` on which `S` is constant, with `μ_X(A) μ_Y(Y') > 0` and
+    `-log(μ_X(A) μ_Y(Y')) ≤ 504000000 (1 + C²) t log⁵(2n) + 560000 b log³(2n) + 8`. The size
+    condition holds for every `n ≥ 2^130` and `d ≤ n + 1` (`transport_size_of_le`), so
+    **`exists_transport_rectangle_of_le`** states the lemma under `n ≥ 2^130` alone. The proof runs
+    the paper's iteration on concrete states (row law, list of anchors, square `U` with
+    `U U^T = D⁻¹`), from `μ_X` and `D = I` until `G = {i : P_{i0} = 0}` has mass at least `1/2`
+    (**`exists_transport_terminal_state`**): at most `105000 log³(2n)` updates
+    (`transport_count_le`), each (**`exists_transport_update`**) with likelihood ratio at most
+    `exp(4800 (1 + C²) t log²(2n))` and decrease `R/40` of `transportPot`
+    (`R = transportRad = max_j 2^{-j} r_j`); it then applies `exists_terminal_rectangle_of_scaleProj`
+    to the same anchors and the final `U`, and transfers the row mass back to `μ_X`
+    (`transport_original_mass`). Glue: `transport_factor_iff` (`U U^T = D⁻¹ ↔ U^T D U = I` for
+    positive definite `D`), `abs_transportRowPot_le` (each row contributes at most
+    `320 log²(2n) d + 1`), `transport_running_bounds`, `transport_deletion_budget`. Differences
+    from the paper: explicit constants; "n sufficiently large" is `n ≥ 2` plus the size
+    condition; `‖s_i‖ ≤ 1` and `t ≥ 1` (the paper: unit rows, `t ∈ [1, n]`), and
+    `C ≤ C_0 log^{K_0}(2n)` is not needed; `d ≥ 1` and `b ≥ 0` are derived; the Hilbert–Schmidt
+    bound in squared trace form; `U` any square factor of `D⁻¹`; the per-update ratio bounded by
+    `exp(4800 (1 + C²) t log²(2n))` in place of `8 N n^{40}`. Not proved here: the hypotheses on
+    the observations, which step 7 of the plan supplies. The checks prove every hypothesis of an
+    instance (`n = 1024`, `d = 1`, one row, perfect observations; the rectangle is nonempty).
 
 - **Randomized connectivity** ([plan](plans/RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:
   - **`bconnRandomizedLowerBound`** (Theorem 5.1): there are `a > 0` and `n₀` such that every

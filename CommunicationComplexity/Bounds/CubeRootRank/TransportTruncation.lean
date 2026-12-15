@@ -86,7 +86,9 @@ anchor `x`).
 ## Not proved
 
 The potential `F(μ_X, D)` itself, the bound `M = O(n log² n)` on its per-row contributions and
-the expected decrease `E_x[F(μ'_x, D'_x)] ≤ F(μ_X, D) - R/20` are not proved here.
+the expected decrease `E_x[F(μ'_x, D'_x)] ≤ F(μ_X, D) - R/20` are not proved here; they are the
+inputs of the abstract statements, proved for `transportPot` in `TransportPotential.lean`,
+`TransportStep.lean` and `TransportRectangle.lean` (`abs_transportRowPot_le`).
 -/
 
 namespace CommunicationComplexity.CubeRootRank

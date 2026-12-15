@@ -223,6 +223,7 @@ import CommunicationComplexity.Bounds.CubeRootRank.TransportIteration
 import CommunicationComplexity.Bounds.CubeRootRank.JointObservation
 import CommunicationComplexity.Bounds.CubeRootRank.PosteriorSelection
 import CommunicationComplexity.Bounds.CubeRootRank.TerminalRectangle
+import CommunicationComplexity.Bounds.CubeRootRank.TransportRectangle
 
 /-!
 # Communication complexity

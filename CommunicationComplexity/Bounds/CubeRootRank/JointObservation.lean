@@ -21,7 +21,9 @@ weights `π k : Y → Z k → ℝ` with first marginal `μ` (`∑_u π k y u = �
 
 * `jointObs μ π y z = μ y ∏_k (π k y (z k) / μ y)` is the joint law of `Y` and
   `Z = (Z_k)_k ∈ ∏_k Z k`: given `Y = y` the outputs are independent with the conditional laws
-  `π k y · / μ y`. The division is by `μ y > 0` in every theorem below.
+  `π k y · / μ y`. The information and variance results below assume `μ y > 0` for every `y`,
+  so the division is by a positive number there; `jointObs_nonneg` needs only `μ ≥ 0` (a row
+  with `μ y = 0` has weight `0`).
 
 ## Results
 
@@ -85,7 +87,8 @@ variable {Y K : Type*} [Fintype Y] [Fintype K] [DecidableEq K] {Z : K → Type*}
 
 /-- **The joint observation.** The joint weights of `Y` and `Z = (Z_k)_k`, where the outputs
 `Z_k` are conditionally independent given `Y` with the conditional laws `π k y · / μ y`:
-`Pr[Y = y, Z = z] = μ y ∏_k (π k y (z k) / μ y)`. Every theorem about it assumes `μ y > 0`. -/
+`Pr[Y = y, Z = z] = μ y ∏_k (π k y (z k) / μ y)`. The information and variance results assume
+`μ y > 0` for every `y`; `jointObs_nonneg` needs only `μ ≥ 0`. -/
 noncomputable def jointObs (μ : Y → ℝ) (π : (k : K) → Y → Z k → ℝ) (y : Y)
     (z : (k : K) → Z k) : ℝ :=
   μ y * ∏ k, (π k y (z k) / μ y)

@@ -16,8 +16,8 @@ number of updates performed), the paper's bounds hold:
 `R k > 1/2`, `(log 2) R k ≤ F k ≤ Λ R k + 1` (in the paper `Λ = O(log²(2n))`) and
 `F (k+1) ≤ F k - R k / 40` (the decrease of `exists_anchor_bounded_ratio`); `F 0 ≤ B` (in the
 paper `B = O(n log²(2n))`). `exists_transport_stop` phrases the same argument for an abstract
-state space `σ` with a stopping predicate, a potential, the quantity `R` and a row law per
-state.
+state space `σ` with a stopping predicate, a relation `step` for the legal updates, a potential,
+the quantity `R` and a row law per state.
 
 ## Results
 
@@ -27,9 +27,11 @@ state.
 * `transport_law_le_pow`, `transport_logRatio_le` (**the accumulated likelihood ratio**): if every
   update multiplies the row weights by at most `ρ`, then after `m` updates `ν ≤ ρ^m μ`, and every
   row set `A` of positive final mass has `-log μ(A) ≤ m log ρ - log ν(A)`.
-* `exists_transport_stop`: from any state with potential at most `B`, the iteration reaches a
-  stopped state after `m ≤ 1 + 40 (Λ + 2) log(2B / log 2)` updates, with row law at most
-  `ρ^m` times the initial one; `exists_transport_stop_logRatio` (for `ρ ≥ 1`): every row set
+* `exists_transport_stop`: from any state `s₀` with potential at most `B`, the iteration
+  produces a sequence `s 0 = s₀, …, s m` in which every `s (k+1)`, `k < m`, is a legal update
+  (a `step`) of the running state `s k`, with potential lower by `rad (s k) / 40` and row law at
+  most `ρ` times; `s m` is stopped, `m ≤ 1 + 40 (Λ + 2) log(2B / log 2)` and
+  `law (s m) ≤ ρ^m law s₀`. `exists_transport_stop_logRatio` (for `ρ ≥ 1`) adds: every row set
   `A` of positive final mass has
   `-log μ_0(A) ≤ (1 + 40 (Λ + 2) log(2B / log 2)) log ρ - log μ_final(A)` (the paper's
   accumulated row log-likelihood bound, with `ρ = 8 N n^{40}`).
@@ -67,8 +69,9 @@ state.
 The potential `F(μ_X, D)` and its bounds `(log 2) R ≤ F ≲ R log²(2n) + 1`, the bound
 `F_0 = O(n log²(2n))` on the initial potential, the bound `M = O(n log² n)` on the per-row
 contributions and the expected decrease `E_x[F(μ'_x, D'_x)] ≤ F(μ, D) - R/20` are not proved
-here; they are the inputs of the abstract statements. The construction of the concrete states
-`(μ_X, D)` of the iteration is left to the assembly of the lemma.
+in this file; they are the inputs of the abstract statements, proved for `transportPot` in
+`TransportPotential.lean` and `TransportStep.lean`. The concrete states `(μ_X, D)` of the
+iteration and the assembly of the lemma are in `TransportRectangle.lean`.
 -/
 
 namespace CommunicationComplexity.CubeRootRank
@@ -205,23 +208,32 @@ theorem transport_logRatio_le {μ ν : X → ℝ} {ρ : ℝ} (hρ : 0 < ρ) {m :
   linarith
 
 /-- **The iteration stops.** Let `σ` be a state space with a stopping predicate (`run s` while
-the iteration continues), a potential `pot`, the paper's quantity `rad` (`R`) and a row law
-`law s` per state. Suppose that every running state satisfies `rad s > 1/2` and
-`(log 2) rad s ≤ pot s ≤ Λ rad s + 1`, and has a successor whose potential is lower by at least
-`rad s / 40` and whose row law is at most `ρ` times its own. Then from every state `s₀` with
-`pot s₀ ≤ B` some stopped state `s` is reached after `m ≤ 1 + 40 (Λ + 2) log(2B / log 2)`
-updates, and `law s ≤ ρ^m law s₀`. -/
-theorem exists_transport_stop {σ : Type*} (run : σ → Prop) (pot rad : σ → ℝ)
-    (law : σ → X → ℝ) {Λ B ρ : ℝ} (hΛ : 0 ≤ Λ) (hB : Real.log 2 ≤ 2 * B) (hρ : 0 ≤ ρ)
+the iteration continues), a relation `step` saying which updates are legal, a potential `pot`,
+the paper's quantity `rad` (`R`) and a row law `law s` per state. Suppose that every running
+state satisfies `rad s > 1/2` and `(log 2) rad s ≤ pot s ≤ Λ rad s + 1`, and has a legal
+successor (`step s s'`) whose potential is lower by at least `rad s / 40` and whose row law is at
+most `ρ` times its own. Then from every state `s₀` with `pot s₀ ≤ B` there is a run of the
+iteration: states `s 0 = s₀, s 1, …, s m` such that for every `k < m` the state `s k` runs and
+`s (k+1)` is a legal update of it (`step (s k) (s (k+1))`, potential lower by
+`rad (s k) / 40`, row law at most `ρ` times), the state `s m` is stopped,
+`m ≤ 1 + 40 (Λ + 2) log(2B / log 2)` and `law (s m) ≤ ρ^m law s₀`. -/
+theorem exists_transport_stop {σ : Type*} (run : σ → Prop) (step : σ → σ → Prop)
+    (pot rad : σ → ℝ) (law : σ → X → ℝ) {Λ B ρ : ℝ} (hΛ : 0 ≤ Λ) (hB : Real.log 2 ≤ 2 * B)
+    (hρ : 0 ≤ ρ)
     (hbd : ∀ s, run s → 1 / 2 < rad s ∧ Real.log 2 * rad s ≤ pot s ∧ pot s ≤ Λ * rad s + 1)
-    (hstep : ∀ s, run s → ∃ s', pot s' ≤ pot s - rad s / 40 ∧ ∀ i, law s' i ≤ ρ * law s i)
+    (hstep : ∀ s, run s → ∃ s', step s s' ∧ pot s' ≤ pot s - rad s / 40 ∧
+      ∀ i, law s' i ≤ ρ * law s i)
     (s₀ : σ) (h₀ : pot s₀ ≤ B) :
-    ∃ m : ℕ, ∃ s : σ, ¬ run s ∧
+    ∃ (m : ℕ) (s : ℕ → σ), s 0 = s₀ ∧
+      (∀ k < m, run (s k) ∧ step (s k) (s (k + 1)) ∧
+        pot (s (k + 1)) ≤ pot (s k) - rad (s k) / 40 ∧
+        ∀ i, law (s (k + 1)) i ≤ ρ * law (s k) i) ∧
+      ¬ run (s m) ∧
       (m : ℝ) ≤ 1 + 40 * (Λ + 2) * Real.log (2 * B / Real.log 2) ∧
-      ∀ i, law s i ≤ ρ ^ m * law s₀ i := by
+      ∀ i, law (s m) i ≤ ρ ^ m * law s₀ i := by
   classical
   let next : σ → σ := fun s => if h : run s then Classical.choose (hstep s h) else s
-  have hnext : ∀ s, run s →
+  have hnext : ∀ s, run s → step s (next s) ∧
       pot (next s) ≤ pot s - rad s / 40 ∧ ∀ i, law (next s) i ≤ ρ * law s i := by
     intro s h
     simp only [next, h, ↓reduceDIte]
@@ -235,7 +247,7 @@ theorem exists_transport_stop {σ : Type*} (run : σ → Prop) (pot rad : σ →
       (fun k hk => (hbd _ (hm k hk)).2.2)
       (fun k hk => by
         rw [hseq]
-        exact (hnext _ (hm k hk)).1) h₀
+        exact (hnext _ (hm k hk)).2.1) h₀
   have hex : ∃ k, ¬ run (seq k) := by
     by_contra h
     push Not at h
@@ -244,28 +256,41 @@ theorem exists_transport_stop {σ : Type*} (run : σ → Prop) (pot rad : σ →
     push_cast at h1
     linarith
   have hrun : ∀ k < Nat.find hex, run (seq k) := fun k hk => not_not.1 (Nat.find_min hex hk)
-  refine ⟨Nat.find hex, seq (Nat.find hex), Nat.find_spec hex, hbound _ hrun, ?_⟩
+  refine ⟨Nat.find hex, seq, rfl, fun k hk => ?_, Nat.find_spec hex, hbound _ hrun, ?_⟩
+  · rw [hseq]
+    exact ⟨hrun k hk, hnext _ (hrun k hk)⟩
   refine transport_law_le_pow (μ := fun k => law (seq k)) hρ (fun k hk i => ?_) _ le_rfl
   rw [hseq]
-  exact (hnext _ (hrun k hk)).2 i
+  exact (hnext _ (hrun k hk)).2.2 i
 
 /-- **The accumulated row log-likelihood at the stopped state.** Under the hypotheses of
-`exists_transport_stop` with `ρ ≥ 1`, some stopped state `s` is reached from `s₀` such that every
-row set `A` of positive mass under `law s` has positive mass under `law s₀` and
-`-log law s₀ (A) ≤ (1 + 40 (Λ + 2) log(2B / log 2)) log ρ - log law s (A)`. -/
-theorem exists_transport_stop_logRatio {σ : Type*} (run : σ → Prop) (pot rad : σ → ℝ)
-    (law : σ → X → ℝ) {Λ B ρ : ℝ} (hΛ : 0 ≤ Λ) (hB : Real.log 2 ≤ 2 * B) (hρ : 1 ≤ ρ)
+`exists_transport_stop` with `ρ ≥ 1`, there is a run `s 0 = s₀, …, s m` of the iteration, each
+`s (k+1)` a legal update of the running state `s k` as there, with `s m` stopped,
+`m ≤ 1 + 40 (Λ + 2) log(2B / log 2)` and `law (s m) ≤ ρ^m law s₀`, such that every row set `A`
+of positive mass under `law (s m)` has positive mass under `law s₀` and
+`-log law s₀ (A) ≤ (1 + 40 (Λ + 2) log(2B / log 2)) log ρ - log law (s m) (A)`. -/
+theorem exists_transport_stop_logRatio {σ : Type*} (run : σ → Prop) (step : σ → σ → Prop)
+    (pot rad : σ → ℝ) (law : σ → X → ℝ) {Λ B ρ : ℝ} (hΛ : 0 ≤ Λ) (hB : Real.log 2 ≤ 2 * B)
+    (hρ : 1 ≤ ρ)
     (hbd : ∀ s, run s → 1 / 2 < rad s ∧ Real.log 2 * rad s ≤ pot s ∧ pot s ≤ Λ * rad s + 1)
-    (hstep : ∀ s, run s → ∃ s', pot s' ≤ pot s - rad s / 40 ∧ ∀ i, law s' i ≤ ρ * law s i)
+    (hstep : ∀ s, run s → ∃ s', step s s' ∧ pot s' ≤ pot s - rad s / 40 ∧
+      ∀ i, law s' i ≤ ρ * law s i)
     (s₀ : σ) (h₀ : pot s₀ ≤ B) :
-    ∃ s : σ, ¬ run s ∧ ∀ A : Finset X, 0 < ∑ i ∈ A, law s i →
-      0 < ∑ i ∈ A, law s₀ i ∧
-      -Real.log (∑ i ∈ A, law s₀ i) ≤
-        (1 + 40 * (Λ + 2) * Real.log (2 * B / Real.log 2)) * Real.log ρ -
-          Real.log (∑ i ∈ A, law s i) := by
-  obtain ⟨m, s, hs, hm, hlaw⟩ :=
-    exists_transport_stop run pot rad law hΛ hB (by linarith) hbd hstep s₀ h₀
-  refine ⟨s, hs, fun A hA => ?_⟩
+    ∃ (m : ℕ) (s : ℕ → σ), s 0 = s₀ ∧
+      (∀ k < m, run (s k) ∧ step (s k) (s (k + 1)) ∧
+        pot (s (k + 1)) ≤ pot (s k) - rad (s k) / 40 ∧
+        ∀ i, law (s (k + 1)) i ≤ ρ * law (s k) i) ∧
+      ¬ run (s m) ∧
+      (m : ℝ) ≤ 1 + 40 * (Λ + 2) * Real.log (2 * B / Real.log 2) ∧
+      (∀ i, law (s m) i ≤ ρ ^ m * law s₀ i) ∧
+      ∀ A : Finset X, 0 < ∑ i ∈ A, law (s m) i →
+        0 < ∑ i ∈ A, law s₀ i ∧
+        -Real.log (∑ i ∈ A, law s₀ i) ≤
+          (1 + 40 * (Λ + 2) * Real.log (2 * B / Real.log 2)) * Real.log ρ -
+            Real.log (∑ i ∈ A, law (s m) i) := by
+  obtain ⟨m, s, hs0, hchain, hs, hm, hlaw⟩ :=
+    exists_transport_stop run step pot rad law hΛ hB (by linarith) hbd hstep s₀ h₀
+  refine ⟨m, s, hs0, hchain, hs, hm, hlaw, fun A hA => ?_⟩
   obtain ⟨h1, h2⟩ := transport_logRatio_le (by linarith) hlaw A hA
   refine ⟨h1, h2.trans ?_⟩
   have := mul_le_mul_of_nonneg_right hm (Real.log_nonneg hρ)

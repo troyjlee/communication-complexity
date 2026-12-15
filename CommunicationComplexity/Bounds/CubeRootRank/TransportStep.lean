@@ -61,8 +61,9 @@ As in `TransportPotential.lean`. `D` enters through a factor `U` with `U U^T = D
 
 The rest of the proof of the lemma "From local predictions to a rectangle" is not in this file:
 the truncation of the conditional laws, the choice of one anchor with likelihood ratio at most
-`8 N n^{40}` and decrease at least `R/40`, the bound on the number of updates, and the terminal
-rectangle.
+`8 N n^{40}` and decrease at least `R/40`, the bound on the number of updates (in
+`TransportTruncation.lean` and `TransportIteration.lean`), the terminal rectangle (in
+`TerminalRectangle.lean`) and their assembly (`TransportRectangle.lean`).
 -/
 
 namespace CommunicationComplexity.CubeRootRank
@@ -273,8 +274,9 @@ theorem transportLogDet_eq (a : ℝ) (z : X → E) (S : Matrix X ι ℝ) (U : Ma
     transpose_mul]
   simp only [Matrix.mul_assoc]
 
-/-- **The potential depends on `U` only through `U U^T`** (in the paper `U U^T = D⁻¹`), so
-`F(μ, D)` is well defined. -/
+/-- **The potential depends on `U` only through `U U^T`** among factors with the same number
+of columns (in the paper `U U^T = D⁻¹`), so `F(μ, D)` is well defined once the number of columns
+is fixed (e.g. square `U`). -/
 theorem transportPot_congr (μ : X → ℝ) (t : ℝ) (z : X → E) (S : Matrix X ι ℝ)
     {U V : Matrix ι κ ℝ} (h : U * Uᵀ = V * Vᵀ) :
     transportPot μ t z S U = transportPot μ t z S V := by

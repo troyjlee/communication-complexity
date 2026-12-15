@@ -45,9 +45,11 @@ bound is stated at every `j ≤ L`, the upper bound for every `R` with `2^{-l} r
 ## Differences from the paper
 
 * The potential is defined for any `U` with `d` columns, as the other statements of the lemma
-  are; the paper has `U = D^{-1/2}`. It depends on `U` only through `U U^T`
-  (`transportPot_congr` in `TransportStep.lean`), so `F(μ, D)` is its value at any `U` with
-  `U U^T = D⁻¹`.
+  are; the paper has `U = D^{-1/2}`. Among factors with the same number `d` of columns it
+  depends on `U` only through `U U^T` (`transportPot_congr` in `TransportStep.lean`), so
+  `F(μ, D)` is its value at any `U` with `d` columns and `U U^T = D⁻¹` (in particular any
+  square `U`). The number of columns matters: it fixes `L`, the `a_j` and the `λ_j`, so padding
+  `U` with zero columns keeps `U U^T` but changes the potential.
 * `≲` is made explicit: `F ≤ 320 log²(2n) R + 1` for every `n ≥ 1` with `1 ≤ d ≤ n + 1`, not
   only for large `n`. The intermediate bound `transportPot_le_scale` keeps the scales.
 * The operator bound `‖B_{ij}‖_op ≤ 2` is a hypothesis of `transportPot_le_scale` and
@@ -180,7 +182,7 @@ noncomputable def transportLogDet (a : ℝ) (z : X → E) (S : Matrix X ι ℝ) 
 /-- **The potential** `F(μ, D) = ∑_{j=0}^{L} 2^{-j} ∑_i μ_i log det(1 + λ_j^{-2} B_{ij}^* B_{ij})`
 with `B_{ij} = J_{i,a_j} U`, `d` the number of columns of `U`, `L = scaleL d`,
 `a_j = scaleA t d j`, `λ_j = scaleLam d j`. The paper has `U = D^{-1/2}`; the potential depends
-on `U` only through `U U^T` (`transportPot_congr`). -/
+on `U` only through `U U^T` among factors with `d` columns (`transportPot_congr`). -/
 noncomputable def transportPot (μ : X → ℝ) (t : ℝ) (z : X → E) (S : Matrix X ι ℝ)
     (U : Matrix ι κ ℝ) : ℝ :=
   ∑ j ∈ Finset.range (scaleL (Fintype.card κ) + 1),
@@ -200,16 +202,29 @@ theorem transportPot_eq_sum (μ : X → ℝ) (t : ℝ) (z : X → E) (S : Matrix
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
+/-- Each term is nonnegative at a nonzero threshold. -/
 theorem transportLogDet_nonneg (a : ℝ) (z : X → E) (S : Matrix X ι ℝ) (U : Matrix ι κ ℝ)
-    (lam : ℝ) (i : X) : 0 ≤ transportLogDet a z S U lam i := by
+    {lam : ℝ} (hlam : lam ≠ 0) (i : X) : 0 ≤ transportLogDet a z S U lam i := by
   obtain ⟨O, g, -, hO2, hg, hMg, -⟩ := exists_specProj_frame (levelGram_posSemidef a z S U i)
-  have hc : 0 ≤ (lam ^ 2)⁻¹ := inv_nonneg.2 (sq_nonneg lam)
+  have hc : 0 ≤ (lam ^ 2)⁻¹ := (inv_pos.2 (pow_pos (abs_pos.2 hlam) 2 |>.trans_eq
+    (sq_abs lam))).le
   rw [transportLogDet, pot_log_det_one_add_smul hO2 hg hMg hc]
   exact Finset.sum_nonneg fun k _ => Real.log_nonneg (by nlinarith [mul_nonneg hc (hg k)])
 
+/-- The terms of the potential are nonnegative: at the thresholds `λ_j > 0` when `d ≥ 1`, and
+because the matrix is empty (its determinant is `1`) when `d = 0`. -/
+theorem transportLogDet_scaleLam_nonneg (a : ℝ) (z : X → E) (S : Matrix X ι ℝ)
+    (U : Matrix ι κ ℝ) (j : ℕ) (i : X) :
+    0 ≤ transportLogDet a z S U (scaleLam (Fintype.card κ) j) i := by
+  rcases Nat.eq_zero_or_pos (Fintype.card κ) with h0 | hpos
+  · have : IsEmpty κ := Fintype.card_eq_zero_iff.1 h0
+    simp [transportLogDet, Matrix.det_isEmpty]
+  · exact transportLogDet_nonneg a z S U (scaleLam_pos hpos j).ne' i
+
 theorem transportRowPot_nonneg (t : ℝ) (z : X → E) (S : Matrix X ι ℝ) (U : Matrix ι κ ℝ)
     (i : X) : 0 ≤ transportRowPot t z S U i :=
-  Finset.sum_nonneg fun _ _ => div_nonneg (transportLogDet_nonneg _ _ _ _ _ _) (by positivity)
+  Finset.sum_nonneg fun _ _ => div_nonneg (transportLogDet_scaleLam_nonneg _ _ _ _ _ _)
+    (by positivity)
 
 theorem transportPot_nonneg {μ : X → ℝ} (hμ : ∀ i, 0 ≤ μ i) (t : ℝ) (z : X → E)
     (S : Matrix X ι ℝ) (U : Matrix ι κ ℝ) : 0 ≤ transportPot μ t z S U := by
@@ -235,7 +250,8 @@ theorem log_two_mul_le_transportPot {μ : X → ℝ} (hμ : ∀ i, 0 ≤ μ i) (
   have hterm : ∀ l ∈ Finset.range (scaleL (Fintype.card κ) + 1),
       0 ≤ (∑ i, μ i * transportLogDet (scaleA t (Fintype.card κ) l) z S U
         (scaleLam (Fintype.card κ) l) i) / 2 ^ l := fun l _ =>
-    div_nonneg (Finset.sum_nonneg fun i _ => mul_nonneg (hμ i) (transportLogDet_nonneg _ _ _ _ _ _))
+    div_nonneg (Finset.sum_nonneg fun i _ => mul_nonneg (hμ i)
+      (transportLogDet_scaleLam_nonneg _ _ _ _ _ _))
       (by positivity)
   refine le_trans ?_ (Finset.single_le_sum hterm (Finset.mem_range.2 (Nat.lt_succ_of_le hj)))
   rw [← mul_div_assoc]
@@ -249,7 +265,7 @@ theorem log_two_mul_le_transportPot {μ : X → ℝ} (hμ : ∀ i, 0 ≤ μ i) (
       have := Fintype.card_eq_zero_iff.1 h0
       simp [Matrix.trace]
     rw [this, mul_zero]
-    exact transportLogDet_nonneg _ _ _ _ _ _
+    exact transportLogDet_scaleLam_nonneg _ _ _ _ _ _
   · exact log_two_mul_trace_le_transportLogDet _ z S U (scaleLam_pos hpos j) i
 
 /-- **Upper bound for one term, by levels.** If `B^* B ≤ b` for `B = J_{i,a} U`, and `c` is a

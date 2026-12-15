@@ -8,8 +8,8 @@ import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 The end of the proof of Song–Zhang's lemma "From local predictions to a rectangle"
 (Lemma 3.11, analytic milestone 6 of `docs/plans/CUBE_ROOT_RANK_PLAN.md`), from "At termination,
 `G` has at least half the current row mass" to the end: the rows `G` with `P_{i0} = 0` satisfy
-`‖U s_i‖ ≤ 1/(16d)`; the observations of the selected anchors, combined, give one posterior `ρ`
-with small relative entropy and small sign errors on `G`; at most `d` basis rows of the good rows
+`‖U^T s_i‖ ≤ 1/(16d)` (the paper's `‖U s_i‖` for its symmetric `U`); the observations of the
+selected anchors, combined, give one posterior `ρ` with small relative entropy and small sign errors on `G`; at most `d` basis rows of the good rows
 `G'` fix a column set `Y'` of posterior mass `≥ 3/4` on which every row of `G'` is constant; a
 sign class `A ⊆ G'` and `Y'` form a monochromatic rectangle, and the relative entropy bounds
 `-log μ_Y(Y')`.
@@ -79,7 +79,8 @@ matrices `interp t (anchorPts W S) S x`). `λ_L = scaleLam d (scaleL d)`,
 The earlier stages of the lemma (the potential `F(μ_X, D)`, its decrease, the truncation, the
 count of updates and the accumulated row log-likelihood) are not part of this file. The final
 combination with the row log-likelihood, `-log μ(A × Y') = O(1 + (1+C²) t log⁵(2n) + b log³(2n))`,
-is therefore not stated; this file provides the terminal rectangle with explicit constants.
+is not stated here; this file provides the terminal rectangle with explicit constants, and the
+lemma as one statement is `exists_transport_rectangle` in `TransportRectangle.lean`.
 -/
 
 namespace CommunicationComplexity.CubeRootRank

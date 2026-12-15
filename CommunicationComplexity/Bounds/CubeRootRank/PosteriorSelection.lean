@@ -8,7 +8,8 @@ The middle part of the terminal stage of Song–Zhang's lemma "From local predic
 rectangle" (Lemma 3.11, analytic milestone 6 of `docs/plans/CUBE_ROOT_RANK_PLAN.md`): the
 averaged posterior covariance `C_* = E[Cov(v_Y ∣ Z)]` of the joint observation, the paper's
 trace bound `tr[D C_*] ≤ d + 1` (Eq. (posterior trace bound)), the row bound
-`s_i^* C_* s_i ≤ ‖U s_i‖² tr[D C_*]`, and the choice of a single posterior `ρ` with
+`s_i^* C_* s_i ≤ ‖U^T s_i‖² tr[D C_*]` (the paper's `‖U s_i‖` for its symmetric
+`U = D^{-1/2}`), and the choice of a single posterior `ρ` with
 `KL(ρ ‖ μ_Y) ≤ 4 I(Y; Z) + 1` and small averaged sign error.
 
 ## Setting
@@ -53,8 +54,9 @@ has the vectors `s_i` as rows, and `S_iy = s_i ⬝ v_y`.
 * `C_* ⪯ I` and `C_* ⪯ C_x` are used only through traces against `I` and against
   `J_x^T J_x`; they are proved in that form (`trace_posteriorCov_le`,
   `trace_mul_posteriorCov_jointObs_le`). The paper's `‖J C^{1/2}‖_HS²` is `tr[J C J^T]`.
-* The bound `s^T C_* s ≤ ‖U s‖² tr[D C_*]` is proved for any square `U` with `U^T D U = I`
-  (for the paper's `U = D^{-1/2}` this is `‖U s‖`, since `U` is symmetric), by Cauchy–Schwarz
+* The bound `s^T C_* s ≤ ‖U^T s‖² tr[D C_*]` is proved for any square `U` with `U^T D U = I`
+  (for the paper's symmetric `U = D^{-1/2}`, `‖U^T s‖ = ‖U s‖`; for a nonsymmetric `U` the
+  norm `‖U s‖` would be wrong), by Cauchy–Schwarz
   in the sum defining `C_*`, not through the largest eigenvalue of `D^{1/2} C_* D^{1/2}`.
 * "`n` sufficiently large" in the last step of Eq. (posterior trace bound) is the explicit
   hypothesis `2^30 m d^9 ≤ n^10` (`Terminal.inv_sq_scaleLam_mul_le`); the paper derives it
@@ -266,7 +268,8 @@ theorem trace_termD_mul_posteriorCov_jointObs_le [DecidableEq ι] {μ : Y → �
       trace_mul_posteriorCov_jointObs_le hμ hπ0 hπ V (J k) k) hc
   linarith
 
-/-- **The row bound** (the paper's `s_i^* C_* s_i ≤ ‖U s_i‖² tr[D C_*] ≤ (d+1)/(16d)²`): under
+/-- **The row bound** (the paper's `s_i^* C_* s_i ≤ ‖U s_i‖² tr[D C_*] ≤ (d+1)/(16d)²` for its
+symmetric `U = D^{-1/2}`; here with `‖U^T s‖`): under
 the hypotheses of the trace bound, for `D = I + c ∑_k J_k^T J_k`, any square `U` with
 `U^T D U = I` and any `s` with `‖U^T s‖ ≤ r`: `s^T C_* s ≤ r² (d + 1)`. -/
 theorem dotProduct_posteriorCov_jointObs_le [DecidableEq ι] {μ : Y → ℝ} (hμ : ∀ y, 0 < μ y)

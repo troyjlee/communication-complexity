@@ -248,7 +248,7 @@ example :
       Finset.single_le_sum (f := fun j => transportLogDet (scaleA 1 (Fintype.card (Fin 1)) j) z₀
           (1 : Matrix (Fin 1) (Fin 1) ℝ) (M • (1 : Matrix (Fin 1) (Fin 1) ℝ))
           (scaleLam (Fintype.card (Fin 1)) j) 0 / 2 ^ j)
-        (fun j _ => div_nonneg (transportLogDet_nonneg _ _ _ _ _ _) (by positivity))
+        (fun j _ => div_nonneg (transportLogDet_scaleLam_nonneg _ _ _ _ _ _) (by positivity))
         (Finset.mem_range.2 (Nat.succ_pos _))
     rw [transportPot_eq_sum] at h
     simp only [Fin.sum_univ_one, one_mul] at h

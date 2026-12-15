@@ -22,10 +22,16 @@ These examples test `CommunicationComplexity.Bounds.CubeRootRank.TransportTrunca
   `(log 2) R ≤ F` cannot be dropped**: `F k = -k`, `R k = 1` satisfy the other hypotheses for
   `m = 1000` updates, beyond the bound;
 * **concrete instances of `exists_transport_stop` and `exists_transport_stop_logRatio`**: states
-  `s ∈ ℕ` running while `s < 3`, with potential `3 - s`, `R = 1`, successor `s + 1` and a
-  constant row law;
+  `s ∈ ℕ` running while `s < 3`, with potential `3 - s`, `R = 1`, legal update `s ↦ s + 1` and a
+  constant row law; the exported sequence is `0, 1, 2, 3` with `m = 3`;
+* **the auditor's three-state system** (`start` running with potential `1`, update to `finish`
+  with potential `0`, and a stopped `stray` of potential `2` that no update reaches):
+  `exists_transport_stop` applies with every hypothesis proved, and every sequence with the
+  exported properties (even without the `step` relation) makes one update and stops at
+  `finish`, so the spurious witness `m = 0`, `stray` of the former statement is excluded;
 * `transport_logRatio_le` for `ν = (1, 0) ≤ 2 μ`, `μ` uniform, and `A = {0}`;
-* `transport_coupling_scale_le` at `t = 1`, `d = 1`, `j = 0` (`L = 2`, `c = 4`).
+* `transport_coupling_scale_le` at `t = 1`, `d = 1`, `j = 0` (`L = 2`, `a_0 = 2`,
+  `a_1 = 3/2`, `c = 6 ≤ 4 t L = 8`).
 -/
 
 namespace CommunicationComplexityChecks.CubeRootRankTransportIteration
@@ -187,38 +193,142 @@ example : (∀ k : ℕ, k < 1000 → (1 : ℝ) / 2 < 1) ∧
   linarith
 
 /-- **`exists_transport_stop` with every hypothesis proved**: states `s ∈ ℕ` run while
-`s < 3`, potential `3 - s`, `R = 1`, `Λ = 2`, `B = 3`, successor `s + 1`, constant law, `ρ = 1`. -/
-example : ∃ m : ℕ, ∃ s : ℕ, ¬ s < 3 ∧
-    (m : ℝ) ≤ 1 + 40 * (2 + 2) * Real.log (2 * 3 / Real.log 2) ∧
-    ∀ i : Unit, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) s i ≤
+`s < 3`, potential `3 - s`, `R = 1`, `Λ = 2`, `B = 3`, legal update `s ↦ s + 1`, constant law,
+`ρ = 1`. -/
+theorem transport_stop_nat : ∃ (m : ℕ) (s : ℕ → ℕ), s 0 = 0 ∧
+    (∀ k < m, s k < 3 ∧ s (k + 1) = s k + 1 ∧
+      3 - ((s (k + 1) : ℕ) : ℝ) ≤ 3 - ((s k : ℕ) : ℝ) - 1 / 40 ∧
+      ∀ i : Unit, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (s (k + 1)) i ≤
+        1 * (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (s k) i) ∧
+    ¬ s m < 3 ∧ (m : ℝ) ≤ 1 + 40 * (2 + 2) * Real.log (2 * 3 / Real.log 2) ∧
+    ∀ i : Unit, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (s m) i ≤
       1 ^ m * (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0 i := by
   have hl := Real.log_two_lt_d9
   norm_num at hl
-  refine exists_transport_stop (fun s : ℕ => s < 3) (fun s => 3 - (s : ℝ)) (fun _ => 1)
-    (fun _ _ => (1 : ℝ)) (by norm_num) (by linarith) zero_le_one (fun s hs => ?_)
-    (fun s _ => ⟨s + 1, by push_cast; linarith, fun _ => by norm_num⟩) 0 (by simp)
+  refine exists_transport_stop (fun s : ℕ => s < 3) (fun s s' => s' = s + 1)
+    (fun s => 3 - (s : ℝ)) (fun _ => 1) (fun _ _ => (1 : ℝ)) (by norm_num) (by linarith)
+    zero_le_one (fun s hs => ?_)
+    (fun s _ => ⟨s + 1, rfl, by push_cast; linarith, fun _ => by norm_num⟩) 0 (by simp)
   have : (s : ℝ) ≤ 2 := by exact_mod_cast Nat.lt_succ_iff.1 hs
   have h0 : (0 : ℝ) ≤ s := s.cast_nonneg
   refine ⟨by norm_num, ?_, by linarith⟩
   linarith
 
+/-- **The exported sequence is the iteration**: in `transport_stop_nat` the states are
+`0, 1, 2, 3` and the iteration stops after exactly `m = 3` updates, at the state `3`. -/
+example : ∃ (m : ℕ) (s : ℕ → ℕ), m = 3 ∧ s m = 3 ∧ ∀ k ≤ m, s k = k := by
+  obtain ⟨m, s, h0, hchain, hstop, -, -⟩ := transport_stop_nat
+  have hs : ∀ k ≤ m, s k = k := by
+    intro k hk
+    induction k with
+    | zero => exact h0
+    | succ k ih => rw [(hchain k (by omega)).2.1, ih (by omega)]
+  have hm : m = 3 := by
+    rcases Nat.lt_or_ge m 3 with h | h
+    · exact absurd (by rw [hs m le_rfl]; exact h) hstop
+    · by_contra hne
+      have := (hchain 3 (by omega)).1
+      rw [hs 3 (by omega)] at this
+      exact lt_irrefl 3 this
+  exact ⟨m, s, hm, by rw [hs m le_rfl, hm], hs⟩
+
 /-- **`exists_transport_stop_logRatio` with every hypothesis proved**, for the same states and
 `ρ = 1`: the stopped state keeps the row mass of every row set. -/
-example : ∃ s : ℕ, ¬ s < 3 ∧ ∀ A : Finset Unit,
-    0 < ∑ i ∈ A, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) s i →
+example : ∃ (m : ℕ) (s : ℕ → ℕ), s 0 = 0 ∧ ¬ s m < 3 ∧ ∀ A : Finset Unit,
+    0 < ∑ i ∈ A, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (s m) i →
       0 < ∑ i ∈ A, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0 i ∧
       -Real.log (∑ i ∈ A, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) 0 i) ≤
         (1 + 40 * (2 + 2) * Real.log (2 * 3 / Real.log 2)) * Real.log 1 -
-          Real.log (∑ i ∈ A, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) s i) := by
+          Real.log (∑ i ∈ A, (fun (_ : ℕ) (_ : Unit) => (1 : ℝ)) (s m) i) := by
   have hl := Real.log_two_lt_d9
   norm_num at hl
-  refine exists_transport_stop_logRatio (fun s : ℕ => s < 3) (fun s => 3 - (s : ℝ))
-    (fun _ => 1) (fun _ _ => (1 : ℝ)) (by norm_num) (by linarith) le_rfl (fun s hs => ?_)
-    (fun s _ => ⟨s + 1, by push_cast; linarith, fun _ => by norm_num⟩) 0 (by simp)
-  have : (s : ℝ) ≤ 2 := by exact_mod_cast Nat.lt_succ_iff.1 hs
-  have h0 : (0 : ℝ) ≤ s := s.cast_nonneg
-  refine ⟨by norm_num, ?_, by linarith⟩
-  linarith
+  obtain ⟨m, s, h0, -, hstop, -, -, hmass⟩ := exists_transport_stop_logRatio
+    (fun s : ℕ => s < 3) (fun s s' => s' = s + 1) (fun s => 3 - (s : ℝ))
+    (fun _ => 1) (fun _ _ => (1 : ℝ)) (Λ := 2) (B := 3) (by norm_num) (by linarith) le_rfl
+    (fun s hs => by
+      have : (s : ℝ) ≤ 2 := by exact_mod_cast Nat.lt_succ_iff.1 hs
+      have h0 : (0 : ℝ) ≤ s := s.cast_nonneg
+      refine ⟨by norm_num, ?_, by linarith⟩
+      linarith)
+    (fun s _ => ⟨s + 1, rfl, by push_cast; linarith, fun _ => by norm_num⟩) 0 (by simp)
+  exact ⟨m, s, h0, hstop, hmass⟩
+
+/-! ### The auditor's three-state system -/
+
+/-- Three states: `start` (running, potential `1`), `finish` (stopped, potential `0`) and
+`stray` (stopped, potential `2`, reached by no update). -/
+inductive Three
+  | start
+  | finish
+  | stray
+  deriving DecidableEq
+
+/-- The potential of the three states. -/
+def Three.pot : Three → ℝ
+  | .start => 1
+  | .finish => 0
+  | .stray => 2
+
+/-- The update: `start ↦ finish`. -/
+def Three.next : Three → Three
+  | .start => .finish
+  | s => s
+
+/-- **`exists_transport_stop` for the three-state system**, every hypothesis proved: only
+`start` runs, `R = 1`, `Λ = 0`, `B = 1`, constant law, `ρ = 1`, legal updates `s ↦ next s`. -/
+theorem three_stop : ∃ (m : ℕ) (s : ℕ → Three), s 0 = .start ∧
+    (∀ k < m, s k = .start ∧ s (k + 1) = Three.next (s k) ∧
+      (s (k + 1)).pot ≤ (s k).pot - 1 / 40 ∧
+      ∀ i : Unit, (fun (_ : Three) (_ : Unit) => (1 : ℝ)) (s (k + 1)) i ≤
+        1 * (fun (_ : Three) (_ : Unit) => (1 : ℝ)) (s k) i) ∧
+    ¬ s m = .start ∧ (m : ℝ) ≤ 1 + 40 * (0 + 2) * Real.log (2 * 1 / Real.log 2) ∧
+    ∀ i : Unit, (fun (_ : Three) (_ : Unit) => (1 : ℝ)) (s m) i ≤
+      1 ^ m * (fun (_ : Three) (_ : Unit) => (1 : ℝ)) .start i := by
+  have hl := Real.log_two_lt_d9
+  norm_num at hl
+  refine exists_transport_stop (fun s => s = .start) (fun s s' => s' = Three.next s) Three.pot
+    (fun _ => 1) (fun _ _ => (1 : ℝ)) (Λ := 0) (B := 1) le_rfl (by linarith) zero_le_one ?_ ?_
+    .start
+    (by norm_num [Three.pot])
+  · rintro s rfl
+    exact ⟨by norm_num, by norm_num [Three.pot]; linarith, by norm_num [Three.pot]⟩
+  · rintro s rfl
+    exact ⟨.finish, rfl, by norm_num [Three.pot], fun _ => by norm_num⟩
+
+/-- **The spurious witness is ruled out.** Every sequence with the exported properties (from
+`start`, running states with potential decreasing by `R/40 = 1/40` at every update, a stopped
+last state), even without the `step` relation, makes exactly one update and stops at
+`finish`. In particular the pair `m = 0`, stopped state `stray` (of higher potential than
+`start`), which satisfied the former conclusion of `exists_transport_stop`, does not satisfy the
+present one. -/
+theorem three_stop_finish (m : ℕ) (s : ℕ → Three) (h0 : s 0 = .start)
+    (hchain : ∀ k < m, s k = .start ∧ (s (k + 1)).pot ≤ (s k).pot - 1 / 40)
+    (hstop : ¬ s m = .start) : m = 1 ∧ s m = .finish := by
+  have hm0 : m ≠ 0 := by
+    rintro rfl
+    exact hstop h0
+  have h1 : s 1 = .finish := by
+    have h := (hchain 0 (by omega)).2
+    rw [h0] at h
+    cases h' : s 1 with
+    | start => rw [h'] at h; norm_num [Three.pot] at h
+    | finish => rfl
+    | stray => rw [h'] at h; norm_num [Three.pot] at h
+  have hm1 : m = 1 := by
+    by_contra hne
+    have := (hchain 1 (by omega)).1
+    rw [h1] at this
+    exact Three.noConfusion this
+  subst hm1
+  exact ⟨rfl, h1⟩
+
+/-- The iteration of the three-state system stops at `finish` after one update, never at
+`stray`. -/
+example : ∃ (m : ℕ) (s : ℕ → Three), m = 1 ∧ s m = .finish ∧ s m ≠ .stray := by
+  obtain ⟨m, s, h0, hchain, hstop, -, -⟩ := three_stop
+  obtain ⟨hm, hs⟩ := three_stop_finish m s h0
+    (fun k hk => ⟨(hchain k hk).1, (hchain k hk).2.2.1⟩) hstop
+  exact ⟨m, s, hm, hs, by rw [hs]; exact Three.noConfusion⟩
 
 /-! ### The accumulated likelihood ratio and the coupling scale -/
 
