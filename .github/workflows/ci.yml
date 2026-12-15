@@ -26,3 +26,5 @@ jobs:
           build-args: "--wfail"
       - name: Check the statements shown in the Zhang reader (papers/Zha26)
         run: lake env lean -DwarningAsError=true papers/Zha26/VerifyHeadlineTheorems.lean
+      - name: Check the statements shown in the Song–Zhang reader (papers/SZ26)
+        run: lake env lean -DwarningAsError=true papers/SZ26/VerifyHeadlineTheorems.lean

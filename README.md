@@ -114,9 +114,11 @@ The library has no `sorry` and no axioms of its own.
 the default build, uses `#guard_msgs` to require that each headline theorem depends on exactly
 `[propext, Classical.choice, Quot.sound]`, so a new axiom or a `sorry` fails the build. CI runs
 the build on every push. It also compiles
-[`papers/Zha26/VerifyHeadlineTheorems.lean`](papers/Zha26/VerifyHeadlineTheorems.lean), which
-restates each theorem shown in the Zhang reader word for word and proves it by citing the
-library, so the reader cannot drift from what the library proves.
+[`papers/Zha26/VerifyHeadlineTheorems.lean`](papers/Zha26/VerifyHeadlineTheorems.lean) and
+[`papers/SZ26/VerifyHeadlineTheorems.lean`](papers/SZ26/VerifyHeadlineTheorems.lean), which
+restate each theorem shown in the [Zhang reader](papers/Zha26/README.md) and the
+[Song–Zhang reader](papers/SZ26/README.md) word for word and prove it by citing the library, so
+the readers cannot drift from what the library proves.
 
 Most groups state their targets first, as definitions in an `Interfaces.lean` file (for example
 `NOF.NofDisjRandLowerBound`), and prove them in other files. Theorems such as
