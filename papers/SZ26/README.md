@@ -405,19 +405,38 @@ theorem weightedRectBound_of_preparedRectBound (h : PreparedRectBound.{u, v}) :
 The library also proves Lean counterparts of the paper's other lemmas, which this page does not
 compare clause by clause (all in `Bounds/CubeRootRank/`):
 
+- Lemma 2.1, relative entropy and information: Parts (b), (c) and the identity
+  `I(Y; Z) = H(Y) − H(Y | Z)` of Part (d) as `klSum_prod_chain`, `klSum_prod_eq` and
+  `mutualInfo_eq_entropy_sub` (`InformationIdentities.lean`); the nonnegativity in Part (a) as
+  `Terminal.klSum_nonneg` (`JointObservation.lean`); Part (e) as `mutualInfo_fiberCompose`
+  (`ObservationCompose.lean`); and Part (f) when `B` is a function of `Y` as
+  `mutualInfo_signObs_le` (`SignRefinement.lean`). These use natural logarithms;
+  `mutualInfo_law_eq` relates them to the library's mutual information in bits.
 - Lemma 3.2, a regular marginal law: `exists_isRegularMarginal` (`RegularMarginal.lean`), with
   Part (d) in a different form (see below).
 - Definition 3.3 and Lemma 3.4, singular coordinates and the mixed identity:
-  `exists_singularCoords` (`SingularExistence.lean`) and `SingularCoords.mixed_identity`
-  (`SingularCoordinates.lean`); the number of coordinates is at most the rank
-  (`SingularCoords.le_rank`, see below).
+  `exists_singularCoords_rank` (`SingularRank.lean`), with exactly `rank S` coordinates, and
+  `SingularCoords.mixed_identity` (`SingularCoordinates.lean`). Every system of singular
+  coordinates has `rank S` coordinates (`SingularCoords.eq_rank`); the main theorem uses only
+  `r ≤ rank S` (`SingularCoords.le_rank`).
 - Lemma 3.5, simultaneous tensor estimates: `exists_goodAnchors` (`AnchorEstimate.lean`).
 - Lemma 3.6, simultaneous conditional-variance bounds: `condVar_binCoupling_le`
   (`Prediction.lean`) and `mutualInfo_dyadic_le` (`PredictionInformation.lean`).
 - Lemma 3.7, recursive prediction at one anchor: `recursivePrediction`
   (`RecursivePrediction.lean`).
-- Definition 3.8, Gaussian interpolation maps: `interp` (`GaussianGram.lean`).
-- Lemma 3.9, comparison of two interpolation maps: `interp_anchor_bounds` (`Interpolation.lean`).
+- Definition 3.8, Gaussian interpolation maps: `IsGaussFeat`, `featSpan` and `IsMinNormInterp`
+  (`GaussianFock.lean`) state the definition in the Hilbert direct sum of the tensor powers of
+  `ℝ^d`, and `exists_isGaussFeat` and `IsGaussFeat.inner_eq` give the feature map and its
+  Gaussian kernel. The rest of the library works with a finite realization, the matrices
+  `interp` (`GaussianGram.lean`) on `ℝ^X`. The paper's `J_{i,a}` is `interp` followed by a linear
+  isometry of `ℝ^X` into the Hilbert space (`IsMinNormInterp.eq_interpH`), so
+  `⟨J v, J w⟩ = (interp v) · (interp w)` (`IsMinNormInterp.inner_eq`).
+- Lemma 3.9, comparison of two interpolation maps: Part (a) as `isMinNormInterp_interpH` and
+  `IsMinNormInterp.eq_interpH`; Part (b) as `interpH_anchor_bounds` (`GaussianFock.lean`), from
+  `interp_anchor_bounds` (`Interpolation.lean`); Part (c) as `interp_factor`
+  (`GaussianGram.lean`), in the finite realization only (see below); Part (d) as
+  `norm_sq_interpH_antitone` (`GaussianFock.lean`), from `interp_gram_antitone`
+  (`GaussianGram.lean`).
 - Lemma 3.10, a scale with overlapping row projections: `scaleProj_overlap_ge`
   (`OverlapScale.lean`).
 - Lemma 3.11, from local predictions to a rectangle: `exists_transport_rectangle`
@@ -430,8 +449,14 @@ Lean statement or proof departs from the paper's.
 
 ## What is not formalized
 
-Theorems 1.1 and 3.1 and Lemma 3.13 are formalized in full. Two parts of intermediate
+Theorems 1.1 and 3.1 and Lemma 3.13 are formalized in full. These parts of intermediate
 statements are not:
+
+- **Lemma 2.1(a) and (f).** The second half of Part (a), that relative entropy cannot increase
+  under a map of the sample space (data processing), is not formalized. Part (f) is formalized
+  only when the two-valued `B` is a function of `Y` (`mutualInfo_signObs_le`), the only case
+  the paper uses. The paper uses data processing in the proofs of Lemmas 3.6 and 3.11; the Lean
+  proofs argue without it.
 
 - **Lemma 3.2(d)** bounds `tr[(E_ρ[e e^*] − 2I)_+] ≲ V · KL(ρ ‖ λ)`, where `A_+` is the positive
   part of a symmetric matrix. The library proves
@@ -440,10 +465,12 @@ statements are not:
   value of `tr[Π A]` over such `Π`, the two forms are equivalent, but the library does not prove
   this equivalence. Neither the paper's proof of Lemma 3.13 nor the Lean proof of the main
   theorem uses Part (d): both use Parts (a)–(c) only.
-- **Definition 3.3** takes the number of singular coordinates to be the rank of the `±1` matrix
-  `S`. The library's singular coordinates have some number `r` of coordinates with
-  `r ≤ rank S` (`SingularCoords.le_rank`); that `r` equals the rank is not proved. The main
-  theorem needs only the upper bound.
+- **Lemma 3.9(c)** factors `J_{i,a}` through the Hilbert tensor product `H_{b'} ⊗ H_{a−b'}`,
+  with isometries `V_x` and contractions `A_i`. The library proves the factorization only in the
+  finite realization, through `ℝ^(X × (X × X ⊕ X))` with co-isometries `A_i`
+  (`interp_factor`). The paper uses Part (c) to prove Part (d) and in the proof of Lemma 3.10;
+  the Lean proofs use the finite factorization, and Part (d) is also proved for the paper's maps
+  (`norm_sq_interpH_antitone`).
 
 Some claims made inside the paper's proofs are not formalized because the Lean proofs take
 another route, among them the identification of a determinant with the product `det₊` of

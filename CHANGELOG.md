@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+More of the Song–Zhang paper in the paper's own form:
+
+- Definition 3.3: the number of singular coordinates is the real rank of the sign matrix
+  (`SingularCoords.eq_rank`), and coordinates with exactly `rank S` coordinates exist
+  (`exists_singularCoords_rank`).
+- Lemma 2.1(b)–(d): the chain rule for relative entropy (`klSum_prod_chain`), relative entropy
+  from a product law (`klSum_prod_eq`) and `I(Y; Z) = H(Y) − H(Y | Z)`
+  (`mutualInfo_eq_entropy_sub`); and `mutualInfo_law_eq`, which shows that the cube-root files'
+  mutual information (nats) is `log 2` times `FinDist.mutualInfo` (bits).
+- Definition 3.8 and Lemma 3.9(a), (b), (d) in the paper's Hilbert space, the direct sum of the
+  tensor powers of `ℝ^d` (`GaussianFock.lean`): the Gaussian feature map exists and has the
+  Gaussian kernel (`exists_isGaussFeat`, `IsGaussFeat.inner_eq`); the minimum-norm interpolant
+  `J_{i,a}` exists, is unique and linear (`isMinNormInterp_interpH`,
+  `IsMinNormInterp.eq_interpH`), and equals the library's finite matrix `interp` followed by a
+  linear isometry (`inner_featMap`, `IsMinNormInterp.inner_eq`).
+
+The reader [`papers/SZ26/`](papers/SZ26/README.md) and [`docs/RESULTS.md`](docs/RESULTS.md) now
+list these, and the reader's "What is not formalized" names Lemma 2.1(a) (data processing),
+Lemma 2.1(f) for a general two-valued `B`, and Lemma 3.9(c) in the paper's spaces.
+
 ## 0.2.0 (2026-12-16)
 
 The Song–Zhang cube-root rank bound ([*Communication is Bounded by Cubic Root of

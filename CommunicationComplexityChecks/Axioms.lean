@@ -836,3 +836,54 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.mainBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.mainBound
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SingularCoords.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SingularCoords.rank_le
+
+/-- info: 'CommunicationComplexity.CubeRootRank.SingularCoords.eq_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.SingularCoords.eq_rank
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_singularCoords_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_singularCoords_rank
+
+/-- info: 'CommunicationComplexity.CubeRootRank.klSum_prod_chain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.klSum_prod_chain
+
+/-- info: 'CommunicationComplexity.CubeRootRank.klSum_prod_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.klSum_prod_eq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.mutualInfo_eq_entropy_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.mutualInfo_eq_entropy_sub
+
+/-- info: 'CommunicationComplexity.CubeRootRank.mutualInfo_law_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.mutualInfo_law_eq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.exists_isGaussFeat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.exists_isGaussFeat
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsGaussFeat.inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsGaussFeat.inner_eq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.inner_featMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.inner_featMap
+
+/-- info: 'CommunicationComplexity.CubeRootRank.featMap_col' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.featMap_col
+
+/-- info: 'CommunicationComplexity.CubeRootRank.isMinNormInterp_interpH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.isMinNormInterp_interpH
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsMinNormInterp.eq_interpH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsMinNormInterp.eq_interpH
+
+/-- info: 'CommunicationComplexity.CubeRootRank.inner_interpH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.inner_interpH
+
+/-- info: 'CommunicationComplexity.CubeRootRank.IsMinNormInterp.inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.IsMinNormInterp.inner_eq
+
+/-- info: 'CommunicationComplexity.CubeRootRank.interpH_anchor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.interpH_anchor_bounds
+
+/-- info: 'CommunicationComplexity.CubeRootRank.norm_sq_interpH_antitone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.norm_sq_interpH_antitone

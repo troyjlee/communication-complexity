@@ -21,7 +21,9 @@ matrix, so the feature space is `ℝ^X`.
 * `interp a z S i` is the interpolation map `J_{i,a}` of the paper's "Gaussian interpolation
   maps", as an `X × ι` matrix; the rows of `S` are the vectors `s_h`. Because the features span
   `ℝ^X`, the interpolation equation `gaussFeat_mul_interp` has a unique solution, which is
-  therefore the minimum-norm one.
+  therefore the minimum-norm one. `GaussianFock.lean` builds the paper's feature map and
+  `J_{i,a}` in the Hilbert direct sum of the tensor powers, and proves that `J_{i,a}` is `interp`
+  followed by a linear isometry of `ℝ^X` into that space.
 * The lemma "Comparison of two interpolation maps": the norm bounds `sq_le_interp` and
   `interp_le_of_affine` (part (b)), the factorization `interp_factor` (part (c)) and the
   monotonicity `interp_gram_antitone` (part (d)).

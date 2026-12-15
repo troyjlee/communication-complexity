@@ -1,4 +1,7 @@
 import CommunicationComplexity.Bounds.CubeRootRank.ProductRectangle
+import CommunicationComplexity.Bounds.CubeRootRank.SingularRank
+import CommunicationComplexity.Bounds.CubeRootRank.InformationIdentities
+import CommunicationComplexity.Bounds.CubeRootRank.GaussianFock
 
 /-! # Song–Zhang, the cube-root rank bound: checking the headline statements
 
@@ -314,6 +317,27 @@ open CommunicationComplexity.CubeRootRank
 #guard_msgs (drop info) in #check @gramExpansion
 #guard_msgs (drop info) in #check @SingularCoords.le_rank
 #guard_msgs (drop info) in #check @IsRegularMarginal.trace_le
+#guard_msgs (drop info) in #check @klSum_prod_chain
+#guard_msgs (drop info) in #check @klSum_prod_eq
+#guard_msgs (drop info) in #check @mutualInfo_eq_entropy_sub
+#guard_msgs (drop info) in #check @mutualInfo_law_eq
+#guard_msgs (drop info) in #check @Terminal.klSum_nonneg
+#guard_msgs (drop info) in #check @mutualInfo_fiberCompose
+#guard_msgs (drop info) in #check @mutualInfo_signObs_le
+#guard_msgs (drop info) in #check @exists_singularCoords_rank
+#guard_msgs (drop info) in #check @SingularCoords.eq_rank
+#guard_msgs (drop info) in #check @IsGaussFeat
+#guard_msgs (drop info) in #check @featSpan
+#guard_msgs (drop info) in #check @IsMinNormInterp
+#guard_msgs (drop info) in #check @exists_isGaussFeat
+#guard_msgs (drop info) in #check @IsGaussFeat.inner_eq
+#guard_msgs (drop info) in #check @isMinNormInterp_interpH
+#guard_msgs (drop info) in #check @IsMinNormInterp.eq_interpH
+#guard_msgs (drop info) in #check @IsMinNormInterp.inner_eq
+#guard_msgs (drop info) in #check @interpH_anchor_bounds
+#guard_msgs (drop info) in #check @interp_factor
+#guard_msgs (drop info) in #check @interp_gram_antitone
+#guard_msgs (drop info) in #check @norm_sq_interpH_antitone
 
 end Others
 

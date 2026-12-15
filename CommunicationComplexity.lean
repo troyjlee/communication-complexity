@@ -230,6 +230,9 @@ import CommunicationComplexity.Bounds.CubeRootRank.AnchorInterpolation
 import CommunicationComplexity.Bounds.CubeRootRank.AnchorSelection
 import CommunicationComplexity.Bounds.CubeRootRank.PreparedCoordinates
 import CommunicationComplexity.Bounds.CubeRootRank.ProductRectangle
+import CommunicationComplexity.Bounds.CubeRootRank.SingularRank
+import CommunicationComplexity.Bounds.CubeRootRank.InformationIdentities
+import CommunicationComplexity.Bounds.CubeRootRank.GaussianFock
 
 /-!
 # Communication complexity

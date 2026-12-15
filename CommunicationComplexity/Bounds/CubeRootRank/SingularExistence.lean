@@ -19,7 +19,8 @@ The coordinates are indexed by the columns `j` with `d_j > 0`: `σ_j = √d_j`,
 
 The paper takes a singular value decomposition of `G`. Here only the eigendecomposition of
 `G^T G` is used; the left singular vectors are `G q_j / σ_j`. That the number of coordinates
-equals the real rank of `S` is not proved.
+equals the real rank of `S` is proved afterwards (`SingularCoords.eq_rank` and
+`exists_singularCoords_rank` in `SingularRank.lean`).
 -/
 
 namespace CommunicationComplexity.CubeRootRank

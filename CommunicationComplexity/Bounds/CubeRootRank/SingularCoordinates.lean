@@ -50,11 +50,8 @@ differences").
 * The index sets `I_x`, `J_y` of the paper depend on the anchor. Here a list is given at one
   anchor at a time, as a function `c : I → Ω → ℝ` on a finite type `I`.
 * The number `r` is the number of coordinates. The paper says that `S` has real rank `r`;
-  this follows from the fields, but it is not proved here and is not used.
-
-## Not proved
-
-That the real rank of `S` equals `r`.
+  this follows from the fields and is proved in `SingularRank.lean`
+  (`SingularCoords.eq_rank`), but it is not used.
 -/
 
 namespace CommunicationComplexity.CubeRootRank

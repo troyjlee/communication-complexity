@@ -46,8 +46,9 @@ relative entropy `klSum` of the joint law from the product of its marginals
   `ran U_{≤s}^*`), and its trace is bounded by the number of multi-indices of degree at most
   `s`: `tr P ≤ ∑_{m ≤ s} d^m ≤ (d+1)^s`, where the paper has `N ≤ (r+2)^{s+1}`.
 * The chain rule for `(B, Z_B)` is proved directly for this observation
-  (`mutualInfo_binCoupling`), with the conditional law `binLaw`; the general chain rule and
-  data processing are not formalized.
+  (`mutualInfo_binCoupling`), with the conditional law `binLaw`. The general chain rule is
+  `mutualInfo_fiberCompose` (`ObservationCompose.lean`), proved later; data processing is not
+  formalized.
 * The number of bins is fixed to `20 r + 1` (an index type `Fin (20 r + 1)`; bins above the
   range of `‖w_y‖² / L ≤ r^{20}` are empty), and `H(B) ≤ log(20 r + 1) ≤ 3 log(2r)` replaces the
   paper's `H(B) ≲ log(2r)`, which counts `O(log(2r))` nonempty bins. `dyadicBin` cuts the index

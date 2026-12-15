@@ -248,8 +248,8 @@ Milestones 0–7 are those of the first plan,
     lattice basis are not formalized and not needed. The assembly (`preparedRectBound`) uses
     Parts (a), (b) and (c).
   - **Singular coordinates, the mixed identity and the anchor lemma**
-    (`Bounds/CubeRootRank/SingularCoordinates.lean`, `SingularExistence.lean`, `NuclearNorm.lean`,
-    `TraceSeparation.lean`,
+    (`Bounds/CubeRootRank/SingularCoordinates.lean`, `SingularExistence.lean`, `SingularRank.lean`,
+    `NuclearNorm.lean`, `TraceSeparation.lean`,
     `AnchorFamily.lean`, `AnchorEstimate.lean`; the paper's Definition "Singular coordinates and
     coefficient lists" and Lemmas "The mixed identity" and "Simultaneous tensor estimates for row
     or column differences"). `SingularCoords S μ ν r` is the data of a weighted singular
@@ -257,7 +257,10 @@ Milestones 0–7 are those of the first plan,
     `S(x, y) = u_x^T Σ v_y` and `E_μ[u u^T] = E_ν[v v^T] = I` for positive probability laws
     `μ`, `ν`; `tr Σ² = 1` and `‖Σ u_x‖ = ‖Σ v_y‖ = 1` are derived, the `u_x` are evaluation
     vectors `spanEval` of `S` (`SingularCoords.u_eq_spanEval`), and such coordinates exist for
-    every sign matrix and positive laws, with `r ≤ |Y|` (**`exists_singularCoords`**). For coefficients `c` at an
+    every sign matrix and positive laws, with `r ≤ |Y|` (**`exists_singularCoords`**). The number
+    of coordinates is the real rank: `rank S ≤ r` (`SingularCoords.rank_le`) and `r ≤ rank S`
+    (`SingularCoords.le_rank`), so `r = rank S` (**`SingularCoords.eq_rank`**), and coordinates
+    with exactly `rank S` coordinates exist (**`exists_singularCoords_rank`**). For coefficients `c` at an
     anchor `x`, `coefVec`, `coefMat`, `coefRows` are the paper's `B_{xi}`, `A_{xi}`, `B_x`.
     **`SingularCoords.mixed_identity`**:
     `P_{ij} + S(x, y) L_{ij} + 2 Q_{ij} = 2 v_y^T A_{xi} Σ^{-1} C_{yj} + 2 u_x^T D_{yj} Σ^{-1} B_{xi}`
@@ -272,7 +275,8 @@ Milestones 0–7 are those of the first plan,
     `exists_mem_quadForm_le` (for `c > 0`, a nonempty convex set of symmetric matrices that
     contains, for every trace-one positive semidefinite `Q`, some `K` with `tr[Q K] < c`,
     contains some `K` with `K ⪯ (c - δ) I` for some `δ > 0`). Differences from the paper: the singular coordinates are a structure, built
-    from the eigendecomposition of `G^T G`, and `r = rank S` is not proved; the compactness and
+    from the eigendecomposition of `G^T G`, and their number is shown to be `rank S` afterwards
+    (`SingularCoords.eq_rank`); the compactness and
     closest-pair argument is replaced by the Hahn–Banach theorem; `v v^T` is centered at `I`
     rather than at its mean under the mixture, and Cauchy–Schwarz is used without square roots,
     so the constants inside the proof differ (the constant `10^5` of the statement is the
@@ -282,7 +286,9 @@ Milestones 0–7 are those of the first plan,
   - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
     unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
     points is positive definite for `a > 0` (`gaussGram_posDef`); the features are the columns of
-    its square root and the paper's interpolation maps `J_{i,a}` are the matrices `interp a z S i`.
+    its square root, and the finite interpolation maps are the matrices `interp a z S i`. These are
+    the paper's maps `J_{i,a}` up to a linear isometry of `ℝ^X` into the paper's Hilbert space (next
+    entry).
     Finite forms of the lemma "Comparison of two interpolation maps": the interpolation equation
     (`gaussFeat_mul_interp`), the norm bounds (`sq_le_interp`, `interp_le_of_affine`), the
     factorization `g_c(z_i, z_x) J_{i,a} = A_i V_x J_{x,b}` for `a > b > 0`, `c = ab/(a-b)`, with
@@ -292,6 +298,24 @@ Milestones 0–7 are those of the first plan,
     (`gaussGram_tail_diag_le`, `trace_compress_weighted_le`, `sum_sq_sqrt_weighted_le`) of the lemma "Simultaneous
     conditional-variance bounds". Used by the comparison of anchors and the prediction lemmas
     below.
+  - **The interpolation maps in the paper's Hilbert space** (`Bounds/CubeRootRank/GaussianFock.lean`,
+    unconditional; the paper's Definition "Gaussian interpolation maps" and Parts (a), (b), (d) of
+    the lemma "Comparison of two interpolation maps"). `Fock ι` is the Hilbert direct sum of the
+    tensor powers `(ℝ^ι)^{⊗l}` (`lp` of `EuclideanSpace ℝ (Fin l → ι)`), and `IsGaussFeat a ξ`
+    says that `ξ(z) = e^{-a‖z‖²} ⊕_l (2a)^{l/2} z^{⊗l} / √(l!)`. For `a > 0` such a map exists
+    (**`exists_isGaussFeat`**) and `⟨ξ(z), ξ(w)⟩ = exp(-a ‖z - w‖²)` (**`IsGaussFeat.inner_eq`**).
+    `featSpan ξ` is the closed span `H_a`, and `IsMinNormInterp a ξ z S i J` says that each
+    `J v` is the minimum-norm solution in `H_a` of `⟨ξ(z_h), J v⟩ = g_a(z_h, z_i) s_h^T v`. For
+    `a > 0` and distinct points: `featMap a ξ z`, `c ↦ ∑_k ((gaussFeat a z)⁻¹ c)_k ξ(z_k)`,
+    preserves inner products (**`inner_featMap`**) and sends column `h` of `gaussFeat a z` to
+    `ξ(z_h)` (`featMap_col`); `interpH = featMap ∘ interp` is the minimum-norm interpolant
+    (**`isMinNormInterp_interpH`**), and every map with that property is `interpH`
+    (**`IsMinNormInterp.eq_interpH`**), so `J_{i,a}` is well defined and linear (Part (a));
+    and `⟨J_{i,a} v, J_{i,a} w⟩ = (interp a z S i v) · (interp a z S i w)`
+    (**`IsMinNormInterp.inner_eq`**, `inner_interpH`). Parts (b) and (d) in the paper's form follow:
+    `interpH_anchor_bounds` and `norm_sq_interpH_antitone` (`‖J_{i,a} v‖² ≤ ‖J_{i,b} v‖²` for
+    `a > b > 0`). Part (c) is proved only in the finite realization (`interp_factor`), which is
+    what the Lean proofs of Part (d) and of the comparison of anchors use.
   - **Comparison of anchors** (`Bounds/CubeRootRank/Interpolation.lean`, `ProjectionOverlap.lean`,
     `OverlapScale.lean`; the paper's Definition "Gaussian interpolation maps" and Lemmas
     "Comparison of two interpolation maps" and "A scale with overlapping row projections").
@@ -361,13 +385,29 @@ Milestones 0–7 are those of the first plan,
     `X = ∑ c_j g_j^{⊗3}`, for every `L > 0`, every finite partition and repeated points. Part
     (a), **`mutualInfo_dyadic_le`**: for `r ≥ 2`, a probability law on at most `2^r` points in
     dimension at most `r + 1` with `‖w_y‖ ≤ r^{10}` and `L ≥ 1`, the dyadic observation
-    satisfies `I(Y; B, Z_B) ≤ 28 (1 + E‖w‖² / L) log²(2r)` (nats; on joint probability laws
-    `mutualInfo` is `ln 2` times the library's `FinDist.mutualInfo`). The chain rule for the
+    satisfies `I(Y; B, Z_B) ≤ 28 (1 + E‖w‖² / L) log²(2r)` (nats; on the joint law of two random
+    variables `mutualInfo` is `ln 2` times the library's `FinDist.mutualInfo`, by
+    `mutualInfo_law_eq` in the next entry). The chain rule for the
     bins is **`mutualInfo_binCoupling`** (a Shannon identity when `μ` is a probability law).
     Differences from the paper: the constant `28` is explicit; the information bound splits the
     defining sum over an exceptional set instead of using data processing and a general chain
     rule; weights may vanish; the bin alphabet is `Fin (20r + 1)`; the paper's isometry argument
     is replaced by `exists_mulVec_eq_of_vecMulVec_le_sq`.
+  - **Relative entropy and information** (`Bounds/CubeRootRank/InformationIdentities.lean`,
+    unconditional; Parts (b)–(d) of the paper's Lemma "Relative entropy and information"), for
+    nonnegative weights and in nats. **`klSum_prod_chain`**, the chain rule: if
+    `supp ρ ⊆ supp π`, then
+    `KL(ρ_XY ‖ π_XY) = KL(ρ_X ‖ π_X) + ∑_x ρ_X(x) KL(ρ_{Y|x} ‖ π_{Y|x})`.
+    **`klSum_prod_eq`**: if `supp p_Y ⊆ supp α` and `supp p_Z ⊆ supp β`, then
+    `KL(p_YZ ‖ α ⊗ β) = I(Y; Z) + KL(p_Y ‖ α) + KL(p_Z ‖ β)`. **`mutualInfo_eq_entropy_sub`**:
+    `I(Y; Z) = H(Y) − H(Y | Z)` with `H(Y) = −∑ p_Y log p_Y` and
+    `H(Y | Z) = −∑ p(y, z) log(p(y, z) / p_Z(z))`. **`mutualInfo_law_eq`**: for random variables
+    `A`, `B` on a finite probability space, `mutualInfo` of their joint law is `log 2` times
+    `FinDist.mutualInfo μ A B` (bits), which connects the cube-root files with the library's
+    information theory. Part (a)'s nonnegativity is `Terminal.klSum_nonneg`, Part (e) is
+    `mutualInfo_fiberCompose` (next entry), and Part (f) is proved for `B = g(Y)`, the case the
+    paper uses (`mutualInfo_signObs_le`). Data processing (the rest of Part (a)) and Part (f) for
+    a general two-valued `B` are not formalized; the Lean proofs do not use them.
   - **Recursive prediction at one anchor** (`Bounds/CubeRootRank/ObservationCompose.lean`,
     `RecursivePrediction.lean`; the paper's lemma of that name). `fiberCompose`, `refineObs`
     and `recObs` compose the observation with dyadic bins on the fibers of the previous

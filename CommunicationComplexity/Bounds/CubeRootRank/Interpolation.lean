@@ -38,8 +38,11 @@ and `anchorPts W S h = W s_h / 2` as a point of `EuclideanSpace ℝ ι`.
 
 * The feature space is `ℝ^X` (the span of the features at the listed points) and not the direct
   sum of the tensor powers of `ℝ^d`. In `ℝ^X` the interpolation equation has exactly one
-  solution, so "minimum norm" is automatic; that this solution has the least norm among the
-  solutions in a larger feature space is not stated.
+  solution, so "minimum norm" is automatic. `GaussianFock.lean` builds the paper's space and
+  its minimum-norm interpolant `J_{i,a}`, and proves that it is `interp` followed by a linear
+  isometry of `ℝ^X` into that space (`IsMinNormInterp.eq_interpH`, `inner_featMap`); it also
+  states Parts (b) and (d) for `J_{i,a}` (`interpH_anchor_bounds`,
+  `norm_sq_interpH_antitone`).
 * The vectors `s_h` need not be unit vectors, `d ≤ n + 1` is not assumed, and no bound on
   `‖W s_h‖` is assumed. `W ⪰ I` is replaced by: `W` is symmetric with invertible determinant.
   These are weaker hypotheses.
@@ -48,8 +51,8 @@ and `anchorPts W S h = W s_h / 2` as a point of `EuclideanSpace ℝ ι`.
 
 ## Not proved
 
-Nothing in the lemma is left open in the finite realization, except the minimum-norm clause
-relative to a larger feature space (see above).
+Nothing in the lemma is left open in the finite realization. In the paper's Hilbert space
+(`GaussianFock.lean`), Part (c) is not proved.
 -/
 
 namespace CommunicationComplexity.CubeRootRank
