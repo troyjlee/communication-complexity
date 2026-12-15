@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use this library, please cite it using this metadata and the release or commit used."
 title: "Communication complexity in Lean"
 type: software
-version: 0.1.0
-doi: 10.5281/zenodo.25091159
-date-released: 2026-12-11
+version: 0.2.0
+doi: 10.5281/zenodo.25091158
+date-released: 2026-12-16
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.25091159
-    description: "Version 0.1.0, archived on Zenodo"
   - type: doi
     value: 10.5281/zenodo.25091158
     description: "Concept DOI: resolves to the latest version"
+  - type: doi
+    value: 10.5281/zenodo.25091159
+    description: "Version 0.1.0, archived on Zenodo"
 authors:
   - family-names: Lee
     given-names: Troy
@@ -24,6 +24,7 @@ keywords:
   - Mathlib
   - formalized mathematics
   - communication complexity
+  - log-rank conjecture
   - number-on-the-forehead
   - lower bounds
 abstract: >-
@@ -34,5 +35,7 @@ abstract: >-
   connectivity, randomized lower bounds for disjointness by corruption and by
   information complexity, Lovett's square-root-rank bound, the
   Göös–Pitassi–Watson separation of deterministic communication from the
-  partition number, and lower bounds for multiparty disjointness, including
-  Sherstov's Ω(√n/(k 2^k)) bound for randomized protocols.
+  partition number, the Song–Zhang bound O(r^{1/3} log^7(2r)) on the
+  deterministic communication complexity of a Boolean matrix of real rank r,
+  and lower bounds for multiparty disjointness, including Sherstov's
+  Ω(√n/(k 2^k)) bound for randomized protocols.

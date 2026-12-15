@@ -167,6 +167,8 @@ Each plan lists its sources in full. The main ones:
   complexity of disjointness*, CCC 2015; ECCC TR14-060.
 - S. Lovett, *Communication is bounded by root of rank*, J. ACM 63(1), 2016,
   [arXiv:1306.1877](https://arxiv.org/abs/1306.1877).
+- Z. Song and X. Zhang, *Communication is Bounded by Cubic Root of Rank*, Hexagon 2612.01226v1,
+  2026, [hexagonmath.org/2612.01226v1](https://hexagonmath.org/2612.01226v1).
 - M. Göös, T. Pitassi and T. Watson, *Deterministic communication vs. partition number*, FOCS 2015.
 - A. Razborov, *On the distributional complexity of disjointness*, Theoretical Computer Science
   106(2), 1992.
