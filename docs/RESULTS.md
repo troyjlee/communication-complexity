@@ -123,10 +123,12 @@ Milestones 0–7 are those of the first plan,
     binary-search exits (`SqrtRank.nisanWigdersonBound`).
 
 - **The Song–Zhang cube-root rank bound, conditionally** ([plan](plans/CUBE_ROOT_RANK_PLAN.md)).
-  Done so far: the first milestone (rectangles ⇒ protocols), analytic milestone 4 (the Gram
-  expansion), the second early prototype (the finite Gaussian Gram representation), and from the
-  preparation lemma the comparison of two supports and the variational core on a fixed support. The
-  rectangle lemma itself (`PreparedRectBound`) is **not** proved:
+  Done so far: the first milestone (rectangles ⇒ protocols), analytic milestone 1 (the
+  preparation lemma, assembled as `exists_isRegularMarginal`, with Part (d) in a test-matrix
+  form), analytic milestone 2 (singular coordinates, the mixed identity and the anchor lemma
+  `exists_goodAnchors`), analytic milestone 4 (the Gram expansion), and the second
+  early prototype (the finite Gaussian Gram representation). The rectangle lemma itself
+  (`PreparedRectBound`) is **not** proved:
   - `CubeRootRank.MainBound` (the target): one constant `C` with `D(f) ≤ C r^{1/3} (ln 2r)^7` and
     a monochromatic rectangle of mass `≥ exp(-C r^{1/3} (ln 2r)^7)` under every product
     distribution, where `r ≥ 1` is the real rank of the `0/1` matrix;
@@ -237,8 +239,40 @@ Milestones 0–7 are those of the first plan,
     for `n ≥ 10^6`); explicit constants `117`, `118`, `10`; Part (d) with a test matrix in
     place of the positive part `tr[(E_ρ[e e^*] - 2I)₊]` (the case of the positive spectral
     projection, not formalized). Uniqueness of `A_E` and independence of `Φ(E)` from the
-    lattice basis are not formalized and not needed. The lemma is not yet used: the later
-    sections of the paper are not formalized.
+    lattice basis are not formalized and not needed. The downstream argument does not yet use
+    the regular marginal law.
+  - **Singular coordinates, the mixed identity and the anchor lemma**
+    (`Bounds/CubeRootRank/SingularCoordinates.lean`, `SingularExistence.lean`, `NuclearNorm.lean`,
+    `TraceSeparation.lean`,
+    `AnchorFamily.lean`, `AnchorEstimate.lean`; the paper's Definition "Singular coordinates and
+    coefficient lists" and Lemmas "The mixed identity" and "Simultaneous tensor estimates for row
+    or column differences"). `SingularCoords S μ ν r` is the data of a weighted singular
+    expansion of a sign matrix: positive `σ_k`, vectors `u_x, v_y ∈ ℝ^r` with
+    `S(x, y) = u_x^T Σ v_y` and `E_μ[u u^T] = E_ν[v v^T] = I` for positive probability laws
+    `μ`, `ν`; `tr Σ² = 1` and `‖Σ u_x‖ = ‖Σ v_y‖ = 1` are derived, the `u_x` are evaluation
+    vectors `spanEval` of `S` (`SingularCoords.u_eq_spanEval`), and such coordinates exist for
+    every sign matrix and positive laws, with `r ≤ |Y|` (**`exists_singularCoords`**). For coefficients `c` at an
+    anchor `x`, `coefVec`, `coefMat`, `coefRows` are the paper's `B_{xi}`, `A_{xi}`, `B_x`.
+    **`SingularCoords.mixed_identity`**:
+    `P_{ij} + S(x, y) L_{ij} + 2 Q_{ij} = 2 v_y^T A_{xi} Σ^{-1} C_{yj} + 2 u_x^T D_{yj} Σ^{-1} B_{xi}`
+    for all lists. **`CubeRootRank.exists_goodAnchors`**: if `V ≥ 1` and
+    `Var_μ(u^T F u), Var_ν(v^T F v) ≤ V tr(F²)` for all symmetric `F`, there is a positive
+    semidefinite `Q` of trace one and, on the rows or on the columns, a set of anchors of mass at
+    least `3/4` at each of which, for every finite list of coefficients,
+    `‖B_x‖_*² ≤ 10^5 (V tr Y_x + tr[Σ^{-1} Y_x] + r ∑_i tr[A_{xi} Σ^{-1} Q Σ^{-1} A_{xi}])`
+    (`GoodAnchor`), where `Y_x = B_x^T B_x` and `‖·‖_*` is the nuclear norm (`nuclearNorm`, the
+    sum of the square roots of the eigenvalues of `B^T B`). Tools proved on the way:
+    `exists_polar` (the polar factor `R` with `B^T R = (B^T B)^{1/2}`), and the minimax step
+    `exists_mem_quadForm_le` (a nonempty convex set of symmetric matrices that contains, for every
+    trace-one positive semidefinite `Q`, some `K` with `tr[Q K] < c`, contains some
+    `K ⪯ (c - δ) I`). Differences from the paper: the singular coordinates are a structure, built
+    from the eigendecomposition of `G^T G`, and `r = rank S` is not proved; the compactness and
+    closest-pair argument is replaced by the Hahn–Banach theorem; `v v^T` is centered at `I`
+    rather than at its mean under the mixture, and Cauchy–Schwarz is used without square roots,
+    so the constants inside the proof differ (the constant `10^5` of the statement is the
+    paper's). If `r ≤ 10^5 V` every anchor satisfies the inequality (`goodAnchor_of_le`). The
+    lemma is not yet used by later sections, and its variance hypotheses are not yet derived
+    from `exists_isRegularMarginal`.
   - **The finite Gaussian Gram representation** (`Bounds/CubeRootRank/GaussianGram.lean`,
     unconditional). The Gram matrix of `g_a(z, w) = exp(-a ‖z - w‖²)` on finitely many distinct
     points is positive definite for `a > 0` (`gaussGram_posDef`); the features are the columns of
