@@ -300,13 +300,15 @@ Milestones 0–7 are those of the first plan,
     pairing `tr((X - Y)²) ≤ tr(sign(X - Y)(X² - Y²))` for positive semidefinite `X`, `Y`;
     **`overlap_ge_of_factor`** is the overlap estimate from a block factorization;
     **`levelProj_overlap_ge`** is the estimate for the right singular projections of `J_{i,a} U`
-    and `J_{i,b} U` at thresholds `λ`, `λ/8`. With `L = ⌈log₂(4d)⌉`, `a_j = t(2 - j/L)`,
-    `λ_j = 8^{-j}/(16d)`, `r_j = ∑_i μ_i tr P_{ij}`: **`scaleProj_overlap_ge`** shows that for a
-    probability law `μ` with `r_0 > 1/2`, every `j ≤ L` maximizing `2^{-j} r_j` satisfies
-    `j < L` and `∑_{i,x} π_{ix} tr(P_{ij} P_{x,j+1}) ≥ r_j / 5`, where `π_{ix} = ((K^{1/2})_{ix})²`,
+    and `J_{i,b} U` at thresholds `λ`, `λ/8`, for distinct points, `0 < b < a`, nonnegative
+    weights and `λ > 0`, under two hypotheses: the expected rank at `(b, λ/8)` is at most twice
+    that at `(a, λ)`, and the tail estimate (the paper's (25), with constant `6`). With
+    `L = ⌈log₂(4d)⌉`, `a_j = t(2 - j/L)`, `λ_j = 8^{-j}/(16d)`, `r_j = ∑_i μ_i tr P_{ij}`:
+    **`scaleProj_overlap_ge`** shows that for distinct points `z`, `t > 0` and a probability law
+    `μ` with `r_0 > 1/2`, every `j ≤ L` maximizing `2^{-j} r_j` satisfies `j < L` and `∑_{i,x} π_{ix} tr(P_{ij} P_{x,j+1}) ≥ r_j / 5`, where `π_{ix} = ((K^{1/2})_{ix})²`,
     `K_{ix} = √(μ_i μ_x) g_c(z_i, z_x)`, `c = a_j a_{j+1}/(a_j - a_{j+1})`, and both marginals of
     `π` are `μ` (`sum_coupling_right`, `sum_coupling_left`); **`exists_scale_overlap`** bundles
-    this with the existence of a maximizer; `inv_scaleLam_le` is `λ_L⁻¹ ≤ 2^{13} d^4`.
+    this with the existence of a maximizer; `inv_scaleLam_le` is `λ_L⁻¹ ≤ 2^{13} d^4` for `d ≥ 1`.
     Differences from the paper: stated for arbitrary distinct points `z`, any `S`, any `U` (the
     paper's `D^{-1/2}`, `D ⪰ I`) and `t > 0`; the paper's hypothesis `μ{P_{i0} ≠ 0} > 1/2`
     enters through its consequence `r_0 > 1/2` (`half_lt_scaleRank_zero`); the nuclear norm
@@ -343,11 +345,14 @@ Milestones 0–7 are those of the first plan,
     `I(Y; Z, U) = I(Y; Z) + ∑_z Pr[Z = z] I(Y; U ∣ Z = z)` (an identity for nonnegative
     weights, a Shannon identity for total mass one), `condVar_fiberCompose_le` says that
     refinement does not increase the averaged conditional variance, and
-    **`condVar_recObs_le`** is the iteration: if `E_0, κ, δ ≥ 0`,
-    `E[⟨u, w_0⟩²] ≤ E_0 ‖u‖²` for all `u`, and for every step `i` and direction `h` one choice
-    of coefficients `c` satisfies both `‖X_c‖_HS² ≤ κ ‖h‖²` (`X_c = ∑_j c_j g_{ij}^{⊗3}`) and
+    **`condVar_recObs_le`** is the iteration. Let `μ` be nonnegative weights, `E[f] = ∑_y μ_y f(y)`,
+    `L > 0`, points `w_i(y)` and binary tests `g_{ij}` with `⟨g_{ij}, w_i(y)⟩ ∈ {0, 1}` for every
+    `i`, `j`, `y`, and `E_0, κ, δ ≥ 0`. If `E[⟨u, w_0⟩²] ≤ E_0 ‖u‖²` for all `u`, and for every
+    step `i` and direction `h` one choice of coefficients `c` satisfies both
+    `‖X_c‖_HS² ≤ κ ‖h‖²` (`X_c = ∑_j c_j g_{ij}^{⊗3}`) and
     `E[(⟨h, w_{i+1}⟩ - ⟨∑_j c_j g_{ij}, w_i⟩)²] ≤ δ ‖h‖²`, then
-    `E[Var(⟨u, w_n⟩ ∣ Z_n)] ≤ (q^n E_0 + 2δ ∑_{i<n} q^i) ‖u‖²` for all `u`, `q = 8 L² κ`. `IsAnchorRec k ρ W σ a F` is the recursion for the matrices `F_i`
+    `E[Var(⟨u, w_n⟩ ∣ Z_n)] ≤ (q^n E_0 + 2δ ∑_{i<n} q^i) ‖u‖²` for all `u`, with `q = 8 L² κ`.
+    **`IsAnchorRec k ρ W σ a F`** is the recursion for the matrices `F_i`
     (`F_0 = W²`, `z^T F_{i+1} z = ‖W z‖² + min_c {k c^T N_i^{∘2} c + k² c^T N_i^{∘3} c +
     ρ ‖Σ⁻¹(z - ∑_t c_t a_t)‖²}`, `N_i = (a_t^T F_i a_{t'})`, minimum attained);
     **`exists_isAnchorRec`** (least squares as an orthogonal projection) gives existence for
@@ -358,9 +363,10 @@ Milestones 0–7 are those of the first plan,
     **`recursivePrediction`**: with `k = 10^4 r^{1/3}`, `D = 10^8 r / k`, `L = D / k`,
     `ρ = r^{10}`, for `r ≥ 2`, a probability law on at most `2^r` points, `d ≤ r + 1`,
     `E[v v^T] = I`, `‖v_y‖ ≤ r^{10}`, `⟨s_t, v_y⟩ = ±1`, `W ⪰ I`, `0 < σ ≤ 1`, one anchor `t₀`
-    used both in the recursion (`a_t = (s_{t₀} - s_t)/2`, `F = IsAnchorRec` for this list) and
-    in the predicted vectors (`S_y = ⟨s_{t₀}, v_y⟩`), roots `R_i^T R_i = F_i`,
-    `w_i = S (R_i⁻¹)^T v` and `tr F_1⁻¹ ≤ D`, the observation `Z` after
+    used both in the recursion (the hypothesis `IsAnchorRec k ρ W σ (anchorVec s t₀) F`, where
+    `anchorVec s t₀ t = (s_{t₀} - s_t)/2`) and in the predicted vectors
+    (`S_y = ⟨s_{t₀}, v_y⟩`), roots `R_i^T R_i = F_i`, `w_i = S (R_i⁻¹)^T v` and `tr F_1⁻¹ ≤ D`,
+    the observation `Z` after
     `⌈log r⌉` steps has `I(Y; Z) ≤ 112 k log³(2r)` and `E[Var(⟨u, w_{j*}⟩ ∣ Z)] ≤ 4 r^{-10} ‖u‖²`
     for all `u`, `j* = 1 + ⌈log r⌉`; `recursivePrediction_sqrt` is the same with
     `R_i = F_i^{1/2}`. The contraction factor `8 (L/k)² = 8 · 10^{-8}` is `cube_params`.

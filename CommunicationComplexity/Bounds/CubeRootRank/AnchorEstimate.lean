@@ -66,8 +66,10 @@ Also proved: `GoodAnchor.of_fintype` (inequality (7) for lists indexed by any fi
   the set of mean matrices of all families is convex and is separated from the open set
   `{F : ∃ δ > 0, F ⪯ (1/(Lr) - δ) I}` by `geometric_hahn_banach_open`; no compactness is used.
 * **The mixture.** The paper's `\widehat{μ}_X` is an `AnchorFamily`: a finite type of atoms
-  with weights, each atom carrying a row, a list and a contraction `R` (the polar factor in the
-  families constructed here; the structure itself only asks for the listed conditions).
+  with weights, each atom carrying a row, a list and an attached contraction `R`. It is the
+  polar factor only in the witnesses built by `exists_family_of_not_good`; mixtures
+  (`AnchorFamily.mix`) and the family given by the minimax step need only satisfy the listed
+  conditions, and the argument uses nothing more.
   Domination by `4 μ` is
   stated for averages of nonnegative functions of the row.
 * **Centering.** The paper centers `v v^T` at `G = E_{\widehat{μ}_Y}[v v^T] ⪯ 4I`. Here it is
