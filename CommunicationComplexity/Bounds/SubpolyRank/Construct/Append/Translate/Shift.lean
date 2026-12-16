@@ -23,7 +23,7 @@ F17–F24):
   entry `μ` reads only the entries `e_{nmA ν} + (μ - ν)` of `ev_b(w)`, one new variable times an old
   monomial (line 778), with weight `β_u^{|μ|} splitCoef(μ; ν, μ - ν) β_a^{-|ν|}
   β_b^{-(|μ - ν| + 1)} nrm(μ - ν)/nrm(e_v + μ - ν)` (`kw`; the last factor is the insertion cost
-  `1/√(|μ - ν| + 1)` of line 781).
+  `1/√(|μ - ν| + 1)` of lines 778–782).
 * `sum_norm_kM_sq_le`: for an injective family of names `nm A ν` outside `S`,
   `∑_A ‖K_A y‖² ≤ β_b^{-2} ‖y‖²`, when `β_u (β_a^{-1} + β_b^{-1}) ≤ 1`: by Cauchy–Schwarz in `ν`,
   the Vandermonde bound `∑_{ν ≤ μ} weight² ≤ β_b^{-2} (β_u(β_a^{-1} + β_b^{-1}))^{2|μ|}`
@@ -150,8 +150,9 @@ theorem shiftM_evA (hAB : bU ≤ bA) (hβa : βa ≠ 0) (z w : EuclideanSpace �
   rw [hsum2, splitCoef_zero_left, Second.pmon_zero, tsub_zero] at hsum
   linarith
 
-/-- **The split** (F23): `Δ₂(y ⊗ ev_b(w)) = S_w y - J y`. -/
-theorem d2M_evB (hS : S ⊆ S') (hUB : bU ≤ bB) (hβb : βb ≠ 0) (y : EuclideanSpace ℝ (Mon gr S bA))
+/-- **The split** (F23): `Δ₂(y ⊗ ev_b(w)) = S_w y - J y`, for nonzero weights `β_a`, `β_b`. -/
+theorem d2M_evB (hS : S ⊆ S') (hUB : bU ≤ bB) (hβa : βa ≠ 0) (hβb : βb ≠ 0)
+    (y : EuclideanSpace ℝ (Mon gr S bA))
     (w : EuclideanSpace ℝ τ) :
     d2M gr S S' bA bB bU βa βb βu y (momEvalV gr S' bB βb w) =
       shiftM gr S bA bU βa βu w y - jM gr S bA bU βa βu y := by
@@ -182,9 +183,8 @@ theorem d2M_evB (hS : S ⊆ S') (hUB : bU ≤ bB) (hβb : βb ≠ 0) (y : Euclid
               dsimp only
               unfold scf
               have : βb ^ mdeg (μ.1 - ν₁.1) ≠ 0 := pow_ne_zero _ hβb
-              by_cases ha : βa ^ mdeg ν₁.1 = 0
-              · simp [ha]
-              · field_simp
+              have : βa ^ mdeg ν₁.1 ≠ 0 := pow_ne_zero _ hβa
+              field_simp
             · rw [ite_eq_right (fun h => e ((hcond ν₂).1 h).2), ite_eq_right e, zero_mul]
         _ = _ := sum_mon_ite_eq' (gr := gr) (S := S') (b := bB) (μ.1 - ν₁.1)
             (fun t => scf βa βu μ.1 ν₁.1 * pmon t w * y ν₁)

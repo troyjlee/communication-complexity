@@ -6,13 +6,14 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Translate.Tes
 The facts about `Geom` that turn the test of `FiniteTranslate` into the stage-free estimate
 `core_bound` (`Core.lean`), and the assembly `translate_bound`.
 
-* `Yv ρ u i κ f A = P_{a,f}(y_f) m_{i,A}`: the column `A = ((ω, ρ'), p)` of the array of round `f`
+* `Yv ρ u i κ f A = P_{a,f}(y_f) m_{i,A}`: the column `A = ((ω, ρ'), p)` of the array at the local index `f`
+  (appended in round `f + 1`)
   and key `κ` at the row `i`, with `m_{i,A}` (`mvec`) the column `ω` of `𝒜_a` applied to the slice
   `ρ'` of the column `p` of the proposal `G_{i,κ}`. At a fixed point of `Ψ` these are the arrays
   (`fixed_entry`, (4.6)), and at the anchor they are the columns of `U₁`, `U₂` (`onFirst_fU1`,
   `onFirst_fU2`).
 * `stageZ_nm`: on the name of an appended entry, the scaled difference of row `k` from the anchor
-  is `(√h/t_j) α (Y_k - Y_x)` (line 689: the appended coordinates are `α Y`; F20).
+  is `(√h/t_j) α (Y_k - Y_x)` (lines 680–684 and 754–756: the appended coordinates are `α Y`; F20).
 * `name_mem_monSet`: a new variable times an old monomial `e_v + (μ - ν)` is a moment of order `b`
   at the next index: its grade is at most `b_u + D g₀ ≤ b_b` (F21).
 * `sqrt_bounds`: the residual `R = (I - P(y²))^{1/2}` is a contraction with `‖R L v‖ ≤ y ‖v‖`
@@ -89,7 +90,8 @@ theorem mw_pos {a : ℕ} (ha : 1 ≤ a) : 0 < mw a := by
   unfold mw
   positivity
 
-theorem inv_mw (a : ℕ) : (mw a)⁻¹ = 10 ^ 6 * (a : ℝ) ^ 2 := by
+/-- `β_a^{-1} = 10⁶ a²`, for orders `a ≥ 1` (the domain of the moment weight). -/
+theorem inv_mw {a : ℕ} (_ha : 1 ≤ a) : (mw a)⁻¹ = 10 ^ 6 * (a : ℝ) ^ 2 := by
   unfold mw; rw [inv_inv]
 
 /-- `β_u (β_a^{-1} + β_b^{-1}) = (a² + b²)/(a + b)² ≤ 1`. -/
@@ -97,7 +99,7 @@ theorem mw_add_mul_le {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) :
     mw (a + b) * ((mw a)⁻¹ + (mw b)⁻¹) ≤ 1 := by
   have h1 : (1 : ℝ) ≤ a := by exact_mod_cast ha
   have h2 : (1 : ℝ) ≤ b := by exact_mod_cast hb
-  rw [inv_mw, inv_mw, mw]
+  rw [inv_mw ha, inv_mw hb, mw]
   push_cast
   rw [inv_mul_le_iff₀ (by positivity)]
   nlinarith
@@ -107,7 +109,7 @@ theorem pbu_le_pbu {E G a b : ℕ} (h : a ≤ b) : pbu E G b ≤ pbu E G a := by
   apply Nat.sub_le_sub_left
   exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h)
 
-/-- `b_{a+b} + D g₀ ≤ b_b` when `a ≥ 1` and `b_{a+b} ≥ 1` (line 685: the grade room). -/
+/-- `b_{a+b} + D g₀ ≤ b_b` when `a ≥ 1` and `b_{a+b} ≥ 1` (lines 758–759: the grade room). -/
 theorem pbu_add_le {E G a b : ℕ} (ha : 1 ≤ a) (h1 : 1 ≤ pbu E G (a + b)) :
     pbu E G (a + b) + dD E * g0 E G ≤ pbu E G b := by
   unfold pbu at *
@@ -128,7 +130,7 @@ theorem yρ_pos (E : ℕ) {ρ : ℝ} (hρ : 0 < ρ) (e : ℕ) : 0 < yρ E ρ e :
 theorem yρ_le_one (E : ℕ) {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) (e : ℕ) : yρ E ρ e ≤ 1 :=
   pow_le_one₀ hρ0.le hρ1.le
 
-/-- `y_e = y_{e+1}⁴` (line 628). -/
+/-- `y_e = y_{e+1}⁴` (lines 624 and 767). -/
 theorem yρ_eq_pow (E : ℕ) (ρ : ℝ) {e : ℕ} (he : e + 1 ≤ pemax E) :
     yρ E ρ e = yρ E ρ (e + 1) ^ 4 := by
   unfold yρ
@@ -169,7 +171,8 @@ theorem fixed_entry (cv : 𝔤.GSp) (ρ : ℝ) (u : 𝔤.USp) (hfix : u.2 = (�
     colMap_apply]
   rfl
 
-/-- The columns of `U₁` on the proposal at the anchor are the arrays of round `e_{a+b}`. -/
+/-- The columns of `U₁` on the proposal at the anchor are the arrays at the local index `e_{a+b}`,
+appended in round `e_{a+b} + 1`. -/
 theorem onFirst_fU1 (ρ : ℝ) (u : 𝔤.USp) (x : X) (κ₁ : AKey 𝔤.E) (b : ℕ) (A : Ext 𝔤 κ₁)
     (ν : Mon 𝔤.gr (𝔤.loc (peu 𝔤.E (κ₁.ka + b))) (pbu 𝔤.E 𝔤.G κ₁.ka)) :
     onFirst (fU1 𝔤.base (𝔤.Pr ρ u x) κ₁.ka b) (col (u.1 x κ₁) A.2) ((ν, A.1.1), A.1.2) =
@@ -177,7 +180,8 @@ theorem onFirst_fU1 (ρ : ℝ) (u : 𝔤.USp) (x : X) (κ₁ : AKey 𝔤.E) (b :
   rw [onFirst_apply, fU1, ContinuousLinearMap.comp_apply, tensIdL_eq_colMap, colMap_apply]
   rfl
 
-/-- The columns of `U₂` on the proposal at the anchor are the arrays of round `e_{a+b} + 1`. -/
+/-- The columns of `U₂` on the proposal at the anchor are the arrays at the local index
+`e_{a+b} + 1`, appended in round `e_{a+b} + 2`. -/
 theorem onFirst_fU2 (ρ : ℝ) (u : 𝔤.USp) (x : X) (a : ℕ) (κ₂ : AKey 𝔤.E) (B : Ext 𝔤 κ₂)
     (ν : Mon 𝔤.gr (𝔤.loc (peu 𝔤.E (a + κ₂.ka) + 1)) (pbu 𝔤.E 𝔤.G κ₂.ka)) :
     onFirst (fU2 𝔤.base (𝔤.Pr ρ u x) a κ₂.ka) (col (u.1 x κ₂) B.2) ((ν, B.1.1), B.1.2) =
@@ -209,7 +213,7 @@ theorem stageZ_self {X' : Type*} (h t : ℝ) (p : X' → EuclideanSpace ℝ τ) 
   rw [sub_self, smul_zero]
 
 omit [Fintype X] in
-/-- **The appended coordinates** (line 689; F20): on the name of an appended entry `d`, the scaled
+/-- **The appended coordinates** (lines 680–684 and 754–756; F20): on the name of an appended entry `d`, the scaled
 difference of the row `k` from the anchor `x` is `(√h/t_j) α (Y_{k,d} - Y_{x,d})`. -/
 theorem stageZ_nm {room : Finset τ} (hnm : NameRel 𝔤.gr 𝔤.base room 𝔤.E 𝔤.G 𝔤.r 𝔤.loc 𝔤.nm)
     (hroom : ∀ i, ∀ v ∈ room, 𝔤.p i v = 0) (u : 𝔤.USp) (x k : X) (f : Fin (pemax 𝔤.E))
@@ -458,7 +462,7 @@ theorem translate_bound {room : Finset τ} (cv : 𝔤.GSp) (hyp : 𝔤.Hyp room)
   have hS1 : Real.sqrt (∑ B : Ext 𝔤 κ₂, ‖Yv 𝔤 ρ u x κ₂ (peu 𝔤.E (κ₁.ka + κ₂.ka) + 1) B‖ ^ 2) ≤ 1 :=
     (Real.sqrt_le_sqrt hY'1).trans_eq Real.sqrt_one
   have hβb : (mw κ₂.ka)⁻¹ ≤ 10 ^ 6 * (dD 𝔤.E : ℝ) ^ 2 := by
-    rw [inv_mw]
+    rw [inv_mw hb1]
     have : (κ₂.ka : ℝ) ≤ dD 𝔤.E := by exact_mod_cast hbD
     have : (0 : ℝ) ≤ κ₂.ka := by positivity
     nlinarith

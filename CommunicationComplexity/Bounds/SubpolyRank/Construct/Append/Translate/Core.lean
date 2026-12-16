@@ -130,7 +130,7 @@ theorem core_eq (hS : S ⊆ S') (hAB : bU ≤ bA) (hUB : bU ≤ bB) (hβa : βa 
       (Lu (c k A) - (∑ j, c k A j) • evU (z k)) -
         θ • kM gr S S' bA bB bU βa βb βu (nm A) (momEvalV gr S' bB βb (z k)) - Lu (c x A) := by
     intro k
-    rw [d2M_evB hS hUB hβb, hjx]
+    rw [d2M_evB hS hUB hβa hβb, hjx]
     have h1 : shiftM gr S bA bU βa βu (z k) (Y x A) =
         shiftM gr S bA bU βa βu (z k) (Y k A) -
           shiftM gr S bA bU βa βu (z k) (Y k A - Y x A) := by

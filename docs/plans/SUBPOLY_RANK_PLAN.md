@@ -172,7 +172,7 @@ About 5–8k lines (milestone 0's estimate). Its constants hold already for ever
 [§4, pp. 9–15](https://hexagonmath.org/pdf/2612.02635v1#page=9)
 
 - **§4.1.** The scaled points from a maximum-determinant minor. Graded variables. Symmetric coordinates $p_\nu=\sqrt{l!/\nu!}\,z^\nu$. The stage minimization (4.2).
-- **§4.2.** Stages and cycles, and the stopping rule. Then (4.4): every surviving pair ends on a good cycle.
+- **§4.2.** Stages and cycles, and the stopping rule. Then (4.4), the final bound $a_m\le R^E2^{1-m}$ for every final surviving pair: if it fails, maximizing $2^ja_j$ over the pair's stages selects a good cycle. (The Lean proof runs this as a forward invariant, which also handles the retained failures.)
 - **§4.3.** The damped basis and the algebra $V$. The maps $\Phi_u$, $Q_{a,b}$ and $\mathcal L_{a,b}$, and (4.5).
 - **§4.4.** Simultaneous appends at all anchors, the fixed point and the limit $\rho\downarrow0$.
 - **§4.5.** The translation argument (4.7)–(4.9) for two independent columns.
@@ -216,4 +216,4 @@ The total estimate is 20–40k lines, more than Song–Zhang (about 21k lines in
 
 ## Verification
 
-When this plan was written, Lean accepted the target declarations above (`MainBound`, `subRate`, and the statements of the two companions `subRate_le_rpow` and `subRate_le_rate`) in a scratch file against the pin. Since then, milestone 0 pinned `MainBound`, `subRate` and the interfaces in `Bounds/SubpolyRank/Interfaces.lean`; milestone 1 proved the two companions and the reduction `mainBound_of_local_common` in `Reduction.lean`; and milestones 3 and 4 and the Brouwer track are proved (`twoSamples`, `Heat.heatEstimate`, `brouwerBall`). `MainBound` itself is not yet proved: it still rests on `LocalInterpBound` (milestone 2) and `CommonRowRepr` (milestone 5). The status lines of milestones 0, 1, 3 and 4 and of the Brouwer track say what each proved.
+When this plan was written, Lean accepted the target declarations above (`MainBound`, `subRate`, and the statements of the two companions `subRate_le_rpow` and `subRate_le_rate`) in a scratch file against the pin. Since then, milestone 0 pinned `MainBound`, `subRate` and the interfaces in `Bounds/SubpolyRank/Interfaces.lean`; milestone 1 proved the two companions and the reduction `mainBound_of_local_common` in `Reduction.lean`; and milestones 3 and 4 and the Brouwer track are proved (`twoSamples`, `Heat.heatEstimate`, `brouwerBall`). Milestone 5 proved `CommonRowRepr` (`commonRowRepr`). `mainBound_of_local_common` then needs only `LocalInterpBound`, the subject of milestone 2. The status lines of milestones 0, 1, 3, 4 and 5 and of the Brouwer track say what each proved.

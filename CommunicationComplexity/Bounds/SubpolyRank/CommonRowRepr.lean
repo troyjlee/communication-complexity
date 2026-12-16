@@ -17,7 +17,7 @@ The proof of §4 is split as follows.
   `dampedAlgebra`, `structuralMaps`, `tensorBounds`, `secondHyp`, `thirdHyp`, `gridToAll`,
   `excMass` and `stageProcess`.
 * `Construct/Append/`: the twelfth part, `CycleValues`. Its glue applies Brouwer's fixed-point
-  theorem at each `ρ > 0` and passes to the limit `ρ ↓ 0` (`Append.cycleValues_of_parts`).
+  theorem at each `ρ > 0` and passes to the limit `ρ ↓ 0` (`Construct.cycleValues_of_parts`).
   Its parts are proved there, and include the names of the appended coordinates
   (`Append.appendNames`) and the translation estimate (`Append.finiteTranslate`).
 -/

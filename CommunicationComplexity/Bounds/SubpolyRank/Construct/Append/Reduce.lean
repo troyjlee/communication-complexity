@@ -237,8 +237,10 @@ theorem anaNorm_of_structuralMaps (hSM : StructuralMaps) : AnaNorm := by
 
 /-- **`CycleValues` from the parts not proved in this file**: the names (`AppendNames`), the
 translation bound (`FiniteTranslate`), and the shared pin `StructuralMaps` (used only for
-`‖𝒜_a‖ ≤ 1`). All other parts of `cycleValues_of_parts` are proved here: `appendRegime`,
-`covFactor`, `psdSqrt`, `heatGram`, `fixedPointCont`, `finiteRel`, `testAlgebra`. This is an
+`‖𝒜_a‖ ≤ 1`). All other parts of `cycleValues_of_parts` are proved: `appendRegime` in this
+file, and `covFactor`, `psdSqrt`, `heatGram`, `fixedPointCont`, `finiteRel` and `testAlgebra` in
+the imported `Covariance.lean`, `Sqrt.lean`, `HeatGram.lean`, `Continuity.lean`, `Ridge.lean` and
+`TestAlgebra.lean`. This is an
 intermediate reduction: `AppendNames` is proved in `Names.lean`, `FiniteTranslate` in
 `Translate.lean` and `StructuralMaps` in `Construct/Structural.lean`. -/
 theorem cycleValues_of_remaining (hN : AppendNames) (hSM : StructuralMaps)

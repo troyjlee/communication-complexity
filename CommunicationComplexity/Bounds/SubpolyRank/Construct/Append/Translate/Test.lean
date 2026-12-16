@@ -9,7 +9,7 @@ estimate (`Core.lean`):
 * `testRaw_apply_onFirst`: the test is `Lab` applied to the tensor product of `U₁` on the first `a`
   slots of `Zs` and `U₂` on the first `b` slots of `Zl`, the unused slots `q.2` fixed;
 * `d2L_apply_append`: the entry of `Δ₂ = d2L` at external factors `ω₁ ++ ω₂` reads only the pairs of
-  moments with external factors `ω₁`, `ω₂` (line 655: "retaining the external indices");
+  moments with external factors `ω₁`, `ω₂` (line 652: "retaining the external indices");
 * `qform_eq_sum`: `⟨(Q ⊗ I) w, w⟩ = ∑ ‖R w_col‖²` for `Q = R²`, `R` symmetric;
 * `slice`, `norm_sq_eq_sum_slice`: the slices of a tensor at fixed unused slots.
 -/

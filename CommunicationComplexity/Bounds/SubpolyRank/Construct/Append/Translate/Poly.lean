@@ -9,12 +9,13 @@ The polynomial facts behind the translation argument of Luo §4.5 (lines 739–7
 coordinates `p_ν = √(|ν|!/ν!) z^ν` of `Poly.lean` (`nrm ν = √(|ν|!/ν!)`, `ThirdComb.lean`):
 
 * `pmon_add`: the shift identity `p_μ(z + w) = ∑_{ν ≤ μ} splitCoef(μ; ν, μ - ν) p_ν(z) p_{μ-ν}(w)`
-  (line 597; the binomial theorem in every variable, `sum_boxF_binom`);
+  (derived from the binomial theorem in every variable, `sum_boxF_binom`; it underlies lines
+  595–598 and 739–752);
 * `sum_splitCoef_sq_le`: `∑_{ν ≤ μ} splitCoef(μ; ν, μ - ν)² (x^{|ν|} y^{|μ-ν|})² ≤ ((x + y)^{|μ|})²`
   for `x, y ≥ 0`, from `splitCoef(μ; ν, μ - ν)² = binom(|μ|, |ν|) ∏_i binom(μ_i, ν_i)` (the
   Vandermonde bound behind (4.9) and the summation of line 785);
 * `pmon_single_add`: inserting a new variable `v` into a monomial `μ'` not using it divides by
-  `√(|μ'| + 1)` (line 781): `p_{e_v + μ'}(z) · nrm μ' = nrm (e_v + μ') · z_v p_{μ'}(z)`, and
+  `√(|μ'| + 1)` (lines 778–782): `p_{e_v + μ'}(z) · nrm μ' = nrm (e_v + μ') · z_v p_{μ'}(z)`, and
   `nrm μ' ≤ nrm (e_v + μ')`;
 * membership in `monSet` of the parts `ν ≤ μ`, and the conversion of sums over `Mon gr S b` to sums
   over the box `ν ≤ μ` (`sum_mon_le_eq`).
@@ -59,7 +60,7 @@ theorem splitCoef_two_mul (μ ν : τ → ℕ) (h : ν ≤ μ) :
   rw [← hm']
   field_simp
 
-/-- **The shift identity** (line 597): `p_μ(z + w) = ∑_{ν ≤ μ} splitCoef(μ; ν, μ - ν) p_ν(z)
+/-- **The shift identity** (the binomial identity behind lines 595–598 and 739–752): `p_μ(z + w) = ∑_{ν ≤ μ} splitCoef(μ; ν, μ - ν) p_ν(z)
 p_{μ-ν}(w)`. -/
 theorem pmon_add (μ : τ → ℕ) (z w : EuclideanSpace ℝ τ) :
     pmon μ (z + w) =
@@ -207,7 +208,7 @@ theorem prod_pow_single_add (v : τ) (μ : τ → ℕ) (z : EuclideanSpace ℝ �
   · intro b _ hb; simp [hb]
   · intro h; exact absurd (mem_univ v) h
 
-/-- **Insertion of a new variable** (line 781): for `μ_v = 0`,
+/-- **Insertion of a new variable** (lines 778–782): for `μ_v = 0`,
 `p_{e_v + μ}(z) · nrm μ = nrm (e_v + μ) · z_v p_μ(z)`. -/
 theorem pmon_single_add {v : τ} {μ : τ → ℕ} (z : EuclideanSpace ℝ τ) :
     pmon (Pi.single v 1 + μ) z * Third.nrm μ = Third.nrm (Pi.single v 1 + μ) * (z v * pmon μ z) := by
