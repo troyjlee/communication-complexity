@@ -234,6 +234,12 @@ import CommunicationComplexity.Bounds.CubeRootRank.SingularRank
 import CommunicationComplexity.Bounds.CubeRootRank.InformationIdentities
 import CommunicationComplexity.Bounds.CubeRootRank.GaussianFock
 import CommunicationComplexity.Bounds.SubpolyRank.Interfaces
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Basic
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Pins
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Klein
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Entropy
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Mgf
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Assembly
 
 /-!
 # Communication complexity
