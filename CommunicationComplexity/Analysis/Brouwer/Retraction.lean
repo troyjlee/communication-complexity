@@ -6,12 +6,13 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 
 Step 2 of the analytic proof of Brouwer's fixed-point theorem (`Statements.lean`). Let `h` be a
 `C¹` map of a real inner product space `E` that maps the closed unit ball `B` into the open unit
-ball and has no fixed point on `B`. For `x` near `B`, let `u = x - h x` and let `F x` be the point
-where the ray from `h x` through `x` meets the unit sphere:
+ball and has no fixed point on `B`. Let `u = x - h x` and
 
   `F x = x + τ • u`,  `τ = (-⟪x, u⟫ + √D) / ‖u‖²`,  `D = ⟪x, u⟫² + ‖u‖² (1 - ‖x‖²)`,
 
-the nonnegative root of `‖x + τ • u‖² = 1`. On `B`, `‖u‖² > 0` (no fixed point) and `D > 0`:
+the larger root of `‖x + τ • u‖² = 1`. For `x ∈ B` this root is nonnegative, and `F x` is the
+point where the ray from `h x` through `x` meets the unit sphere; just outside `B` it can be
+negative, but there only the formula is used, as a `C¹` extension. On `B`, `‖u‖² > 0` (no fixed point) and `D > 0`:
 inside the ball `‖u‖² (1 - ‖x‖²) > 0`, and on the sphere `⟪x, u⟫ = 1 - ⟪x, h x⟫ ≥ 1 - ‖h x‖ > 0`.
 So `F` is `C¹` on the open set `U = {D > 0, ‖u‖² > 0} ⊇ B`; `‖F x‖ = 1` wherever `D ≥ 0` and
 `‖u‖² > 0` (`norm_add_root_smul_eq_one`), in particular on `B`; and on the sphere `√D = ⟪x, u⟫`

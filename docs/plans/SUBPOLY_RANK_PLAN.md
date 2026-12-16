@@ -214,4 +214,4 @@ The total estimate is 20–40k lines, more than Song–Zhang (about 21k lines in
 
 ## Verification
 
-Lean accepted the target declarations above (`MainBound`, `subRate`, and the statements of the two companions) in a scratch file against the current pin. Nothing in this plan is proved yet.
+When this plan was written, Lean accepted the target declarations above (`MainBound`, `subRate`, and the statements of the two companions) in a scratch file against the pin. Since then the statements are pinned in `Bounds/SubpolyRank/Interfaces.lean` (milestone 0) and milestone 1 and the Brouwer track are proved; milestones 3 and 4 are proved from pinned parts, which remain open. `MainBound` itself is not yet proved: it still rests on `LocalInterpBound` (milestone 2), `CommonRowRepr` (milestone 5), `TwoSamples` and `Heat.HeatEstimate`. The status line of each milestone above says what is proved.

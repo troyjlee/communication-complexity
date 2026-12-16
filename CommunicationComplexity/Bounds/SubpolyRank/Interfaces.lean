@@ -35,13 +35,14 @@ conditions (i), (ii) and (iv) at every scale `E ≥ 1`. It also checks that `Com
 The milestone-0 read of the paper settled these; each is the reading the later use needs.
 
 * **Lemma 2.1.** `F` is the `±1` sign matrix of `f`; the scale `a ≥ 1` and the bound `M` are
-  shared by all pairs; the fits are stated in Gram form (`HasExpFit`). For `M ≥ 0`, a vector `w`
-  with `‖w‖ ≤ M` and `⟨w, q_a(p_i - p_x)⟩ = c_i` for every row `i` exists, in any Hilbert space
+  shared by all pairs; the fits are stated in Gram form (`HasExpFit`). For `a > 0` and `M ≥ 0`, a
+  vector `w` with `‖w‖ ≤ M` and `⟨w, q_a(p_i - p_x)⟩ = c_i` for every row `i` exists, in any Hilbert space
   carrying the feature map `q_a(z) = ⊕_j a^{j/2} (j!)^{-1/2} z^{⊗j}`, if and only if some `β` has
   `K β = c` and `βᵀ K β ≤ M²`, for `K_{ij} = exp(a ⟨p_i - p_x, p_j - p_x⟩)`: the minimum-norm fit
   is `∑ β_j q_a(p_j - p_x)`. The equivalence needs `M ≥ 0`: for `M < 0` and zero targets, `β = 0`
-  meets the Gram condition but no vector has negative norm. Lemma 2.1 and Proposition 2.2 both
-  require `M ≥ 0`.
+  meets the Gram condition but no vector has negative norm. It also needs `a > 0`, since `q_a`
+  is defined through `a^{j/2}`: for `a < 0`, two points at distance one admit a Gram fit with
+  `M = 0` to nonzero targets. Lemma 2.1 and Proposition 2.2 both require `a ≥ 1` and `M ≥ 0`.
 * **Proposition 2.2.** The points are common to all rows and columns for a fixed column law `ν`;
   `a`, `M`, `c` may depend on `ν` (as printed); each row `x` has its own column set of `ν`-mass at
   least `c` (mass under `ν` itself, not a conditioned law). The threshold `r₀` and the constant
@@ -109,8 +110,9 @@ theorem mainBound_iff :
 
 /-! ### Lemma 2.1 and Proposition 2.2 -/
 
-/-- The Gram matrix `K_{ij} = ⟨q_a(p_i - p_x), q_a(p_j - p_x)⟩ = exp(a ⟨p_i - p_x, p_j - p_x⟩)`
-of the feature map `q_a` at the differences from the anchor `x`. -/
+/-- The matrix `K_{ij} = exp(a ⟨p_i - p_x, p_j - p_x⟩)`. For `a > 0` it is the Gram matrix
+`⟨q_a(p_i - p_x), q_a(p_j - p_x)⟩` of the feature map `q_a` at the differences from the anchor
+`x`; the definition makes sense for every `a`. -/
 noncomputable def expGram {X : Type*} {n : ℕ} (a : ℝ) (p : X → EuclideanSpace ℝ (Fin n)) (x : X) :
     Matrix X X ℝ :=
   Matrix.of fun i j => Real.exp (a * ⟪p i - p x, p j - p x⟫_ℝ)
@@ -119,9 +121,11 @@ theorem expGram_apply {X : Type*} {n : ℕ} (a : ℝ) (p : X → EuclideanSpace 
     (i j : X) : expGram a p x i j = Real.exp (a * ⟪p i - p x, p j - p x⟫_ℝ) := rfl
 
 /-- A fit `(2.1)` of norm at most `M` at the anchor `x` with targets `c`, in Gram form: some `β`
-has `K β = c` and `βᵀ K β ≤ M²`. For `M ≥ 0` this is equivalent to a vector `w` of norm at most
-`M` in the feature space with `⟨w, q_a(p_i - p_x)⟩ = c_i` for every `i`. For `M < 0` it is not:
-with zero targets `β = 0` meets the Gram condition, but no vector has negative norm. -/
+has `K β = c` and `βᵀ K β ≤ M²`. For `a > 0` and `M ≥ 0` this is equivalent to a vector `w` of
+norm at most `M` in the feature space with `⟨w, q_a(p_i - p_x)⟩ = c_i` for every `i`. For `M < 0`
+it is not: with zero targets `β = 0` meets the Gram condition, but no vector has negative norm.
+Nor is it for `a < 0`, where `q_a` is not defined and the Gram form can hold with `M = 0` for
+nonzero targets. -/
 def HasExpFit {X : Type*} [Fintype X] {n : ℕ} (a : ℝ) (p : X → EuclideanSpace ℝ (Fin n)) (x : X)
     (c : X → ℝ) (M : ℝ) : Prop :=
   ∃ β : X → ℝ, expGram a p x *ᵥ β = c ∧ β ⬝ᵥ (expGram a p x *ᵥ β) ≤ M ^ 2
@@ -137,7 +141,7 @@ have norm at most two, `a ≥ 1`, and every pair `(x, y)` of a set `G` of `μ ×
 `c > 0` has a fit of norm at most `M` to the targets `F_{iy} - F_{xy}`, then there is a
 monochromatic rectangle of cost at most `C ((1+a) ℓ⁴ + (1+M²) ℓ³ + ℓ ln(1/c))`, where
 `ℓ = log₂(16 + r² + n₀)`. The fits are stated in Gram form (`HasExpFit`), which is equivalent to
-a fit in the feature space because `M ≥ 0` is assumed; for `M < 0` it would not be. -/
+a fit in the feature space because `a ≥ 1` and `M ≥ 0` are assumed. -/
 def LocalInterpBound : Prop :=
   ∃ C : ℝ, 0 < C ∧
     ∀ (X : Type u) (Y : Type v) [Fintype X] [Fintype Y] (f : X → Y → Bool)

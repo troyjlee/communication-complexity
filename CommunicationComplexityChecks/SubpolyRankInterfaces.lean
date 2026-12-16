@@ -115,50 +115,28 @@ theorem twoSamples_hyps (k : ℝ) (hk : Real.exp (2 * 10 ^ 4) ≤ k) :
 `ν`-mass at least `c`, the pairs `(x, y)` with `y ∈ E x` have `μ × ν`-mass at least `c`. -/
 theorem le_mass_of_rows {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq Y] (μ : FinDist X)
     (ν : FinDist Y) (E : X → Finset Y) {c : ℝ} (h : ∀ x, c ≤ ∑ y ∈ E x, ν.prob y) :
-    c ≤ ∑ q ∈ Finset.univ.filter (fun q : X × Y => q.2 ∈ E q.1), μ.prob q.1 * ν.prob q.2 := by
-  rw [Finset.sum_filter, Fintype.sum_prod_type]
-  calc c = ∑ x, μ.prob x * c := by rw [← Finset.sum_mul, μ.sum_eq_one, one_mul]
-    _ ≤ ∑ x, μ.prob x * ∑ y ∈ E x, ν.prob y :=
-        Finset.sum_le_sum fun x _ => mul_le_mul_of_nonneg_left (h x) (μ.nonneg x)
-    _ = ∑ x, ∑ y, if y ∈ E x then μ.prob x * ν.prob y else 0 := by
-        refine Finset.sum_congr rfl fun x _ => ?_
-        rw [Finset.mul_sum, ← Finset.sum_filter]
-        congr 1
-        ext y
-        simp
+    c ≤ ∑ q ∈ Finset.univ.filter (fun q : X × Y => q.2 ∈ E q.1), μ.prob q.1 * ν.prob q.2 :=
+  le_sum_pairs_of_rows μ ν E h
 
 /-- `CommonRowRepr` and `LocalInterpBound` give, for every matrix of rank at least `r₀` and every
 product law, a rectangle whose cost is the bound of Lemma 2.1 at the parameters of
-Proposition 2.2, and those parameters are at most `k^C`. `Bounds/SubpolyRank/Reduction.lean`
-restates this with `1 ≤ n` (`exists_rectParams_of_local_common`) and bounds the cost by `H_{C'}(r)`
-(`exists_rect_of_large_rank`). -/
+Proposition 2.2, with `n ≥ 1` and the parameters at most `k^C`. This is the library's
+`exists_rectParams_of_local_common`; `Bounds/SubpolyRank/Reduction.lean` bounds the cost by
+`H_{C'}(r)` (`exists_rect_of_large_rank`). -/
 theorem rect_of_local_common.{u, v} (h21 : LocalInterpBound.{u, v})
     (h22 : CommonRowRepr.{u, v}) :
     ∃ (C₂ cs C₃ : ℝ) (r₀ : ℕ), 0 < C₂ ∧ 0 < cs ∧ 0 < C₃ ∧
       ∀ (X : Type u) (Y : Type v) [Fintype X] [Fintype Y] (f : X → Y → Bool),
         r₀ ≤ (signMatrix f).rank → ∀ (μ : FinDist X) (ν : FinDist Y),
-          ∃ (n : ℕ) (a M c : ℝ), 1 ≤ a ∧ 0 ≤ M ∧ 0 < c ∧ c ≤ 1 ∧
+          ∃ (n : ℕ) (a M c : ℝ), 1 ≤ n ∧ 1 ≤ a ∧ 0 ≤ M ∧ 0 < c ∧ c ≤ 1 ∧
             a ≤ kParam cs (signMatrix f).rank ^ C₃ ∧ M ≤ kParam cs (signMatrix f).rank ^ C₃ ∧
             Real.log n ≤ kParam cs (signMatrix f).rank ^ C₃ ∧
             Real.log (1 / c) ≤ kParam cs (signMatrix f).rank ^ C₃ ∧
             let ℓ := Real.logb 2 (16 + ((signMatrix f).rank : ℝ) ^ 2 + n)
             CubeRootRank.HasWeightedMonoRect f μ ν
               (Real.exp (-(C₂ * ((1 + a) * ℓ ^ 4 + (1 + M ^ 2) * ℓ ^ 3 +
-                ℓ * Real.log (1 / c))))) := by
-  classical
-  obtain ⟨C₂, hC₂, h21⟩ := h21
-  obtain ⟨cs, C₃, r₀, hcs, hC₃, h22⟩ := h22
-  refine ⟨C₂, cs, C₃, r₀, hC₂, hcs, hC₃, ?_⟩
-  intro X Y _ _ f hr μ ν
-  obtain ⟨n, p, a, M, c, -, hp, ha, hM, hc, hc1, haB, hMB, hnB, hcB, hfit⟩ := h22 X Y f hr ν
-  choose E hE hEfit using hfit
-  refine ⟨n, a, M, c, ha, hM, hc, hc1, haB, hMB, hnB, hcB, ?_⟩
-  refine h21 X Y f μ ν n p a M c (Finset.univ.filter fun q : X × Y => q.2 ∈ E q.1) hp ha hM hc
-    (le_mass_of_rows μ ν E hE) ?_
-  intro q hq
-  rw [Finset.mem_filter] at hq
-  exact hEfit q.1 q.2 hq.2
-
+                ℓ * Real.log (1 / c))))) :=
+  exists_rectParams_of_local_common h21 h22
 
 /-! ### The hypotheses of Proposition 3.1 -/
 
