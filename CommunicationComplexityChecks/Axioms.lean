@@ -1138,3 +1138,12 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.Heat.heatEstimate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.heatEstimate
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.twoSamples_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.twoSamples_lift
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.cycleOutcome_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.cycleOutcome_of_parts
+
+/-- info: 'CommunicationComplexity.SubpolyRank.commonRowRepr_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.commonRowRepr_of_parts
