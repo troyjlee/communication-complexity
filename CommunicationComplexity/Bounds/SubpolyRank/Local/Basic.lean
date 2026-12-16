@@ -71,7 +71,8 @@ noncomputable def qmat (a : ℝ) (z : P → E) (S : Matrix P κ ℝ) (x : P) : M
 theorem qmat_def (a : ℝ) (z : P → E) (S : Matrix P κ ℝ) (x : P) :
     qmat a z S x = (jmap a z S x)ᵀ * jmap a z S x := rfl
 
-/-- `B_x(a) = (J_{x,a} U)^* (J_{x,a} U)`, the paper's `U J_{x,a}^* J_{x,a} U`. -/
+/-- `B_x(a) = (J_{x,a} U)ᵀ (J_{x,a} U) = Uᵀ J_{x,a}ᵀ J_{x,a} U`; for a symmetric `U` (the
+paper's `U = D^{-1/2}`) this is the paper's `U J_{x,a}^* J_{x,a} U`. -/
 noncomputable def bmat [Fintype κ] (a : ℝ) (z : P → E) (S : Matrix P κ ℝ) (U : Matrix κ κ ℝ)
     (x : P) :
     Matrix κ κ ℝ :=

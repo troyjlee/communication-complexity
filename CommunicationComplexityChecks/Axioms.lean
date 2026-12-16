@@ -1153,3 +1153,33 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.Local.couplingMass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.couplingMass
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.signBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.signBasis
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.fitBridge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.fitBridge
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.tensorRep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.tensorRep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.commutatorBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.commutatorBound
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.clusterStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.clusterStep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.levelStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.levelStep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.dropStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.dropStep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.traceIneq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.traceIneq
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.selection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.selection
+
+/-- info: 'CommunicationComplexity.SubpolyRank.localInterpBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.localInterpBound

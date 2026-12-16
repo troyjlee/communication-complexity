@@ -15,8 +15,11 @@ Throughout, Luo's interpolation map `J_{x,a}` is `jmap a z S x`, the library's
 
 ## The top level
 
-* `SignBasis` (l.1148–1150; referee 6.0): a maximum-volume basis of the columns of a sign
-  matrix, `F_{iy} = R_i^* v_y` with `R_i ∈ {±1}^r`, `|v_y| ≤ 1` entrywise and `r ≤ rank F`.
+* `SignBasis` (l.1148–1150; referee 6.0): a sign factorization of a sign matrix,
+  `F_{iy} = R_i^* v_y` with `R_i ∈ {±1}^r`, `|v_y| ≤ 1` entrywise and `r ≤ rank F`. The proof
+  constructs it from a maximum-volume set of columns; the predicate asks only for the
+  factorization (neither maximality nor that the basis consist of columns of `F`), which is all
+  §6 uses.
 * `FitBridge` (the third claim of (6.2), l.1158–1160; referee 6.2d, the one gap found in §6): a
   fit of Lemma 2.1 at the points `p_i` bounds the interpolant at the points `z_i = (p_i, ·)`:
   `‖J_{x,a} v‖² ≤ (R_x^* v)² + M²`.
@@ -67,9 +70,11 @@ universe u v w
 
 /-! ### The basis and the bridge -/
 
-/-- **The maximum-volume basis** (l.1148–1150; the referee's 6.0). Every sign matrix
-`F = signMatrix f` factors as `F_{iy} = ∑_k R_{ik} v_{yk}` with `r ≤ rank F`, `R_{ik} = ±1` and
-`|v_{yk}| ≤ 1`.
+/-- **A sign basis with bounded coefficients** (l.1148–1150; the referee's 6.0). Every sign
+matrix `F = signMatrix f` factors as `F_{iy} = ∑_k R_{ik} v_{yk}` with `r ≤ rank F`,
+`R_{ik} = ±1` and `|v_{yk}| ≤ 1`. The statement does not require the basis to have maximum
+volume or to consist of columns of `F`; the maximum-volume basis is the construction of the
+proof.
 
 Proof sketch: let `k` be the largest size of a linearly independent set of columns of `F`
 (`k ≤ rank F`), and among the `k`-sets of columns `C` choose one maximizing the Gram determinant
@@ -224,7 +229,7 @@ theorem traceIneq_iff :
 
 /-- **The estimate at one level** (l.1259–1273). For distinct points, scales `a > b > 0`, any
 `U`, a probability law `p` on the points and `Λ > 0`, write `B_i = bmat a z S U i`
-(`= U J_{i,a}^* J_{i,a} U`), `f_a = ∑_i p_i tr B_i`, `f_b` likewise at `b`, `P_x` the spectral
+(`= Uᵀ J_{i,a}ᵀ J_{i,a} U`; the paper's `U J_{i,a}^* J_{i,a} U` for its symmetric `U`), `f_a = ∑_i p_i tr B_i`, `f_b` likewise at `b`, `P_x` the spectral
 projection of `B_x` for the eigenvalues at least `1/Λ`, and `π` the coupling at Luo's scale
 `q = ab/(a-b)`. Then `max(f_a - r/Λ, 0)³ ≤ f_a f_b E_π tr(B_i P_x)` with `r = |κ|`.
 
@@ -444,8 +449,10 @@ eligible after `xs` whose `E_i` contains every entry of `𝐲`, and
 gives `W([]) ≥ c^{2m²}`. For a tuple with `a = μ(A) > 0` apply the hypothesis to `μ` conditioned
 on `A` and count only anchors in `A` (they keep the tuple): Jensen gives
 `∑_x μ_x W(x :: xs) ≥ ρ^{2m - u - 1} W(xs)`, so some anchor has `W(x :: xs) ≥ ρ^{2m-u-1} W(xs)`.
-Finally `W(xs) ≤ (μ(eligible) ν(Ω))^m` for `|xs| = m`, and `∑_{u<m}(2m - u - 1) ≤ 2m²`; `c ≤ 1`
-and `ρ ≤ 1` follow from the hypotheses. Mathlib: `Fintype.piFinset`, `inner_le_nnorm_mul_nnorm`
+Finally `W(xs) ≤ (μ(eligible) ν(Ω))^m` for `|xs| = m`, and `∑_{u<m}(2m - u - 1) ≤ 2m²`. The case
+`m = 0` is separate: the empty list works, and there the step hypothesis is vacuous, so `ρ` may
+exceed one. For `m > 0`, `ρ ≤ 1` follows from the step hypothesis at `xs = []`, and `c ≤ 1`
+from the hypotheses. Mathlib: `Fintype.piFinset`, `inner_le_nnorm_mul_nnorm`
 or `pow_sum_div_card_le_sum_pow` for Jensen. -/
 def Selection : Prop :=
   ∀ {X : Type} [Fintype X] [DecidableEq X] {Y : Type w} [Fintype Y] [DecidableEq Y]
