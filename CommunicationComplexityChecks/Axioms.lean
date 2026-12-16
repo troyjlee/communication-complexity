@@ -975,3 +975,35 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.Samples.twoSamples_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.twoSamples_of_parts
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.scalar_energy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.scalar_energy
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.energy_lemma' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.energy_lemma
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.heatEstimate_iff_conds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.heatEstimate_iff_conds
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.not_energySystem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.not_energySystem
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.heatEstimate_of_fockEnergySystem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.heatEstimate_of_fockEnergySystem
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.fockEnergySystem_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.fockEnergySystem_of_steps
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.heatEstimate_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.heatEstimate_of_steps
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.fock_mul_dop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.fock_mul_dop
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.fock_mul_mul_expand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.fock_mul_mul_expand
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.sum_fockSq_dw_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.sum_fockSq_dw_mul_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.lemma32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.lemma32

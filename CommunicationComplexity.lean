@@ -249,6 +249,11 @@ import CommunicationComplexity.Bounds.SubpolyRank.Samples.Klein
 import CommunicationComplexity.Bounds.SubpolyRank.Samples.Entropy
 import CommunicationComplexity.Bounds.SubpolyRank.Samples.Mgf
 import CommunicationComplexity.Bounds.SubpolyRank.Samples.Assembly
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Energy
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Reduction
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.FockModel
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.ProductRule
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Pins
 
 /-!
 # Communication complexity
