@@ -243,6 +243,12 @@ import CommunicationComplexity.Analysis.Brouwer.Retraction
 import CommunicationComplexity.Analysis.Brouwer.SmoothApprox
 import CommunicationComplexity.Analysis.Brouwer.FixedPoint
 import CommunicationComplexity.Bounds.SubpolyRank.BrouwerBall
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Basic
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Pins
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Klein
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Entropy
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Mgf
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Assembly
 
 /-!
 # Communication complexity

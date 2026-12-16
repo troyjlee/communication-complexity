@@ -943,3 +943,35 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.Brouwer.exists_fixedPoint_closedBall_of_normedSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.exists_fixedPoint_closedBall_of_normedSpace
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.entropyRestriction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.entropyRestriction
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.exists_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.exists_regular
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.regular_of_isMin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.regular_of_isMin
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.klein_package' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.klein_package
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.klein_coords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.klein_coords
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.mgfOfRegular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.mgfOfRegular
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.mgfBound_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.mgfBound_of_regular
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.tail_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.tail_of_regular
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.twoSamples_of_pins' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.twoSamples_of_pins
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.twoSamples_of_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.twoSamples_of_core
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.twoSamples_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.twoSamples_of_parts

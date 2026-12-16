@@ -128,6 +128,8 @@ About 3–5k lines. Medium risk: the argument is a variant of one the library al
 
 ## Milestone 3: Lemma 4.1, two samples (large, self-contained)
 
+**Status: §5.1 proved; the rest pinned** (`Bounds/SubpolyRank/Samples/`, about 1800 lines). `Samples.twoSamples_of_parts` derives `TwoSamples` from four pinned parts: `LowRankProjection` (§5.2, the data (5.3)–(5.4)), `SymmBound` (§5.3, the last bound of (5.5)), `TailBound` (§5.4, (5.6)) and `Comparison` (§5.5). Proved: the entropy restriction with (5.1) (`entropyRestriction`; the minimizer is taken over the finitely many events of positive mass, and von Neumann entropy is written in eigenbases, with no functional calculus) and the exponential-moment bound (5.2) (`mgfOfRegular`, summing the tail bound over unit buckets instead of integrating). Two steps the paper leaves implicit are filled in: $a_i\le S(C)+1/K$ from the atom-deletion inequalities, via $-(1-p)\ln(1-p)\le p$, and the case of a single atom.
+
 This lemma is about vectors in a finite-dimensional Hilbert space and does not mention communication, so it can run in parallel with everything else. [Lemma 4.1, p. 9](https://hexagonmath.org/pdf/2612.02635v1#page=9) · [§5, pp. 16–19](https://hexagonmath.org/pdf/2612.02635v1#page=16)
 
 - **§5.1, entropy restriction.**
