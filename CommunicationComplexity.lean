@@ -303,6 +303,24 @@ import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialCount
 import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialCovers
 import CommunicationComplexity.Bounds.SubpolyRank.Heat.Initial
 import CommunicationComplexity.Bounds.SubpolyRank.HeatEstimate
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Basic
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Pins
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Coupling
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Merge
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Steps
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Finish
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Arith
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Assembly
+import CommunicationComplexity.Bounds.SubpolyRank.Local.SignBasis
+import CommunicationComplexity.Bounds.SubpolyRank.Local.FitBridge
+import CommunicationComplexity.Bounds.SubpolyRank.Local.TensorRep
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Commutator
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Cluster
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Level
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Drop
+import CommunicationComplexity.Bounds.SubpolyRank.Local.TraceIneq
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Selection
+import CommunicationComplexity.Bounds.SubpolyRank.LocalInterp
 
 /-!
 # Communication complexity
