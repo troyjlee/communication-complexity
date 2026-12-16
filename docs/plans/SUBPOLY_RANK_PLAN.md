@@ -72,11 +72,13 @@ and §4.1 chooses $c_*$ so small that $k\ge L^{10^8}$. [(3.1), p. 4](https://hex
 
 ## Milestone 0: read for correctness and pin the interfaces
 
+**Status: the read is done and the statements are pinned.** Five referees read §3, §4.1–4.3, §4.4–4.7, §5 and §§2, 6 line by line and checked the constants numerically. They found no errors and no open gaps; 212 steps verified, 11 short gaps filled, and 15 ambiguities resolved in favor of the reading the later use needs. `Bounds/SubpolyRank/Interfaces.lean` pins `MainBound`, `LocalInterpBound`, `CommonRowRepr`, `Heat.HeatEstimate`, `TwoSamples` and `BrouwerBall`, and records the chosen readings; `CommunicationComplexityChecks/SubpolyRankInterfaces.lean` shows that their hypotheses can be met and that Lemma 2.1 and Proposition 2.2 compose. The findings that change later milestones are noted in the milestone sections below. The reports themselves are kept outside the repository.
+
 Do this first. Have one reader per section (§3, §4, §5, §6) check every estimate adversarially, and check the explicit constants numerically or symbolically. Points to settle first (these are places to check, not errors found):
 
 1. **§4.4, the fixed point.** Brouwer's theorem gives proposals that agree with the operators $A_s$ recomputed from the appended points. Mathlib at the pin has no Brouwer theorem. Check whether the dependence is continuous as claimed. Check also whether a contraction argument (Banach, which Mathlib has) could replace the fixed point.
 2. **§4.4–4.5, the limit $\rho\downarrow0$.** The proof claims that identities and operator inequalities persist in the limit, and proves (4.7) only in the limit. The constants $O_{\rm inst}$ in (4.8)–(4.9) are said to be uniform in $\rho$ and $D_0$. Check each quantity used after the limit.
-3. **§4.6–4.7, union bounds and counting.** Check $(2+L^{20})D^44^Dc_0^2L^{22}k^{-1/1024}<1/4$ and the coordinate count $\log n_0=O((1+mD)G_mJ)$. In particular, the exponent $C$ grows by an absolute constant per round. Check that $\log n_0\le k^{O(1)}$ holds with an absolute exponent.
+3. **§4.6–4.7, union bounds and counting.** Check $(2+L^{20})D^44^Dc_0^4L^{22}k^{-1/1024}<1/4$ and the coordinate count $\log n_0=O((1+mD)G_mJ)$. In particular, the exponent $C$ grows by an absolute constant per round. Check that $\log n_0\le k^{O(1)}$ holds with an absolute exponent.
 4. **§3.3, the ODE contradiction.** Check (3.7)–(3.9) and $(xz)'\le-x^2+6xz$. From these, $e^{-6t}xz$ decreases at rate at least $e^{-6t}x^2\ge e^{-6}\zeta^4/256$. This contradicts $x(0)z(0)\le L^{-1.16}$ without integrating.
 5. **§5, Lemma 4.1.** Check the choices $\kappa=k^{1/4}$ and $\delta=\kappa^{-1/128}$, and the matching bound $\mathbb E x^Z\le(1-(l/t)^2)^{1-x}$. Check (5.6), and that the final inequality fails for $t\le\kappa^{1/4}$.
 6. **§6.** Check the mass transfer (6.1), the cluster bound (6.3) and the argument with $W_u$ that keeps the selected anchors' good column sets intersecting.
@@ -113,7 +115,7 @@ About 500 lines.
 | --- | --- | --- |
 | Feature map, minimum-norm interpolants, linearity | `GaussianFock.lean` (`TPow`, `tpow`, `featMap`, `interpH`), `Interpolation.lean` | The undamped map $q_a$, and the Gaussian kernel $e^{-a\lVert u-v\rVert^2/2}$ (the library's `gaussKernel` has $e^{-a\lVert u-v\rVert^2}$) |
 | Transport (6.4), $g_q(z_i,z_x)J_{i,a}=A_iV_xJ_{x,b}$ | Song–Zhang Lemma 3.9(c): `interp_factor` (`Interpolation.lean`) | Restate at the paper's scales |
-| Coupling $\pi=(K^{1/2})^{\circ2}$ with both marginals $p$ | `coupling` (`ProjectionOverlap.lean`), `obsCoupling_eq_coupling` | (6.1): coupling mass $\ge1/100$ gives product mass $\exp(-O((1+R^2/L)\ell))$, by spectral truncation |
+| Coupling $\pi=(K^{1/2})^{\circ2}$ with both marginals $p$ | `coupling` (`ProjectionOverlap.lean`), `obsCoupling_eq_coupling` | (6.1): coupling mass $\ge1/100$ gives product mass $\exp(-O((1+R^2/L)\ell))$, by spectral truncation; milestone 0 found it follows from the library's truncation lemmas without Ky Fan |
 | Low-rank truncation of the feature Gram matrix | `exists_proj_low` (`PredictionInformation.lean`) | The trace bound $1/2000$ at degree $m_0$ |
 | Nuclear norm, polar factor | `nuclearNorm` (`NuclearNorm.lean`), `exists_polar` | The trace inequality (6.5), $(\operatorname{tr}BH)^3\le\lVert BH\rVert_*^2\operatorname{tr}(B\sqrt HP\sqrt H)$ (apparently new) |
 | Cluster (6.3) | — | The tensor identity $J_{x,t}(v_y-v_{y'})=2^{1-d}U^*(w_y-w_{y'})^{\otimes d}$, the commutator $D_fK-KD_f=CE$, Markov, a heavy ball |
@@ -132,10 +134,10 @@ This lemma is about vectors in a finite-dimensional Hilbert space and does not m
   - The events are subsets of a finite list, so a minimizer exists without compactness.
   - The tails (5.1)–(5.2).
 - **§5.2, low-rank projection.** Dyadic spectral intervals; singular vectors via the eigenbasis of $H^\top H$, as for `exists_singularCoords`; (5.3)–(5.4).
-- **§5.3, partial matchings.** A finite combinatorial computation of $\mathbb Ex^Z$ over random partial matchings, counted with rising factorials. Self-contained but intricate.
+- **§5.3, partial matchings.** A finite combinatorial computation of $\mathbb Ex^Z$ over random partial matchings, counted with rising factorials. Self-contained but intricate. Milestone 0 found a cycle-free closed form, $\lVert\Pi q\rVert^2=\sum_m((l)_m/(t)_m)^2h_m(\sigma)$ with $h_m$ the complete homogeneous symmetric polynomial, which avoids the graph combinatorics.
 - **§5.4, concentration.**
   - Complex powers $R_s^z$ of positive definite matrices, through their eigendecomposition.
-  - The three-lines theorem (Mathlib `Analysis/Complex/Hadamard.lean`) and the Cauchy estimate (Mathlib `norm_deriv_le_of_forall_mem_sphere_norm_le`).
+  - The Cauchy estimate (Mathlib `norm_deriv_le_of_forall_mem_sphere_norm_le`). Milestone 0 found that the three-lines theorem can be avoided: $R^{iy}$ is unitary and Löwner–Heinz (`CFC.rpow_le_rpow`) handles real exponents.
   - Exponential Markov bounds.
 - **§5.5.** The comparison of the two experiments, (5.7).
 
@@ -155,7 +157,7 @@ About 4–7k lines. High risk: dense estimates.
   - The estimates (3.6)–(3.9) and the differential inequalities for $x$ and $z$.
   - The final contradiction by monotonicity of $e^{-6t}x(t)z(t)$; no integral is needed.
 
-About 4–6k lines. High risk: many estimates hold "for large $D$", each needing an explicit threshold.
+About 5–8k lines (milestone 0's estimate). Its constants hold already for every $E\ge1$. The crux is the identity (3.8), which needs the module property (3.2).
 
 ## Milestone 5: Proposition 2.2, the common row representation (very large)
 
@@ -177,7 +179,7 @@ Mathlib at the pin has no fixed-point theorem for continuous self-maps of a ball
 
 - **(a) Formalize it**, for a finite product of closed balls in Euclidean spaces. Possible routes are Sperner's lemma or a no-retraction argument, perhaps 2–5k lines. First look for an existing Lean 4 formalization to port.
 - **(b) Replace the fixed point** by an argument that milestone 0 finds, for example a contraction.
-- **(c) Carry it as a hypothesis.** State a `BrouwerFixedPoint` proposition as an explicit hypothesis of `CommonRowRepr` and `MainBound` until (a) lands, so the main line is not blocked. Nothing is assumed silently: the conditional theorem says so in its statement.
+- **(c) Carry it as a hypothesis.** (Milestone 0 found no way around the fixed point, and reduced it to one Euclidean ball: `BrouwerBall`.) State a `BrouwerFixedPoint` proposition as an explicit hypothesis of `CommonRowRepr` and `MainBound` until (a) lands, so the main line is not blocked. Nothing is assumed silently: the conditional theorem says so in its statement.
 
 Recommendation: (c) at once, and (a) in parallel.
 

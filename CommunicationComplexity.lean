@@ -233,6 +233,7 @@ import CommunicationComplexity.Bounds.CubeRootRank.ProductRectangle
 import CommunicationComplexity.Bounds.CubeRootRank.SingularRank
 import CommunicationComplexity.Bounds.CubeRootRank.InformationIdentities
 import CommunicationComplexity.Bounds.CubeRootRank.GaussianFock
+import CommunicationComplexity.Bounds.SubpolyRank.Interfaces
 
 /-!
 # Communication complexity
