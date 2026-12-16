@@ -54,7 +54,7 @@ noncomputable def wPoly (wprev : EuclideanSpace ℝ (Mon gr base (pG cs r jp))) 
 def Qualified (a ap : ℝ) : Prop := (pT cs r)⁻¹ ≤ a ∧ ap ≤ 2 * a
 
 open Classical in
-/-- The tensors `T_s = Δ_s W` of a qualified column, `0` otherwise (line 600). -/
+/-- The tensors `T_s = Δ_s W` of a qualified column, `0` otherwise (line 596). -/
 noncomputable def cycT {old : Finset τ} (wprev : EuclideanSpace ℝ (Mon gr base (pG cs r jp)))
     (wcur : EuclideanSpace ℝ (Mon gr old (pG cs r (jp + 1)))) (s : ℕ) :
     VT (nV gr base (pE cs r) (pG cs r (jp + 1))) s :=
@@ -80,7 +80,7 @@ def CycleHyps {X Y : Type*} [Fintype X] [Fintype Y] (F : X → Y → ℝ) (old r
 
 end Cycle
 
-/-- The local variable sets of the rounds (line 625). -/
+/-- The local variable sets of the rounds (line 615). -/
 def LocRel (E : ℕ) (base room : Finset τ) (loc : ℕ → Finset τ) : Prop :=
   loc 0 = base ∧ (∀ e, e < pemax E → loc e ⊆ loc (e + 1)) ∧ loc (pemax E) ⊆ base ∪ room
 

@@ -5,7 +5,7 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.Stages.Step
 
 * `initPts`: the initial points `p_i = (F_{i,c})_{c}/√r` on the selected columns (line 507),
   on the initial variables; `‖p_i‖ = 1`.
-* `endInv_one`: stage one (no appends, line 534). The linear fit of the basis representation
+* `endInv_one`: stage one (no appends, line 533). The linear fit of the basis representation
   `F_{·y} = ∑_c F_{·,col c} w_{y,c}` with `|w_{y,c}| ≤ 1` (Cramer, lines 506–508) has scaled norm
   at most `γ r t_1^{1-E}/√h = R^{E-1} ≤ R^E` at stage one (line 522: `a_0 ≤ 1`, and the entry
   bound of line 523).

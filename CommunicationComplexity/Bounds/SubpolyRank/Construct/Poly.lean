@@ -13,7 +13,7 @@ products"). The coordinates are the orthonormal symmetric ones `p_ν(z) = √(l!
   `momEvalV gr S b β z = (β^{|ν|} p_ν(z))_ν`,
   the evaluation in the moment coordinates `β^l p_ν` of §4.3 (line 618);
 * `transfer`: the same coefficients on another monomial set, zero where absent (zero extension
-  and restriction, line 528);
+  and restriction, line 526);
 * `stageZ h t p x i = (√h / t)(p_i - p_x)` and `stageTgt γ t E F x y i = γ (F_{iy} - F_{xy}) / t^E`:
   a scaled coefficient vector `w` of the polynomial `U(t z)/t^E` of §4.1 fits (4.2) at stage `t`
   iff `⟨w, evalV (stageZ h t p x i)⟩ = stageTgt γ t E F x y i` for every `i`;

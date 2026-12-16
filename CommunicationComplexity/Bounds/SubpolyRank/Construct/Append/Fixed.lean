@@ -8,7 +8,7 @@ Proved glue for `cycleValues_of_parts`:
 
 * `Geom.appQ_eq_zero`, `Geom.norm_sq_appQ_le`: the appended coordinates live on `room`, and each
   row has squared norm at most `karr E · α²` when every array has Frobenius norm at most one
-  (line 686: each array adds at most `α²`);
+  (line 687: each array adds at most `α²`);
 * `Geom.heatOp_phiMap`: the generator of `Φ_u = (R̄_u ⊗ I)𝒜_u` is `heatOpG` of the Gram operators
   `𝒜_u^*(R̄_u² ⊗ I)𝒜_u` (`HeatGram` (a));
 * `Geom.norm_exp_le`: `e^{-tA_s}` is a contraction for the generator of symmetric positive `Q_u`;

@@ -9,7 +9,7 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.Pins
 uses: those of the loop (`LoopParams`), those of the names (`NameParams`), the total mass
 `e^{-k L^{10}} ≤ ρ^{N_* m}` with `ρ = e^{-k ln(1 + r)}/4` (§4.7, lines 840–841: the cost of every
 cycle is `k ln(1 + r) + ln 4`), the total radius `1 + N_* m · karr α² ≤ 4` (lines 842–845), and
-`ln nBound ≤ k⁵` (lines 856–857).
+`ln nBound ≤ k⁵` (line 858).
 
 `stageProcess_of_params`: if `StageParams` holds in the regime, `StageProcess` holds.
 -/

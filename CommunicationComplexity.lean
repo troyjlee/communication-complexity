@@ -373,6 +373,13 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Names.Count
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Names.Regime
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Names.Build
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Names
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Translate.Poly
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Translate.Shift
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Translate.Core
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Translate.Test
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Translate.Assemble
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Translate
+import CommunicationComplexity.Bounds.SubpolyRank.CommonRowRepr
 
 /-!
 # Communication complexity

@@ -11,7 +11,7 @@ records them:
 * `ι : Fin r → τ`, the `r` initial variables, of grade one (line 509);
 * `old j c`, the variables present at the start of cycle `c` of stage `j` (`2 ≤ j ≤ m`,
   `c ≤ N_*`); `old j 0` is the base of stage `j`, i.e. the final variables of stage `j - 1`, and
-  `old 2 0` consists of the initial variables (no appends at stage one, line 534);
+  `old 2 0` consists of the initial variables (no appends at stage one, line 533);
 * `room j c`, the fresh names on which cycle `c` of stage `j` appends, disjoint from `old j c`;
 * the coordinate counts of `CycleHyps`: at most `r^{C_j g}` base variables of grade `g`, and at
   least `r^{(C_j + cK E) g}` room names of each grade `g ≤ G_j`;

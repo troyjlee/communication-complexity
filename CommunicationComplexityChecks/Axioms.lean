@@ -1246,3 +1246,15 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.commonRowRepr_of_finiteTranslate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.commonRowRepr_of_finiteTranslate
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.finiteTranslate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.finiteTranslate
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.Translate.translate_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.Translate.translate_bound
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.Translate.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.Translate.core_bound
+
+/-- info: 'CommunicationComplexity.SubpolyRank.commonRowRepr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.commonRowRepr

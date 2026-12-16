@@ -4,7 +4,7 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.ParamBounds
 # The regime facts of the coordinate count (§4.7)
 
 Luo, *A Subpolynomial Bound for the Log-Rank Problem* (Hexagon 2612.02635v1), §4.7, lines
-852–854: "All remaining indices, including the covariance position, cost at most
+851–854: "All remaining indices, including the covariance position, cost at most
 `r L^{31} = r^{O(1)}`. As `D = o(J)`, the exponent `C` grows by at most an absolute constant per
 round." The count of `Names/Count.lean` needs, at `E = pE cs r`, `D = 20E`:
 

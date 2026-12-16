@@ -8,14 +8,14 @@ The facts about the minimal fits of Luo §4.1 (lines 515–530) that the stage p
 * `Fits`: `w` interpolates the targets `c` at the points `z` (the first half of `IsMinFit`);
 * `isMinFit_unique`, `exists_isMinFit`: the minimal fit is unique, and it exists as soon as some
   coefficient vector interpolates (it is the orthogonal projection of that vector onto the span
-  of the evaluations, line 529);
+  of the evaluations, line 527);
 * `IsMinFit.norm_sq_add`: Pythagoras, `‖w‖² + ‖w₀ - w‖² = ‖w₀‖²` for the minimal fit `w` and
-  any interpolating `w₀` ("the squared change equals the drop in squared norm", line 530);
+  any interpolating `w₀` ("the squared change equals the drop in squared norm", line 529);
 * `mfit`: the minimal fit as a function (the chosen one when it exists, `0` otherwise; it is only
   used where it exists), with `mfit_spec`, `mfit_eq`, `norm_mfit_le`, `norm_mfit_sq_add`;
 * `evalV_congr`, `mfit_congr`: evaluations on a variable set `S` only see the coordinates in `S`;
 * `fits_transfer`, `norm_transfer`: appending variables or raising the grade bound preserves
-  every fit by zero extension (line 528);
+  every fit by zero extension (line 526);
 * `rescale`, `fits_rescale`, `norm_rescale_le`: from the stage scale `t' = R t` to `t`, degree `l`
   gains the factor `R^{E-l}` (lines 523–524); here bounded by `R^E` (no constant term is needed);
 * `linv`: a vector supported on the image of an injective map, used for the initial points and
@@ -74,7 +74,7 @@ theorem isMinFit_unique [Fintype X] {z : X → EuclideanSpace ℝ τ} {c : X →
   rw [inner_self_eq_zero, sub_eq_zero] at h0
   exact h0
 
-/-- **Pythagoras** for the minimal fit `w` and any interpolating `w₀` (line 530). -/
+/-- **Pythagoras** for the minimal fit `w` and any interpolating `w₀` (line 529). -/
 theorem IsMinFit.norm_sq_add [Fintype X] {z : X → EuclideanSpace ℝ τ} {c : X → ℝ}
     {w w₀ : EuclideanSpace ℝ (Mon gr S b)} (h : IsMinFit gr S b z c w)
     (h₀ : Fits gr S b z c w₀) : ‖w‖ ^ 2 + ‖w₀ - w‖ ^ 2 = ‖w₀‖ ^ 2 := by
@@ -87,7 +87,7 @@ theorem IsMinFit.norm_sq_add [Fintype X] {z : X → EuclideanSpace ℝ τ} {c : 
   exact this.symm
 
 /-- **Existence of the minimal fit** when some vector interpolates: the orthogonal projection onto
-the span of the evaluations (line 529). -/
+the span of the evaluations (line 527). -/
 theorem exists_isMinFit {z : X → EuclideanSpace ℝ τ} {c : X → ℝ}
     {w₀ : EuclideanSpace ℝ (Mon gr S b)} (h₀ : Fits gr S b z c w₀) :
     ∃ w, IsMinFit gr S b z c w := by
@@ -274,7 +274,7 @@ theorem norm_transfer (hsub : monSet gr S b ⊆ monSet gr S' b')
   rw [h2, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h1
   exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h1
 
-/-- **Zero extension preserves fits** (line 528): to more variables or a larger grade bound, at
+/-- **Zero extension preserves fits** (line 526): to more variables or a larger grade bound, at
 points that agree on the old variables. -/
 theorem fits_transfer {X : Type*} [Fintype X] (hsub : monSet gr S b ⊆ monSet gr S' b')
     {z z' : X → EuclideanSpace ℝ τ} (hz : ∀ i, ∀ v ∈ S, z' i v = z i v) {c : X → ℝ}

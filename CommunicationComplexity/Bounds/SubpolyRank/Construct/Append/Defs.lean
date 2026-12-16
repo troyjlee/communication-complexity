@@ -25,7 +25,7 @@ coordinate model of `Construct` (`Maps.lean`, `Cycle.lean`). They are used to st
   F8) and the arrays `Y_{x,e,κ}` of every round (both in Frobenius balls).
 * `Geom.pts`: the points after the appends, `p_i` plus `α Y_i` at the names.
 * `evMat`, `ridgeP`, `yρ`, `sρ`: `L_{u,e}`, `P(s) = L (L^*L + s)^{-1} L^*`, `y_e = ρ^{4^{e_max-e}}`
-  and `s_e = y_e²` (line 627).
+  and `s_e = y_e²` (line 624).
 * `Geom.Pr`, `Geom.Qr`: `P_{i,f}(y_f)` and `I - P_{u,e_u}(s_{e_u})` at an anchor.
 * `heatOpG`, `Geom.gramOf`: the generator `A_s` of (3.4) computed from the Gram operators
   `Φ_u^* Φ_u = 𝒜_u^* (I - P) 𝒜_u` (no square root is needed at fixed `ρ`, F6).

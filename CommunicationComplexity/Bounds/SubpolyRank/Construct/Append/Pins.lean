@@ -20,19 +20,22 @@ limit).
 
 | part | paper | status |
 |---|---|---|
-| `AppendNames` | §4.4 (681–686), §4.7 (846–856) | open (estimate 1500–2000 lines) |
+| `AppendNames` | §4.4 (681–686), §4.7 (846–856) | proved: `appendNames` (`Names.lean`) |
 | `AnaNorm` | §4.3 (631–632) | from `StructuralMaps`: `anaNorm_of_structuralMaps` (`Reduce.lean`) |
 | `AppendRegime` | §4.5 (792–793) | proved: `appendRegime` (`Reduce.lean`) |
 | `CovFactor` | §4.4 (665–671) | proved: `covFactor` (`Covariance.lean`) |
 | `PsdSqrt` | (F11c) | proved: `psdSqrt` (`Sqrt.lean`) |
 | `HeatGram` | (3.4), F6, F7 | proved: `heatGram` (`HeatGram.lean`) |
 | `FixedPointCont` | §4.4 (689–690), F6 | proved: `fixedPointCont` (`Continuity.lean`) |
-| `FiniteRel` | §4.3 (641–649), §4.4 (696–707), §4.6 (832) | proved: `finiteRel` (`Ridge.lean`) |
-| `FiniteTranslate` | §4.5 (709–794), F14–F28 | open (estimate 2500–3500 lines, split further) |
+| `FiniteRel` | §4.3 (641–649), §4.4 (696–707), §4.6 (834) | proved: `finiteRel` (`Ridge.lean`) |
+| `FiniteTranslate` | §4.5 (709–794), F14–F28 | proved: `finiteTranslate` (`Translate.lean`) |
 | `TestAlgebra` | §4.5 (789–792), F26 | proved: `testAlgebra` (`TestAlgebra.lean`) |
 
 `cycleValues_of_remaining` (`Append/Reduce.lean`) proves `CycleValues` from `AppendNames`,
-`FiniteTranslate` and the shared pin `StructuralMaps` (`Construct/Pins.lean`).
+`FiniteTranslate` and the shared pin `StructuralMaps` (`Construct/Pins.lean`). It is an
+intermediate reduction: all three are proved (`appendNames`, `finiteTranslate`,
+`Construct.structuralMaps`), and `commonRowRepr` (`Bounds/SubpolyRank/CommonRowRepr.lean`) proves
+Proposition 2.2.
 -/
 
 namespace CommunicationComplexity.SubpolyRank.Construct.Append
@@ -283,7 +286,7 @@ theorem fixedPointCont_iff :
   Iff.rfl
 
 /-- **The ridge relations at fixed `ρ`** (§4.3, lines 641–649; §4.4, lines 696–707; §4.6,
-line 832; milestone-0 report F10, F12, F41). For `0 < ρ < 1`, any unknowns `u` and anchor `x`:
+line 834; milestone-0 report F10, F12, F41). For `0 < ρ < 1`, any unknowns `u` and anchor `x`:
 `P_{i,f}(y_f)` and `I - P_{i,f}(y_f)` are contractions; `Q_i = I - P_{i,e_i}(s_{e_i})` is
 symmetric with `‖Q m‖² ≤ ⟨Q m, m⟩ ≤ ‖m‖²`; the domination `‖(I - P_{i,f}(y_f)) m‖² ≤ ⟨Q_i m, m⟩`
 for `f < e_i`; `⟨Q_i L e_j, L e_j⟩ ≤ s_{e_i}` for the evaluations of `L = L_{i,e_i}`; and

@@ -3,7 +3,7 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.ThirdComb
 /-!
 # The polynomial `W` of a qualified column (§4.3, §4.6)
 
-`W(z) = U_{j-1}(t_j z)/(a t_j^E)` (line 600) has coefficients `wPoly` in the basis `p_ν`. This file
+`W(z) = U_{j-1}(t_j z)/(a t_j^E)` (line 544) has coefficients `wPoly` in the basis `p_ν`. This file
 proves:
 
 * `monSet_add_mem`: products of two base monomials of grade at most `G_{j-1}` are moments of the

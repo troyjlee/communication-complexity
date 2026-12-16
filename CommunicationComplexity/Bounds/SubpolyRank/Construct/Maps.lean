@@ -11,15 +11,15 @@ coordinate form of `Heat` (Proposition 3.1).
   coordinate `i` (through `Fintype.equivFin`), `omon` extends it by the unit (`none ↦ 0`).
 * `dc`: the structure constants of `V⁺ = ℝ ⊕ V`: the unit `none`, and
   `e_ν e_μ = (d_{|ν|} d_{|μ|} / d_{|ν+μ|}) mulCoef ν μ · e_{ν+μ}` when `ν + μ` is again a
-  coordinate, `0` otherwise ("Multiply by discarding grades above `g₀`", line 586).
-* `tensT W s`: `T_s = Δ_s W` in the damped basis (line 600): the entry at `κ` is
+  coordinate, `0` otherwise ("Multiply by discarding grades above `g₀`", line 584).
+* `tensT W s`: `T_s = Δ_s W` in the damped basis (line 596): the entry at `κ` is
   `W_ν · splitCoef ν (κ) / ∏ d_{|κ_k|}` with `ν = ∑ κ_k`, for a coefficient function `W`.
 * `anaM S b β u`: the map `𝒜_u` of line 631 into moments `β^l p_ν` (`ν ∈ Mon gr S b`) tensor
   `(V⁺)^{⊗u}`, as the adjoint of the synthesis `𝒜_u^*`: restrict the moment to the base, take
   `Δ_u`, multiply by the external factors slotwise in `V⁺` and discard grades above `g₀` (the grade
   truncation of the milestone-0 report, finding 3). Its matrix entry `synthEntry` at
   `((ν, ω), κ)` is nonzero only if `κ_k = ω_k + ν_k` with `|ν_k| ≥ 1` and `∑ ν_k = ν`.
-* `phiMap Rb u = (R̄_u ⊗ I) 𝒜_u` with the moments of order `u` at the local index `e_u` (line 640),
+* `phiMap Rb u = (R̄_u ⊗ I) 𝒜_u` with the moments of order `u` at the local index `e_u` (line 636),
   for any operators `R̄_u` on the moments (the limits of `(I - P_{u,e_u}(s_{e_u}))^{1/2}`; their
   properties are hypotheses, see `Cycle.lean`).
 * `fU1, fV1, fU2, fV2, fLab`: the maps of the split `a + b = u` (lines 652–662):
@@ -150,7 +150,7 @@ abbrev PbT : Type :=
 
 variable {gr E G loc}
 
-/-- `Φ_u = (R̄_u ⊗ I) 𝒜_u` (line 640). -/
+/-- `Φ_u = (R̄_u ⊗ I) 𝒜_u` (line 636). -/
 noncomputable def phiMap (Rb : RbT gr E G loc) (u : ℕ) :
     VT (nV gr base E G) u →L[ℝ] Cod (nV gr base E G) (muT gr E G loc u) u :=
   tensIdL (Rb u) ∘L anaM gr base (g0 E G) (loc (peu E u)) (pbu E G u) (mw u) u

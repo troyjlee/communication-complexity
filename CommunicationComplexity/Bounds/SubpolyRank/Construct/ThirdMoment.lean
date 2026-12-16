@@ -8,14 +8,14 @@ coefficients by `β_s^l`" (§4.6, lines 829–830). For a coefficient function `
 the vector `(P_ν / β^{|ν|})_ν` over the moment monomials `ν ∈ Mon gr S b`. This file proves:
 
 * `anaM_adjoint_momV`: the synthesis with external constants is `Δ_s P` in the damped basis,
-  `𝒜_s^*(momV P ⊗ 1^{⊗s}) = tensT P` ("Synthesis with external constants", line 833), when `P`
+  `𝒜_s^*(momV P ⊗ 1^{⊗s}) = tensT P` ("Synthesis with external constants", line 834), when `P`
   lives on the moment monomials;
 * `phiMap_adjoint_tensM`: `Φ_s^*(m ⊗ w) = 𝒜_s^*(m ⊗ w)` when the self-adjoint `R̄_s` fixes `m`
-  ("the residual square root fixes it", line 832);
+  ("the residual square root fixes it", line 834);
 * `inner_momV_momEvalV`: pairing `momV P` with a moment evaluation evaluates the polynomial `P`;
 * `sum_sqC_pmon`: the polynomial `sqC W` evaluates to `W(z)²`;
 * `sum_sq_lin_le`, `sum_sq_sqC_le`: the weighted norm bounds behind "its norm is at most
-  `B² + 2|θ|B` by the weighted degree bound and symmetric multiplication" (lines 830–831), for
+  `B² + 2|θ|B` by the weighted degree bound and symmetric multiplication" (line 832), for
   `W_ν / β^{|ν|} = K ε^{|ν|} ŵ_ν` with `8 ε² ≤ 1`. The symmetric multiplication is bounded
   crudely (`mulCoef ≤ 2^l`, at most `2^l` splittings), which the decay `ε^l` absorbs.
 -/

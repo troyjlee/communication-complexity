@@ -23,7 +23,7 @@ The four hypotheses of Proposition 3.1 are separate parts (`StructuralMaps` for 
 | `FitBridge` | §4.7 (861–865), with Lemma 2.1's Gram form | 400–600 |
 | `DampedAlgebra` | §4.3 (584–593) | 600–900 |
 | `StructuralMaps` | §4.3 (594–662), (4.5) | 2000–3000 |
-| `TensorBounds` | §4.3 (600–606, 621–624) | 1000–1500 |
+| `TensorBounds` | §4.3 (595–611) | 1000–1500 |
 | `SecondHyp` | §4.6 (815–827) | 1000–1500 |
 | `ThirdHyp` | §4.6 (828–835), (4.3) | 1000–1500 |
 | `GridToAll` | §4.6 (807–812) | 400–700 |

@@ -14,7 +14,7 @@ General facts used by the proof of `SecondHyp` (Luo §4.6, lines 815–827), in 
 * The damping `d_l = 8^{-l}/(1+l)` is positive and at most `8^{-l}`.
 * Membership in `monSet` (`mem_monSet_iff`, `mem_monSet_of`), additivity of degree and grade.
 * `ext0 w ν`: the coefficient of the monomial `ν` in `w`, zero if `ν` is not an index of `w`
-  (the zero extension of line 528, as a function of the monomial). A vector in the span of
+  (the zero extension of line 526, as a function of the monomial). A vector in the span of
   evaluations is a combination of them (`exists_eq_sum_evalV`), so its coefficients are the same
   combinations of the values `p_ν(z_i)` (`ext0_sum_evalV`).
 -/
