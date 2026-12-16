@@ -11,7 +11,7 @@ the argument of Luo §4.3–§4.6 around the four hypotheses:
 
 1. `TensorBounds` gives `‖u_y‖ ≤ 1` and the span bound, so Lemma 4.1 (`twoSamples`, through
    `twoSamples_lift`) applies at every anchor with `ln(2 + 2d₀) ≤ ln(2 + 2r) ≤ 10⁻⁸ (ln k)²`; it
-   gives the column set `S` and `SampleProp` for the conditioned law (line 621).
+   gives the column set `S` and `SampleProp` for the conditioned law (lines 606–608).
 2. `CycleValues`, applied to the conditioned laws, gives the appended coordinates and, at every
    anchor, the limiting operators with `LimitRel` and (4.7).
 3. `StructuralMaps` gives the hypotheses of Proposition 3.1 on `Φ_u` and the factorizations

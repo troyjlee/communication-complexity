@@ -14,7 +14,7 @@ minimal fit `U_{j-1}` of stage `jp` (grade `G_{jp}`, base variables, scale `t_{j
 `wcur x y` the current minimal fit (grade `G_j`, variables `old`, scale `t_j`), of norm `a`.
 
 * `wPoly`: `W(z) = U_{j-1}(t_j z)/(a t_j^E)`, i.e. coefficients `R^{E-|ν|} wprev_ν / a` (line 549);
-* `Qualified`: `a ≥ T^{-1}` and `a_{j-1} ≤ 2a` (line 547);
+* `Qualified`: `a ≥ T^{-1}` and `a_{j-1} ≤ 2a` (lines 541–542);
 * `cycT`: `T_s = Δ_s W` in the damped basis for qualified columns and `0` otherwise (line 600);
 * `CycleHyps`: what a cycle assumes: entries `±1` and rank at most `r`, grades, the variable sets,
   points vanishing on `room`, the coordinate counts of §4.7 (at most `r^{C g}` base variables of
@@ -50,7 +50,7 @@ noncomputable def wPoly (wprev : EuclideanSpace ℝ (Mon gr base (pG cs r jp))) 
   fun ν => if h : ν ∈ monSet gr base (pG cs r jp) then
     rR (pE cs r) ^ ((pE cs r : ℤ) - mdeg ν) * wprev ⟨ν, h⟩ / a else 0
 
-/-- A column is qualified when `a ≥ T^{-1}` and `a_{j-1} ≤ 2 a` (line 547). -/
+/-- A column is qualified when `a ≥ T^{-1}` and `a_{j-1} ≤ 2 a` (lines 541–542). -/
 def Qualified (a ap : ℝ) : Prop := (pT cs r)⁻¹ ≤ a ∧ ap ≤ 2 * a
 
 open Classical in

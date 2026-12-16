@@ -131,7 +131,9 @@ theorem fitBridge_iff :
 `Heat.HeatAlg`: unit, commutative, associative, `V` an ideal, multiplication of norm at most four.
 
 Proof sketch: `dc` is the multiplication of the polynomials in the base variables modulo the span
-of the monomials outside `Mon gr base g` (an ideal: grades and exponents only grow), in the basis
+of the monomials outside `{0} ∪ monSet gr base g` (an ideal: grades and exponents only grow; the
+constant monomial, which `Mon` excludes since it requires positive degree, is kept as the unit),
+in the basis
 `d_l p_ν`; commutativity and associativity come from the polynomial ring. Norm: inputs of
 different total degree are orthogonal; for output degree `l` the symmetric multiplication of
 degrees `(i, l - i)` is a contraction (a symmetric projection) and

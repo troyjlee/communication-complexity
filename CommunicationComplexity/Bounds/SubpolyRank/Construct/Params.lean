@@ -16,7 +16,7 @@ only on `E`. The scales `D, R, L, B, η` of (3.1) are those of `Heat` (`dD`, `rR
 * `pemax E = 4D + 2` rounds and `peu E u = 2(2D - u) + 2` (§4.3, lines 627 and 641);
 * `c0 E = 1 + √D B` (line 622), `gridN E = ⌈L^{20}⌉` (the grid `g / gridN`, `0 ≤ g ≤ gridN`, has
   mesh at most `L^{-20}` and at most `2 + L^{20}` points, line 664), `alpha k = k^{-1/8}`
-  (line 664), `nStar E = ⌈100 D ln R / η²⌉` (line 540).
+  (line 664), `nStar E = ⌈100 D ln R / η²⌉` (line 536).
 
 `pbu` and `peu` use natural-number subtraction; they are used only for `1 ≤ u ≤ 2D`, where
 `2D - u` is exact and `⌊G/2⌋ ≥ 2Dug₀` (as `4D² g₀ ≤ G/25`). `mw 0` is never used.
@@ -129,8 +129,10 @@ noncomputable def nStar (E : ℕ) : ℕ := ⌈100 * dD E * Real.log (rR E) / eta
 round, here `6` per round of the `e_max` rounds). -/
 def cK (E : ℕ) : ℕ := 6 * pemax E
 
-/-- The number of arrays appended to a row in one cycle (rounds, grid times, orders, subsets);
-each adds at most `α²` to the squared radius (§4.4, line 683). -/
+/-- An upper bound on the number of arrays appended to a row in one cycle (rounds, grid times,
+orders, subsets); each adds at most `α²` to the squared radius (§4.4, line 683). It counts
+`D 2^D` order/subset choices, more than the exact `∑_{s ≤ D} (2^s - 1) = 2^{D+1} - D - 2`; an
+upper bound is all the radius estimate needs. -/
 noncomputable def karr (E : ℕ) : ℝ := pemax E * (gridN E + 1) * dD E * 2 ^ dD E
 
 end CommunicationComplexity.SubpolyRank.Construct

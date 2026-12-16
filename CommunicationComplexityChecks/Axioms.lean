@@ -1147,3 +1147,87 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.commonRowRepr_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.commonRowRepr_of_parts
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.paramBounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.paramBounds
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.maxDetBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.maxDetBasis
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.gridToAll' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.gridToAll
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.excMass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.excMass
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.fitBridge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.fitBridge
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.dampedAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.dampedAlgebra
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Tensor.norm_tensT_wPoly_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Tensor.norm_tensT_wPoly_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Tensor.finrank_span_minFit_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Tensor.finrank_span_minFit_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.tensorBounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.tensorBounds
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.structuralMaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.structuralMaps
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Structural.norm_anaM_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Structural.norm_anaM_le_one
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Structural.norm_d2G_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Structural.norm_d2G_le_one
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Structural.anaM_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Structural.anaM_split
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Structural.phiMap_module' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Structural.phiMap_module
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.secondHyp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.secondHyp
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.stageProcess' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.stageProcess
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.thirdHyp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.thirdHyp
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.cycleValues_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.cycleValues_of_parts
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.psdSqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.psdSqrt
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.testAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.testAlgebra
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.covFactor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.covFactor
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.heatGram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.heatGram
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.fixedPointCont' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.fixedPointCont
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.finiteRel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.finiteRel
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.appendRegime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.appendRegime
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.anaNorm_of_structuralMaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.anaNorm_of_structuralMaps
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.cycleValues_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.cycleValues_of_remaining
+
+/-- info: 'CommunicationComplexity.SubpolyRank.commonRowRepr_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.commonRowRepr_of_remaining

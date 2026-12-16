@@ -29,7 +29,7 @@ coordinate form of `Heat` (Proposition 3.1).
   `Heat.Factor` for them, and `mkFactor` builds the `Heat.Factor`.
 * `testRaw`: the body of `Heat.testT` for explicit maps (`testT_mkFactor` is `rfl`);
   `heatExc`: the exceptional set of §4.6 (line 803) for a family of factorizations;
-  `uVec E T = (T_1, …, T_D)/c₀` (line 621); `SampleProp`: the conclusion of Lemma 4.1 for a law.
+  `uVec E T = (T_1, …, T_D)/c₀` (line 608); `SampleProp`: the conclusion of Lemma 4.1 for a law.
 -/
 
 namespace CommunicationComplexity.SubpolyRank.Construct
@@ -287,7 +287,7 @@ def heatExc {n : ℕ} {μ : ℕ → Type} [∀ u, Fintype (μ u)] [∀ u, Decida
 /-- The index set of `u_y = (T_1, …, T_D)/c₀`. -/
 abbrev uIdx (n D : ℕ) : Type := Σ s : Fin D, (Fin (s.1 + 1) → Fin n)
 
-/-- `u_y = (T_1(y), …, T_D(y))/c₀` (line 621). -/
+/-- `u_y = (T_1(y), …, T_D(y))/c₀` (line 608). -/
 noncomputable def uVec {n : ℕ} (E : ℕ) (T : ∀ s, VT n s) : EuclideanSpace ℝ (uIdx n (dD E)) :=
   WithLp.toLp 2 fun i => (c0 E)⁻¹ * T (i.1.1 + 1) i.2
 
