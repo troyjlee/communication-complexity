@@ -234,6 +234,11 @@ import CommunicationComplexity.Bounds.CubeRootRank.SingularRank
 import CommunicationComplexity.Bounds.CubeRootRank.InformationIdentities
 import CommunicationComplexity.Bounds.CubeRootRank.GaussianFock
 import CommunicationComplexity.Bounds.SubpolyRank.Interfaces
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Energy
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Reduction
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.FockModel
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.ProductRule
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Pins
 
 /-!
 # Communication complexity
