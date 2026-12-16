@@ -911,3 +911,35 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.mainBound_boolRank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.mainBound_boolRank
+/-- info: 'CommunicationComplexity.SubpolyRank.brouwerBall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.brouwerBall
+
+/-- info: 'CommunicationComplexity.Brouwer.exists_fixedPoint_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.exists_fixedPoint_closedBall
+
+/-- info: 'CommunicationComplexity.Brouwer.exists_fixedPoint_closedBall_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.exists_fixedPoint_closedBall_one
+
+/-- info: 'CommunicationComplexity.Brouwer.exists_fixedPoint_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.exists_fixedPoint_of_parts
+
+/-- info: 'CommunicationComplexity.Brouwer.smoothApprox' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.smoothApprox
+
+/-- info: 'CommunicationComplexity.Brouwer.c1RetractionOfFixedPointFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.c1RetractionOfFixedPointFree
+
+/-- info: 'CommunicationComplexity.Brouwer.noC1Retraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.noC1Retraction
+
+/-- info: 'CommunicationComplexity.Brouwer.exists_contDiff_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.exists_contDiff_near
+
+/-- info: 'CommunicationComplexity.Brouwer.integral_eq_of_eq_on_Ioc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.integral_eq_of_eq_on_Ioc
+
+/-- info: 'CommunicationComplexity.Brouwer.image_closedBall_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.image_closedBall_add_smul
+
+/-- info: 'CommunicationComplexity.Brouwer.exists_fixedPoint_closedBall_of_normedSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.Brouwer.exists_fixedPoint_closedBall_of_normedSpace
