@@ -1070,3 +1070,71 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.twoSamples' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.twoSamples
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.squareStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.squareStep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.Square.fock_ev_heatOp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.Square.fock_ev_heatOp
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.Square.hasDerivAt_xH_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.Square.hasDerivAt_xH_eq
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.ErrorEst.symmC_heatZ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.ErrorEst.symmC_heatZ
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.ErrorEst.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.ErrorEst.split_bound
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.ErrorEst.norm_cH_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.ErrorEst.norm_cH_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.errorStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.errorStep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.sharedSmallStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.sharedSmallStep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.sharedStep_of_evHeatOp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.sharedStep_of_evHeatOp
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.Shared.sig_bAdj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.Shared.sig_bAdj
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.Shared.sum_fockSq_kE_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.Shared.sum_fockSq_kE_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.Shared.sDot_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.Shared.sDot_eq
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.Shared.norm_nK_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.Shared.norm_nK_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.Shared.adjoint_bH_embG' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.Shared.adjoint_bH_embG
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.Shared.hasDerivAt_sH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.Shared.hasDerivAt_sH
+
+
+
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.Shared.evHeatOp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.Shared.evHeatOp
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.sharedStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.sharedStep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.initialXStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.initialXStep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.initialPStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.initialPStep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.persistentStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.persistentStep
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.Initial.coverIdentity_proof' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.Initial.coverIdentity_proof
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Heat.heatEstimate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.heatEstimate

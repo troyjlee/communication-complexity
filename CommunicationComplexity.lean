@@ -276,6 +276,33 @@ import CommunicationComplexity.Bounds.SubpolyRank.Samples.CompareSelect
 import CommunicationComplexity.Bounds.SubpolyRank.Samples.CompareNumeric
 import CommunicationComplexity.Bounds.SubpolyRank.Samples.Compare
 import CommunicationComplexity.Bounds.SubpolyRank.TwoSamples
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.SquareSlot
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.SquareCalculus
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Square
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.ErrorNorm
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.ErrorWords
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.ErrorSymm
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.ErrorSplit
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Error
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.SharedBasic
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.SharedSmall
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.SharedAlg
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.SharedFlow
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.SharedNorm
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Shared
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialFock
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialConst
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialX
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialPersistent
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialCoverId
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialCoverNorm
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialP
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialSymm
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialCoverEv
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialCount
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialCovers
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Initial
+import CommunicationComplexity.Bounds.SubpolyRank.HeatEstimate
 
 /-!
 # Communication complexity
