@@ -408,7 +408,9 @@ compare clause by clause (all in `Bounds/CubeRootRank/`):
 - Lemma 2.1, relative entropy and information: Parts (b), (c) and the identity
   `I(Y; Z) = H(Y) − H(Y | Z)` of Part (d) as `klSum_prod_chain`, `klSum_prod_eq` and
   `mutualInfo_eq_entropy_sub` (`InformationIdentities.lean`); the nonnegativity in Part (a) as
-  `Terminal.klSum_nonneg` (`JointObservation.lean`); Part (e) as `mutualInfo_fiberCompose`
+  `Terminal.klSum_nonneg` (`JointObservation.lean`), for laws `ρ`, `π` with `supp ρ ⊆ supp π`
+  (otherwise the paper's divergence is `+∞`, while `klSum` is a real number that can be
+  negative); Part (e) as `mutualInfo_fiberCompose`
   (`ObservationCompose.lean`); and Part (f) when `B` is a function of `Y` as
   `mutualInfo_signObs_le` (`SignRefinement.lean`). These use natural logarithms;
   `mutualInfo_law_eq` relates them to the library's mutual information in bits.
@@ -508,7 +510,10 @@ To run the checks, install Lean's toolchain manager
 git clone https://github.com/troyjlee/communication-complexity.git
 cd communication-complexity
 lake exe cache get        # download prebuilt Mathlib
-lake build CommunicationComplexity.Bounds.CubeRootRank.ProductRectangle
+lake build CommunicationComplexity.Bounds.CubeRootRank.ProductRectangle \
+  CommunicationComplexity.Bounds.CubeRootRank.SingularRank \
+  CommunicationComplexity.Bounds.CubeRootRank.InformationIdentities \
+  CommunicationComplexity.Bounds.CubeRootRank.GaussianFock
 lake env lean papers/SZ26/VerifyHeadlineTheorems.lean
 ```
 

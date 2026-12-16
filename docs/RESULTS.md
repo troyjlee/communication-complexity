@@ -404,7 +404,9 @@ Milestones 0–7 are those of the first plan,
     `H(Y | Z) = −∑ p(y, z) log(p(y, z) / p_Z(z))`. **`mutualInfo_law_eq`**: for random variables
     `A`, `B` on a finite probability space, `mutualInfo` of their joint law is `log 2` times
     `FinDist.mutualInfo μ A B` (bits), which connects the cube-root files with the library's
-    information theory. Part (a)'s nonnegativity is `Terminal.klSum_nonneg`, Part (e) is
+    information theory. Part (a)'s nonnegativity is `Terminal.klSum_nonneg`, for laws with
+    `supp ρ ⊆ supp π` (otherwise the paper's divergence is `+∞`, while `klSum` is a real number
+    that can be negative), Part (e) is
     `mutualInfo_fiberCompose` (next entry), and Part (f) is proved for `B = g(Y)`, the case the
     paper uses (`mutualInfo_signObs_le`). Data processing (the rest of Part (a)) and Part (f) for
     a general two-valued `B` are not formalized; the Lean proofs do not use them.

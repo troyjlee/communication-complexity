@@ -27,9 +27,11 @@ over `ρ_X`.
 
 ## Not proved
 
-The second half of Part (a) (data processing) and Part (f) for a general two-valued `B`. The
-cube-root proof uses Part (f) only for `B = g(Y)` (`mutualInfo_signObs_le`), and the other
-parts not at all; its Lean proof estimates directly where the paper cites Lemma 2.1.
+The second half of Part (a) (data processing) and Part (f) for a general two-valued `B`.
+
+The proof of the main theorem does not import this file. It uses Part (a)'s nonnegativity
+(`Terminal.klSum_nonneg`), Part (e) (`mutualInfo_fiberCompose`) and Part (f) for `B = g(Y)`
+(`mutualInfo_signObs_le`), and argues directly where the paper cites the other parts.
 -/
 
 namespace CommunicationComplexity.CubeRootRank
