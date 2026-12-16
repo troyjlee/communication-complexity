@@ -234,6 +234,14 @@ import CommunicationComplexity.Bounds.CubeRootRank.SingularRank
 import CommunicationComplexity.Bounds.CubeRootRank.InformationIdentities
 import CommunicationComplexity.Bounds.CubeRootRank.GaussianFock
 import CommunicationComplexity.Bounds.SubpolyRank.Interfaces
+import CommunicationComplexity.Analysis.Brouwer.Statements
+import CommunicationComplexity.Analysis.Brouwer.DetPolynomial
+import CommunicationComplexity.Analysis.Brouwer.Perturbation
+import CommunicationComplexity.Analysis.Brouwer.NoRetraction
+import CommunicationComplexity.Analysis.Brouwer.Retraction
+import CommunicationComplexity.Analysis.Brouwer.SmoothApprox
+import CommunicationComplexity.Analysis.Brouwer.FixedPoint
+import CommunicationComplexity.Bounds.SubpolyRank.BrouwerBall
 
 /-!
 # Communication complexity

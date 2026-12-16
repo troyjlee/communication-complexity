@@ -175,6 +175,8 @@ About 8–15k lines. Highest risk: the most compressed part of the paper, and mi
 
 ## Brouwer's fixed-point theorem (a separate track)
 
+**Status: proved** in `Analysis/Brouwer/` (about 1000 lines), by route (a), analytically: `SubpolyRank.brouwerBall : BrouwerBall`, and in general form `Brouwer.exists_fixedPoint_closedBall` (any closed ball of a finite-dimensional real inner product space) and `exists_fixedPoint_closedBall_of_normedSpace` (any finite-dimensional real normed space, which covers the finite product of balls of §4.4 with the sup norm). The proof smooths a fixed-point-free map by Stone–Weierstrass (`exists_contDiff_near`), retracts along rays onto the sphere, and rules out a $C^1$ retraction $F$ (`noC1Retraction`): for small $t$ the map $x+t(F(x)-x)$ is a bijection of the ball (Banach's fixed-point theorem), so by the change of variables $\int_B\det(I+t\,Dw)=\operatorname{vol}(B)$; this is a polynomial in $t$ (Lagrange interpolation), but $\det DF=0$. No other formalization of Brouwer or Sperner was used. Options (b) and (c) are no longer needed.
+
 Mathlib at the pin has no fixed-point theorem for continuous self-maps of a ball. The options:
 
 - **(a) Formalize it**, for a finite product of closed balls in Euclidean spaces. Possible routes are Sperner's lemma or a no-retraction argument, perhaps 2–5k lines. First look for an existing Lean 4 formalization to port.
