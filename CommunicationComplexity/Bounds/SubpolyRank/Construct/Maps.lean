@@ -95,7 +95,7 @@ noncomputable def dc :
 
 /-- `T_s = Δ_s W` in the damped basis, for the coefficient function `W` (in the coordinates
 `p_ν`) of a polynomial: the entry at `κ` is `W_ν splitCoef ν (κ) / ∏_k d_{|κ_k|}`,
-`ν = ∑_k κ_k` (line 600). -/
+`ν = ∑_k κ_k` (line 596). -/
 noncomputable def tensT (W : (τ → ℕ) → ℝ) (s : ℕ) : VT (nB gr base g) s :=
   WithLp.toLp 2 fun κ =>
     W (∑ k, bmon gr base g (κ k)) *

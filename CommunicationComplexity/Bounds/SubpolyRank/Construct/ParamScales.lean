@@ -58,23 +58,23 @@ theorem lL_pos (hE : 1 ≤ E) : 0 < lL E := by
   unfold lL
   exact pow_pos (rR_pos hE) _
 
-/-- `ln R = 10⁶ ln D`. -/
-theorem log_rR (E : ℕ) : Real.log (rR E) = 10 ^ 6 * Real.log (dD E) := by
+/-- `ln R = 10⁶ ln D`, for `E ≥ 1` (where `D, R > 0`). -/
+theorem log_rR (_hE : 1 ≤ E) : Real.log (rR E) = 10 ^ 6 * Real.log (dD E) := by
   unfold rR
   rw [Real.log_pow]
   push_cast
   ring
 
-/-- `ln L = 20E · 10⁶ ln D`. -/
-theorem log_lL (E : ℕ) : Real.log (lL E) = 20 * E * (10 ^ 6 * Real.log (dD E)) := by
+/-- `ln L = 20E · 10⁶ ln D`, for `E ≥ 1`. -/
+theorem log_lL (hE : 1 ≤ E) : Real.log (lL E) = 20 * E * (10 ^ 6 * Real.log (dD E)) := by
   unfold lL
-  rw [Real.log_pow, log_rR]
+  rw [Real.log_pow, log_rR hE]
   push_cast [dD]
   ring
 
 /-- `ln L ≥ 2·10⁷ E`. -/
 theorem le_log_lL (hE : 1 ≤ E) : 2 * 10 ^ 7 * (E : ℝ) ≤ Real.log (lL E) := by
-  rw [log_lL]
+  rw [log_lL hE]
   have h := one_le_logD hE
   have hE0 : (0 : ℝ) ≤ E := by positivity
   nlinarith
@@ -85,8 +85,8 @@ theorem one_le_log_lL (hE : 1 ≤ E) : 1 ≤ Real.log (lL E) := by
   nlinarith
 
 /-- `ln L = D ln R`, so `E ln R ≤ ln L / 20`. -/
-theorem log_lL_eq_mul (E : ℕ) : Real.log (lL E) = 20 * E * Real.log (rR E) := by
-  rw [log_lL, log_rR]
+theorem log_lL_eq_mul (hE : 1 ≤ E) : Real.log (lL E) = 20 * E * Real.log (rR E) := by
+  rw [log_lL hE, log_rR hE]
 
 theorem three_le_lL (hE : 1 ≤ E) : 3 ≤ lL E := by
   have h1 := D_sq_le_rR hE

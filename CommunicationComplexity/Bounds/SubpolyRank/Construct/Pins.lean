@@ -194,7 +194,7 @@ theorem structuralMaps_iff :
 
 /-! ### The hypotheses (i)–(iv) on a cycle (§4.3, §4.6) -/
 
-/-- **Symmetry, (i), and the input of Lemma 4.1** (§4.3, lines 600–606 and 621–624): the tensors
+/-- **Symmetry, (i), and the input of Lemma 4.1** (§4.3, lines 595–611): the tensors
 `T_s` of a cycle are symmetric and satisfy (i); `‖u_y‖ ≤ 1`; and the `u_y` (and each `T_s(y)`)
 span at most `r` dimensions.
 

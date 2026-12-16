@@ -13,19 +13,19 @@ on which the cycle appends coordinates (§4.4; the names are common to all ancho
 minimal fit `U_{j-1}` of stage `jp` (grade `G_{jp}`, base variables, scale `t_{jp}`), and
 `wcur x y` the current minimal fit (grade `G_j`, variables `old`, scale `t_j`), of norm `a`.
 
-* `wPoly`: `W(z) = U_{j-1}(t_j z)/(a t_j^E)`, i.e. coefficients `R^{E-|ν|} wprev_ν / a` (line 549);
+* `wPoly`: `W(z) = U_{j-1}(t_j z)/(a t_j^E)`, i.e. coefficients `R^{E-|ν|} wprev_ν / a` (line 544);
 * `Qualified`: `a ≥ T^{-1}` and `a_{j-1} ≤ 2a` (lines 541–542);
-* `cycT`: `T_s = Δ_s W` in the damped basis for qualified columns and `0` otherwise (line 600);
+* `cycT`: `T_s = Δ_s W` in the damped basis for qualified columns and `0` otherwise (line 596);
 * `CycleHyps`: what a cycle assumes: entries `±1` and rank at most `r`, grades, the variable sets,
   points vanishing on `room`, the coordinate counts of §4.7 (at most `r^{C g}` base variables of
   grade `g`, at least `r^{(C + cK E) g}` room names of each grade `g ≤ G_j`), and the two fits;
-* `LocRel`: the local variable sets `loc e` of the rounds `e ≤ e_max` (line 625):
+* `LocRel`: the local variable sets `loc e` of the rounds `e ≤ e_max` (line 615):
   `loc 0 = base`, increasing, inside `base ∪ room`;
 * `LimitRel`: what §4.4 (lines 691–707) gives at an anchor `x` after the limit `ρ ↓ 0`, for the
   limits `R̄_u` of `(I - P_{u,e_u}(s_{e_u}))^{1/2}` and `P̄_{i,f}` of `P_{i,f}(y_f)`: self-adjoint
   contractions `R̄_u`; contractions `P̄` and `I - P̄`; the domination `(I - P̄_{i,f})² ⪯ R̄_i²` for
   `f < e_i` (lines 644–649); `R̄_u` annihilates the limiting moment evaluations (line 704); and
-  `R̄_u` fixes base-supported moments orthogonal to these evaluations (line 832, "even before
+  `R̄_u` fixes base-supported moments orthogonal to these evaluations (line 834, "even before
   taking limits");
 * `IndepRel`: (4.7) at the grid times (line 715), for a column law and tensors;
 * `CycleOutcome`: what one cycle delivers to the stage process (§4.2–§4.6);

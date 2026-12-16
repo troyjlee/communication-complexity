@@ -106,7 +106,7 @@ theorem core {cs J : ℝ} {E : ℕ} (hcs : 0 < cs) (hle : cs ≤ 1 / 10 ^ 7) (he
       _ = 1 / 10 ^ 14 := by norm_num
   have hlnJ0 : Real.log J ≠ 0 := by linarith
   calc 10 ^ 7 * Real.log (lL E) * E = 2 * 10 ^ 14 * ((E : ℝ) ^ 2 * Real.log (dD E)) := by
-        rw [log_lL]
+        rw [log_lL hE]
         ring
     _ ≤ 2 * 10 ^ 14 * ((cs ^ 2 * (J / Real.log J)) * (Real.log J / 2)) := by
         refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
@@ -217,7 +217,7 @@ theorem one_le_k (h : Good cs r) : 1 ≤ pk cs r := by
 theorem m_le (h : Good cs r) :
     (pm cs r : ℝ) * (pE cs r * Real.log (rR (pE cs r))) ≤ Real.log r := by
   have hρ : 0 < Real.log (rR (pE cs r)) := by
-    rw [log_rR]
+    rw [log_rR h.one_le_E]
     have := one_le_logD h.one_le_E
     positivity
   have hEρ : 0 < (pE cs r : ℝ) * Real.log (rR (pE cs r)) := mul_pos h.E_pos hρ
@@ -235,7 +235,7 @@ theorem lt_m_succ (h : Good cs r) :
     Real.log r - 2 * Real.log (pk cs r) <
       ((pm cs r : ℝ) + 1) * (pE cs r * Real.log (rR (pE cs r))) := by
   have hρ : 0 < Real.log (rR (pE cs r)) := by
-    rw [log_rR]
+    rw [log_rR h.one_le_E]
     have := one_le_logD h.one_le_E
     positivity
   have hEρ : 0 < (pE cs r : ℝ) * Real.log (rR (pE cs r)) := mul_pos h.E_pos hρ
@@ -346,7 +346,7 @@ theorem D_pow_le (h : Good cs r) :
   have hD : (dD (pE cs r) : ℝ) = Real.exp (Real.log (dD (pE cs r))) :=
     (Real.exp_log (D_pos hE)).symm
   have hmρ := h.m_rho_le
-  rw [log_rR] at hmρ
+  rw [log_rR hE] at hmρ
   have hK0 := h.K_nonneg
   have hm0 : (0 : ℝ) ≤ pm cs r := by positivity
   have hδ := one_le_logD hE
@@ -410,9 +410,9 @@ theorem M_le (h : Good cs r) :
   have hlt := h.lt_m_succ
   have hK := h.K_ge
   have hx1 := h.one_le_x
-  have hxρ := log_lL_eq_mul (pE cs r)
+  have hxρ := log_lL_eq_mul hE
   have hρ : 0 ≤ Real.log (rR (pE cs r)) := by
-    rw [log_rR]
+    rw [log_rR hE]
     have := one_le_logD hE
     positivity
   set E := pE cs r with hEdef

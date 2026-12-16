@@ -11,6 +11,7 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.GridToAll
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.ExcMass
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Stages
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Reduce
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Names
 
 /-!
 # Proposition 2.2 from the two remaining parts of §4.4–4.5
@@ -37,5 +38,12 @@ theorem commonRowRepr_of_remaining (hN : Append.AppendNames) (hT : Append.Finite
   commonRowRepr_of_parts paramBounds maxDetBasis fitBridge dampedAlgebra structuralMaps
     tensorBounds secondHyp thirdHyp gridToAll excMass
     (Append.cycleValues_of_remaining hN structuralMaps hT) stageProcess
+
+open Construct in
+/-- **Proposition 2.2 from the translation argument** `FiniteTranslate` alone: `AppendNames` is
+proved (`Construct.Append.appendNames`). -/
+theorem commonRowRepr_of_finiteTranslate (hT : Append.FiniteTranslate.{u}) :
+    CommonRowRepr.{u, v} :=
+  commonRowRepr_of_remaining Append.appendNames hT
 
 end CommunicationComplexity.SubpolyRank

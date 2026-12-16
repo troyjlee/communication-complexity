@@ -13,8 +13,8 @@ only on `E`. The scales `D, R, L, B, η` of (3.1) are those of `Heat` (`dD`, `rR
   `pG j = D^{10 j} ⌈J²⌉` (4.1);
 * `g0 E G = ⌊G / (100 D²)⌋`, `pbu E G u = ⌊G/2⌋ - 2 D u g₀`, `damp l = 8^{-l}/(1 + l)` and
   `mw u = 1/(10⁶ u²)` (§4.3, line 582);
-* `pemax E = 4D + 2` rounds and `peu E u = 2(2D - u) + 2` (§4.3, lines 627 and 641);
-* `c0 E = 1 + √D B` (line 622), `gridN E = ⌈L^{20}⌉` (the grid `g / gridN`, `0 ≤ g ≤ gridN`, has
+* `pemax E = 4D + 2` rounds and `peu E u = 2(2D - u) + 2` (§4.3, lines 615 and 635);
+* `c0 E = 1 + √D B` (line 608), `gridN E = ⌈L^{20}⌉` (the grid `g / gridN`, `0 ≤ g ≤ gridN`, has
   mesh at most `L^{-20}` and at most `2 + L^{20}` points, line 664), `alpha k = k^{-1/8}`
   (line 664), `nStar E = ⌈100 D ln R / η²⌉` (line 536).
 
@@ -130,7 +130,7 @@ round, here `6` per round of the `e_max` rounds). -/
 def cK (E : ℕ) : ℕ := 6 * pemax E
 
 /-- An upper bound on the number of arrays appended to a row in one cycle (rounds, grid times,
-orders, subsets); each adds at most `α²` to the squared radius (§4.4, line 683). It counts
+orders, subsets); each adds at most `α²` to the squared radius (§4.4, line 687). It counts
 `D 2^D` order/subset choices, more than the exact `∑_{s ≤ D} (2^s - 1) = 2^{D+1} - D - 2`; an
 upper bound is all the radius estimate needs. -/
 noncomputable def karr (E : ℕ) : ℝ := pemax E * (gridN E + 1) * dD E * 2 ^ dD E

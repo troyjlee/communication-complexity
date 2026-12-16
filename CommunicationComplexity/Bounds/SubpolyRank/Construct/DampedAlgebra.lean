@@ -14,10 +14,8 @@ The proof is in `DampedBasic.lean` (unit, commutativity, associativity, ideal) a
 `DampedNorm.lean` (the norm). Associativity uses that the coordinates of `V⁺` (the unit, i.e. the
 constant monomial `0`, together with `monSet gr base g`) are closed under passing to smaller
 monomials (`Damped.exists_omon_of_le`): the discarded monomials are those outside
-`{0} ∪ monSet gr base g`. (The proof sketch in `Pins.lean` speaks of the complement of
-`Mon gr base g`; since `Mon` excludes the constant monomial, the span of that complement is not
-an ideal. The definition `dc` keeps the unit, and the proof here discards exactly the monomials
-outside `{0} ∪ monSet gr base g`.)
+`{0} ∪ monSet gr base g`, as the proof sketch in `Pins.lean` says; the definition `dc` keeps the
+unit.
 
 The norm bound proved is `‖μ(x)‖² ≤ 8 ‖x‖²` (`Damped.dc_sum_sq_le`), which gives the field
 `‖μ(x)‖ ≤ 4 ‖x‖` of `HeatAlg` (`Damped.dc_norm_mul_le`): for each output monomial `ν` of degree

@@ -4,8 +4,10 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.Stages.Regime
 # The stage process (Luo, §4.1–§4.2 and §4.7)
 
 `stageProcess : StageProcess`, the pinned statement of `Construct/Pins.lean`: in the regime, the
-`m` stages of `N_*` cycles each, run from the initial points `P⁰` and fed by the pinned cycle
-outcomes, end with points `P` of norm at most `2` on `n` coordinates (`ln n ≤ k⁵`) and, for each
+stages, run from the initial points `P⁰` and fed by the pinned cycle outcomes (stage one has no
+appends: `Stages/Final.lean` initializes it from the linear fit; stages two through `m` run `N_*`
+cycles each, `Stages/Step.lean`; the count `m N_*` used in the accounting is a conservative bound
+on the number of cycles), end with points `P` of norm at most `2` on `n` coordinates (`ln n ≤ k⁵`) and, for each
 anchor `x`, a set of surviving columns of mass at least `exp(-k L^{10})` on which the restricted
 fits have norm at most `2 R^E / 2^m` (the bound (4.4) `a_m ≤ R^E 2^{1-m}`).
 

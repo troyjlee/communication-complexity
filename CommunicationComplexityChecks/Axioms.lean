@@ -1231,3 +1231,18 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.commonRowRepr_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.commonRowRepr_of_remaining
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.appendNames' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.appendNames
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.Names.names_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.Names.names_of_counts
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.Names.names_regime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.Names.names_regime
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Construct.Append.Names.card_fiber_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Construct.Append.Names.card_fiber_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.commonRowRepr_of_finiteTranslate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.commonRowRepr_of_finiteTranslate

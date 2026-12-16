@@ -45,13 +45,15 @@ theorem lL_pos {E : ℕ} (hE : 1 ≤ E) : 0 < lL E := by
   unfold lL
   exact pow_pos (rR_pos hE) _
 
-theorem log_rR (E : ℕ) : Real.log (rR E) = 10 ^ 6 * Real.log (dD E) := by
+/-- `ln R = 10⁶ ln D`, for `E ≥ 1` (where `D, R > 0`). -/
+theorem log_rR {E : ℕ} (_hE : 1 ≤ E) : Real.log (rR E) = 10 ^ 6 * Real.log (dD E) := by
   unfold rR
   rw [Real.log_pow]
   push_cast
   ring
 
-theorem log_lL (E : ℕ) : Real.log (lL E) = dD E * Real.log (rR E) := by
+/-- `ln L = D ln R`, for `E ≥ 1`. -/
+theorem log_lL {E : ℕ} (_hE : 1 ≤ E) : Real.log (lL E) = dD E * Real.log (rR E) := by
   unfold lL
   rw [Real.log_pow]
 
@@ -127,7 +129,7 @@ theorem two_pow_mul_lL_le {cs : ℝ} (hcs : 0 < cs) (hcs1 : cs ≤ 1 / 100000) {
     calc cs ^ 2 ≤ (1 / 100000) ^ 2 := pow_le_pow_left₀ hcs.le hcs1 2
       _ = 1 / 10 ^ 10 := by norm_num
   have hlogL : 10 * Real.log (lL E) = 2 * 10 ^ 8 * E * Real.log (20 * E) := by
-    rw [log_lL, log_rR, dD_cast]
+    rw [log_lL hE1, log_rR hE1, dD_cast]
     ring
   have hL : 10 * Real.log (lL E) ≤ 3 / 4 * (J / E) := by
     rw [hlogL]

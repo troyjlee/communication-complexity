@@ -108,8 +108,8 @@ theorem sixteen_s_le_rR {E : ℕ} (hE : 1 ≤ E) {s : ℕ} (hs : s ≤ 2 * dD E)
   unfold rR
   exact pow_le_pow_right₀ hD (by norm_num)
 
-/-- `R^{-9s/10} = (D^{900000 s})⁻¹`. -/
-theorem rR_rpow_neg (E s : ℕ) :
+/-- `R^{-9s/10} = (D^{900000 s})⁻¹`, for `E ≥ 1` (where `R > 0`). -/
+theorem rR_rpow_neg {E : ℕ} (_hE : 1 ≤ E) (s : ℕ) :
     rR E ^ (-(9 * (s : ℝ) / 10)) = ((dD E : ℝ) ^ (900000 * s))⁻¹ := by
   unfold rR
   rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity), ← Real.rpow_natCast,
@@ -120,7 +120,7 @@ theorem rR_rpow_neg (E s : ℕ) :
 /-- For `s ≤ 2D`: `(16 s/R)^s ≤ R^{-9s/10}` (line 603, F28). -/
 theorem ratio_pow_le {E : ℕ} (hE : 1 ≤ E) {s : ℕ} (hs : s ≤ 2 * dD E) :
     (16 * (s : ℝ) / rR E) ^ s ≤ rR E ^ (-(9 * (s : ℝ) / 10)) := by
-  rw [rR_rpow_neg]
+  rw [rR_rpow_neg hE]
   have hD : (0 : ℝ) < dD E := by
     unfold dD; push_cast
     have : (1 : ℝ) ≤ E := by exact_mod_cast hE

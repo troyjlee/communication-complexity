@@ -369,6 +369,10 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Continuity
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Ridge
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Reduce
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Remaining
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Names.Count
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Names.Regime
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Names.Build
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Names
 
 /-!
 # Communication complexity

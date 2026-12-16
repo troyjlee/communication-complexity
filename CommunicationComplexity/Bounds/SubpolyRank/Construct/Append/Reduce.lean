@@ -27,10 +27,6 @@ universe u v
 
 /-! ### The parameter regime -/
 
-theorem one_le_pk (cs : ℝ) (r : ℕ) : 1 ≤ pk cs r := by
-  rw [pk_eq]
-  exact Real.one_le_exp (div_nonneg (Real.log_natCast_nonneg r) (Nat.cast_nonneg _))
-
 theorem one_le_dD {E : ℕ} (hE : 1 ≤ E) : (20 : ℝ) ≤ dD E := by
   unfold dD
   push_cast
@@ -97,6 +93,14 @@ theorem one_le_pE {cs : ℝ} (hcs : 0 < cs) {r : ℕ}
   calc (1 : ℝ) = cs * (1 / cs) := by field_simp
     _ ≤ cs * Real.sqrt (J / Real.log J) := mul_le_mul_of_nonneg_left h4 hcs.le
 
+/-- `k > 1` above the threshold of `appendRegime` (where `E ≥ 1`, so the division is by a
+positive number). -/
+theorem one_lt_pk {cs : ℝ} {r : ℕ} (hcs : 0 < cs) (hr : (2 / cs ^ 2) ^ 2 + 3 ≤ Real.log r) :
+    1 < pk cs r := by
+  have he : (0 : ℝ) < pE cs r := by exact_mod_cast Nat.succ_le_iff.mp (one_le_pE hcs hr)
+  rw [pk_eq, Real.one_lt_exp_iff]
+  exact div_pos (by nlinarith [sq_nonneg (2 / cs ^ 2)]) he
+
 /-- **`AppendRegime` holds.** -/
 theorem appendRegime : AppendRegime := by
   refine ⟨1, one_pos, fun cs hcs _ => ?_⟩
@@ -109,7 +113,7 @@ theorem appendRegime : AppendRegime := by
   refine ⟨hE, fun jp hjp _ => ?_⟩
   set E := pE cs r
   set k := pk cs r with hkdef
-  have hk1 : 1 ≤ k := one_le_pk cs r
+  have hk1 : 1 ≤ k := (one_lt_pk hcs hlog).le
   have hk0 : 0 < k := by linarith
   have hR1 := one_le_rR hE
   have hR0 : 0 < rR E := by linarith

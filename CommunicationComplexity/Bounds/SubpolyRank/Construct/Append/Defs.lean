@@ -176,23 +176,23 @@ end Names
 /-! ### Evaluation matrices and ridge projections -/
 
 open Classical in
-/-- `L`: the matrix whose column `i` is the moment evaluation at `z i` (line 627). -/
+/-- `L`: the matrix whose column `i` is the moment evaluation at `z i` (line 619). -/
 noncomputable def evMat {τ : Type} [Fintype τ] [DecidableEq τ] {X : Type*} [Fintype X]
     (gr : τ → ℕ) (S : Finset τ) (b : ℕ) (β : ℝ) (z : X → EuclideanSpace ℝ τ) :
     EuclideanSpace ℝ X →L[ℝ] EuclideanSpace ℝ (Mon gr S b) :=
   matCLM (Matrix.of fun ν i => momEvalV gr S b β (z i) ν)
 
-/-- The ridge projection `P(s) = L (L^*L + s I)^{-1} L^*` (line 627). -/
+/-- The ridge projection `P(s) = L (L^*L + s I)^{-1} L^*` (line 623). -/
 noncomputable def ridgeP {α β : Type*} [Fintype α] [Fintype β]
     (L : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β) (s : ℝ) :
     EuclideanSpace ℝ β →L[ℝ] EuclideanSpace ℝ β :=
   L ∘L Ring.inverse (ContinuousLinearMap.adjoint L ∘L L +
     s • (1 : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ α)) ∘L ContinuousLinearMap.adjoint L
 
-/-- `y_e = ρ^{4^{e_max - e}}` (line 628; used for `e ≤ e_max`). -/
+/-- `y_e = ρ^{4^{e_max - e}}` (line 624; used for `e ≤ e_max`). -/
 noncomputable def yρ (E : ℕ) (ρ : ℝ) (e : ℕ) : ℝ := ρ ^ (4 ^ (pemax E - e))
 
-/-- `s_e = y_e²` (line 628). -/
+/-- `s_e = y_e²` (line 624). -/
 noncomputable def sρ (E : ℕ) (ρ : ℝ) (e : ℕ) : ℝ := yρ E ρ e ^ 2
 
 /-! ### The heat generator from Gram operators -/
@@ -261,7 +261,7 @@ noncomputable def appQ (Yv : 𝔤.Arr) (i : X) : EuclideanSpace ℝ τ :=
 noncomputable def pts (u : 𝔤.USp) : X → EuclideanSpace ℝ τ := fun i => 𝔤.p i + 𝔤.appQ u.2 i
 
 /-- `L_{i,f}` at the anchor `x`: the moment evaluations of order `i` at index `f`, at the local
-differences `√h (p_{i'} - p_x)/t_j` (line 627). -/
+differences `√h (p_{i'} - p_x)/t_j` (line 620). -/
 noncomputable def Lm (u : 𝔤.USp) (x : X) (i f : ℕ) :
     EuclideanSpace ℝ X →L[ℝ] EuclideanSpace ℝ (Mon 𝔤.gr (𝔤.loc f) (pbu 𝔤.E 𝔤.G i)) :=
   evMat 𝔤.gr (𝔤.loc f) (pbu 𝔤.E 𝔤.G i) (mw i) (stageZ 𝔤.h 𝔤.tj (𝔤.pts u) x)

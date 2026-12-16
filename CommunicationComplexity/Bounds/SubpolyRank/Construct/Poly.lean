@@ -4,21 +4,21 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.Params
 # Graded monomials, evaluations and minimal fits (§4.1)
 
 Polynomials of §4 are coefficient vectors over monomials `ν : τ → ℕ` in a finite set `τ` of
-variables, each variable carrying a positive integer grade `gr` (line 512: "Grade is additive on
+variables, each variable carrying a positive integer grade `gr` (line 510: "Grade is additive on
 products"). The coordinates are the orthonormal symmetric ones `p_ν(z) = √(l!/ν!) z^ν`, `l = |ν|`
-(lines 514–516).
+(line 511).
 
 * `Mon gr S b`: monomials of positive degree supported on `S` with grade at most `b`;
 * `evalV gr S b z = (p_ν(z))_ν`, the evaluation vector, and
   `momEvalV gr S b β z = (β^{|ν|} p_ν(z))_ν`,
-  the evaluation in the moment coordinates `β^l p_ν` of §4.3 (line 627);
+  the evaluation in the moment coordinates `β^l p_ν` of §4.3 (line 618);
 * `transfer`: the same coefficients on another monomial set, zero where absent (zero extension
   and restriction, line 528);
 * `stageZ h t p x i = (√h / t)(p_i - p_x)` and `stageTgt γ t E F x y i = γ (F_{iy} - F_{xy}) / t^E`:
   a scaled coefficient vector `w` of the polynomial `U(t z)/t^E` of §4.1 fits (4.2) at stage `t`
   iff `⟨w, evalV (stageZ h t p x i)⟩ = stageTgt γ t E F x y i` for every `i`;
 * `IsMinFit`: `w` meets the interpolation conditions and lies in the span of the evaluations,
-  i.e. `w` is the minimal-norm solution (line 529: "The new minimum is the orthogonal projection
+  i.e. `w` is the minimal-norm solution (line 527: "The new minimum is the orthogonal projection
   of any feasible coefficient vector onto the span of the new evaluations");
 * `mulCoef ν μ`: `p_ν p_μ = mulCoef ν μ · p_{ν+μ}`; `splitCoef ν κ`: the coefficient of
   `∏_k p_{κ_k}(z_k)` in `p_ν(z_1 + ⋯ + z_s)` when `∑ κ_k = ν`.
