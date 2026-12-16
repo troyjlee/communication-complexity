@@ -84,7 +84,10 @@ theorem fock_monomial_right (p : Pol n) (β : Fin n →₀ ℕ) :
     MvPolynomial.coeff_monomial]
   simp
 
-/-- The normalized coordinates are an isometry onto their range: `⟪[p], x⟫ = ⟨p, x̃⟩_Fock`. -/
+/-- The adjoint identity of the normalized coordinates: `⟪[p], x⟫ = ⟨p, x̃⟩_Fock` for every
+polynomial `p`. The coordinates keep only the monomials of degree at most `2D`, so they are an
+isometry only on polynomials of degree at most `2D` (`Initial.norm_embH_sq`); for example, at
+`E = 1` the monomial `X^41` maps to zero. -/
 theorem inner_embH_left (E : ℕ) (p : Pol n) (x : EuclideanSpace ℝ (HIdx E n)) :
     ⟪embH E p, x⟫_ℝ = fock p (unembH E x) := by
   simp only [unembH, fock_sum_right, fock_smul_right, fock_monomial_right, PiLp.inner_apply,

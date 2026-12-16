@@ -13,13 +13,14 @@ with the first `a` slots together. With `f = f(t)` and `Φ = Φ_{a+b}`, the plac
   `f` it is the Gaussian insertion of the test tensor `Q_{a,b}(Z_{a+s'} ⊗ Z_{b+l'})` of (iv),
   times `d_{a,s'} d_{b,l'}` (`dw_fFock`, `papp_ev_ev`); `pn_retained_le` bounds it by
   `retB = ∑_{s',l'} d_{a,s'} d_{b,l'} √((s'+l')!) L^{-10}` (lines 355–362). This uses that
-  `Z_s(t)` is symmetric (`symmC_heatZ`), so that `∂_κ` of `⟨Z_s, g^{⊗ s}⟩` is the slice of
+  `Z_s(t)` is symmetric (`symmC_heatZ`), so that for a word `κ` of length `a`,
+  `∂_κ ev(Z_s) = (s)_a · ev(slice κ Z_s)`, with the falling factorial `(s)_a` and the slice of
   `Z_s` on its first `a` slots (`dw_ev`);
 * **the difference terms** `𝓛(V_a ⊗ (U_b+V_b))` and `𝓛(U_a ⊗ V_b)`. With `V_a^* V_a ⪯ Φ_a^* Φ_a`
   and contractivity of `𝓛`, `U_b + V_b`, `U_a`, and Lemma 3.2 (`sum_fockSq_dw_mul_le`) for the
   `b` derivatives of the factor `f`, the first is at most `√((D)_b) ‖f Φ_a ∇^a f‖ =
-  √((D)_b)/c_a ‖W_a‖` (lines 363–371; `pn_diff_left_le`), and the second likewise
-  (`pn_diff_right_le`).
+  √((D)_b)/c_a ‖W_a‖` (lines 363–371; `pn2_diff_left_le`), and the second likewise
+  (`pn2_diff_right_le`).
 
 `split_bound` collects the three. The constants are estimated in `Heat/Error.lean`.
 -/

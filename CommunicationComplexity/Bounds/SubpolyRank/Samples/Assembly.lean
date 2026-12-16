@@ -16,8 +16,10 @@ and `0 ⪯ M ⪯ I` when `‖Q‖ ≤ 1` (`isContr_gramOf`). If the repeated res
 `CoreFalse` rules out, since `ln N ≤ 10⁻⁸ (ln k)² = 1.6·10⁻⁷ (ln k^{1/4})²`.
 
 The two §5.1 parts are proved (`entropyRestriction`, `mgfOfRegular`), so `twoSamples_of_core`
-and `twoSamples_of_parts` derive `TwoSamples` from the open parts only: `LowRankProjection`
-(§5.2) with `CoreFalse`, or with `SymmBound`, `TailBound` and `Comparison` (§§5.3–5.5).
+and `twoSamples_of_parts` derive `TwoSamples` from the remaining parts: `LowRankProjection`
+(§5.2) with `CoreFalse`, or with `SymmBound`, `TailBound` and `Comparison` (§§5.3–5.5). Those
+parts are proved too (`lowRankProjection`, `symmBound`, `tailBound`, `comparison`), and
+`Bounds/SubpolyRank/TwoSamples.lean` combines them into `twoSamples : TwoSamples`.
 -/
 
 namespace CommunicationComplexity.SubpolyRank.Samples
@@ -145,8 +147,9 @@ theorem twoSamples_of_pins (hA : EntropyRestriction) (hB : MgfOfRegular)
 theorem twoSamples_of_core (hC : LowRankProjection) (hD : CoreFalse) : TwoSamples :=
   twoSamples_of_pins entropyRestriction mgfOfRegular hC hD
 
-/-- **Lemma 4.1 from the open parts.** `LowRankProjection` (§5.2), `SymmBound` (§5.3),
-`TailBound` (§5.4) and `Comparison` (§5.5) give `TwoSamples`. -/
+/-- **Lemma 4.1 from its parts.** `LowRankProjection` (§5.2), `SymmBound` (§5.3),
+`TailBound` (§5.4) and `Comparison` (§5.5) give `TwoSamples`. All four are proved;
+`twoSamples` in `Bounds/SubpolyRank/TwoSamples.lean` applies this theorem to them. -/
 theorem twoSamples_of_parts (hC : LowRankProjection) (h3 : SymmBound) (h4 : TailBound)
     (h5 : Comparison) : TwoSamples :=
   twoSamples_of_core hC (coreFalse_of_parts h3 h4 h5)

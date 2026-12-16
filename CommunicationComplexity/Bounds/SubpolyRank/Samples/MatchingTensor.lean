@@ -20,7 +20,8 @@ and the vector `qvec` of `Samples/Pins.lean`.
   nonzero eigenvalue orthogonal to `υ`, `0 ≤ λ_k ≤ 1` (from `‖C‖_op ≤ 1`) and
   `∑_k λ_k = ‖C‖_HS² - 1`. The `λ_k` are the squared singular values of `C - ξ υ^T`.
 * `sum_prod_expand`, `prod_mul_prod_inner`, `inner_qvec_eq_colorings`: expanding each `N_j` in
-  the orthonormal family `υ, u_k` turns the trace along the cycles of `ρ` into a sum over the
+  the family `υ, u_k` (orthonormal on the colors of nonzero weight: `none` and the `k` with
+  `λ_k ≠ 0`; `wvec_orth`) turns the trace along the cycles of `ρ` into a sum over the
   colorings of the positions that are fixed by `ρ`, weighted by `gw`. No cycle decomposition is
   used.
 -/
@@ -457,7 +458,10 @@ section Colorings
 
 variable {α β : Type*} [Fintype α] [Fintype β]
 
-/-- The orthonormal family of the colors: `none ↦ υ`, `some k ↦` the column `k` of `U`. -/
+/-- The family of the colors: `none ↦ υ`, `some k ↦` the column `k` of `U`. It is orthonormal
+on the colors of nonzero weight (`none` and the `k` with `λ_k ≠ 0`; `wvec_orth`), not in general:
+for `C = U = [1]` and `ξ = υ = [1]` the residual is zero and `none`, `some ()` give the same
+vector. -/
 def wvec (υ : β → ℝ) (U : Matrix β β ℝ) (o : Option β) (y : β) : ℝ :=
   o.elim (υ y) fun k => U y k
 

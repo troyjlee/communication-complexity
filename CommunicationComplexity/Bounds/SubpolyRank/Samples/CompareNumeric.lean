@@ -12,8 +12,10 @@ the Log-Rank Problem* (Hexagon 2612.02635v1), in the variable `x = ln κ`.
   `h = t x / 1000`, `t ≥ e^{x/16}` and `L₀ ∈ [x, 3.2·10⁻⁷ x² + x]`, the two tails of the pin
   `TailBound`, weighted by `(15/16)^{1 - δ⁻¹}` (the pin `SymmBound` at `t = 4l`), sum to at most
   `1/4`.
-* `final_bound`: the right side of (5.7), after the moment step, is smaller than the left side
-  `(4 J N_b²)⁻¹`. The exponent of `κ` per factor of `l` is
+* `final_bound`: the final comparison of §5.5 (after (5.7)): the moment estimate (the bound of
+  (5.7) after the moment step), multiplied by the factors `δ^{-l}`, `(1-ε)^{-2t}` and `e^{5h}` of
+  the comparison that follows it, is smaller than `(4 J N_b²)⁻¹`. This is not (5.7) itself, which
+  ends with `κ^{-0.65 l}`. The exponent of `κ` per factor of `l` is
   `1/128 + 1/50 + 1/4 + 1/32 - 1 < -0.69`.
 -/
 
@@ -138,7 +140,9 @@ theorem conc_bound {x L₀ X : ℝ} (hG : Good x) (hL : x ≤ L₀) (hLmax : L�
         mul_le_mul (rpow_15_16_le hX1) hE (by positivity) (exp_pos _).le
     _ ≤ 1 / 4 := hfin
 
-/-- **The final comparison**: the right side of (5.7) is below `(4 J N_b²)⁻¹`. -/
+/-- **The final comparison** of §5.5: the moment estimate behind (5.7), multiplied by the
+factors `δ^{-l}` (here `X^l`), `(1-ε)^{-2t}` (here `c`) and `e^{5h}` (here `E5`) of the comparison
+that follows (5.7), is below `(4 J N_b²)⁻¹`. -/
 theorem final_bound {x : ℝ} (hG : Good x) {J : ℕ} (hJ1 : 1 ≤ J) (hJ : (J : ℝ) ≤ x / 8)
     {Nb : ℝ} (hNb1 : 1 ≤ Nb) (hNb : Nb ≤ 2002 * x) {l : ℕ} (hl1 : 1 ≤ l)
     (hl : (l : ℝ) ≤ Real.exp (x / 4)) {X c E5 D2 D4 K ε : ℝ} (hX : X = Real.exp (x / 128))

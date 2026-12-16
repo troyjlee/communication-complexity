@@ -15,16 +15,19 @@ The proof groups the assignments `k` by their derivative pattern `b` (the slots 
   (`card_masks_le`); Cauchy–Schwarz over patterns (`fockSq_sum_le_card`) costs this factor
   twice;
 * for one pattern (`sum_fockSq_tM_le`), `Σ_{h'}` (`h' = h - |b|`) is written as an insertion
-  `∑_ι g^ι Z_ι` (`sM_eq`), whose norm is at most `(2D)^{h'} ∑_ι ‖Z_ι‖²` (`fockSq_ins_le`); `Z` is
+  `∑_ι g^ι Z_ι` (`sM_eq`), whose squared norm is at most `(2D)^{h'} ∑_ι ‖Z_ι‖²`
+  (`fockSq_ins_le`); `Z` is
   the image of the family `∂_{k₁} G · ∂_{k₂} ∂_k Q` under a matrix that is slot multiplication on
   the `|b|` exposed external slots, the identity on the other external slots, and `μ₀` on the
-  `h'` slots of `Σ_{h'}` (`mS`), of squared norm `16^{|b|} 16^{h'}` (`sqBound_emask`,
+  `h'` slots of `Σ_{h'}` (`mS`), whose squared operator norm is at most `16^{|b|} 16^{h'}`
+  (`sqBound_emask`,
   `sqBound_unitSlot`, `SqBound.prod`); Lemma 3.2 (`lemma32`) and its one-sided iterate
   (`sum_fockSq_dopt_le`) then bound the family by `D^{2h'} D^{|b|} ∑_q ‖G_q Q‖²`.
 
-The paper bounds the sum over `(J, π)` by `(D+1)^{2D}`-type counting without spelling out the
-operator norms; here the unit slots must have norm exactly `1` (not `16`), since `u` can be as
-large as `2D`.
+The paper counts the assignments by `(1+u)^h` without spelling out the operator norms; here the
+unit slots must have squared-norm bound exactly `1` (not `16`), since `u` can be as large as
+`2D`. All the constants `16` below are upper bounds on squared operator norms (`SqBound`), not
+norms.
 -/
 
 namespace CommunicationComplexity.SubpolyRank.Heat.Shared
@@ -106,8 +109,8 @@ theorem sqBound_unitSlot (A : HeatAlg n) :
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
           fun p _ _ => sq_nonneg _
 
-/-- A slot with mask bit `bb`: multiplication by `e_k`, `k ∈ V` (bit `true`, norm `16`) or by
-the unit (bit `false`, norm `1`). -/
+/-- A slot with mask bit `bb`: multiplication by `e_k`, `k ∈ V` (bit `true`, squared operator
+norm at most `16`) or by the unit (bit `false`, squared operator norm at most `1`). -/
 theorem sqBound_slot (A : HeatAlg n) (bb : Bool) :
     SqBound (fun (p : Option (Fin n) × Option (Fin n)) (z : Option (Fin n)) =>
       if p.2.isSome = bb then A.c p.1 p.2 z else 0) (if bb then 16 else 1) := by
@@ -145,8 +148,8 @@ theorem prod_slot_const {u : ℕ} (b : Fin u → Bool) :
   rw [cnt, ← Finset.prod_pow_eq_pow_sum]
   exact Finset.prod_congr rfl fun r _ => by split_ifs <;> simp
 
-/-- Slot multiplication on the external indices, restricted to the mask `b`, has norm
-`16^{|b|}`. -/
+/-- Slot multiplication on the external indices, restricted to the mask `b`, has squared
+operator norm at most `16^{|b|}`. -/
 theorem sqBound_emask (A : HeatAlg n) {u : ℕ} (b : Fin u → Bool) :
     SqBound (fun (p : (Fin u → Option (Fin n)) × (Fin u → Option (Fin n)))
       (κ' : Fin u → Option (Fin n)) => ind b p.2 * ∏ r, A.c (p.1 r) (p.2 r) (κ' r))
@@ -358,7 +361,7 @@ section MaskBound
 
 variable {ν : Type} [Fintype ν] {u : ℕ}
 
-/-- The slice matrix has norm `16^{|b|} 16^{h'}`. -/
+/-- The slice matrix has squared operator norm at most `16^{|b|} 16^{h'}`. -/
 theorem sqBound_mS (A : HeatAlg n) (b : Fin u → Bool) (h' : ℕ) :
     SqBound (mS A b h') (16 ^ cnt b * 16 ^ h') := by
   have h16 : (0 : ℝ) ≤ 16 ^ cnt b := by positivity
@@ -468,8 +471,8 @@ end MaskBound
 `h ≤ D` and `G`, `Q` of degree at most `D`,
 `∑_q ‖(kE A h G Q)_q‖² ≤ (u+1)^{2h} 32^h D^{3h} ∑_q ‖G_q Q‖²`. The kernel splits by derivative
 pattern `b` (at most `(u+1)^h` patterns with `|b| ≤ h` contribute); each pattern is bounded by
-the insertion estimate, the norm `16` of slot multiplication on `|b|` external slots and on the
-`h - |b|` slots of `μ₀`, and Lemma 3.2. -/
+the insertion estimate, the bound `16` on the squared operator norm of slot multiplication on
+`|b|` external slots and on the `h - |b|` slots of `μ₀`, and Lemma 3.2. -/
 theorem sum_fockSq_kE_le (A : HeatAlg n) {ν : Type} [Fintype ν] (u h D : ℕ)
     (G : ν × (Fin u → Option (Fin n)) → Pol n) (Q : Pol n) (hhD : h ≤ D)
     (hG : ∀ q, (G q).totalDegree ≤ D) (hQ : Q.totalDegree ≤ D) :
