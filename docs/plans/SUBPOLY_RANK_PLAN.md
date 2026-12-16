@@ -111,6 +111,8 @@ About 500 lines.
 
 ## Milestone 2: Lemma 2.1, from local fits to a rectangle (medium–large)
 
+**Status: Lemma 2.1 from nine pinned leaves** (`Bounds/SubpolyRank/Local/`, about 2,200 lines). `Local.localInterpBound_of_leaves` proves `LocalInterpBound` from `SignBasis` (a ±1 row basis with column coefficients at most one, the maximum-volume basis), `FitBridge` (the third claim of (6.2): a fit at the points $p_i$ bounds the interpolant at $z_i=(p_i,R_i/\sqrt r)$, the referee's gap 6.2d), `Selection` (choosing the anchors, l.1288–1304), `TraceIneq` ((6.5)), `LevelStep` and `DropStep` (the potential drop (6.6)), and `TensorRep`, `CommutatorBound` and `ClusterStep` (the cluster bound (6.3)). Proved: the coupling mass (6.1) (`couplingMass`, by the truncation-projection route without Ky Fan), the merging of equal rows (`localInterpBound_of_matrixRect`; the finite interpolation needs distinct points), and the whole of §6.3's glue (`matrixRect_of_parts`, with explicit parameters $d=2K+5$, $m=140(K+3)$, $\Lambda=100N^2$, $K=\lceil\ell\rceil$). Two readings differ from the paper's text: the number of rounds is a fixed $m=O(\ell)$ with thresholds $H_u=4N(95/96)^u+1/(16N)$ instead of the first $m$ with $h_m\le n^{-16}$, because the step (6.6) in the case $f<n^{-16}/2$ needs $h_u>n^{-16}$; and eligibility is read as current (referee finding 6.6j).
+
 §6 adapts Song–Zhang §3.4. The difference: Song–Zhang's Lemma 3.11 assumes a prediction guarantee under one column law, while here each anchor has its own good column set $E_x$. [§6, pp. 20–23](https://hexagonmath.org/pdf/2612.02635v1#page=20)
 
 | Step | Available in the library | New work |

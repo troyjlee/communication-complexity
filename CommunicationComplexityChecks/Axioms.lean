@@ -1138,3 +1138,18 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.Heat.heatEstimate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.heatEstimate
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.localInterpBound_of_leaves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.localInterpBound_of_leaves
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.localInterpBound_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.localInterpBound_of_parts
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.matrixRect_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.matrixRect_of_parts
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.localInterpBound_of_matrixRect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.localInterpBound_of_matrixRect
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Local.couplingMass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Local.couplingMass
