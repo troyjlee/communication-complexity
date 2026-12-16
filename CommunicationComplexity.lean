@@ -254,6 +254,28 @@ import CommunicationComplexity.Bounds.SubpolyRank.Heat.Reduction
 import CommunicationComplexity.Bounds.SubpolyRank.Heat.FockModel
 import CommunicationComplexity.Bounds.SubpolyRank.Heat.ProductRule
 import CommunicationComplexity.Bounds.SubpolyRank.Heat.Pins
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.ConcentrationMgf
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.ConcentrationAnalytic
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.ConcentrationTensor
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Concentration
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.MatchingCount
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.MatchingTensor
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Matching
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.LowRankAlgebra
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.LowRankWindow
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.LowRankSpread
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.LowRankConstants
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.LowRank
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.CompareLinear
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.CompareGram
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.CompareSlots
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.CompareTrace
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.CompareSpectral
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.CompareBounds
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.CompareSelect
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.CompareNumeric
+import CommunicationComplexity.Bounds.SubpolyRank.Samples.Compare
+import CommunicationComplexity.Bounds.SubpolyRank.TwoSamples
 
 /-!
 # Communication complexity

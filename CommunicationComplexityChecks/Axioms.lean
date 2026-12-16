@@ -1007,3 +1007,66 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.Heat.lemma32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Heat.lemma32
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.tailBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.tailBound
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Concentration.eigen_tail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Concentration.eigen_tail
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Concentration.variance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Concentration.variance_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Concentration.commutator_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Concentration.commutator_bound
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Concentration.norm_expSum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Concentration.norm_expSum_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Concentration.tail_of_variance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Concentration.tail_of_variance
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Concentration.sub_sq_le_sum_slotProj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Concentration.sub_sq_le_sum_slotProj
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Concentration.quad_proj_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Concentration.quad_proj_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.symmBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.symmBound
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Matching.sum_perm_perm_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Matching.sum_perm_perm_le
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Matching.inner_qvec_eq_colorings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Matching.inner_qvec_eq_colorings
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.lowRankProjection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.lowRankProjection
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.LowRank.core_of_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.LowRank.core_of_window
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.LowRank.core_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.LowRank.core_of_spread
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.comparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.comparison
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Compare.core_false' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Compare.core_false
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Compare.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Compare.upper_bound
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Compare.lower_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Compare.lower_label
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Compare.select' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Compare.select
+
+/-- info: 'CommunicationComplexity.SubpolyRank.Samples.Compare.eventually_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.Samples.Compare.eventually_good
+
+/-- info: 'CommunicationComplexity.SubpolyRank.twoSamples' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.twoSamples
