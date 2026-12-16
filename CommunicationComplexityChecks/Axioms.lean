@@ -887,3 +887,27 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.CubeRootRank.norm_sq_interpH_antitone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.CubeRootRank.norm_sq_interpH_antitone
+
+/-- info: 'CommunicationComplexity.SubpolyRank.mainBound_of_local_common' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.mainBound_of_local_common
+
+/-- info: 'CommunicationComplexity.SubpolyRank.mainBound_of_forall_rect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.mainBound_of_forall_rect
+
+/-- info: 'CommunicationComplexity.SubpolyRank.exists_forall_rect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.exists_forall_rect
+
+/-- info: 'CommunicationComplexity.SubpolyRank.hasProtocol_logDepth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.hasProtocol_logDepth
+
+/-- info: 'CommunicationComplexity.SubpolyRank.kParam_le_subRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.kParam_le_subRate
+
+/-- info: 'CommunicationComplexity.SubpolyRank.subRate_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.subRate_le_rpow
+
+/-- info: 'CommunicationComplexity.SubpolyRank.subRate_le_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.subRate_le_rate
+
+/-- info: 'CommunicationComplexity.SubpolyRank.mainBound_boolRank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.mainBound_boolRank

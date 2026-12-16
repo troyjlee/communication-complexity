@@ -92,9 +92,11 @@ Then pin the statements in `Bounds/SubpolyRank/Interfaces.lean`, as `Interfaces.
 - `HeatEstimate` (Proposition 3.1);
 - `TwoSamples` (Lemma 4.1).
 
-The fits in Lemma 2.1 live in the Hilbert space of the feature map $q_a(z)=\bigoplus_j a^{j/2}(j!)^{-1/2}z^{\otimes j}$. Pin them there, as `GaussianFock.lean` does for Song–Zhang's $J_{x,a}$, and prove the equivalent Gram-matrix form as a lemma: a fit of norm at most $M$ exists if and only if $c^\top K^{+}c\le M^2$, with $c$ in the range of $K$.
+The fits in Lemma 2.1 live in the Hilbert space of the feature map $q_a(z)=\bigoplus_j a^{j/2}(j!)^{-1/2}z^{\otimes j}$. Milestone 0 pinned them in Gram form instead (`HasExpFit`): some $\beta$ has $K\beta=c$ and $\beta^\top K\beta\le M^2$, where $K_{ij}=e^{a\langle p_i-p_x,\,p_j-p_x\rangle}$. For $M\ge0$ this is equivalent to a fit of norm at most $M$ in the feature space, singular $K$ included; the milestone-0 audit checked this in a probe. Milestone 2 proves the bridge to the feature space where §6 needs the vector.
 
 ## Milestone 1: the reduction (small, low risk)
+
+**Status: proved** in `Bounds/SubpolyRank/Reduction.lean`: `mainBound_of_local_common : LocalInterpBound → CommonRowRepr → MainBound`, the companions `subRate_le_rpow`, `subRate_le_rate` and `mainBound_boolRank` (the bound for the rank of the 0/1 matrix, with constant $2C$). The depth is $\lceil150(\rho(k+1)+\ln(k+2))\ln(k+2)\rceil$; the extra $\ln(k+2)$ pays for the $\lceil\log_2(k+1)\rceil$ term of the recurrence. The step $k\le H_{2/c_*}(r)$ needs $E\ge(c_*/2)\sqrt{J/\ln J}$, which holds once $J\ge\max(e,64/c_*^4)$ (`kThreshold`). The milestone-0 audit's minor findings are fixed: `CommonRowRepr` now requires $n_0\ge1$, and the pins' helpers have protected unfolding equations.
 
 Generalize `Bounds/CubeRootRank/Reduction.lean` from `rate` to any monotone rate $H$. Its recurrence is `SqrtRank.NisanWigdersonBound`:
 
@@ -134,7 +136,7 @@ This lemma is about vectors in a finite-dimensional Hilbert space and does not m
   - The events are subsets of a finite list, so a minimizer exists without compactness.
   - The tails (5.1)–(5.2).
 - **§5.2, low-rank projection.** Dyadic spectral intervals; singular vectors via the eigenbasis of $H^\top H$, as for `exists_singularCoords`; (5.3)–(5.4).
-- **§5.3, partial matchings.** A finite combinatorial computation of $\mathbb Ex^Z$ over random partial matchings, counted with rising factorials. Self-contained but intricate. Milestone 0 found a cycle-free closed form, $\lVert\Pi q\rVert^2=\sum_m((l)_m/(t)_m)^2h_m(\sigma)$ with $h_m$ the complete homogeneous symmetric polynomial, which avoids the graph combinatorics.
+- **§5.3, partial matchings.** A finite combinatorial computation of $\mathbb Ex^Z$ over random partial matchings, counted with rising factorials. Self-contained but intricate. Milestone 0 found a cycle-free closed form, $\lVert\Pi q\rVert^2=\sum_{0\le m\le l}((l)_m/(t)_m)^2h_m(\sigma)$, which avoids the graph combinatorics. Here $h_m$ is the complete homogeneous symmetric polynomial and $\sigma$ the list of squared singular values of the residual $C_i-\xi_i\upsilon_i^*$; the squared singular values of $C_i$ itself give the wrong answer even at rank one.
 - **§5.4, concentration.**
   - Complex powers $R_s^z$ of positive definite matrices, through their eigendecomposition.
   - The Cauchy estimate (Mathlib `norm_deriv_le_of_forall_mem_sphere_norm_le`). Milestone 0 found that the three-lines theorem can be avoided: $R^{iy}$ is unitary and Löwner–Heinz (`CFC.rpow_le_rpow`) handles real exponents.

@@ -129,8 +129,9 @@ theorem le_mass_of_rows {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq Y] (�
 
 /-- `CommonRowRepr` and `LocalInterpBound` give, for every matrix of rank at least `r₀` and every
 product law, a rectangle whose cost is the bound of Lemma 2.1 at the parameters of
-Proposition 2.2, and those parameters are at most `k^C`. Milestone 1 bounds this cost by
-`H_{C'}(r)`. -/
+Proposition 2.2, and those parameters are at most `k^C`. `Bounds/SubpolyRank/Reduction.lean`
+restates this with `1 ≤ n` (`exists_rectParams_of_local_common`) and bounds the cost by `H_{C'}(r)`
+(`exists_rect_of_large_rank`). -/
 theorem rect_of_local_common.{u, v} (h21 : LocalInterpBound.{u, v})
     (h22 : CommonRowRepr.{u, v}) :
     ∃ (C₂ cs C₃ : ℝ) (r₀ : ℕ), 0 < C₂ ∧ 0 < cs ∧ 0 < C₃ ∧
@@ -149,7 +150,7 @@ theorem rect_of_local_common.{u, v} (h21 : LocalInterpBound.{u, v})
   obtain ⟨cs, C₃, r₀, hcs, hC₃, h22⟩ := h22
   refine ⟨C₂, cs, C₃, r₀, hC₂, hcs, hC₃, ?_⟩
   intro X Y _ _ f hr μ ν
-  obtain ⟨n, p, a, M, c, hp, ha, hM, hc, hc1, haB, hMB, hnB, hcB, hfit⟩ := h22 X Y f hr ν
+  obtain ⟨n, p, a, M, c, -, hp, ha, hM, hc, hc1, haB, hMB, hnB, hcB, hfit⟩ := h22 X Y f hr ν
   choose E hE hEfit using hfit
   refine ⟨n, a, M, c, ha, hM, hc, hc1, haB, hMB, hnB, hcB, ?_⟩
   refine h21 X Y f μ ν n p a M c (Finset.univ.filter fun q : X × Y => q.2 ∈ E q.1) hp ha hM hc

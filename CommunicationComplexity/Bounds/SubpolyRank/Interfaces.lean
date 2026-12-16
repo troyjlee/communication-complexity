@@ -35,15 +35,19 @@ conditions (i), (ii) and (iv) at every scale `E ≥ 1`. It also checks that `Com
 The milestone-0 read of the paper settled these; each is the reading the later use needs.
 
 * **Lemma 2.1.** `F` is the `±1` sign matrix of `f`; the scale `a ≥ 1` and the bound `M` are
-  shared by all pairs; the fits are stated in Gram form (`HasExpFit`). A vector `w` with
-  `‖w‖ ≤ M` and `⟨w, q_a(p_i - p_x)⟩ = c_i` for every row `i` exists, in any Hilbert space
+  shared by all pairs; the fits are stated in Gram form (`HasExpFit`). For `M ≥ 0`, a vector `w`
+  with `‖w‖ ≤ M` and `⟨w, q_a(p_i - p_x)⟩ = c_i` for every row `i` exists, in any Hilbert space
   carrying the feature map `q_a(z) = ⊕_j a^{j/2} (j!)^{-1/2} z^{⊗j}`, if and only if some `β` has
   `K β = c` and `βᵀ K β ≤ M²`, for `K_{ij} = exp(a ⟨p_i - p_x, p_j - p_x⟩)`: the minimum-norm fit
-  is `∑ β_j q_a(p_j - p_x)`.
+  is `∑ β_j q_a(p_j - p_x)`. The equivalence needs `M ≥ 0`: for `M < 0` and zero targets, `β = 0`
+  meets the Gram condition but no vector has negative norm. Lemma 2.1 and Proposition 2.2 both
+  require `M ≥ 0`.
 * **Proposition 2.2.** The points are common to all rows and columns for a fixed column law `ν`;
   `a`, `M`, `c` may depend on `ν` (as printed); each row `x` has its own column set of `ν`-mass at
   least `c` (mass under `ν` itself, not a conditioned law). The threshold `r₀` and the constant
-  `c_*` are existential.
+  `c_*` are existential. The dimension `n₀` is at least one, so that `ln n₀` is not Lean's
+  `Real.log 0 = 0`; this loses nothing, since points in `ℝ⁰` can be replaced by the zero points of
+  `ℝ¹`, which have the same Gram matrices.
 * **Lemma 4.1.** A restriction of cost `b` conditions the column law on a set of mass at least
   `e^{-b}`; here `b = k ln(1 + d₀) ≤ k ln N`. The two indices are independent draws from the
   conditioned law. One set works for every contraction `Q` from the tensor square into any inner
@@ -65,6 +69,8 @@ universe u v
 
 /-- `ℓ(x) = max 1 (ln x)`: the paper takes every logarithm in `H_C` to be at least one. -/
 noncomputable def logOne (x : ℝ) : ℝ := max 1 (Real.log x)
+
+theorem logOne_def (x : ℝ) : logOne x = max 1 (Real.log x) := rfl
 
 /-- The paper's `H_C(r) = exp(C √(ln r · ln ln r))`, every logarithm at least one. -/
 noncomputable def subRate (C : ℝ) (r : ℕ) : ℝ :=
@@ -109,17 +115,29 @@ noncomputable def expGram {X : Type*} {n : ℕ} (a : ℝ) (p : X → EuclideanSp
     Matrix X X ℝ :=
   Matrix.of fun i j => Real.exp (a * ⟪p i - p x, p j - p x⟫_ℝ)
 
+theorem expGram_apply {X : Type*} {n : ℕ} (a : ℝ) (p : X → EuclideanSpace ℝ (Fin n)) (x : X)
+    (i j : X) : expGram a p x i j = Real.exp (a * ⟪p i - p x, p j - p x⟫_ℝ) := rfl
+
 /-- A fit `(2.1)` of norm at most `M` at the anchor `x` with targets `c`, in Gram form: some `β`
-has `K β = c` and `βᵀ K β ≤ M²`. -/
+has `K β = c` and `βᵀ K β ≤ M²`. For `M ≥ 0` this is equivalent to a vector `w` of norm at most
+`M` in the feature space with `⟨w, q_a(p_i - p_x)⟩ = c_i` for every `i`. For `M < 0` it is not:
+with zero targets `β = 0` meets the Gram condition, but no vector has negative norm. -/
 def HasExpFit {X : Type*} [Fintype X] {n : ℕ} (a : ℝ) (p : X → EuclideanSpace ℝ (Fin n)) (x : X)
     (c : X → ℝ) (M : ℝ) : Prop :=
   ∃ β : X → ℝ, expGram a p x *ᵥ β = c ∧ β ⬝ᵥ (expGram a p x *ᵥ β) ≤ M ^ 2
+
+theorem hasExpFit_iff {X : Type*} [Fintype X] {n : ℕ} (a : ℝ) (p : X → EuclideanSpace ℝ (Fin n))
+    (x : X) (c : X → ℝ) (M : ℝ) :
+    HasExpFit a p x c M ↔
+      ∃ β : X → ℝ, expGram a p x *ᵥ β = c ∧ β ⬝ᵥ (expGram a p x *ᵥ β) ≤ M ^ 2 :=
+  Iff.rfl
 
 /-- **Lemma 2.1** (local interpolation). One absolute constant `C`: if the points `p_i ∈ ℝ^{n₀}`
 have norm at most two, `a ≥ 1`, and every pair `(x, y)` of a set `G` of `μ × ν`-mass at least
 `c > 0` has a fit of norm at most `M` to the targets `F_{iy} - F_{xy}`, then there is a
 monochromatic rectangle of cost at most `C ((1+a) ℓ⁴ + (1+M²) ℓ³ + ℓ ln(1/c))`, where
-`ℓ = log₂(16 + r² + n₀)`. -/
+`ℓ = log₂(16 + r² + n₀)`. The fits are stated in Gram form (`HasExpFit`), which is equivalent to
+a fit in the feature space because `M ≥ 0` is assumed; for `M < 0` it would not be. -/
 def LocalInterpBound : Prop :=
   ∃ C : ℝ, 0 < C ∧
     ∀ (X : Type u) (Y : Type v) [Fintype X] [Fintype Y] (f : X → Y → Bool)
@@ -150,18 +168,23 @@ theorem localInterpBound_iff :
 noncomputable def kParam (cs : ℝ) (r : ℕ) : ℝ :=
   Real.exp (Real.log r / ⌊cs * Real.sqrt (Real.log r / Real.log (Real.log r))⌋₊)
 
+theorem kParam_def (cs : ℝ) (r : ℕ) :
+    kParam cs r =
+      Real.exp (Real.log r / ⌊cs * Real.sqrt (Real.log r / Real.log (Real.log r))⌋₊) := rfl
+
 /-- **Proposition 2.2** (common row representation). For some `c_* > 0`, `C` and `r₀`: for every
-`f` of rank `r ≥ r₀` and every column law `ν` there are common row points `p_i ∈ ℝ^{n₀}` of norm
-at most two and parameters `a ≥ 1`, `M ≥ 0`, `0 < c ≤ 1` with `a, M, ln n₀, ln(1/c) ≤ k^C`, such
-that every row `x` has a set of columns of `ν`-mass at least `c` carrying fits of norm at most
-`M`. -/
+`f` of rank `r ≥ r₀` and every column law `ν` there are common row points `p_i ∈ ℝ^{n₀}`, with
+`n₀ ≥ 1`, of norm at most two and parameters `a ≥ 1`, `M ≥ 0`, `0 < c ≤ 1` with
+`a, M, ln n₀, ln(1/c) ≤ k^C`, such that every row `x` has a set of columns of `ν`-mass at least
+`c` carrying fits of norm at most `M`. (`n₀ ≥ 1` keeps `ln n₀` away from Lean's `Real.log 0 = 0`;
+points in `ℝ⁰` can be replaced by the zero points of `ℝ¹`, which have the same Gram matrices.) -/
 def CommonRowRepr : Prop :=
   ∃ (cs C : ℝ) (r₀ : ℕ), 0 < cs ∧ 0 < C ∧
     ∀ (X : Type u) (Y : Type v) [Fintype X] [Fintype Y] (f : X → Y → Bool),
       r₀ ≤ (signMatrix f).rank →
       ∀ ν : FinDist Y,
         ∃ (n : ℕ) (p : X → EuclideanSpace ℝ (Fin n)) (a M c : ℝ),
-          (∀ i, ‖p i‖ ≤ 2) ∧ 1 ≤ a ∧ 0 ≤ M ∧ 0 < c ∧ c ≤ 1 ∧
+          1 ≤ n ∧ (∀ i, ‖p i‖ ≤ 2) ∧ 1 ≤ a ∧ 0 ≤ M ∧ 0 < c ∧ c ≤ 1 ∧
           a ≤ kParam cs (signMatrix f).rank ^ C ∧ M ≤ kParam cs (signMatrix f).rank ^ C ∧
           Real.log n ≤ kParam cs (signMatrix f).rank ^ C ∧
           Real.log (1 / c) ≤ kParam cs (signMatrix f).rank ^ C ∧
@@ -175,7 +198,7 @@ theorem commonRowRepr_iff :
           r₀ ≤ (signMatrix f).rank →
           ∀ ν : FinDist Y,
             ∃ (n : ℕ) (p : X → EuclideanSpace ℝ (Fin n)) (a M c : ℝ),
-              (∀ i, ‖p i‖ ≤ 2) ∧ 1 ≤ a ∧ 0 ≤ M ∧ 0 < c ∧ c ≤ 1 ∧
+              1 ≤ n ∧ (∀ i, ‖p i‖ ≤ 2) ∧ 1 ≤ a ∧ 0 ≤ M ∧ 0 < c ∧ c ≤ 1 ∧
               a ≤ kParam cs (signMatrix f).rank ^ C ∧ M ≤ kParam cs (signMatrix f).rank ^ C ∧
               Real.log n ≤ kParam cs (signMatrix f).rank ^ C ∧
               Real.log (1 / c) ≤ kParam cs (signMatrix f).rank ^ C ∧
