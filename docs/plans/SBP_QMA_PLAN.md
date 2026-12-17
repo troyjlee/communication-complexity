@@ -7,6 +7,11 @@ number of input bits per party.
 
 ## Unconditional results
 
+* [`weight_bounds` and `weight_communication_bounds`](../../CommunicationComplexity/QMA/Weight.lean)
+  use the [private weight encoding](SBP_WEIGHT_PLAN.md). They give
+  $O(\log N)$ SBP cost and $\Omega(N^{1/4}/\sqrt{\log N})$ QMA cost.
+  For every $N\ge 2^{256}$ the SBP cost is at most $26B$ and every
+  QMA verifier satisfies $N<(2^{35}(a+c+1))^4B^2$.
 * [`exists_inSBP_not_inQMA`](../../CommunicationComplexity/QMA/Separation.lean)
   proves $\exists F,\ \mathrm{SBP.InSBP}(F)\land\neg\mathrm{InQMA}(F)$.
   Each fixed polylogarithmic QMA budget fails at every sufficiently large
@@ -57,14 +62,17 @@ SBP cost $O(B^{e+1})$ and $N < C (a+c+1)^{2p} B^s$.
 
 | Theorem | Assumed length | Assumed queries | SBP upper bound | QMA lower bound |
 | --- | --- | --- | --- | --- |
+| `weight_bounds` | $O(\ell^2 m^3)$ | $O(1)$ | $O(B)$ | $\Omega((N/B^2)^{1/4})$ |
 | `packed` | $O(\ell^3 m^3)$ | $O(1)$ | $O(B)$ | $\Omega((N/B)^{1/6})$ |
 | `field_grid` | $O(\ell^2 m^4)$ | $O(m)$ | $O(B^2)$ | $\Omega((N/B^3)^{1/4})$ |
 | `boolean_grid` | $O(\ell^2 m^5)$ | $O(1)$ | $O(B)$ | $\Omega(N^{1/4}/B)$ |
 
-These three corollaries are conditional. The packed and grid constructions
-needed to discharge their `Encodings` hypotheses remain open in Lean.
-The graph certificate and both unconditional theorems above require
-none of those hypotheses.
+[`weight_encodings`](../../CommunicationComplexity/QMA/Weight.lean)
+proves `Encodings 16384 6 p j e` whenever $p\ge2$ and $j\ge3$.
+This supplies all four budgets in the table. The theorem `target_bounds`
+gives the last three conclusions unconditionally using the same
+counting-specific construction. The names of those rows refer to the
+original target parameters.
 
 ## Proof
 
