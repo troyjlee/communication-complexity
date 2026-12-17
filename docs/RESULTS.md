@@ -597,9 +597,10 @@ Milestones 0–7 are those of the first plan,
     use the cube-root formalization's rectangle, and the library's Nisan–Wigderson theorem
     (`SqrtRank.nisanWigdersonBound`) turns rectangles into a protocol, in place of the paper's
     citation of Lovett's Theorem 1.4.
-  - **`SubpolyRank.localInterpBound`** (Lemma 2.1, §6): if every pair `(x, y)` of a set of
-    product mass at least `c > 0` has a fit (2.1) of norm at most `M` at common row points, there
-    is a monochromatic rectangle of cost `O((1 + a)ℓ⁴ + (1 + M²)ℓ³ + ℓ log(1/c))`, with
+  - **`SubpolyRank.localInterpBound`** (Lemma 2.1, §6): given common row points
+    `p_i ∈ ℝ^{n₀}` of norm at most two and a common scale `a ≥ 1`, if every pair `(x, y)` of a
+    set of product mass at least `c > 0` has a fit (2.1) of norm at most `M`, there is a
+    monochromatic rectangle of cost `O((1 + a)ℓ⁴ + (1 + M²)ℓ³ + ℓ log(1/c))`, with
     `ℓ = log₂(16 + r² + n₀)`.
   - **`SubpolyRank.commonRowRepr`** (Proposition 2.2, §4): for every column law, common row
     points of norm at most two and parameters with `a, M, ln n₀, ln(1/c) ≤ k^C`, such that every
