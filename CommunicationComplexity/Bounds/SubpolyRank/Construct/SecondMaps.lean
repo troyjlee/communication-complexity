@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.SecondBasic
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Basis
 
 /-!
 # Hypothesis (ii) on a good cycle: the order-one map on damped vectors
@@ -34,38 +35,6 @@ section Base
 
 variable (gr : τ → ℕ) (base : Finset τ) (g : ℕ)
 
-theorem bmon_mem (i : Fin (nB gr base g)) : bmon gr base g i ∈ monSet gr base g :=
-  ((Fintype.equivFin (Mon gr base g)).symm i).2
-
-theorem bmon_injective : Function.Injective (bmon gr base g) := fun _ _ h =>
-  (Fintype.equivFin (Mon gr base g)).symm.injective (Subtype.ext h)
-
-theorem omon_injective : Function.Injective (omon gr base g) := by
-  intro i j h
-  have hpos : ∀ k, mdeg (bmon gr base g k) ≠ 0 := fun k =>
-    (mdeg_pos_of_mem (bmon_mem gr base g k)).ne'
-  cases i with
-  | none =>
-    cases j with
-    | none => rfl
-    | some j =>
-      exfalso
-      apply hpos j
-      simp only [omon] at h
-      rw [← h]
-      simp [mdeg]
-  | some i =>
-    cases j with
-    | none =>
-      exfalso
-      apply hpos i
-      simp only [omon] at h
-      rw [h]
-      simp [mdeg]
-    | some j =>
-      simp only [omon] at h
-      rw [bmon_injective gr base g h]
-
 /-- Sums over `κ : Fin 1 → Fin n` of a function of `bmon (κ 0)` are sums over the monomials. -/
 theorem sum_bmon (Fn : (τ → ℕ) → ℝ) :
     ∑ κ : Fin 1 → Fin (nB gr base g), Fn (bmon gr base g (κ 0)) =
@@ -78,14 +47,6 @@ theorem sum_bmon (Fn : (τ → ℕ) → ℝ) :
 /-- The damped restriction `(d_{|ν|} f(ν))_ν` of `f` to the coordinates of `V`. -/
 noncomputable def dvec (f : (τ → ℕ) → ℝ) : VT (nB gr base g) 1 :=
   WithLp.toLp 2 fun κ => damp (mdeg (bmon gr base g (κ 0))) * f (bmon gr base g (κ 0))
-
-omit [DecidableEq τ] in
-theorem splitCoef_one (ν : τ → ℕ) (κs : Fin 1 → τ → ℕ) (h : κs 0 = ν) : splitCoef ν κs = 1 := by
-  unfold splitCoef
-  simp only [Fin.prod_univ_one, h]
-  have h1 : (0 : ℝ) < (mdeg ν).factorial := by exact_mod_cast Nat.factorial_pos _
-  have h2 : (0 : ℝ) < mfact ν := by exact_mod_cast mfact_pos ν
-  rw [mul_comm ((mfact ν : ℕ) : ℝ), div_self (by positivity), Real.sqrt_one]
 
 /-- `T_1 = Δ_1 W` in the damped basis: the entry at `κ` is `W(ν)/d_{|ν|}`, `ν = bmon (κ 0)`. -/
 theorem tensT_one (W : (τ → ℕ) → ℝ) (κ : Fin 1 → Fin (nB gr base g)) :

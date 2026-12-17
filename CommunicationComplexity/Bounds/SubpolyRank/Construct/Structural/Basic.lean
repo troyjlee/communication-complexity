@@ -1,5 +1,6 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Pins
 import CommunicationComplexity.Bounds.SubpolyRank.Heat.ErrorNorm
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Matrix
 
 /-!
 # Matrix tools for the maps of §4.3
@@ -8,8 +9,8 @@ Linear algebra on coordinate spaces used by the proof of `StructuralMaps` (Luo �
 594–662): the maps of `Construct/Maps.lean` are given by matrices (`matCLM`), so their entries,
 adjoints and norms are computed here once.
 
-* `matCLM_apply`, `ent_matCLM`, `adjoint_matCLM_apply`: a matrix map, its entries and its adjoint
-  (the transposed matrix);
+* `adjoint_matCLM_apply`: the adjoint of a matrix map is the transposed matrix (a matrix map and
+  its entries, `matCLM_apply` and `ent_matCLM`, are in `Construct/Common/Matrix.lean`);
 * `opNorm_le_of_sq`: an operator-norm bound from a bound on squared norms;
 * `norm_matCLM_le_of_rowUnique`, `norm_matCLM_le_of_colUnique`: two Cauchy–Schwarz bounds for
   matrices with at most one nonzero entry in each row (resp. column): the operator norm is at most
@@ -17,7 +18,8 @@ adjoints and norms are computed here once.
 * `tensIdL`: `(R ⊗ I) y` acts on the columns of `y` (`tensIdL_apply`), so
   `‖R ⊗ I‖ ≤ ‖R‖` (`norm_tensIdL_le`), it is additive in `R`, and its adjoint maps `m ⊗ w` to
   `R^* m ⊗ w` (`adjoint_tensIdL_tensM`);
-* `‖(F ⊗ G) y‖ ≤ ‖F‖ ‖G‖ ‖y‖` (`norm_kron_le`), and `splitT` is an isometry (`norm_splitT`).
+* `splitT` is an isometry (`norm_splitT`); `‖(F ⊗ G) y‖ ≤ ‖F‖ ‖G‖ ‖y‖` (`norm_kron_le`) is in
+  `Construct/Common/Matrix.lean`.
 -/
 
 namespace CommunicationComplexity.SubpolyRank.Construct.Structural
@@ -30,25 +32,6 @@ open scoped InnerProductSpace
 section Mat
 
 variable {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β]
-
-theorem matCLM_apply (M : Matrix β α ℝ) (x : EuclideanSpace ℝ α) (b : β) :
-    matCLM M x b = ∑ a, M b a * x a := by
-  change (M.mulVec x.ofLp) b = _
-  simp [Matrix.mulVec, dotProduct]
-
-theorem ent_matCLM (M : Matrix β α ℝ) (b : β) (a : α) : ent (matCLM M) b a = M b a := by
-  rw [ent, matCLM_apply]
-  simp
-
-/-- The entries of the adjoint: `(F^* y)_a = ∑_b F_{b a} y_b`. -/
-theorem adjoint_apply_ent (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β)
-    (y : EuclideanSpace ℝ β) (a : α) :
-    ContinuousLinearMap.adjoint F y a = ∑ b, ent F b a * y b := by
-  have h := ContinuousLinearMap.adjoint_inner_right F (EuclideanSpace.single a 1) y
-  rw [EuclideanSpace.inner_single_left, map_one, one_mul] at h
-  rw [h]
-  simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial, ent]
-  exact sum_congr rfl fun b _ => by ring
 
 /-- The adjoint of a matrix map is the transposed matrix. -/
 theorem adjoint_matCLM_apply (M : Matrix β α ℝ) (y : EuclideanSpace ℝ β) (a : α) :
@@ -148,7 +131,7 @@ variable {μ ω : Type*} [Fintype μ] [DecidableEq μ] [Fintype ω] [DecidableEq
 theorem tensIdL_apply (R : EuclideanSpace ℝ μ →L[ℝ] EuclideanSpace ℝ μ)
     (y : EuclideanSpace ℝ (μ × ω)) (q : μ × ω) :
     tensIdL R y q = R (ErrorEst.col q.2 y) q.1 := by
-  rw [tensIdL, matCLM_apply, ErrorEst.clm_apply_eq_sum R, Fintype.sum_prod_type]
+  rw [tensIdL, matCLM_apply, Heat.clm_apply_eq_sum R, Fintype.sum_prod_type]
   refine sum_congr rfl fun a _ => ?_
   simp only [Matrix.of_apply, ErrorEst.col, PiLp.toLp_apply]
   rw [sum_eq_single q.2]
@@ -210,30 +193,7 @@ theorem adjoint_tensIdL_tensM {n : ℕ} {μ : Type} [Fintype μ] [DecidableEq μ
   · intro c _ hc; simp [hc]
   · intro h; exact absurd (mem_univ _) h
 
-/-! ### `F ⊗ G` and the split -/
-
-section Kron
-
-variable {α β γ δ : Type*} [Fintype α] [DecidableEq α] [Fintype β] [Fintype γ] [DecidableEq γ]
-  [Fintype δ]
-
-/-- `‖(F ⊗ G) y‖ ≤ ‖F‖ ‖G‖ ‖y‖`. -/
-theorem norm_kron_le (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β)
-    (G : EuclideanSpace ℝ γ →L[ℝ] EuclideanSpace ℝ δ) (y : EuclideanSpace ℝ (α × γ)) :
-    ‖kron F G y‖ ≤ ‖F‖ * ‖G‖ * ‖y‖ := by
-  have h := ErrorEst.norm_kron_sq_le_left F G y
-  have h2 : ∑ c, ‖F (ErrorEst.col c y)‖ ^ 2 ≤ ‖F‖ ^ 2 * ‖y‖ ^ 2 := by
-    rw [ErrorEst.norm_sq_prod' y, mul_sum]
-    exact sum_le_sum fun c _ => by
-      rw [← mul_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (F.le_opNorm _) 2
-  have h3 : ‖kron F G y‖ ^ 2 ≤ (‖F‖ * ‖G‖ * ‖y‖) ^ 2 := by
-    calc ‖kron F G y‖ ^ 2 ≤ ‖G‖ ^ 2 * (‖F‖ ^ 2 * ‖y‖ ^ 2) :=
-          h.trans (mul_le_mul_of_nonneg_left h2 (sq_nonneg _))
-      _ = (‖F‖ * ‖G‖ * ‖y‖) ^ 2 := by ring
-  exact (pow_le_pow_iff_left₀ (norm_nonneg _)
-    (mul_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (norm_nonneg _)) two_ne_zero).1 h3
-
-end Kron
+/-! ### The split -/
 
 /-- `splitT` is an isometry. -/
 theorem norm_splitT {n a b : ℕ} (x : VT n (a + b)) : ‖splitT x‖ = ‖x‖ := by

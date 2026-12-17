@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.ThirdCover
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Matrix
 
 /-!
 # The moment vector of (iii) and its synthesis (§4.6, hypothesis (iii))
@@ -24,31 +25,6 @@ namespace CommunicationComplexity.SubpolyRank.Construct.Third
 
 open Finset Heat
 open scoped InnerProductSpace
-
-/-! ### Matrices and adjoints -/
-
-section Linear
-
-variable {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β]
-
-theorem matCLM_apply (M : Matrix β α ℝ) (v : EuclideanSpace ℝ α) (q : β) :
-    matCLM M v q = ∑ j, M q j * v j := by
-  simp [matCLM, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct]
-
-theorem ent_matCLM (M : Matrix β α ℝ) (q : β) (a : α) : ent (matCLM M) q a = M q a := by
-  simp [ent, matCLM, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct, Pi.single_apply]
-
-/-- `(F^* w)_a = ∑_q F_{q a} w_q`. -/
-theorem adjoint_apply_ent (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β)
-    (w : EuclideanSpace ℝ β) (a : α) :
-    ContinuousLinearMap.adjoint F w a = ∑ q, ent F q a * w q := by
-  have h := ContinuousLinearMap.adjoint_inner_right F (EuclideanSpace.single a 1) w
-  rw [EuclideanSpace.inner_single_left, map_one, one_mul] at h
-  rw [h]
-  simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial, ent]
-  exact sum_congr rfl fun q _ => by ring
-
-end Linear
 
 variable {τ : Type} [Fintype τ] [DecidableEq τ]
 
@@ -96,21 +72,6 @@ theorem synthEntry_none (β : ℝ) {s : ℕ} (ν : τ → ℕ) (κ : Fin s → F
     ring
   · rfl
 
-/-- `𝒜_s^*(m ⊗ 1^{⊗s})` at `κ`. -/
-theorem anaM_adjoint_one (S : Finset τ) (b : ℕ) (β : ℝ) (s : ℕ)
-    (m : EuclideanSpace ℝ (Mon gr S b)) (κ : Fin s → Fin (nB gr base g)) :
-    ContinuousLinearMap.adjoint (anaM gr base g S b β s) (tensM m (oneT (nB gr base g) s)) κ =
-      ∑ ν : Mon gr S b, synthEntry gr base g β ν.1 (fun _ => none) κ * m ν := by
-  rw [adjoint_apply_ent]
-  have hone : ∀ q : Fin s → Option (Fin (nB gr base g)),
-      oneT (nB gr base g) s q = if q = (fun _ => none) then 1 else 0 := fun q => by simp [oneT]
-  simp only [anaM, ent_matCLM, Matrix.of_apply, tensM, hone]
-  rw [Fintype.sum_prod_type]
-  refine sum_congr rfl fun ν _ => ?_
-  simp only [mul_ite, mul_one, mul_zero]
-  rw [sum_ite_eq']
-  simp
-
 /-- The moment vector of a coefficient function: `(P_ν / β^{|ν|})_ν` over `ν ∈ Mon gr S b`. -/
 noncomputable def momV (S : Finset τ) (b : ℕ) (β : ℝ) (P : (τ → ℕ) → ℝ) :
     EuclideanSpace ℝ (Mon gr S b) :=
@@ -124,7 +85,7 @@ theorem anaM_adjoint_momV (S : Finset τ) (b : ℕ) {β : ℝ} (hβ : β ≠ 0) 
         (tensM (momV gr S b β P) (oneT (nB gr base g) s)) =
       tensT gr base g P s := by
   ext κ
-  rw [anaM_adjoint_one, tensT_apply]
+  rw [adjoint_anaM_one, tensT_apply]
   simp only [synthEntry_none]
   unfold Xt
   set Λ := ∑ k, bmon gr base g (κ k) with hΛ
@@ -269,7 +230,7 @@ theorem sum_sq_sqC_le (T S₁ : Finset (τ → ℕ)) (W wh : (τ → ℕ) → �
       have hle := mem_boxF.1 hν
       have hd : mdeg Λ = mdeg ν + mdeg (Λ - ν) := by
         rw [mdeg_sub hle]
-        have := mdeg_le_of_le hle
+        have := mdeg_mono hle
         omega
       have e1 := hW ν
       have e2 := hW (Λ - ν)

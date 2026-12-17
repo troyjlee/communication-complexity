@@ -1,5 +1,4 @@
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.FockModel
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.ProductRule
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Common
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
@@ -7,7 +6,8 @@ import Mathlib.Analysis.Calculus.FDeriv.WithLp
 # The time derivative of `X = f²`
 
 The calculus behind (3.6) (Luo, §3.3, lines 336–344 of the source): `Z_s(t) = e^{-tA_s} T_s` has
-`Ż_s = -A_s Z_s` (`hasDerivAt_heatZ`, from Mathlib's `hasDerivAt_exp_smul_const'`), so
+`Ż_s = -A_s Z_s` (`hasDerivAt_heatZ` of `Heat/Common.lean`, from Mathlib's
+`hasDerivAt_exp_smul_const'`), so
 `f(t) = ∑_{s=1}^{D} ζ^{s/2}/s! ⟨Z_s(t), g^{⊗s}⟩` has derivative
 `ḟ = ∑_s ζ^{s/2}/s! ⟨-A_s Z_s(t), g^{⊗s}⟩` (`fDot`, `hasPolDeriv_fFock`), and `X = f²` has
 derivative `ḟ f + f ḟ` (`hasPolDeriv_xFock`). Polynomials carry no topology here, so derivatives
@@ -63,17 +63,6 @@ theorem hasPolDeriv_ev {s : ℕ} {Z : ℝ → VT n s} {Z' : VT n s} {t : ℝ} (h
 section Flow
 
 variable {μ : ℕ → Type} [∀ u, Fintype (μ u)]
-
-/-- `Ż_s = -A_s Z_s`. -/
-theorem hasDerivAt_heatZ (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (T : ∀ s, VT n s)
-    (s : ℕ) (t : ℝ) :
-    HasDerivAt (fun x => heatZ E Φ T s x) (-(heatOp E Φ s (heatZ E Φ T s t))) t := by
-  have h1 := hasDerivAt_exp_smul_const' (𝕂 := ℝ) (-heatOp E Φ s) t
-  have h2 := h1.clm_apply (hasDerivAt_const t (T s))
-  have e : ∀ x : ℝ, -(x • heatOp E Φ s) = x • -heatOp E Φ s := fun x => (smul_neg x _).symm
-  simp only [heatZ, e]
-  convert h2 using 1
-  simp
 
 /-- `ḟ = ∑_s ζ^{s/2}/s! ⟨-A_s Z_s, g^{⊗s}⟩`. -/
 noncomputable def fDot (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (T : ∀ s, VT n s)

@@ -36,7 +36,7 @@ theorem dampedAlgebra : DampedAlgebra := by
            unit_mul := Damped.dc_unit gr base g
            comm := Damped.dc_comm gr base g
            assoc := Damped.dc_assoc gr base g
-           ideal := Damped.dc_ideal gr base g
+           ideal := dc_ideal gr base g
            norm_mul_le := Damped.dc_norm_mul_le gr base g }, rfl⟩
 
 end CommunicationComplexity.SubpolyRank.Construct

@@ -69,37 +69,6 @@ theorem pushLp_injective_sigma (E : ℕ) {μ : ℕ → Type} (u' : Fin (2 * dD E
 
 /-! ### The adjoint of `𝓑` on degree-zero vectors -/
 
-/-- `∂_ι p` at the zero monomial is the Fock pairing `⟨g^ι, p⟩`. -/
-theorem fock_gw : ∀ {h : ℕ} (ι : Fin h → Fin n) (p : Pol n), fock (gw ι) p = (dw ι p).coeff 0
-  | 0, ι, p => by
-    have : gw ι = 1 := by simp [gw]
-    rw [this, fock_one_left, dw_zero]
-  | h + 1, ι, p => by
-    rw [← Fin.cons_self_tail ι, gw_cons, fock_X_mul, fock_gw, dw_cons, dw_pderiv]
-
-theorem fock_monomial_right (p : Pol n) (β : Fin n →₀ ℕ) :
-    fock p (MvPolynomial.monomial β 1) = (mfact β : ℝ) * p.coeff β := by
-  classical
-  rw [fock_eq_right (s := {β}) (MvPolynomial.support_monomial_subset), sum_singleton,
-    MvPolynomial.coeff_monomial]
-  simp
-
-/-- The adjoint identity of the normalized coordinates: `⟪[p], x⟫ = ⟨p, x̃⟩_Fock` for every
-polynomial `p`. The coordinates keep only the monomials of degree at most `2D`, so they are an
-isometry only on polynomials of degree at most `2D` (`Initial.norm_embH_sq`); for example, at
-`E = 1` the monomial `X^41` maps to zero. -/
-theorem inner_embH_left (E : ℕ) (p : Pol n) (x : EuclideanSpace ℝ (HIdx E n)) :
-    ⟪embH E p, x⟫_ℝ = fock p (unembH E x) := by
-  simp only [unembH, fock_sum_right, fock_smul_right, fock_monomial_right, PiLp.inner_apply,
-    RCLike.inner_apply, conj_trivial, embH]
-  refine sum_congr rfl fun α _ => ?_
-  have hpos := mfact_pos α.1
-  have hs : √(mfact α.1 : ℝ) ^ 2 = mfact α.1 := Real.sq_sqrt hpos.le
-  have hs0 : √(mfact α.1 : ℝ) ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
-  have key : ∀ y a c : ℝ, a ≠ 0 → y * (a * c) = y / a * (a ^ 2 * c) := by
-    intro y a c ha; field_simp
-  rw [key _ _ _ hs0, hs]
-
 /-- `(F^* w)_ι = ∑_q F_{q ι} w_q`. -/
 theorem adjoint_apply_eq {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β]
     (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β) (w : EuclideanSpace ℝ β) (a : α) :
@@ -302,13 +271,6 @@ theorem small_of_exp {y : ℝ} (hy : 1 ≤ y) {C : ℝ} (hC : C ≤ y) {a b K : 
         rw [pow_succ]; nlinarith [pow_pos hy0 a]
     _ = (y ^ K)⁻¹ := by
         rw [pow_add y (a + 1) K, mul_inv, ← mul_assoc, mul_inv_cancel₀ (by positivity), one_mul]
-
-/-- `∑_{u' < N} F(u' + 1) = ∑_{s = 1}^{N} F(s)`. -/
-theorem sum_fin_succ_eq_Icc {M : Type*} [AddCommMonoid M] (N : ℕ) (F : ℕ → M) :
-    ∑ u' : Fin N, F (u' + 1) = ∑ s ∈ Icc 1 N, F s := by
-  rw [Fin.sum_univ_eq_sum_range (fun i => F (i + 1)) N, Finset.range_eq_Ico,
-    Finset.sum_Ico_add' F 0 N 1]
-  rfl
 
 /-- The final arithmetic: `y (y⁴⁴(8y⁵⁰⁰⁰⁰ y^{-10⁷} + 16 y^{100002} y^{-900000}))
 + y (y⁴⁴ y^{-2·10⁶} · 24 y^{100000}) ≤ y^{-700000}` for `y ≥ 24`. -/

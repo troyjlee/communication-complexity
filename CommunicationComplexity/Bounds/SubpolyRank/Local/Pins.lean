@@ -34,8 +34,10 @@ Throughout, Luo's interpolation map `J_{x,a}` is `jmap a z S x`, the library's
 * `TraceIneq` ((6.5), l.1212–1238): `(tr BH)³ ≤ ‖BH‖_*² tr(B √H P √H)`.
 * `LevelBound` (l.1259–1273): the estimate `(f_j - r/Λ)_+³ ≤ f_j f_{j+1} E_π tr(B_{ij} P_x)` at
   one level; `LevelStep : TraceIneq → LevelBound`.
-* `PotDrop` (l.1274–1285): the expected potential after one anchor,
-  `E_π F_i(D'_x) ≤ (47/48) E_p F_i(D)`; `DropStep : LevelBound → PotDrop`.
+* `PotDrop` (l.1274–1285): the expected potential after one anchor never increases, and
+  `E_π F_i(D'_x) ≤ (47/48) E_p F_i(D)` when moreover `4r/Λ ≤ f` and `2·2^{-l} f_l ≤ f` (the
+  cutoff and endpoint conditions of the statement below); `DropStep : LevelBound → PotDrop`. The
+  eligibility probability bound (6.6) follows from it.
 * `CommutatorBound` (l.1179–1190): `E_π (f_y - f_{y'})² ≤ d! L^d ‖X‖²` when
   `f_y - f_{y'} = ⟨X, (w_y - w_{y'})^{⊗d}⟩`.
 * `TensorRep` (l.1169–1177): the scalar coordinates of `J_{x,dh}` are degree-`d` tensor

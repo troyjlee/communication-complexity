@@ -28,3 +28,5 @@ jobs:
         run: lake env lean -DwarningAsError=true papers/Zha26/VerifyHeadlineTheorems.lean
       - name: Check the statements shown in the Song–Zhang reader (papers/SZ26)
         run: lake env lean -DwarningAsError=true papers/SZ26/VerifyHeadlineTheorems.lean
+      - name: Check the statements shown in the Luo reader (papers/Luo26)
+        run: lake env lean -DwarningAsError=true papers/Luo26/VerifyHeadlineTheorems.lean

@@ -1,4 +1,6 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Pins
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Matrix
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Monomial
 
 /-!
 # Hypothesis (ii) on a good cycle: general facts
@@ -9,10 +11,12 @@ General facts used by the proof of `SecondHyp` (Luo §4.6, lines 815–827), in 
 * `R ⊗ I` (`tensIdL`) acts column by column (`tensIdL_apply`), so it has norm at most `‖R‖`
   (`norm_tensIdL_apply_le`) and kills `m ⊗ e` when `R` kills `m` (`tensIdL_tensE`).
 * The coordinates `p_ν(z) = √(|ν|!/ν!) z^ν` are homogeneous (`pmon_smul`) and multiply as
-  `p_ν p_μ = mulCoef ν μ · p_{ν+μ}` (`pmon_mul`), with `mulCoef ν μ² ≤ 2^{|ν|+|μ|}`
-  (`mulCoef_sq_le`).
-* The damping `d_l = 8^{-l}/(1+l)` is positive and at most `8^{-l}`.
-* Membership in `monSet` (`mem_monSet_iff`, `mem_monSet_of`), additivity of degree and grade.
+  `p_ν p_μ = mulCoef ν μ · p_{ν+μ}` (`pmon_mul`), both in `Construct/Common/Monomial.lean`, with
+  `mulCoef ν μ² ≤ 2^{|ν|+|μ|}` (`mulCoef_sq_le`).
+* The damping `d_l = 8^{-l}/(1+l)` is at most `8^{-l}` (it is positive by `damp_pos`, in
+  `Construct/Common/Monomial.lean`).
+* Membership in `monSet` (`mem_monSet_iff`; `mem_monSet_of` and the additivity of degree and grade
+  are in `Construct/Common/Monomial.lean`).
 * `ext0 w ν`: the coefficient of the monomial `ν` in `w`, zero if `ν` is not an index of `w`
   (the zero extension of line 526, as a function of the monomial). A vector in the span of
   evaluations is a combination of them (`exists_eq_sum_evalV`), so its coefficients are the same
@@ -27,16 +31,6 @@ open scoped InnerProductSpace
 variable {τ : Type} [Fintype τ] [DecidableEq τ]
 
 /-! ### Matrices and `R ⊗ I` -/
-
-theorem matCLM_apply {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β]
-    (M : Matrix β α ℝ) (x : EuclideanSpace ℝ α) (b : β) :
-    matCLM M x b = ∑ a, M b a * x a := rfl
-
-theorem apply_eq_sum_ent {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β]
-    (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β) (x : EuclideanSpace ℝ α) (b : β) :
-    F x b = ∑ a, ent F b a * x a := by
-  conv_lhs => rw [← (EuclideanSpace.basisFun α ℝ).sum_repr x]
-  simp [map_sum, ent, mul_comm]
 
 /-- The column of `y ∈ ℝ^{μ × ω}` at `o ∈ ω`. -/
 noncomputable def col {μ ω : Type*} (y : EuclideanSpace ℝ (μ × ω)) (o : ω) :
@@ -56,7 +50,7 @@ variable {μ ω : Type*} [Fintype μ] [DecidableEq μ] [Fintype ω] [DecidableEq
 theorem tensIdL_apply (R : EuclideanSpace ℝ μ →L[ℝ] EuclideanSpace ℝ μ)
     (y : EuclideanSpace ℝ (μ × ω)) (q : μ × ω) :
     tensIdL R y q = R (col y q.2) q.1 := by
-  rw [apply_eq_sum_ent R]
+  rw [Heat.clm_apply_eq_sum R]
   unfold tensIdL
   rw [matCLM_apply, Fintype.sum_prod_type]
   refine sum_congr rfl fun ν _ => ?_
@@ -95,14 +89,6 @@ end TensIdL
 
 /-! ### Degree, grade and the monomial sets -/
 
-omit [DecidableEq τ] in
-theorem mdeg_add (ν μ : τ → ℕ) : mdeg (ν + μ) = mdeg ν + mdeg μ := by
-  simp [mdeg, sum_add_distrib]
-
-omit [DecidableEq τ] in
-theorem mgrade_add (gr ν μ : τ → ℕ) : mgrade gr (ν + μ) = mgrade gr ν + mgrade gr μ := by
-  simp [mgrade, mul_add, sum_add_distrib]
-
 theorem mem_monSet_iff {gr : τ → ℕ} {S : Finset τ} {b : ℕ} {ν : τ → ℕ} :
     ν ∈ monSet gr S b ↔
       (∀ i, i ∉ S → ν i = 0) ∧ (∀ i, ν i ≤ b) ∧ 0 < mdeg ν ∧ mgrade gr ν ≤ b := by
@@ -131,23 +117,6 @@ theorem le_mgrade {gr : τ → ℕ} (hgr : ∀ v, 1 ≤ gr v) (ν : τ → ℕ) 
     _ ≤ mgrade gr ν :=
       single_le_sum (f := fun j => gr j * ν j) (fun _ _ => Nat.zero_le _) (mem_univ i)
 
-/-- With grades at least one, the box condition of `monSet` follows from the grade bound. -/
-theorem mem_monSet_of {gr : τ → ℕ} (hgr : ∀ v, 1 ≤ gr v) {S : Finset τ} {b : ℕ}
-    {ν : τ → ℕ} (h1 : ∀ i, i ∉ S → ν i = 0) (h2 : 0 < mdeg ν) (h3 : mgrade gr ν ≤ b) :
-    ν ∈ monSet gr S b :=
-  mem_monSet_iff.mpr ⟨h1, fun i => (le_mgrade hgr ν i).trans h3, h2, h3⟩
-
-theorem monSet_mono {gr : τ → ℕ} {S S' : Finset τ} {b b' : ℕ} (hS : S ⊆ S') (hb : b ≤ b') :
-    monSet gr S b ⊆ monSet gr S' b' := by
-  intro ν hν
-  obtain ⟨h1, h2, h3, h4⟩ := mem_monSet_iff.mp hν
-  exact mem_monSet_iff.mpr ⟨fun i hi => h1 i fun h => hi (hS h), fun i => (h2 i).trans hb, h3,
-    h4.trans hb⟩
-
-theorem mdeg_pos_of_mem {gr : τ → ℕ} {S : Finset τ} {b : ℕ} {ν : τ → ℕ}
-    (h : ν ∈ monSet gr S b) : 0 < mdeg ν :=
-  (mem_monSet_iff.mp h).2.2.1
-
 theorem mgrade_le_of_support {gr : τ → ℕ} {S : Finset τ} {B : ℕ} (hS : ∀ v ∈ S, gr v ≤ B)
     {ν : τ → ℕ} (h : ∀ i, i ∉ S → ν i = 0) : mgrade gr ν ≤ B * mdeg ν := by
   unfold mgrade mdeg
@@ -160,64 +129,14 @@ theorem mgrade_le_of_support {gr : τ → ℕ} {S : Finset τ} {B : ℕ} (hS : �
 /-! ### The coordinates `p_ν` -/
 
 omit [DecidableEq τ] in
-theorem mfact_pos (ν : τ → ℕ) : 0 < mfact ν :=
-  prod_pos fun _ _ => Nat.factorial_pos _
-
-omit [DecidableEq τ] in
 theorem pmon_zero (z : EuclideanSpace ℝ τ) : pmon (0 : τ → ℕ) z = 1 := by
   simp [pmon, mdeg, mfact]
-
-omit [DecidableEq τ] in
-/-- `p_ν(c z) = c^{|ν|} p_ν(z)`. -/
-theorem pmon_smul (ν : τ → ℕ) (c : ℝ) (z : EuclideanSpace ℝ τ) :
-    pmon ν (c • z) = c ^ mdeg ν * pmon ν z := by
-  unfold pmon mdeg
-  simp only [PiLp.smul_apply, smul_eq_mul, mul_pow, prod_mul_distrib, prod_pow_eq_pow_sum]
-  ring
-
-omit [DecidableEq τ] in
-/-- `p_ν p_μ = mulCoef ν μ · p_{ν+μ}`. -/
-theorem pmon_mul (ν μ : τ → ℕ) (z : EuclideanSpace ℝ τ) :
-    pmon ν z * pmon μ z = mulCoef ν μ * pmon (ν + μ) z := by
-  unfold pmon mulCoef
-  have hprod : ∏ i, z i ^ (ν + μ) i = (∏ i, z i ^ ν i) * ∏ i, z i ^ μ i := by
-    rw [← prod_mul_distrib]
-    simp [pow_add]
-  rw [hprod]
-  have hfν : (0 : ℝ) < mfact ν := by exact_mod_cast mfact_pos ν
-  have hfμ : (0 : ℝ) < mfact μ := by exact_mod_cast mfact_pos μ
-  have hfνμ : (0 : ℝ) < mfact (ν + μ) := by exact_mod_cast mfact_pos (ν + μ)
-  have hdν : (0 : ℝ) < (mdeg ν).factorial := by exact_mod_cast Nat.factorial_pos _
-  have hdμ : (0 : ℝ) < (mdeg μ).factorial := by exact_mod_cast Nat.factorial_pos _
-  have hdνμ : (0 : ℝ) < (mdeg (ν + μ)).factorial := by exact_mod_cast Nat.factorial_pos _
-  have key : Real.sqrt ((mdeg ν).factorial / mfact ν) * Real.sqrt ((mdeg μ).factorial / mfact μ) =
-      Real.sqrt ((mdeg ν).factorial * (mdeg μ).factorial * mfact (ν + μ) /
-        (mfact ν * mfact μ * (mdeg (ν + μ)).factorial)) *
-      Real.sqrt ((mdeg (ν + μ)).factorial / mfact (ν + μ)) := by
-    rw [← Real.sqrt_mul (by positivity), ← Real.sqrt_mul (by positivity)]
-    congr 1
-    field_simp
-  calc _ = (Real.sqrt ((mdeg ν).factorial / mfact ν) * Real.sqrt ((mdeg μ).factorial / mfact μ)) *
-          ((∏ i, z i ^ ν i) * ∏ i, z i ^ μ i) := by ring
-    _ = _ := by rw [key]; ring
-
-omit [DecidableEq τ] in
-theorem mulCoef_nonneg (ν μ : τ → ℕ) : 0 ≤ mulCoef ν μ := Real.sqrt_nonneg _
 
 /-- `(a + b)! ≤ 2^{a+b} a! b!`. -/
 theorem factorial_add_le (a b : ℕ) :
     (a + b).factorial ≤ 2 ^ (a + b) * (a.factorial * b.factorial) := by
   rw [← Nat.add_choose_mul_factorial_mul_factorial a b, mul_assoc]
   exact Nat.mul_le_mul_right _ (Nat.choose_le_two_pow _ _)
-
-omit [DecidableEq τ] in
-theorem mfact_add_le (ν μ : τ → ℕ) :
-    mfact (ν + μ) ≤ 2 ^ mdeg (ν + μ) * (mfact ν * mfact μ) := by
-  unfold mfact mdeg
-  calc ∏ i, ((ν + μ) i).factorial ≤ ∏ i, 2 ^ (ν + μ) i * ((ν i).factorial * (μ i).factorial) :=
-        prod_le_prod fun i _ => factorial_add_le (ν i) (μ i)
-    _ = 2 ^ (∑ i, (ν + μ) i) * ((∏ i, (ν i).factorial) * ∏ i, (μ i).factorial) := by
-        rw [prod_mul_distrib, prod_pow_eq_pow_sum, prod_mul_distrib]
 
 omit [DecidableEq τ] in
 /-- `mulCoef ν μ² ≤ 2^{|ν+μ|}`. -/
@@ -241,10 +160,6 @@ theorem mulCoef_sq_le (ν μ : τ → ℕ) : mulCoef ν μ ^ 2 ≤ 2 ^ mdeg (ν 
   exact_mod_cast h3
 
 /-! ### The damping and the moment weight -/
-
-theorem damp_pos (l : ℕ) : 0 < damp l := by
-  unfold damp
-  positivity
 
 theorem damp_le (l : ℕ) : damp l ≤ ((8 : ℝ) ^ l)⁻¹ := by
   unfold damp

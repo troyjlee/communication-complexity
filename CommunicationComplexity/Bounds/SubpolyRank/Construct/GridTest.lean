@@ -1,6 +1,7 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Pins
 import CommunicationComplexity.Bounds.SubpolyRank.Heat.InitialPersistent
 import CommunicationComplexity.Bounds.SubpolyRank.Heat.ErrorNorm
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Matrix
 
 /-!
 # The test of (iv) as a bilinear contraction
@@ -75,22 +76,6 @@ theorem kronCLM_apply (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β
     (G : EuclideanSpace ℝ γ →L[ℝ] EuclideanSpace ℝ δ) (y : EuclideanSpace ℝ (α × γ)) :
     kronCLM F G y = kron F G y := rfl
 
-/-- `‖(F ⊗ G) y‖ ≤ ‖F‖ ‖G‖ ‖y‖`. -/
-theorem norm_kron_le (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β)
-    (G : EuclideanSpace ℝ γ →L[ℝ] EuclideanSpace ℝ δ) (y : EuclideanSpace ℝ (α × γ)) :
-    ‖kron F G y‖ ≤ ‖F‖ * ‖G‖ * ‖y‖ := by
-  have h2 : ∑ c, ‖F (ErrorEst.col c y)‖ ^ 2 ≤ ‖F‖ ^ 2 * ‖y‖ ^ 2 := by
-    rw [ErrorEst.norm_sq_prod' y, Finset.mul_sum]
-    refine Finset.sum_le_sum fun c _ => ?_
-    rw [← mul_pow]
-    exact pow_le_pow_left₀ (norm_nonneg _) (F.le_opNorm _) 2
-  have h3 : ‖kron F G y‖ ^ 2 ≤ (‖F‖ * ‖G‖ * ‖y‖) ^ 2 :=
-    calc ‖kron F G y‖ ^ 2 ≤ ‖G‖ ^ 2 * ∑ c, ‖F (ErrorEst.col c y)‖ ^ 2 :=
-          ErrorEst.norm_kron_sq_le_left F G y
-      _ ≤ ‖G‖ ^ 2 * (‖F‖ ^ 2 * ‖y‖ ^ 2) := mul_le_mul_of_nonneg_left h2 (by positivity)
-      _ = (‖F‖ * ‖G‖ * ‖y‖) ^ 2 := by ring
-  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp h3
-
 /-- `‖F ⊗ G‖ ≤ ‖F‖ ‖G‖`. -/
 theorem norm_kronCLM_le (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β)
     (G : EuclideanSpace ℝ γ →L[ℝ] EuclideanSpace ℝ δ) : ‖kronCLM F G‖ ≤ ‖F‖ * ‖G‖ :=
@@ -101,8 +86,8 @@ theorem kron_tens2 (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β)
     (G : EuclideanSpace ℝ γ →L[ℝ] EuclideanSpace ℝ δ) (x : EuclideanSpace ℝ α)
     (y : EuclideanSpace ℝ γ) : kron F G (tens2 x y) = tens2 (F x) (G y) := by
   ext q
-  rw [ErrorEst.kron_apply, tens2_apply, ErrorEst.clm_apply_eq_sum F x q.1,
-    ErrorEst.clm_apply_eq_sum G y q.2, Finset.sum_mul_sum, Fintype.sum_prod_type]
+  rw [ErrorEst.kron_apply, tens2_apply, Heat.clm_apply_eq_sum F x q.1,
+    Heat.clm_apply_eq_sum G y q.2, Finset.sum_mul_sum, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun c _ => ?_
   rw [tens2_apply]
   ring
@@ -145,7 +130,7 @@ theorem testFun_eq
     (W : EuclideanSpace ℝ ((Fin (a + s') → Fin n) × (Fin (b + l') → Fin n)))
     (q : ν × ((Fin s' → Fin n) × (Fin l' → Fin n))) :
     testFun K W q = K (sliceW q.2 W) q.1 := by
-  rw [testFun_apply, Initial.apply_eq_sum_ent K]
+  rw [testFun_apply, Heat.clm_apply_eq_sum K]
   rfl
 
 /-- The slices partition the entries of `W`: `∑_r ‖W_r‖² = ‖W‖²`. -/

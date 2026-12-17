@@ -107,7 +107,7 @@ theorem lam_nonneg' (E u : ℕ) : 0 ≤ lam E u := by
 theorem lam_le {E : ℕ} (hE : 1 ≤ E) (u : ℕ) : lam E u ≤ lL E ^ 5 := by
   rw [lam, pow_succ]
   refine mul_le_mul_of_nonneg_left ?_ (by unfold lL rR; positivity)
-  rw [Initial.lL_eq]
+  rw [Heat.lL_eq]
   refine pow_le_pow_right₀ (Initial.one_le_dD hE) ?_
   have h1 : 40 * (2 * dD E - u) ≤ 80 * dD E := by omega
   have h2 : 80 * dD E ≤ 10 ^ 6 * dD E := Nat.mul_le_mul_right _ (by norm_num)

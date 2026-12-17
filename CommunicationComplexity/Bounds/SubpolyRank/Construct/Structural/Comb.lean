@@ -1,13 +1,15 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Structural.Basic
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Monomial
 
 /-!
 # Monomials, coefficients and Vandermonde's identity
 
 The combinatorics behind the norm bounds of §4.3 (Luo, lines 586–593, 629–632 and (4.5)).
 
-* Degrees, grades and the sets `monSet`: `mdeg_add`, `mdeg_sub`, `mem_monSet_iff`, and
-  `mem_monSet_of_le` (a positive-degree divisor of a monomial of `monSet gr S b` lies in
-  `monSet gr S' b'` for `S ⊆ S'`, `b ≤ b'`; this is why grades "cannot decrease", line 586).
+* The sets `monSet`: `mem_monSet_iff`, and `mem_monSet_of_le` (a positive-degree divisor of a
+  monomial of `monSet gr S b` lies in `monSet gr S' b'` for `S ⊆ S'`, `b ≤ b'`; this is why grades
+  "cannot decrease", line 586). Degrees and grades (`mdeg_add`, `mdeg_sub`) are in
+  `Construct/Common/Monomial.lean`.
 * **Vandermonde's identity for monomials** (`sum_box_choose`): for `K : τ → ℕ`,
   `∑_{P ≤ K, |P| = j} ∏_i binom(K_i, P_i) = binom(|K|, j)`, from the coefficients of
   `∏_i (1 + X)^{K_i} = (1 + X)^{|K|}`.
@@ -28,14 +30,6 @@ variable {τ : Type} [Fintype τ]
 
 /-! ### Degrees, grades and `monSet` -/
 
-theorem mdeg_add (ν μ : τ → ℕ) : mdeg (ν + μ) = mdeg ν + mdeg μ := by
-  simp [mdeg, sum_add_distrib]
-
-@[simp] theorem mdeg_zero : mdeg (0 : τ → ℕ) = 0 := by simp [mdeg]
-
-theorem mdeg_mono {ν μ : τ → ℕ} (h : ν ≤ μ) : mdeg ν ≤ mdeg μ :=
-  sum_le_sum fun i _ => h i
-
 omit [Fintype τ] in
 theorem sub_add_of_le {ν μ : τ → ℕ} (h : ν ≤ μ) : μ - ν + ν = μ := by
   funext i; simp [Nat.sub_add_cancel (h i)]
@@ -52,22 +46,6 @@ omit [Fintype τ] in
 theorem sub_sub_of_le {ν μ : τ → ℕ} (h : ν ≤ μ) : μ - (μ - ν) = ν := by
   funext i; simp [Nat.sub_sub_self (h i)]
 
-theorem mdeg_sub {ν μ : τ → ℕ} (h : ν ≤ μ) : mdeg (μ - ν) = mdeg μ - mdeg ν := by
-  have := mdeg_add (μ - ν) ν
-  rw [sub_add_of_le h] at this
-  omega
-
-theorem mgrade_mono (gr : τ → ℕ) {ν μ : τ → ℕ} (h : ν ≤ μ) : mgrade gr ν ≤ mgrade gr μ :=
-  sum_le_sum fun i _ => Nat.mul_le_mul_left _ (h i)
-
-theorem mdeg_sum {ι : Type*} (s : Finset ι) (f : ι → τ → ℕ) :
-    mdeg (∑ k ∈ s, f k) = ∑ k ∈ s, mdeg (f k) := by
-  simp only [mdeg, Finset.sum_apply]
-  exact sum_comm
-
-theorem mfact_pos (ν : τ → ℕ) : 0 < mfact ν :=
-  prod_pos fun _ _ => Nat.factorial_pos _
-
 section Dec
 
 variable [DecidableEq τ]
@@ -83,10 +61,6 @@ theorem mem_monSet_iff {gr : τ → ℕ} {S : Finset τ} {b : ℕ} {ν : τ → 
 theorem eq_zero_of_mem_monSet {gr : τ → ℕ} {S : Finset τ} {b : ℕ} {ν : τ → ℕ}
     (h : ν ∈ monSet gr S b) {i : τ} (hi : i ∉ S) : ν i = 0 :=
   ((mem_monSet_iff.1 h).1 i).2 hi
-
-theorem pos_mdeg_of_mem_monSet {gr : τ → ℕ} {S : Finset τ} {b : ℕ} {ν : τ → ℕ}
-    (h : ν ∈ monSet gr S b) : 0 < mdeg ν :=
-  (mem_monSet_iff.1 h).2.1
 
 /-- A positive-degree divisor of a monomial of `monSet gr S b` lies in `monSet gr S' b'` for
 `S ⊆ S'`, `b ≤ b'`. -/
@@ -175,19 +149,8 @@ end Dec
 
 /-! ### The coefficients -/
 
-theorem mulCoef_nonneg (ν μ : τ → ℕ) : 0 ≤ mulCoef ν μ := Real.sqrt_nonneg _
-
 theorem splitCoef_nonneg {s : ℕ} (ν : τ → ℕ) (κ : Fin s → τ → ℕ) : 0 ≤ splitCoef ν κ :=
   Real.sqrt_nonneg _
-
-@[simp] theorem mfact_zero : mfact (0 : τ → ℕ) = 1 := by simp [mfact]
-
-@[simp] theorem mulCoef_zero_right (ν : τ → ℕ) : mulCoef ν 0 = 1 := by
-  have h1 : ((mdeg ν).factorial : ℝ) ≠ 0 := by positivity
-  have h2 : (mfact ν : ℝ) ≠ 0 := by have := mfact_pos ν; positivity
-  rw [mulCoef, add_zero, mdeg_zero, mfact_zero]
-  simp only [Nat.factorial_zero, Nat.cast_one, mul_one]
-  rw [Real.sqrt_eq_one, div_eq_one_iff_eq (mul_ne_zero h2 h1), mul_comm]
 
 /-- `mulCoef P (K - P)² · binom(|K|, |P|) = ∏_i binom(K_i, P_i)` for `P ≤ K`. -/
 theorem mulCoef_sq_mul_choose {P K : τ → ℕ} (h : P ≤ K) :
@@ -219,14 +182,6 @@ theorem splitCoef_two_sq {P K : τ → ℕ} (h : P ≤ K) :
   have h5 : (mfact (K - P) : ℝ) ≠ 0 := by have := mfact_pos (K - P); positivity
   rw [e]
   field_simp
-
-/-- `splitCoef ν (ν) = 1` for one slot. -/
-theorem splitCoef_one (ν : τ → ℕ) (κ : Fin 1 → τ → ℕ) (h : κ 0 = ν) : splitCoef ν κ = 1 := by
-  have h1 : ((mdeg ν).factorial : ℝ) ≠ 0 := by positivity
-  have h2 : (mfact ν : ℝ) ≠ 0 := by have := mfact_pos ν; positivity
-  rw [splitCoef, Fin.prod_univ_one, Fin.prod_univ_one, h, Real.sqrt_eq_one,
-    div_eq_one_iff_eq (mul_ne_zero h2 h1)]
-  ring
 
 /-- **Multiplicativity of `splitCoef`** (line 661): splitting into the first `a` and the last `c`
 slots, and then within each group. -/
@@ -262,11 +217,6 @@ theorem splitCoef_comp_perm {s : ℕ} (ν : τ → ℕ) (κ : Fin s → τ → �
     Equiv.prod_comp σ (fun k => (mdeg (κ k)).factorial)]
 
 /-! ### The damping -/
-
-theorem damp_pos (l : ℕ) : 0 < damp l := by
-  unfold damp; positivity
-
-@[simp] theorem damp_zero : damp 0 = 1 := by simp [damp]
 
 /-- `d_k ≤ 16^j d_{k+j}`. -/
 theorem damp_le (k j : ℕ) : damp k ≤ 16 ^ j * damp (k + j) := by

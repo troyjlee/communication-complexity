@@ -40,15 +40,6 @@ theorem base_subset_loc {E : ℕ} {base room : Finset τ} {loc : ℕ → Finset 
   | zero => intro _; rw [h.1]
   | succ e ih => intro he; exact (ih (by omega)).trans (h.2.1 e (by omega))
 
-theorem peu_le (E s : ℕ) : peu E s ≤ pemax E := by
-  unfold peu pemax
-  omega
-
-theorem mw_pos {s : ℕ} (hs : 1 ≤ s) : 0 < mw s := by
-  unfold mw
-  have : (1 : ℝ) ≤ s := by exact_mod_cast hs
-  positivity
-
 theorem sq_eq_one_of {f : ℝ} (h : f = 1 ∨ f = -1) : f ^ 2 = 1 := by
   rcases h with h | h <;> rw [h] <;> norm_num
 
@@ -75,7 +66,7 @@ theorem condIII_qualified {cs : ℝ} (hcs : 0 < cs) (hcs1 : cs ≤ 1 / 100000) {
   set a := ‖wcur x y‖ with ha_def
   set W := wPoly gr base cs r jp (wprev x y) a with hWdef
   have ha0 : 0 < a := lt_of_le_of_lt (by positivity) ha
-  have hR0 : 0 < rR (pE cs r) := rR_pos hE1
+  have hR0 : 0 < rR (pE cs r) := Param.rR_pos hE1
   have hGG : pG cs r (jp + 1) = dD (pE cs r) ^ 10 * pG cs r jp := pG_succ cs r jp
   -- the tensors of the column
   have hT : cycT gr base cs r jp (wprev x y) (wcur x y) =
@@ -120,7 +111,7 @@ theorem condIII_qualified {cs : ℝ} (hcs : 0 < cs) (hcs1 : cs ≤ 1 / 100000) {
     · exact sqC_support S₁ S₂ W hWs hS12 ν hc
   have hS2l : S₂ ⊆ Sl := by
     intro ν hν
-    refine monSet_mono hgr (base_subset_loc hloc _ (peu_le (pE cs r) s)) ?_ hν
+    refine monSet_mono hgr (base_subset_loc hloc _ (peu_le_pemax (pE cs r) s)) ?_ hν
     rw [hGG]
     exact two_mul_le_pbu hE1 (pG cs r jp) s hs2
   have hPl : ∀ ν, P ν ≠ 0 → ν ∈ Sl := fun ν h => hS2l (hPs ν h)

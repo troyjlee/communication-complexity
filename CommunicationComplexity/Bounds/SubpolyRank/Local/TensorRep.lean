@@ -70,13 +70,18 @@ theorem inner_feat_toLp (a : ℝ) (z : P → E) (i : P) (w : P → ℝ) :
 
 variable [InnerProductSpace ℝ E]
 
-/-- The features have the Gaussian kernel: `⟨φ_i, φ_j⟩ = g_a(z_i, z_j)`. -/
+/-- The features have the Gaussian kernel: `⟨φ_i, φ_j⟩ = gaussKernel a (z_i, z_j) =
+exp(-a ‖z_i - z_j‖²)`. In Luo's notation `g_a = exp(-a ‖z - w‖²/2)` this is `g_{2a}`: the library
+parameter `a` is half of Luo's scale. -/
 theorem inner_feat {a : ℝ} (ha : 0 ≤ a) (z : P → E) (i j : P) :
     ⟪feat a z i, feat a z j⟫_ℝ = gaussKernel a (z i) (z j) := by
   rw [feat_def a z j, inner_feat_toLp, ← sum_gaussFeat_mul ha z i j, mulVec, dotProduct]
   exact Finset.sum_congr rfl fun k _ => by rw [gaussFeat_comm a z i k, gaussFeat_comm a z j k]
 
-/-- The interpolation equation in vector form: `⟨φ_i, J_{x,a} u⟩ = g_a(z_i, z_x) (S u)_i`. -/
+/-- The interpolation equation in vector form: `⟨φ_i, interp a z S x u⟩ =
+gaussKernel a (z_i, z_x) (S u)_i`. In Luo's notation this is `⟨φ_i, J_{x,2a} u⟩ =
+g_{2a}(z_i, z_x) (S u)_i` (the library parameter `a` is half of Luo's scale; `tensorRep` passes
+`h/2`). -/
 theorem inner_feat_interp {ι : Type*} [Fintype ι] {a : ℝ} (ha : 0 < a) {z : P → E}
     (hz : Function.Injective z) (S : Matrix P ι ℝ) (x : P) (u : ι → ℝ) (i : P) :
     ⟪feat a z i, WithLp.toLp 2 (interp a z S x *ᵥ u)⟫_ℝ =
@@ -84,8 +89,9 @@ theorem inner_feat_interp {ι : Type*} [Fintype ι] {a : ℝ} (ha : 0 < a) {z : 
   rw [inner_feat_toLp, mulVec_mulVec, gaussFeat_mul_interp ha hz, ← mulVec_mulVec,
     mulVec_diagonal]
 
-/-- The tensor powers of the features at scale `a` have the Gram matrix of scale `d a`:
-`⟨φ_i^{⊗d}, φ_j^{⊗d}⟩ = g_{da}(z_i, z_j)`. -/
+/-- The tensor powers of the features at library parameter `a` have the Gram matrix at
+parameter `d a`: `⟨φ_i^{⊗d}, φ_j^{⊗d}⟩ = gaussKernel (d a) (z_i, z_j)`, which is Luo's
+`g_{2da}(z_i, z_j)`. -/
 theorem inner_tpow_feat {a : ℝ} (ha : 0 ≤ a) (z : P → E) (d : ℕ) (i j : P) :
     ⟪tpow (feat a z i) d, tpow (feat a z j) d⟫_ℝ = gaussGram (d * a) z i j := by
   rw [inner_tpow, inner_feat ha, gaussGram_apply, gaussKernel_nat_mul]

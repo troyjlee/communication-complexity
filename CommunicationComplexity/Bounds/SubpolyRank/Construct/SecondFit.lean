@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.SecondMaps
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Scales
 
 /-!
 # Hypothesis (ii) on a good cycle: the pairing, the bound, the parameters
@@ -179,24 +180,15 @@ theorem norm_split_le (gr : τ → ℕ) (base : Finset τ) (g : ℕ) (S : Finset
 
 /-! ### The parameters -/
 
-theorem pG_succ (cs : ℝ) (r j : ℕ) : pG cs r (j + 1) = dD (pE cs r) ^ 10 * pG cs r j := by
-  unfold pG
-  ring
-
-theorem rR_pos {E : ℕ} (hE : 1 ≤ E) : 0 < rR E := by
-  unfold rR dD
-  have : (0 : ℝ) < ((20 * E : ℕ) : ℝ) := by exact_mod_cast (by omega : 0 < 20 * E)
-  positivity
-
 theorem pt_pos {cs : ℝ} {r : ℕ} (hE : 1 ≤ pE cs r) (j : ℕ) : 0 < pt cs r j := by
   unfold pt pT
-  have := rR_pos hE
+  have := Param.rR_pos hE
   positivity
 
 theorem pt_succ (cs : ℝ) (r j : ℕ) (hE : 1 ≤ pE cs r) :
     pt cs r j = rR (pE cs r) * pt cs r (j + 1) := by
   unfold pt
-  have := rR_pos hE
+  have := Param.rR_pos hE
   rw [pow_succ]
   field_simp
 
@@ -270,7 +262,7 @@ theorem inv_four_pow_le_eta {E : ℕ} (hE : 1 ≤ E) : ((4 : ℝ) ^ nZero E)⁻�
   unfold eta
   have : 0 < lL E ^ 4 := by
     unfold lL
-    have := rR_pos hE
+    have := Param.rR_pos hE
     positivity
   exact inv_anti₀ this (lL_pow_four_le hE)
 
@@ -280,19 +272,5 @@ theorem loc_subset {E : ℕ} {loc : ℕ → Finset τ} (h : ∀ e, e < pemax E �
     ∀ k e, e + k ≤ pemax E → loc e ⊆ loc (e + k)
   | 0, _, _ => subset_rfl
   | k + 1, e, he => (loc_subset h k e (by omega)).trans (h (e + k) (by omega))
-
-/-! ### Support facts for the monomials of `𝒜_1` -/
-
-theorem omon_zero_of_not_mem (gr : τ → ℕ) (base : Finset τ) (g : ℕ)
-    (o : Option (Fin (nB gr base g))) {i : τ} (hi : i ∉ base) : omon gr base g o i = 0 := by
-  cases o with
-  | none => rfl
-  | some k => exact (mem_monSet_iff.mp (bmon_mem gr base g k)).1 i hi
-
-theorem mgrade_omon_le (gr : τ → ℕ) (base : Finset τ) (g : ℕ) (o : Option (Fin (nB gr base g))) :
-    mgrade gr (omon gr base g o) ≤ g := by
-  cases o with
-  | none => simp [omon, mgrade]
-  | some k => exact (mem_monSet_iff.mp (bmon_mem gr base g k)).2.2.2
 
 end CommunicationComplexity.SubpolyRank.Construct.Second

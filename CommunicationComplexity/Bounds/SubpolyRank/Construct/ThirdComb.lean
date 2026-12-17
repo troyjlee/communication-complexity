@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Pins
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Monomial
 import Mathlib.Algebra.Order.Sub.Prod
 
 /-!
@@ -16,7 +17,7 @@ the evaluation of `W² + 2θW` at the base differences ((4.3), line 550).
   coefficients of `Poly.lean` with it.
 * `sqC W`: the coefficients of `W²` in the coordinates `p_ν`
   (`(W²)_Λ = ∑_{ν ≤ Λ} W_ν W_{Λ-ν} mulCoef(ν, Λ-ν)`, from `p_ν p_μ = mulCoef(ν, μ) p_{ν+μ}`,
-  `pmon_mul`).
+  `pmon_mul` of `Construct/Common/Monomial.lean`).
 * `core_identity`: the coefficient of `∏_r p_{l_r}(z_r)` in `(W²)(z_1 + ⋯ + z_s)` is the sum over
   all slotwise splittings `l_r = a_r + b_r` of the products of the coefficients of
   `∏_r p_{a_r}(z_r)` and `∏_r p_{b_r}(z_r)` in `W(z_1 + ⋯ + z_s)`, multiplied slotwise. This is
@@ -31,35 +32,6 @@ open Finset
 open scoped InnerProductSpace
 
 variable {τ : Type} [Fintype τ]
-
-/-! ### Multi-indices -/
-
-theorem mdeg_add (ν μ : τ → ℕ) : mdeg (ν + μ) = mdeg ν + mdeg μ := by
-  simp [mdeg, sum_add_distrib]
-
-theorem mgrade_add (gr ν μ : τ → ℕ) : mgrade gr (ν + μ) = mgrade gr ν + mgrade gr μ := by
-  simp [mgrade, mul_add, sum_add_distrib]
-
-theorem mdeg_zero : mdeg (0 : τ → ℕ) = 0 := by simp [mdeg]
-
-theorem mfact_zero : mfact (0 : τ → ℕ) = 1 := by simp [mfact]
-
-theorem mfact_pos (ν : τ → ℕ) : 0 < mfact ν :=
-  prod_pos fun _ _ => Nat.factorial_pos _
-
-theorem mdeg_sum {ι : Type*} (s : Finset ι) (f : ι → τ → ℕ) :
-    mdeg (∑ r ∈ s, f r) = ∑ r ∈ s, mdeg (f r) := by
-  simp only [mdeg, Finset.sum_apply]
-  exact Finset.sum_comm
-
-theorem mdeg_le_of_le {ν μ : τ → ℕ} (h : ν ≤ μ) : mdeg ν ≤ mdeg μ :=
-  sum_le_sum fun i _ => h i
-
-/-- `mdeg (μ - ν) = mdeg μ - mdeg ν` for `ν ≤ μ`. -/
-theorem mdeg_sub {ν μ : τ → ℕ} (h : ν ≤ μ) : mdeg (μ - ν) = mdeg μ - mdeg ν := by
-  have h1 : mdeg (ν + (μ - ν)) = mdeg μ := by rw [add_tsub_cancel_of_le h]
-  rw [mdeg_add] at h1
-  omega
 
 /-! ### Multi-index binomials and the Vandermonde identity -/
 
@@ -151,32 +123,6 @@ theorem mulCoef_eq (ν μ : τ → ℕ) : mulCoef ν μ = nrm ν * nrm μ / nrm 
   have := hfpos (mdeg μ)
   have := hfpos (mdeg (ν + μ))
   field_simp
-
-theorem mulCoef_zero_right (ν : τ → ℕ) : mulCoef ν 0 = 1 := by
-  rw [mulCoef_eq, add_zero, nrm_zero, mul_one, div_self (nrm_pos ν).ne']
-
-theorem mulCoef_zero_left (ν : τ → ℕ) : mulCoef 0 ν = 1 := by
-  rw [mulCoef_eq, zero_add, nrm_zero, one_mul, div_self (nrm_pos ν).ne']
-
-/-- `p_ν p_μ = mulCoef(ν, μ) p_{ν+μ}`. -/
-theorem pmon_mul (ν μ : τ → ℕ) (z : EuclideanSpace ℝ τ) :
-    pmon ν z * pmon μ z = mulCoef ν μ * pmon (ν + μ) z := by
-  rw [pmon_eq, pmon_eq, pmon_eq, mulCoef_eq]
-  have h3 := nrm_pos (ν + μ)
-  have hz : ∏ i, z i ^ (ν + μ) i = (∏ i, z i ^ ν i) * ∏ i, z i ^ μ i := by
-    rw [← prod_mul_distrib]
-    exact prod_congr rfl fun i _ => by rw [Pi.add_apply, pow_add]
-  rw [hz]
-  field_simp
-
-/-- `(ν + μ)! ≤ 2^{|ν+μ|} ν! μ!`. -/
-theorem mfact_add_le (ν μ : τ → ℕ) : mfact (ν + μ) ≤ 2 ^ mdeg (ν + μ) * (mfact ν * mfact μ) := by
-  unfold mfact mdeg
-  rw [← prod_pow_eq_pow_sum, ← prod_mul_distrib, ← prod_mul_distrib]
-  refine prod_le_prod fun i _ => ?_
-  rw [Pi.add_apply, ← Nat.choose_mul_factorial_mul_factorial (Nat.le_add_right (ν i) (μ i)),
-    Nat.add_sub_cancel_left, mul_assoc]
-  exact Nat.mul_le_mul_right _ (Nat.choose_le_two_pow _ _)
 
 /-- `mulCoef(ν, μ) ≤ 2^{|ν + μ|}`. -/
 theorem mulCoef_le (ν μ : τ → ℕ) : mulCoef ν μ ≤ 2 ^ mdeg (ν + μ) := by

@@ -34,20 +34,6 @@ variable {n : ℕ} {μ : ℕ → Type} [∀ u, Fintype (μ u)]
 
 /-! ### Degrees -/
 
-theorem totalDegree_gw {m : ℕ} (ι : Fin m → Fin n) : (gw ι).totalDegree ≤ m := by
-  unfold gw
-  exact (totalDegree_finsetProd _ _).trans (by simp)
-
-theorem totalDegree_ev {m : ℕ} (Z : VT n m) : (ev Z).totalDegree ≤ m := by
-  unfold ev
-  exact totalDegree_finsetSum_le fun ι _ => (totalDegree_smul_le _ _).trans (totalDegree_gw ι)
-
-theorem totalDegree_fFock (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (T : ∀ s, VT n s)
-    (t : ℝ) : (fFock E Φ T t).totalDegree ≤ dD E := by
-  apply totalDegree_finsetSum_le
-  intro s hs
-  exact (totalDegree_smul_le _ _).trans ((totalDegree_ev _).trans (mem_Icc.mp hs).2)
-
 theorem degLT_fFock (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (T : ∀ s, VT n s) (t : ℝ) :
     DegLT (fFock E Φ T t) (dD E + 1) :=
   degLT_of_totalDegree_le (totalDegree_fFock E Φ T t)

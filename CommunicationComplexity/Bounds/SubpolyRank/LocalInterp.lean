@@ -15,7 +15,8 @@ import CommunicationComplexity.Bounds.SubpolyRank.Local.Cluster
 `localInterpBound : LocalInterpBound` proves Lemma 2.1 as pinned in `Interfaces.lean`, by
 `Local.localInterpBound_of_leaves` from the nine leaves of §6:
 
-* `Local.signBasis` (a ±1 row basis with column coefficients at most one) and `Local.fitBridge`
+* `Local.signBasis` (a sign factorization constructed from a maximum-volume column basis, with
+  coefficients at most one) and `Local.fitBridge`
   (the third claim of (6.2): a fit at the points `p_i` bounds the interpolant at
   `z_i = (p_i, R_i/√r)`);
 * `Local.selection` (choosing the anchors, l.1288–1304);

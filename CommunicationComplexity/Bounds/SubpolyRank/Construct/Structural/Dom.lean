@@ -70,10 +70,6 @@ theorem base_subset_loc {E : ℕ} {loc : ℕ → Finset τ} (h0 : loc 0 = base)
   | 0, _ => h0 ▸ subset_rfl
   | e + 1, he => (base_subset_loc h0 hmono e (by omega)).trans (hmono e (by omega))
 
-theorem pbu_anti {E G a u : ℕ} (h : a ≤ u) : pbu E G u ≤ pbu E G a := by
-  unfold pbu
-  exact Nat.sub_le_sub_left (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h)) _
-
 /-! ### The factorization facts -/
 
 section Facts

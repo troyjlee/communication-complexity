@@ -60,6 +60,13 @@ All names are in the `CommunicationComplexity` namespace.
   every Boolean matrix whose `0/1` form has real rank `r ≥ 1` has a deterministic protocol of
   cost at most `C r^{1/3} log⁷(2r)` and, under every product distribution, a monochromatic
   rectangle of mass at least `exp(−C r^{1/3} log⁷(2r))` (`CubeRootRank.mainBound`).
+- The subpolynomial rank bound (Luo,
+  [2612.02635](https://hexagonmath.org/pdf/2612.02635v1)): one absolute constant `C` such that
+  every Boolean matrix whose `±1` form has real rank `r` has a deterministic protocol of cost at
+  most `H_C(r) = exp(C √(log r · log log r))` and, under every product distribution, a
+  monochromatic rectangle of mass at least `exp(−H_C(r))` (`SubpolyRank.mainBound`). The cost is
+  `o(r^ε)` for every `ε > 0` (`SubpolyRank.detComplexity_le_mul_rpow`). The proof includes
+  Brouwer's fixed-point theorem for closed balls (`Brouwer.exists_fixedPoint_closedBall`).
 - Deterministic communication against the partition number (Göös–Pitassi–Watson):
   `D ≥ Ω̃(log^{1.5} χ)` and `D ≥ Ω̃(log² χ₁)` for explicit families (`Partition.gpwTheorem1`,
   `Partition.gpwTheorem2`), with the Raz–McKenzie simulation theorem
@@ -114,11 +121,13 @@ The library has no `sorry` and no axioms of its own.
 the default build, uses `#guard_msgs` to require that each headline theorem depends on exactly
 `[propext, Classical.choice, Quot.sound]`, so a new axiom or a `sorry` fails the build. CI runs
 the build on every push. It also compiles
-[`papers/Zha26/VerifyHeadlineTheorems.lean`](papers/Zha26/VerifyHeadlineTheorems.lean) and
-[`papers/SZ26/VerifyHeadlineTheorems.lean`](papers/SZ26/VerifyHeadlineTheorems.lean), which
-restate each theorem shown in the [Zhang reader](papers/Zha26/README.md) and the
-[Song–Zhang reader](papers/SZ26/README.md) word for word and prove it by citing the library, so
-the readers cannot drift from what the library proves.
+[`papers/Zha26/VerifyHeadlineTheorems.lean`](papers/Zha26/VerifyHeadlineTheorems.lean),
+[`papers/SZ26/VerifyHeadlineTheorems.lean`](papers/SZ26/VerifyHeadlineTheorems.lean) and
+[`papers/Luo26/VerifyHeadlineTheorems.lean`](papers/Luo26/VerifyHeadlineTheorems.lean), which
+restate each theorem shown in the [Zhang reader](papers/Zha26/README.md), the
+[Song–Zhang reader](papers/SZ26/README.md) and the [Luo reader](papers/Luo26/README.md) word for
+word and prove it by citing the library, so the readers cannot drift from what the library
+proves.
 
 Most groups state their targets first, as definitions in an `Interfaces.lean` file (for example
 `NOF.NofDisjRandLowerBound`), and prove them in other files. Theorems such as
@@ -169,6 +178,8 @@ Each plan lists its sources in full. The main ones:
   [arXiv:1306.1877](https://arxiv.org/abs/1306.1877).
 - Z. Song and X. Zhang, *Communication is Bounded by Cubic Root of Rank*, Hexagon 2612.01226v1,
   2026, [hexagonmath.org/2612.01226v1](https://hexagonmath.org/2612.01226v1).
+- J. Luo, *A Subpolynomial Bound for the Log-Rank Problem*, Hexagon 2612.02635v1, 2026,
+  [hexagonmath.org/pdf/2612.02635v1](https://hexagonmath.org/pdf/2612.02635v1).
 - M. Göös, T. Pitassi and T. Watson, *Deterministic communication vs. partition number*, FOCS 2015.
 - A. Razborov, *On the distributional complexity of disjointness*, Theoretical Computer Science
   106(2), 1992.

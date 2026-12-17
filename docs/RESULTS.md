@@ -578,6 +578,44 @@ Milestones 0–7 are those of the first plan,
     (`CommunicationComplexityChecks/CubeRootRankMain.lean`) restate the headline statements and
     apply the main theorem at `0/1` rank one.
 
+- **Luo's subpolynomial log-rank bound** ([plan](plans/SUBPOLY_RANK_PLAN.md);
+  [reader](../papers/Luo26/README.md)), proved, about 44,000 lines in `Bounds/SubpolyRank/` and
+  `Analysis/Brouwer/`. The target statements, and the readings chosen where the paper is
+  ambiguous, are in `Bounds/SubpolyRank/Interfaces.lean`.
+  - **`SubpolyRank.mainBound`** (Theorem 1.1), unconditional, proves the target
+    `SubpolyRank.MainBound`: one absolute constant `C > 0` such that every total `f` whose sign
+    matrix has real rank `r` has `D(f) ≤ H_C(r) = exp(C √(ℓ(r) ℓ(ℓ(r))))`, with
+    `ℓ(x) = max(1, ln x)` (the paper takes every logarithm to be at least one), and, under every
+    product distribution, a monochromatic rectangle of mass at least `exp(−H_C(r))`.
+  - **`SubpolyRank.mainBound_boolMatrix`**: the same for the real rank of the `0/1` matrix, with
+    the constant doubled. **`SubpolyRank.detComplexity_le_mul_rpow`**: `D(f) ≤ δ r^ε` for every
+    `ε, δ > 0` once `r` is large, i.e. the cost is `o(r^ε)`. **`SubpolyRank.subRate_le_rpow`**
+    (`H_C(r) = r^{o(1)}`) and **`SubpolyRank.subRate_le_rate`** (`H_C(r)` is eventually below
+    the Song–Zhang rate `r^{1/3} log⁷(2r)`).
+  - **`SubpolyRank.mainBound_of_local_common`**: Theorem 1.1 from Lemma 2.1 and Proposition 2.2:
+    averaging Proposition 2.2 over the row law gives the hypothesis of Lemma 2.1, bounded ranks
+    use the cube-root formalization's rectangle, and the library's Nisan–Wigderson theorem
+    (`SqrtRank.nisanWigdersonBound`) turns rectangles into a protocol, in place of the paper's
+    citation of Lovett's Theorem 1.4.
+  - **`SubpolyRank.localInterpBound`** (Lemma 2.1, §6): local fits of bounded norm at most pairs
+    give a large monochromatic rectangle.
+  - **`SubpolyRank.commonRowRepr`** (Proposition 2.2, §4): for every column law, common row
+    points of norm at most two and parameters with `a, M, ln n₀, ln(1/c) ≤ k^C`, such that every
+    row has a set of columns of mass at least `c` carrying fits of norm at most `M`. The proof
+    builds the construction of §4, with the fixed point of §4.4 and the limit `ρ ↓ 0`.
+  - **`SubpolyRank.hasExpFit_iff_feature`**: both results state fits in Gram form; for `a > 0`
+    and `M ≥ 0` these are exactly the paper's fits `⟨w, q_a(p_i − p_x)⟩ = c_i`, `‖w‖ ≤ M`, with
+    the paper's feature map `q_a` (`expFeature`, `inner_expFeature`).
+  - **`SubpolyRank.Heat.heatEstimate`** (Proposition 3.1, §3) and **`SubpolyRank.twoSamples`**
+    (Lemma 4.1, §5).
+  - **`Brouwer.exists_fixedPoint_closedBall`** and
+    **`Brouwer.exists_fixedPoint_closedBall_of_normedSpace`**: Brouwer's fixed-point theorem for
+    closed balls of finite-dimensional real inner product and normed spaces, proved analytically
+    (Mathlib has none); `SubpolyRank.brouwerBall` is the form §4.4 uses.
+  - Not formalized: Corollary 1.2 (Fourier sparsity and parity decision trees), which needs
+    Hatami–Hosseini–Lovett's Theorem I.2, and Proposition 7.1 (an example showing the dimension
+    condition of Lemma 4.1 is necessary up to a constant).
+
 - **Randomized connectivity** ([plan](plans/RANDOMIZED_CONNECTIVITY_PLAN.md)), the paper's Section 5:
   - **`bconnRandomizedLowerBound`** (Theorem 5.1): there are `a > 0` and `n₀` such that every
     public-coin protocol for `BConn n`, `n ≥ n₀`, with error `ε ∈ (0, 1/3)` costs at least

@@ -1,6 +1,8 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.ParamScales
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Pins
 import CommunicationComplexity.Bounds.SubpolyRank.Reduction
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Scales
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Regime
 
 /-!
 # The parameter estimates of §4 (`ParamBounds`)
@@ -42,35 +44,6 @@ open Heat
 namespace Param
 
 /-! ### `E` against `√(J / ln J)` -/
-
-/-- `M ≤ c_* √(J / ln J)` once `J ≥ max(e, 4M⁴/c_*⁴)`: `ln J ≤ 2√J` gives
-`J / ln J ≥ √J / 2 ≥ M²/c_*²`. -/
-theorem le_mul_sqrt_div_log {cs J M : ℝ} (hcs : 0 < cs) (hM : 0 ≤ M) (he : Real.exp 1 ≤ J)
-    (hJM : 4 * M ^ 4 / cs ^ 4 ≤ J) : M ≤ cs * Real.sqrt (J / Real.log J) := by
-  have hJ0 : 0 < J := lt_of_lt_of_le (Real.exp_pos 1) he
-  have hlnJ : 1 ≤ Real.log J := by
-    rw [Real.le_log_iff_exp_le hJ0]
-    exact he
-  have hsqrtJ : 2 * M ^ 2 / cs ^ 2 ≤ Real.sqrt J := by
-    rw [Real.le_sqrt (by positivity) hJ0.le]
-    calc (2 * M ^ 2 / cs ^ 2) ^ 2 = 4 * M ^ 4 / cs ^ 4 := by ring
-      _ ≤ J := hJM
-  have hratio : M ^ 2 / cs ^ 2 ≤ J / Real.log J := by
-    rw [le_div_iff₀ (by linarith)]
-    have h1 := log_le_two_mul_sqrt hJ0
-    have h2 : Real.sqrt J * Real.sqrt J = J := Real.mul_self_sqrt hJ0.le
-    have h3 : M ^ 2 / cs ^ 2 * Real.log J ≤ M ^ 2 / cs ^ 2 * (2 * Real.sqrt J) :=
-      mul_le_mul_of_nonneg_left h1 (by positivity)
-    have h4 : M ^ 2 / cs ^ 2 * (2 * Real.sqrt J) ≤ Real.sqrt J * Real.sqrt J := by
-      have : M ^ 2 / cs ^ 2 * (2 * Real.sqrt J) = (2 * M ^ 2 / cs ^ 2) * Real.sqrt J := by ring
-      rw [this]
-      exact mul_le_mul_of_nonneg_right hsqrtJ (Real.sqrt_nonneg _)
-    linarith
-  have h1 : Real.sqrt (M ^ 2 / cs ^ 2) = M / cs := by
-    rw [show M ^ 2 / cs ^ 2 = (M / cs) ^ 2 by ring, Real.sqrt_sq (by positivity)]
-  have h2 : M / cs ≤ Real.sqrt (J / Real.log J) := h1 ▸ Real.sqrt_le_sqrt hratio
-  have h3 := mul_le_mul_of_nonneg_left h2 hcs.le
-  rwa [mul_div_cancel₀ _ hcs.ne'] at h3
 
 /-- **The key estimate** (§4.1, line 491: `ln L / ln k = 20·10⁶ E² ln D / J`). For
 `0 < c_* ≤ 10⁻⁷`, `J ≥ e` and `1 ≤ E ≤ c_* √(J / ln J)`: `10⁷ E ln L ≤ J`, i.e.
@@ -159,13 +132,6 @@ theorem good_of_le {cs : ℝ} (hcs : 0 < cs) (hle : cs ≤ 1 / 10 ^ 7) {E₀ : �
   exact ⟨⟨hr0, he, hE1, core hcs hle he hE1 hEy⟩, by omega, hk⟩
 
 /-! ### Consequences for `K = ln k` and `m` -/
-
-theorem log_pk (cs : ℝ) (r : ℕ) : Real.log (pk cs r) = Real.log r / pE cs r := by
-  rw [pk_eq, Real.log_exp]
-
-theorem pk_pos (cs : ℝ) (r : ℕ) : 0 < pk cs r := by
-  rw [pk_eq]
-  exact Real.exp_pos _
 
 theorem pk_eq_exp (cs : ℝ) (r : ℕ) : pk cs r = Real.exp (Real.log (pk cs r)) :=
   (Real.exp_log (pk_pos cs r)).symm

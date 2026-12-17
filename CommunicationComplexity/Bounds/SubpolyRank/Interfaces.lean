@@ -36,13 +36,13 @@ The milestone-0 read of the paper settled these; each is the reading the later u
 
 * **Lemma 2.1.** `F` is the `±1` sign matrix of `f`; the scale `a ≥ 1` and the bound `M` are
   shared by all pairs; the fits are stated in Gram form (`HasExpFit`). For `a > 0` and `M ≥ 0`, a
-  vector `w` with `‖w‖ ≤ M` and `⟨w, q_a(p_i - p_x)⟩ = c_i` for every row `i` exists, in any Hilbert space
-  carrying the feature map `q_a(z) = ⊕_j a^{j/2} (j!)^{-1/2} z^{⊗j}`, if and only if some `β` has
-  `K β = c` and `βᵀ K β ≤ M²`, for `K_{ij} = exp(a ⟨p_i - p_x, p_j - p_x⟩)`: the minimum-norm fit
-  is `∑ β_j q_a(p_j - p_x)`. The equivalence needs `M ≥ 0`: for `M < 0` and zero targets, `β = 0`
-  meets the Gram condition but no vector has negative norm. It also needs `a > 0`, since `q_a`
-  is defined through `a^{j/2}`: for `a < 0`, two points at distance one admit a Gram fit with
-  `M = 0` to nonzero targets. Lemma 2.1 and Proposition 2.2 both require `a ≥ 1` and `M ≥ 0`.
+  vector `w` with `‖w‖ ≤ M` and `⟨w, q_a(p_i - p_x)⟩ = c_i` for all `i` exists, in any Hilbert
+  space carrying the feature map `q_a(z) = ⊕_j a^{j/2} (j!)^{-1/2} z^{⊗j}`, if and only if some
+  `β` has `K β = c` and `βᵀ K β ≤ M²`, for `K_{ij} = exp(a ⟨p_i - p_x, p_j - p_x⟩)`; the fit is
+  `∑ β_j q_a(p_j - p_x)` (`hasExpFit_iff_feature`). The equivalence needs `M ≥ 0`: for `M < 0` and
+  zero targets, `β = 0` meets the Gram condition but no vector has negative norm. It also needs
+  `a > 0`, since `q_a` is defined through `a^{j/2}`: for `a < 0`, two points at distance one admit
+  a Gram fit with `M = 0` to nonzero targets. Lemma 2.1 and Proposition 2.2 need `a ≥ 1`, `M ≥ 0`.
 * **Proposition 2.2.** The points are common to all rows and columns for a fixed column law `ν`;
   `a`, `M`, `c` may depend on `ν` (as printed); each row `x` has its own column set of `ν`-mass at
   least `c` (mass under `ν` itself, not a conditioned law). The threshold `r₀` and the constant

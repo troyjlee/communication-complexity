@@ -1,5 +1,4 @@
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.Pins
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.ProductRule
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Common
 
 /-!
 # Fock norms of polynomial vectors
@@ -37,11 +36,6 @@ theorem apply_eq_sum {K K' : Type*} [Fintype K] [DecidableEq K]
   simp only [map_sum, map_smul, EuclideanSpace.basisFun_apply, EuclideanSpace.basisFun_repr,
     WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   exact Finset.sum_congr rfl fun k _ => mul_comm _ _
-
-theorem clm_apply_eq_sum {K K' : Type*} [Fintype K] [DecidableEq K] [Fintype K']
-    (G : EuclideanSpace ℝ K →L[ℝ] EuclideanSpace ℝ K') (x : EuclideanSpace ℝ K) (k' : K') :
-    G x k' = ∑ k, ent G k' k * x k :=
-  apply_eq_sum (G : EuclideanSpace ℝ K →ₗ[ℝ] EuclideanSpace ℝ K') x k'
 
 /-! ### Polynomial vectors and their Fock norm -/
 

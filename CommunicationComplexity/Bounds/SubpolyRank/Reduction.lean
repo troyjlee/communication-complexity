@@ -30,7 +30,7 @@ The two hypotheses are the pinned statements of Lemma 2.1 and Proposition 2.2 in
   `ℓ = log₂(16 + r² + n₀) ≤ 40 H`, the cost of Lemma 2.1 is at most `6·10⁶ C₂ H⁵` for
   `H = H_{max(1, 2C₃/c_*)}(r)`, hence at most `H_{C}(r)` for one constant `C` (paper: "The cost is
   `k^{O(1)} = H_{O(1)}(r)`").
-* **Bounded ranks** (`exists_forall_rect`). For sign rank `r < r₁` the `0/1` rank is at most
+* **Bounded ranks** (`exists_forall_rect`). For sign-matrix rank `r < r₁` the `0/1` rank is at most
   `r₁`, and `CubeRootRank.hasWeightedMonoRect_of_rank` gives mass `2^{-(r₁+1)} ≥ e^{-H_C(r)}` once
   `C ≥ r₁ + 1`, since `H_C ≥ e^C` (paper: "For bounded rank take a most probable row profile and
   its majority sign").
@@ -46,8 +46,8 @@ The two hypotheses are the pinned statements of Lemma 2.1 and Proposition 2.2 in
 
 * `subRate_le_rpow`: `H_C(r) ≤ r^ε` for large `r`, every `C` and every `ε > 0`.
 * `subRate_le_rate`: `H_C(r) ≤ r^{1/3} ln⁷(2r)` (`CubeRootRank.rate`) for large `r`.
-* `mainBound_boolRank`: `MainBound` with the rank of the `0/1` matrix in place of the sign rank,
-  for another constant; the two ranks differ by at most one and `H_C(r+1) ≤ H_{2C}(r)`.
+* `mainBound_boolRank`: `MainBound` with the rank of the `0/1` matrix in place of the sign-matrix
+  rank, for another constant; the two ranks differ by at most one and `H_C(r+1) ≤ H_{2C}(r)`.
 -/
 
 namespace CommunicationComplexity.SubpolyRank
@@ -341,9 +341,9 @@ theorem le_sum_pairs_of_rows {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq 
         ext y
         simp
 
-/-- **Lemma 2.1 at the parameters of Proposition 2.2.** For every matrix of sign rank at least
-`r₀` and every product law, a rectangle whose cost is the bound of Lemma 2.1 at the parameters of
-Proposition 2.2, which are at most `k^{C₃}`: the per-row column sets are averaged over `μ`. -/
+/-- **Lemma 2.1 at the parameters of Proposition 2.2.** For every matrix of sign-matrix rank at
+least `r₀` and every product law, a rectangle whose cost is the bound of Lemma 2.1 at the parameters
+of Proposition 2.2, which are at most `k^{C₃}`: the per-row column sets are averaged over `μ`. -/
 theorem exists_rectParams_of_local_common (h21 : LocalInterpBound.{u, v})
     (h22 : CommonRowRepr.{u, v}) :
     ∃ (C₂ cs C₃ : ℝ) (r₀ : ℕ), 0 < C₂ ∧ 0 < cs ∧ 0 < C₃ ∧
@@ -425,10 +425,10 @@ theorem cost_le {r n : ℕ} (hr : 1 ≤ r) (hn : 1 ≤ n) {a M c H : ℝ} (hM : 
   nlinarith
 
 /-- **Theorem 1.1 for large ranks, the rectangle.** From Lemma 2.1 and Proposition 2.2: one
-constant `C > 0` and one threshold `r₁ ≥ 1` such that every `f` of sign rank `r ≥ r₁` has, under
-every product law, a monochromatic rectangle of mass at least `exp(-H_C(r))`. In the proof, the
-parameters satisfy `a, M, ln n₀, ln(1/c) ≤ k^{C₃} ≤ H_{2C₃/c_*}(r)` (`kParam_le_subRate`), so the
-cost of Lemma 2.1 is at most `6·10⁶ C₂ H_{C₄}(r)⁵` with `C₄ = max(1, 2C₃/c_*)` (`cost_le`). -/
+constant `C > 0` and one threshold `r₁ ≥ 1` such that every `f` of sign-matrix rank `r ≥ r₁` has,
+under every product law, a monochromatic rectangle of mass at least `exp(-H_C(r))`. In the proof,
+the parameters satisfy `a, M, ln n₀, ln(1/c) ≤ k^{C₃} ≤ H_{2C₃/c_*}(r)` (`kParam_le_subRate`), so
+the cost of Lemma 2.1 is at most `6·10⁶ C₂ H_{C₄}(r)⁵` with `C₄ = max(1, 2C₃/c_*)` (`cost_le`). -/
 theorem exists_rect_of_large_rank (h21 : LocalInterpBound.{u, v}) (h22 : CommonRowRepr.{u, v}) :
     ∃ (C : ℝ) (r₁ : ℕ), 0 < C ∧ 1 ≤ r₁ ∧
       ∀ (X : Type u) (Y : Type v) [Fintype X] [Fintype Y] (f : X → Y → Bool),
@@ -479,10 +479,10 @@ theorem exists_rect_of_large_rank (h21 : LocalInterpBound.{u, v}) (h22 : CommonR
     _ ≤ subRate (5 * C₄ + Real.log K) r := mul_subRate_le hK1 _ r
 
 /-- **Theorem 1.1, the rectangle, at all ranks.** From Lemma 2.1 and Proposition 2.2: one
-constant `C > 0` such that every `f` on nonempty types, of sign rank `r`, has under every product
-law a monochromatic rectangle of mass at least `exp(-H_C(r))`. Ranks below the threshold `r₁` of
-`exists_rect_of_large_rank` use `CubeRootRank.hasWeightedMonoRect_of_rank`: the `0/1` rank is at
-most `r + 1 ≤ r₁`, so the mass is at least `2^{-(r₁+1)} ≥ e^{-(r₁+1)} ≥ e^{-H_C(r)}` for
+constant `C > 0` such that every `f` on nonempty types, of sign-matrix rank `r`, has under every
+product law a monochromatic rectangle of mass at least `exp(-H_C(r))`. Ranks below the threshold
+`r₁` of `exists_rect_of_large_rank` use `CubeRootRank.hasWeightedMonoRect_of_rank`: the `0/1` rank
+is at most `r + 1 ≤ r₁`, so the mass is at least `2^{-(r₁+1)} ≥ e^{-(r₁+1)} ≥ e^{-H_C(r)}` for
 `C ≥ r₁ + 1`. -/
 theorem exists_forall_rect (h21 : LocalInterpBound.{u, v}) (h22 : CommonRowRepr.{u, v}) :
     ∃ C : ℝ, 0 < C ∧
@@ -523,7 +523,7 @@ noncomputable def rateExponent (ρ : ℕ → ℝ) (k : ℕ) : ℕ :=
 
 /-- **The exponent expected by the protocol theorem.** If every `f` on nonempty types, of sign
 rank `s`, has under every product law a monochromatic rectangle of mass at least `exp(-ρ(s))`,
-with `ρ` monotone on `s ≥ 1`, then `⌈ρ(r)/ln 2⌉` is a rectangle exponent: a sign rank
+with `ρ` monotone on `s ≥ 1`, then `⌈ρ(r)/ln 2⌉` is a rectangle exponent: a sign-matrix rank
 `1 ≤ s ≤ r` has `ρ(s) ≤ ρ(r)`, and the uniform marginals turn mass into relative area. -/
 theorem isMonoRectExponent_rateExponent {ρ : ℕ → ℝ}
     (hρ : ∀ m n : ℕ, 1 ≤ m → m ≤ n → ρ m ≤ ρ n)
@@ -564,7 +564,7 @@ theorem isMonoRectExponent_rateExponent {ρ : ℕ → ℝ}
           mul_le_mul h2 h3 (by positivity) (by positivity)
   exact_mod_cast key
 
-/-- The depth `D(k) = ⌈150 (ρ(k+1) + ln(k+2)) ln(k+2)⌉` for sign rank at most `k`. The factor
+/-- The depth `D(k) = ⌈150 (ρ(k+1) + ln(k+2)) ln(k+2)⌉` for sign-matrix rank at most `k`. The factor
 `ln(k+2)` counts the phases: it drops by at least `1/6` from `k` to `⌊3k/4⌋`. -/
 noncomputable def logDepth (ρ : ℕ → ℝ) (k : ℕ) : ℕ :=
   ⌈150 * (ρ (k + 1) + Real.log ((k : ℝ) + 2)) * Real.log ((k : ℝ) + 2)⌉₊
@@ -649,10 +649,10 @@ theorem two_le_logDepth_one {ρ : ℕ → ℝ} (hρ0 : ∀ k, 0 ≤ ρ k) : 2 �
   push_cast at h1
   nlinarith
 
-/-- **The protocol for a monotone rate.** If every `f` on nonempty types, of sign rank `s`, has
-under every product law a monochromatic rectangle of mass at least `exp(-ρ(s))`, for a rate
+/-- **The protocol for a monotone rate.** If every `f` on nonempty types, of sign-matrix rank `s`,
+has under every product law a monochromatic rectangle of mass at least `exp(-ρ(s))`, for a rate
 `ρ ≥ 0` monotone on `s ≥ 1`, then every `f` has a protocol of depth `logDepth ρ r`, where `r` is
-its sign rank: `SqrtRank.nisanWigdersonBound` with `q = rateExponent ρ`. -/
+its sign-matrix rank: `SqrtRank.nisanWigdersonBound` with `q = rateExponent ρ`. -/
 theorem hasProtocol_logDepth {ρ : ℕ → ℝ} (hρ0 : ∀ k, 0 ≤ ρ k)
     (hρ : ∀ m n : ℕ, 1 ≤ m → m ≤ n → ρ m ≤ ρ n)
     (H : ∀ (X : Type u) (Y : Type v) [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y]
@@ -675,8 +675,8 @@ theorem logDepth_le {ρ : ℕ → ℝ} (hρ0 : ∀ k, 0 ≤ ρ k) (k : ℕ) :
 /-! ### Theorem 1.1 -/
 
 /-- **Theorem 1.1 from rectangles at all ranks.** If every `f` on nonempty types has under every
-product law a monochromatic rectangle of mass at least `exp(-H_C(r))`, `r` its sign rank, then
-`MainBound` holds. The protocol has depth
+product law a monochromatic rectangle of mass at least `exp(-H_C(r))`, `r` its sign-matrix rank,
+then `MainBound` holds. The protocol has depth
 `logDepth H_C r ≤ 150 (H_C(r+1) + ln(r+2)) ln(r+2) + 1 ≤ 1801 H_{C₅}(r)²` with
 `C₅ = max(2C, 1)`, using `H_C(r+1) ≤ H_{2C}(r)` and `ln(r+2) ≤ 3 H_1(r)`. -/
 theorem mainBound_of_forall_rect {C : ℝ} (hC : 0 < C)
@@ -800,10 +800,10 @@ theorem subRate_le_rate (C : ℝ) :
         le_mul_of_one_le_right (Real.rpow_nonneg (Nat.cast_nonneg r) _) h7
 
 /-- **Theorem 1.1 for the `0/1` rank.** `MainBound` with the rank of the `0/1` matrix
-`boolMatrix ℝ f` in place of the sign rank, for another constant `2C`: the sign rank is at most
-the `0/1` rank plus one, and `H_C(r + 1) ≤ H_{2C}(r)`. When `f` is constantly `false` the `0/1`
-rank is `0`; the bound there is `H_{2C}(0) = e^{2C}`, by the convention `ℓ ≥ 1` (`logOne 0 = 1`;
-any value of `ℓ(0) ≥ 1` would give a bound at least as large). -/
+`boolMatrix ℝ f` in place of the sign-matrix rank, for another constant `2C`: the sign-matrix
+rank is at most the `0/1` rank plus one, and `H_C(r + 1) ≤ H_{2C}(r)`. When `f` is constantly
+`false` the `0/1` rank is `0`; the bound there is `H_{2C}(0) = e^{2C}`, by the convention `ℓ ≥ 1`
+(`logOne 0 = 1`; any value of `ℓ(0) ≥ 1` would give a bound at least as large). -/
 theorem mainBound_boolRank (h : MainBound.{u, v}) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (X : Type u) (Y : Type v) [Fintype X] [Fintype Y]

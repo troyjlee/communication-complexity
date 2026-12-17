@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Structural.Factor
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Scales
 
 /-!
 # The norm bounds of §4.3: `‖Δ₂‖ ≤ 1` (4.5) and `‖𝒜_u‖ ≤ 1`
@@ -212,10 +213,6 @@ theorem mw_ratio_add_le {a c : ℕ} (ha : 1 ≤ a) (hc : 1 ≤ c) :
   rw [div_add_div _ _ (by positivity) (by positivity), div_le_one (by positivity)]
   field_simp
   nlinarith [mul_pos (by linarith : (0 : ℝ) < a) (by linarith : (0 : ℝ) < c)]
-
-theorem mw_pos {u : ℕ} (hu : 1 ≤ u) : 0 < mw u := by
-  have : (1 : ℝ) ≤ u := by exact_mod_cast hu
-  unfold mw; positivity
 
 /-- **(4.5)**: `‖Δ₂‖ ≤ 1` for the weights `β_{a+c}`, `β_a`, `β_c`. -/
 theorem norm_d2G_le_one {S S₁ S₂ : Finset τ} {b b₁ b₂ a c n : ℕ} (ha : 1 ≤ a) (hc : 1 ≤ c) :

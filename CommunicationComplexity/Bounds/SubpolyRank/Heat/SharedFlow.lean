@@ -5,16 +5,18 @@ import CommunicationComplexity.Bounds.SubpolyRank.Heat.SharedAlg
 
 Analytic and bookkeeping inputs to (3.8) (Luo, §3.3, source lines 388–405):
 
-* `hasDerivAt_heatZ`: `Ż_s = -A_s Z_s`.
 * `hasDerivAt_embH_bilin`: the derivative of `t ↦ B(F(t), F(t))` in normalized coordinates for a
   bilinear `B` and a curve `F(t) = ∑_i φ_i(t) p_i` with differentiable coefficients.
 * `hasDerivAt_sH`: `Ṡ = sB(ḟ, f) + sB(f, ḟ)` where `S = sB(f, f)` and
-  `ḟ = -∑_s ζ^{s/2}/s! ⟨A_s Z_s, g^{⊗s}⟩` (`fDot`).
+  `ḟ = -∑_s ζ^{s/2}/s! ⟨A_s Z_s, g^{⊗s}⟩` (`fDot`), from `Ż_s = -A_s Z_s` (`hasDerivAt_heatZ`,
+  `Heat/Common.lean`).
 * `fock_bAdj`: `∑_q ⟨K_q, (𝓑_u p)_q⟩ = ⟨𝓑_u^* K, p⟩` in the Fock form, so `bAdj` of
   `Heat/SharedAlg.lean` is the adjoint (3.5) of `𝓑_u`.
 * `adjoint_bH_embG` (line 405, "no adjoint truncation occurs"): if each component `K_u` has
   degree at most `2D - u`, then `bH^†(embG K) = embH(∑_{u=1}^{2D} 𝓑_u^* K_u)`.
-* Linearity of `𝓑_u`, `𝓑_u^*`, `embG`; degree bounds for `emul`, `dopt`, `kE`, `𝓑_u`.
+* Linearity of `𝓑_u^*`, `embG`; degree bounds for `emul`, `dopt`, `kE`. The linearity and the
+  degree bound of `𝓑_u` (`bOp_sum`, `totalDegree_bOp`), the coordinate pairings `inner_embH_left`
+  and `inner_embG`, and `sum_fin_succ_eq_Icc` are in `Heat/Common.lean`.
 -/
 
 namespace CommunicationComplexity.SubpolyRank.Heat.Shared
@@ -29,17 +31,6 @@ variable {n : ℕ}
 section Deriv
 
 variable {μ : ℕ → Type} [∀ u, Fintype (μ u)]
-
-/-- `Ż_s = -A_s Z_s`. -/
-theorem hasDerivAt_heatZ (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (T : ∀ s, VT n s)
-    (s : ℕ) (t : ℝ) :
-    HasDerivAt (fun t => heatZ E Φ T s t) (-(heatOp E Φ s (heatZ E Φ T s t))) t := by
-  have h1 := hasDerivAt_exp_smul_const' (𝕂 := ℝ) (-heatOp E Φ s) t
-  have h2 := h1.clm_apply (hasDerivAt_const t (T s))
-  have e : ∀ t : ℝ, -(t • heatOp E Φ s) = t • (-heatOp E Φ s) := fun t => (smul_neg t _).symm
-  simp only [heatZ, e]
-  convert h2 using 1
-  simp
 
 /-- `embH` as a linear map. -/
 noncomputable def embHL (E : ℕ) : Pol n →ₗ[ℝ] EuclideanSpace ℝ (HIdx E n) where
@@ -87,50 +78,6 @@ section Coords
 
 variable {μ : ℕ → Type} [∀ u, Fintype (μ u)]
 
-theorem fock_monomial_right (R : Pol n) (β : Fin n →₀ ℕ) :
-    fock R (monomial β 1) = (mfact β : ℝ) * R.coeff β := by
-  classical
-  rw [fock_eq_right (s := {β}) (by
-    intro α hα; rw [mem_support_iff, coeff_monomial] at hα
-    split_ifs at hα with h
-    · exact Finset.mem_singleton.mpr h.symm
-    · exact absurd rfl hα)]
-  simp
-
-theorem inner_embH (E : ℕ) (R : Pol n) (x : EuclideanSpace ℝ (HIdx E n)) :
-    ⟪embH E R, x⟫_ℝ = fock R (unembH E x) := by
-  rw [unembH, fock_sum_right]
-  simp only [fock_smul_right, fock_monomial_right, PiLp.inner_apply, embH,
-    RCLike.inner_apply, conj_trivial]
-  refine Finset.sum_congr rfl fun α _ => ?_
-  have hm : √(mfact α.1 : ℝ) ≠ 0 := (Real.sqrt_pos.mpr (mfact_pos α.1)).ne'
-  have hs := Real.mul_self_sqrt (mfact_pos α.1).le
-  rw [div_mul_eq_mul_div, eq_div_iff hm]
-  calc _ = x α * ((√(mfact α.1 : ℝ) * √(mfact α.1 : ℝ)) * R.coeff α) := by ring
-    _ = _ := by rw [hs]
-
-/-- The normalized coordinates of `G` capture its Fock form in each component, when the
-component `u` has degree at most `2D - u`. -/
-theorem inner_embG (E : ℕ) (K B : ∀ u, CodIdx n μ u → Pol n)
-    (hK : ∀ u : Fin (2 * dD E), ∀ q, (K (u + 1) q).totalDegree ≤ 2 * dD E - (u + 1)) :
-    ⟪embG E K, embG E B⟫_ℝ = ∑ u : Fin (2 * dD E), ∑ q, fock (K (u + 1) q) (B (u + 1) q) := by
-  classical
-  simp only [PiLp.inner_apply, embG, RCLike.inner_apply, conj_trivial]
-  rw [Fintype.sum_sigma]
-  refine Finset.sum_congr rfl fun u _ => ?_
-  rw [Fintype.sum_prod_type]
-  refine Finset.sum_congr rfl fun q _ => ?_
-  set e : Mono n (2 * dD E - (u + 1)) ↪ (Fin n →₀ ℕ) := ⟨Subtype.val, Subtype.val_injective⟩
-  have hs : (K (u + 1) q).support ⊆ Finset.univ.map e := fun α hα =>
-    Finset.mem_map.mpr ⟨⟨α, (le_totalDegree hα).trans (hK u q)⟩, Finset.mem_univ _, rfl⟩
-  rw [fock_eq_left hs, Finset.sum_map]
-  refine Finset.sum_congr rfl fun α _ => ?_
-  have hs := Real.mul_self_sqrt (mfact_pos α.1).le
-  simp only [e, Function.Embedding.coeFn_mk]
-  calc _ = (√(mfact α.1 : ℝ) * √(mfact α.1 : ℝ)) * (K (u + 1) q).coeff α *
-        (B (u + 1) q).coeff α := by ring
-    _ = _ := by rw [hs]
-
 /-- `∑_q ⟨K_q, (𝓑_u p)_q⟩ = ⟨𝓑_u^* K, p⟩` in the Fock form: (3.5) is the adjoint of `𝓑_u`. -/
 theorem fock_bAdj (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (u : ℕ)
     (K : CodIdx n μ u → Pol n) (p : Pol n) :
@@ -141,12 +88,6 @@ theorem fock_bAdj (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (u : �
   refine Finset.sum_congr rfl fun ι _ => Finset.sum_congr rfl fun q _ => ?_
   rw [← fock_gw_mul, mul_smul_comm, fock_smul_left]
 
-theorem sum_fin_succ_eq_Icc {M : Type*} [AddCommMonoid M] (m : ℕ) (F : ℕ → M) :
-    ∑ u : Fin m, F (u + 1) = ∑ u ∈ Finset.Icc 1 m, F u := by
-  rw [Fin.sum_univ_eq_sum_range (fun i => F (i + 1)) m, ← Finset.Ico_add_one_right_eq_Icc,
-    Finset.sum_Ico_eq_sum_range, Nat.add_sub_cancel]
-  exact Finset.sum_congr rfl fun i _ => by rw [add_comm]
-
 /-- **`𝓑^*` in coordinates** (source line 405, "no adjoint truncation occurs"): if each
 component `K_u` (`1 ≤ u ≤ 2D`) has degree at most `2D - u`, the adjoint of `bH` maps the
 coordinates of `K` to those of `∑_u 𝓑_u^* K_u`. -/
@@ -156,7 +97,7 @@ theorem adjoint_bH_embG (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u)
     ContinuousLinearMap.adjoint (bH E Φ) (embG E K) =
       embH E (∑ u ∈ Finset.Icc 1 (2 * dD E), bAdj E Φ u (K u)) := by
   refine ext_inner_right ℝ fun x => ?_
-  rw [ContinuousLinearMap.adjoint_inner_left, bH_apply, inner_embG E K _ hK, inner_embH,
+  rw [ContinuousLinearMap.adjoint_inner_left, bH_apply, inner_embG E K _ hK, inner_embH_left,
     fock_sum_left, ← sum_fin_succ_eq_Icc]
   exact Finset.sum_congr rfl fun u _ => fock_bAdj E Φ (u + 1) (K (u + 1)) (unembH E x)
 
@@ -174,11 +115,6 @@ noncomputable def bOpL (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (
   toFun := bOp E Φ u
   map_add' := bOp_add E Φ u
   map_smul' := bOp_smul E Φ u
-
-theorem bOp_sum (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (u : ℕ) {ι : Type*}
-    (s : Finset ι) (p : ι → Pol n) :
-    bOp E Φ u (∑ i ∈ s, p i) = ∑ i ∈ s, bOp E Φ u (p i) :=
-  map_sum (bOpL E Φ u) p s
 
 theorem phiAdj_add {ν : Type} [Fintype ν] {u : ℕ} (F : VT n u →L[ℝ] Cod n ν u)
     (G G' : ν × (Fin u → Option (Fin n)) → Pol n) :
@@ -210,13 +146,6 @@ theorem bAdj_sum (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (u : �
 theorem bAdj_smul (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (u : ℕ) (c : ℝ)
     (G : CodIdx n μ u → Pol n) : bAdj E Φ u (c • G) = c • bAdj E Φ u G :=
   map_smul (bAdjL E Φ u) c G
-
-theorem totalDegree_bOp (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (u : ℕ) {p : Pol n}
-    {d : ℕ} (hp : p.totalDegree ≤ d) (q : CodIdx n μ u) :
-    (bOp E Φ u p q).totalDegree ≤ d - u := by
-  refine (totalDegree_smul_le _ _).trans ?_
-  refine totalDegree_finsetSum_le fun ι _ => (totalDegree_smul_le _ _).trans ?_
-  exact totalDegree_dw hp ι
 
 theorem bOp_eq_zero (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (u : ℕ) {p : Pol n}
     {d : ℕ} (hp : p.totalDegree ≤ d) (hd : d < u) : bOp E Φ u p = 0 := by

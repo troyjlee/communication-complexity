@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Cycle
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Monomial
 
 /-!
 # Minimal fits: existence, uniqueness, Pythagoras, zero extension and rescaling (§4.1)
@@ -158,31 +159,6 @@ theorem mem_of_mem_monSet {ν : τ → ℕ} (hν : ν ∈ monSet gr S b) {v : τ
   by_contra h
   exact hv (eq_zero_of_mem_monSet hν h)
 
-theorem monSet_mono (hS : S ⊆ S') (hb : b ≤ b') : monSet gr S b ⊆ monSet gr S' b' := by
-  intro ν hν
-  unfold monSet at hν ⊢
-  rw [Finset.mem_filter, Fintype.mem_piFinset] at hν ⊢
-  refine ⟨fun v => ?_, hν.2.1, hν.2.2.trans hb⟩
-  have := hν.1 v
-  by_cases hv : v ∈ S
-  · rw [ite_eq_left hv, Finset.mem_range] at this
-    rw [ite_eq_left (hS hv), Finset.mem_range]
-    omega
-  · rw [ite_eq_right hv, Finset.mem_singleton] at this
-    split_ifs
-    · rw [Finset.mem_range]; omega
-    · rw [Finset.mem_singleton]; exact this
-
-omit [DecidableEq τ] in
-theorem pmon_congr {ν : τ → ℕ} {z z' : EuclideanSpace ℝ τ} (h : ∀ v, ν v ≠ 0 → z v = z' v) :
-    pmon ν z = pmon ν z' := by
-  unfold pmon
-  congr 1
-  refine Finset.prod_congr rfl fun v _ => ?_
-  by_cases hv : ν v = 0
-  · rw [hv, pow_zero, pow_zero]
-  · rw [h v hv]
-
 /-- Evaluations on the variable set `S` only see the coordinates in `S`. -/
 theorem evalV_congr {z z' : EuclideanSpace ℝ τ} (h : ∀ v ∈ S, z v = z' v) :
     evalV gr S b z = evalV gr S b z' := by
@@ -190,16 +166,6 @@ theorem evalV_congr {z z' : EuclideanSpace ℝ τ} (h : ∀ v ∈ S, z v = z' v)
   congr 1
   funext ν
   exact pmon_congr fun v hv => h v (mem_of_mem_monSet ν.2 hv)
-
-omit [DecidableEq τ] in
-theorem pmon_smul (a : ℝ) (ν : τ → ℕ) (z : EuclideanSpace ℝ τ) :
-    pmon ν (a • z) = a ^ mdeg ν * pmon ν z := by
-  unfold pmon mdeg
-  have : ∏ i, (a • z) i ^ ν i = a ^ (∑ i, ν i) * ∏ i, z i ^ ν i := by
-    simp only [PiLp.smul_apply, smul_eq_mul, mul_pow, Finset.prod_mul_distrib,
-      Finset.prod_pow_eq_pow_sum]
-  rw [this]
-  ring
 
 /-- `p_{e_v}(z) = z_v` for the linear monomial `e_v`. -/
 theorem pmon_single (v : τ) (z : EuclideanSpace ℝ τ) : pmon (Pi.single v 1) z = z v := by

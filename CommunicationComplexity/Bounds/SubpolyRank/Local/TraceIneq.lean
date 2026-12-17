@@ -1,3 +1,4 @@
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Common
 import CommunicationComplexity.Bounds.SubpolyRank.Local.Pins
 import CommunicationComplexity.Bounds.CubeRootRank.VarianceBound
 
@@ -23,7 +24,8 @@ The proof is the paper's.
 * `quad_cube_le` (Hölder in an eigenbasis of `H`): `(uᵀHu)³ ≤ (uᵀ√H u)² ‖Hu‖²`;
   `quad_sq_le_proj` (Cauchy–Schwarz, using `Pu = u`): `(uᵀ√H u)² ≤ ‖u‖² ‖P√H u‖²`.
 * `sum_cube_le`: Hölder with exponents `(3/2, 3)` in the cubed form
-  `x_k³ ≤ y_k² z_k ⇒ (∑x)³ ≤ (∑y)² ∑z`, applied once in each of the two steps above
+  `x_k³ ≤ y_k² z_k ⇒ (∑x)³ ≤ (∑y)² ∑z` (`holder3` of `Local/Common.lean` with two equal
+  factors), applied once in each of the two steps above
   (with `y_j = λ_j ‖u_j‖² = ‖u_j‖ ‖Hu_j‖` and `z_j = ‖P√H u_j‖²` in the second).
 
 Then `tr BH = ∑ u_jᵀ H u_j`, `‖BH‖_* = ∑ ‖u_j‖ ‖Hu_j‖` and `tr(B√HP√H) = ∑ ‖P√H u_j‖²`.
@@ -34,59 +36,14 @@ namespace CommunicationComplexity.SubpolyRank.Local.Trace
 open Matrix CubeRootRank
 open scoped MatrixOrder
 
-/-- AM-GM for `a, a, b`. -/
-theorem amgm3 {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : 27 * (a ^ 2 * b) ≤ (2 * a + b) ^ 3 := by
-  nlinarith [mul_nonneg (sq_nonneg (a - b)) (by linarith : 0 ≤ 8 * a + b)]
-
 /-- **Hölder with exponents `(3/2, 3)`**, in cubed form: if `x_k³ ≤ y_k² z_k` with all terms
 nonnegative, then `(∑ x)³ ≤ (∑ y)² ∑ z`. -/
 theorem sum_cube_le {ι : Type*} (s : Finset ι) (x y z : ι → ℝ)
     (hx : ∀ k ∈ s, 0 ≤ x k) (hy : ∀ k ∈ s, 0 ≤ y k) (hz : ∀ k ∈ s, 0 ≤ z k)
     (h : ∀ k ∈ s, x k ^ 3 ≤ y k ^ 2 * z k) :
     (∑ k ∈ s, x k) ^ 3 ≤ (∑ k ∈ s, y k) ^ 2 * ∑ k ∈ s, z k := by
-  set S := ∑ k ∈ s, x k with hSdef
-  set Y := ∑ k ∈ s, y k with hYdef
-  set Z := ∑ k ∈ s, z k with hZdef
-  have hS : 0 ≤ S := Finset.sum_nonneg hx
-  have hY : 0 ≤ Y := Finset.sum_nonneg hy
-  have hZ : 0 ≤ Z := Finset.sum_nonneg hz
-  rcases hY.eq_or_lt with hY0 | hYpos
-  · have hy0 : ∀ k ∈ s, y k = 0 := (Finset.sum_eq_zero_iff_of_nonneg hy).1 hY0.symm
-    have hx0 : ∀ k ∈ s, x k = 0 := fun k hk => by
-      have h1 := h k hk
-      rw [hy0 k hk] at h1
-      have h2 : x k ^ 3 = 0 := le_antisymm (by simpa using h1) (pow_nonneg (hx k hk) 3)
-      exact pow_eq_zero_iff (by norm_num) |>.1 h2
-    have : S = 0 := Finset.sum_eq_zero hx0
-    rw [this]
-    norm_num
-    positivity
-  -- the per-term bound `3 x S² Y ≤ 2 S³ y + Y³ z`
-  have key : ∀ k ∈ s, 3 * x k * S ^ 2 * Y ≤ 2 * S ^ 3 * y k + Y ^ 3 * z k := fun k hk => by
-    have ha : 0 ≤ S ^ 3 * y k := mul_nonneg (pow_nonneg hS 3) (hy k hk)
-    have hb : 0 ≤ Y ^ 3 * z k := mul_nonneg (pow_nonneg hY 3) (hz k hk)
-    have h1 := amgm3 ha hb
-    have h2 : (3 * x k * S ^ 2 * Y) ^ 3 ≤ 27 * ((S ^ 3 * y k) ^ 2 * (Y ^ 3 * z k)) := by
-      have e1 : (3 * x k * S ^ 2 * Y) ^ 3 = 27 * (S ^ 6 * Y ^ 3) * x k ^ 3 := by ring
-      have e2 : 27 * ((S ^ 3 * y k) ^ 2 * (Y ^ 3 * z k)) =
-          27 * (S ^ 6 * Y ^ 3) * (y k ^ 2 * z k) := by ring
-      rw [e1, e2]
-      exact mul_le_mul_of_nonneg_left (h k hk) (by positivity)
-    have h3 := h2.trans h1
-    rw [← mul_assoc] at h3
-    have hxk := hx k hk
-    have hyk := hy k hk
-    have hzk := hz k hk
-    exact (pow_le_pow_iff_left₀ (by positivity) (by positivity)
-      (by norm_num : (3 : ℕ) ≠ 0)).1 h3
-  have hsum := Finset.sum_le_sum key
-  have e1 : ∑ k ∈ s, 3 * x k * S ^ 2 * Y = 3 * S ^ 3 * Y := by
-    rw [← Finset.sum_mul, ← Finset.sum_mul, ← Finset.mul_sum]; ring
-  have e2 : ∑ k ∈ s, (2 * S ^ 3 * y k + Y ^ 3 * z k) = 2 * S ^ 3 * Y + Y ^ 3 * Z := by
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
-  rw [e1, e2] at hsum
-  have h4 : S ^ 3 * Y ≤ Y ^ 2 * Z * Y := by nlinarith
-  exact le_of_mul_le_mul_right h4 hYpos
+  rw [sq]
+  exact holder3 s hx hy hy hz fun k hk => by rw [← sq]; exact h k hk
 
 section Vec
 
@@ -170,12 +127,6 @@ theorem nuclearNorm_transpose (A : Matrix m m ℝ) : nuclearNorm Aᵀ = nuclearN
         transpose_transpose, charpoly_mul_comm])
   rw [h]
 
-omit [DecidableEq m] in
-/-- `U diag(f) Uᵀ` is symmetric. -/
-theorem transpose_conj_diagonal [DecidableEq m] (U : Matrix m m ℝ) (f : m → ℝ) :
-    (U * diagonal f * Uᵀ)ᵀ = U * diagonal f * Uᵀ := by
-  simp only [transpose_mul, transpose_transpose, diagonal_transpose, Matrix.mul_assoc]
-
 omit [Fintype m] [DecidableEq m] in
 /-- A real positive semidefinite matrix is symmetric. -/
 theorem transpose_of_posSemidef {A : Matrix m m ℝ} (hA : A.PosSemidef) : Aᵀ = A := by
@@ -230,8 +181,8 @@ theorem exists_decomp {B H P : Matrix m m ℝ} (hB : B.PosSemidef) (hH : H.PosSe
     exact cd fun k => by
       rw [show s k * s k * (s k * (s k)⁻¹) = s k * (s k * s k * (s k)⁻¹) by ring, hsinv]
   have hPX : P * X = X := by rw [← hBXp, ← Matrix.mul_assoc, hPB]
-  have hXt : Xᵀ = X := by rw [hX]; exact transpose_conj_diagonal U s
-  have hXpt : Xpᵀ = Xp := by rw [hXp]; exact transpose_conj_diagonal U _
+  have hXt : Xᵀ = X := by rw [hX]; exact conjDiag_transpose U s
+  have hXpt : Xpᵀ = Xp := by rw [hXp]; exact conjDiag_transpose U _
   -- the square root `G = (B H² B)^{1/2}`
   obtain ⟨-, G, hG, -, hGG, htr, -, -⟩ := exists_polar (H * B)
   have hGG' : G * G = B * H * (H * B) := by

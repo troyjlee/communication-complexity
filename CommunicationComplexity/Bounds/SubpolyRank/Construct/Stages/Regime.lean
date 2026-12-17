@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Stages.Bounds
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Regime
 
 /-!
 # The master facts in the regime (§4.1, lines 489–493)
@@ -19,45 +20,11 @@ namespace CommunicationComplexity.SubpolyRank.Construct.Stages
 
 open Heat
 
-/-- `ln x ≤ 2 √x`. -/
-theorem log_le_two_sqrt {x : ℝ} (hx : 0 < x) : Real.log x ≤ 2 * Real.sqrt x := by
-  have hs : 0 < Real.sqrt x := Real.sqrt_pos.2 hx
-  have h1 := Real.log_le_sub_one_of_pos hs
-  have h2 : Real.log x = 2 * Real.log (Real.sqrt x) := by
-    rw [← Real.log_rpow hs, show ((2 : ℝ)) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast,
-      Real.sq_sqrt hx.le]
-  linarith
-
 theorem one_le_log_of_e_le {J : ℝ} (hJ : Real.exp 1 ≤ J) : 1 ≤ Real.log J := by
   rw [← Real.log_exp 1]; exact Real.log_le_log (Real.exp_pos 1) hJ
 
 theorem two_le_of_e_le {J : ℝ} (hJ : Real.exp 1 ≤ J) : 2 ≤ J := by
   linarith [Real.add_one_le_exp (1 : ℝ)]
-
-/-- `E₀ ≤ c √(J / ln J)` once `4 E₀⁴ / c⁴ ≤ J`. -/
-theorem le_of_regime {cs J E₀ : ℝ} (hcs : 0 < cs) (hE₀ : 0 ≤ E₀) (hJ : Real.exp 1 ≤ J)
-    (hJ4 : 4 * E₀ ^ 4 / cs ^ 4 ≤ J) : E₀ ≤ cs * Real.sqrt (J / Real.log J) := by
-  have hJpos : 0 < J := by linarith [two_le_of_e_le hJ]
-  have hlnJ := one_le_log_of_e_le hJ
-  have hlnJpos : 0 < Real.log J := by linarith
-  have hsJJ : Real.sqrt J * Real.sqrt J = J := Real.mul_self_sqrt hJpos.le
-  have hlog2 := log_le_two_sqrt hJpos
-  have hsJ : 0 < Real.sqrt J := Real.sqrt_pos.2 hJpos
-  have hratio : Real.sqrt J / 2 ≤ J / Real.log J := by
-    rw [le_div_iff₀ hlnJpos]
-    have := mul_le_mul_of_nonneg_left hlog2 hsJ.le
-    nlinarith
-  have hsq : 2 * E₀ ^ 2 / cs ^ 2 ≤ Real.sqrt J := by
-    rw [Real.le_sqrt (by positivity) hJpos.le]
-    calc (2 * E₀ ^ 2 / cs ^ 2) ^ 2 = 4 * E₀ ^ 4 / cs ^ 4 := by ring
-      _ ≤ J := hJ4
-  have h1 : E₀ ^ 2 / cs ^ 2 ≤ J / Real.log J := by
-    have : E₀ ^ 2 / cs ^ 2 = (2 * E₀ ^ 2 / cs ^ 2) / 2 := by ring
-    linarith
-  have h2 : E₀ ^ 2 ≤ (cs * Real.sqrt (J / Real.log J)) ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt (by positivity)]
-    rwa [div_le_iff₀ (by positivity), mul_comm] at h1
-  exact (pow_le_pow_iff_left₀ hE₀ (by positivity) two_ne_zero).1 h2
 
 /-- `D ≤ J` when `E ≤ c √(J / ln J)` and `c ≤ 1/20`. -/
 theorem dD_le_of_regime {cs J : ℝ} {E : ℕ} (hcs : 0 < cs) (hle : cs ≤ 1 / 20)
@@ -131,7 +98,7 @@ theorem J_sq_le_of_regime {cs J : ℝ} {E : ℕ} (hcs : 0 < cs) (hJ : Real.exp 1
   have hlnJpos : 0 < Real.log J := by linarith
   have hsJ : 0 < Real.sqrt J := Real.sqrt_pos.2 hJpos
   have hsJJ : Real.sqrt J * Real.sqrt J = J := Real.mul_self_sqrt hJpos.le
-  have hlog2 := log_le_two_sqrt hJpos
+  have hlog2 := log_le_two_mul_sqrt hJpos
   have hEr0 : (0 : ℝ) < E := by exact_mod_cast (by omega : 0 < E)
   have hEr4 : (4 : ℝ) ≤ E := by exact_mod_cast hE4
   have hD : (dD E : ℝ) = 20 * E := by unfold dD; push_cast; ring
@@ -209,7 +176,7 @@ theorem master_regime : Regime MasterFacts := by
     rw [hEdef]; exact Nat.lt_floor_add_one _
   have hE₀16 : 16 / cs ^ 8 ≤ (E₀ : ℝ) := by
     rw [hE₀]; push_cast; linarith [Nat.le_ceil (16 / cs ^ 8)]
-  have hyE₀ := le_of_regime hcs (Nat.cast_nonneg E₀) heJ hJ4
+  have hyE₀ := le_mul_sqrt_div_log hcs (Nat.cast_nonneg E₀) heJ hJ4
   have hEge : E₀ ≤ pE cs r := by rw [hEdef]; exact Nat.le_floor hyE₀
   have hE4 : 4 ≤ pE cs r := by
     have : 4 ≤ E₀ := by rw [hE₀]; omega

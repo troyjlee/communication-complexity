@@ -1,4 +1,4 @@
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.Reduction
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Common
 
 /-!
 # The constants (3.1) as powers of `D`
@@ -14,8 +14,6 @@ namespace CommunicationComplexity.SubpolyRank.Heat.Initial
 
 theorem rR_eq (E : ℕ) : rR E = (dD E : ℝ) ^ (10 ^ 6) := rfl
 
-theorem lL_eq (E : ℕ) : lL E = (dD E : ℝ) ^ (10 ^ 6 * dD E) := by
-  unfold lL rR; rw [← pow_mul]
 
 theorem bB_eq (E : ℕ) : bB E = 4 * (dD E : ℝ) ^ (10 ^ 6 * E) := by
   unfold bB rR; rw [← pow_mul]

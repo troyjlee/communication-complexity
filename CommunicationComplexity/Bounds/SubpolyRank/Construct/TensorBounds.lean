@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.TensorSpan
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.ParamScales
 
 /-!
 # Symmetry, hypothesis (i), and the input of Lemma 4.1 (§4.3, lines 595–611)
@@ -71,11 +72,6 @@ theorem symmT_cycT {old : Finset τ} (w : EuclideanSpace ℝ (Mon gr base (pG cs
 end Cyc
 
 /-! ### The constants -/
-
-theorem rR_pos {E : ℕ} (hE : 1 ≤ E) : 0 < rR E := by
-  unfold rR dD
-  have : (1 : ℝ) ≤ ((20 * E : ℕ) : ℝ) := by exact_mod_cast (by omega : 1 ≤ 20 * E)
-  positivity
 
 theorem bB_nonneg (E : ℕ) : 0 ≤ bB E := by
   unfold bB rR; positivity
@@ -152,7 +148,7 @@ theorem condI_cycT {old : Finset τ} (w : EuclideanSpace ℝ (Mon gr base (pG cs
     CondI (pE cs r) (cycT gr base cs r jp w w') := by
   intro s hs1 hs2
   have hE : 1 ≤ pE cs r := by unfold dD at hs2; omega
-  have hR := rR_pos hE
+  have hR := Param.rR_pos hE
   have hB := bB_nonneg (pE cs r)
   have hrp : 0 ≤ rR (pE cs r) ^ (-(9 * (s : ℝ) / 10)) := Real.rpow_nonneg hR.le _
   unfold cycT

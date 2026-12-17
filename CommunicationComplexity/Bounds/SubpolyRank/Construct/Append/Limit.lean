@@ -1,5 +1,6 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Cont
 import Mathlib.Topology.MetricSpace.Sequences
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Scales
 
 /-!
 # The limit `ρ ↓ 0` (§4.4, lines 690–707; milestone-0 report F11)
@@ -19,9 +20,6 @@ open Heat Heat.Initial CubeRootRank Filter Topology
 open scoped InnerProductSpace
 
 universe u v
-
-theorem peu_le_pemax (E i : ℕ) : peu E i ≤ pemax E := by
-  unfold peu pemax; omega
 
 theorem peu_succ_le_pemax (E i : ℕ) (hi : 1 ≤ i) (hi' : i ≤ 2 * dD E) :
     peu E i + 1 ≤ pemax E := by

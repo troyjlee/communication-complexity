@@ -129,7 +129,7 @@ theorem totalDegree_kH (E : ℕ) (A : HeatAlg n) (Φ : ∀ u, VT n u →L[ℝ] C
     (kH E A Φ T t h u q).totalDegree ≤ 2 * dD E - u := by
   have hf := totalDegree_fFock E Φ T t
   by_cases hD : u ≤ dD E
-  · exact (totalDegree_kE A h (fun q => totalDegree_bOp E Φ u hf q) hf q).trans (by omega)
+  · exact (totalDegree_kE A h (fun q => totalDegree_bOp E Φ u q hf) hf q).trans (by omega)
   · simp only [kH]
     rw [bOp_eq_zero E Φ u hf (by omega), kE_zero]
     simp
@@ -140,16 +140,6 @@ theorem totalDegree_nK (E : ℕ) (A : HeatAlg n) (Φ : ∀ u, VT n u →L[ℝ] C
   rw [nK_apply, Finset.sum_apply]
   exact totalDegree_finsetSum_le fun h _ =>
     (totalDegree_smul_le _ _).trans (totalDegree_kH E A Φ T t h u q)
-
-theorem totalDegree_wFock (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u)
-    (T : ∀ s, VT n s) (t : ℝ) (u : ℕ) (q : CodIdx n μ u) :
-    (wFock E Φ T u t q).totalDegree ≤ 2 * dD E - u := by
-  have hf := totalDegree_fFock E Φ T t
-  by_cases hD : u ≤ dD E
-  · exact (totalDegree_mul _ _).trans (by have := totalDegree_bOp E Φ u hf q; omega)
-  · simp only [wFock]
-    rw [bOp_eq_zero E Φ u hf (by omega)]
-    simp
 
 /-- `ḟ = -∑_u 𝓑_u^* 𝓑_u f`, from the heat flow `EvHeatOp`. -/
 theorem fDot_eq (hH : EvHeatOp) (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u)
@@ -202,7 +192,7 @@ theorem norm_nK_le (E : ℕ) (hE : 1 ≤ E) (A : HeatAlg n)
     ‖embG E (nK E A Φ T t)‖ ≤ ‖wH E Φ T t‖ / 100 := by
   set f := fFock E Φ T t
   have hf := totalDegree_fFock E Φ T t
-  have hD : (20 : ℝ) ≤ (dD E : ℝ) := twenty_le_dD' hE
+  have hD : (20 : ℝ) ≤ (dD E : ℝ) := twenty_le_dD hE
   set D : ℝ := (dD E : ℝ) with hDdef
   have hW := norm_embG_sq E (fun u => wFock E Φ T u t)
     (fun u q => totalDegree_wFock E Φ T t (u + 1) q)
@@ -215,7 +205,7 @@ theorem norm_nK_le (E : ℕ) (hE : 1 ≤ E) (A : HeatAlg n)
     refine Finset.sum_le_sum fun u _ => ?_
     have hu : (u : ℕ) + 1 ≤ 2 * dD E := u.isLt
     have hk := sum_fockSq_kE_le A (u + 1) h (dD E) (bOp E Φ (u + 1) f) f hh'.2
-      (fun q => (totalDegree_bOp E Φ (u + 1) hf q).trans (Nat.sub_le _ _)) hf
+      (fun q => (totalDegree_bOp E Φ (u + 1) q hf).trans (Nat.sub_le _ _)) hf
     refine hk.trans ?_
     have hx : ((((u : ℕ) + 1 : ℕ) : ℝ) + 1) ≤ 3 * D := by
       have : (((u : ℕ) + 1 : ℕ) : ℝ) ≤ 2 * D := by rw [hDdef]; exact_mod_cast hu

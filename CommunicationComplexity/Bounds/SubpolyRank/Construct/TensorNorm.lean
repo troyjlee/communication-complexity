@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Pins
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Basis
 import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
@@ -52,13 +53,6 @@ theorem multinomial_le_pow {s : ℕ} (f : Fin s → ℕ) :
   simp
 
 /-! ### Degrees and splitting coefficients -/
-
-omit [DecidableEq τ] in
-/-- The degree is additive: `|∑_k κ_k| = ∑_k |κ_k|`. -/
-theorem mdeg_sum {s : ℕ} (μ : Fin s → τ → ℕ) : mdeg (∑ k, μ k) = ∑ k, mdeg (μ k) := by
-  unfold mdeg
-  simp only [Finset.sum_apply]
-  exact Finset.sum_comm
 
 omit [DecidableEq τ] in
 /-- The squared splitting coefficient of `ν = ∑_k κ_k` is
@@ -157,9 +151,6 @@ theorem sum_splitCoef_sq_le {n s : ℕ} (b : Fin n → τ → ℕ) (hb : Functio
 
 /-! ### The damped basis -/
 
-theorem damp_pos (l : ℕ) : 0 < damp l := by
-  unfold damp; positivity
-
 /-- **Changing basis costs at most `16^l`** (lines 598–599): `d_l⁻¹ = 8^l (1 + l) ≤ 16^l`. -/
 theorem inv_damp_le (l : ℕ) : (damp l)⁻¹ ≤ (16 : ℝ) ^ l := by
   unfold damp
@@ -178,13 +169,6 @@ theorem inv_damp_le (l : ℕ) : (damp l)⁻¹ ≤ (16 : ℝ) ^ l := by
 section Base
 
 variable (gr : τ → ℕ) (base : Finset τ) (g : ℕ)
-
-theorem bmon_injective : Function.Injective (bmon gr base g) := by
-  intro i j h
-  exact (Fintype.equivFin (Mon gr base g)).symm.injective (Subtype.ext h)
-
-theorem one_le_mdeg_bmon (i : Fin (nB gr base g)) : 1 ≤ mdeg (bmon gr base g i) :=
-  (mem_filter.1 ((Fintype.equivFin (Mon gr base g)).symm i).2).2.1
 
 theorem tensT_apply (W : (τ → ℕ) → ℝ) (s : ℕ) (κ : Fin s → Fin (nB gr base g)) :
     tensT gr base g W s κ =
@@ -233,7 +217,7 @@ theorem norm_sq_tensT_le (W : (τ → ℕ) → ℝ) (S : Finset (τ → ℕ))
     rw [mdeg_sum]
     calc s = ∑ _k : Fin s, 1 := by simp
       _ ≤ ∑ k, mdeg (bmon gr base g (κ k)) :=
-          Finset.sum_le_sum fun k _ => one_le_mdeg_bmon gr base g (κ k)
+          Finset.sum_le_sum fun k _ => mdeg_bmon_pos gr base g (κ k)
   have hmaps : ∀ κ ∈ (univ : Finset (Fin s → Fin (nB gr base g))).filter (fun κ => νf κ ∈ S'),
       νf κ ∈ S' := fun κ hκ => (mem_filter.1 hκ).2
   calc ∑ κ, tensT gr base g W s κ ^ 2 ≤ ∑ κ, Fκ κ :=
@@ -275,12 +259,6 @@ end Base
 section Poly
 
 variable (gr : τ → ℕ) (base : Finset τ) (cs : ℝ) (r jp : ℕ)
-
-/-- `W` is supported on the monomials of the preceding fit. -/
-theorem wPoly_support (w : EuclideanSpace ℝ (Mon gr base (pG cs r jp))) (a : ℝ) (ν : τ → ℕ)
-    (hν : wPoly gr base cs r jp w a ν ≠ 0) : ν ∈ monSet gr base (pG cs r jp) := by
-  by_contra h
-  exact hν (by simp [wPoly, h])
 
 theorem wPoly_of_mem (w : EuclideanSpace ℝ (Mon gr base (pG cs r jp))) (a : ℝ) {ν : τ → ℕ}
     (hν : ν ∈ monSet gr base (pG cs r jp)) :

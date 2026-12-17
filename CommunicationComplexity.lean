@@ -398,6 +398,15 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Translate.Tes
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Translate.Assemble
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Translate
 import CommunicationComplexity.Bounds.SubpolyRank.CommonRowRepr
+import CommunicationComplexity.Bounds.SubpolyRank.Main
+import CommunicationComplexity.Bounds.SubpolyRank.FeatureForm
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Monomial
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Basis
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Matrix
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Scales
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Regime
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Common
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Common
 
 /-!
 # Communication complexity

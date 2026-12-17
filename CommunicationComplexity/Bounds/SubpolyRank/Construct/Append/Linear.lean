@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Pins
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Matrix
 
 /-!
 # Linear algebra for the appends: matrices, columns and continuity
@@ -18,18 +19,10 @@ section Mat
 
 variable {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β]
 
-theorem matCLM_apply (M : Matrix β α ℝ) (x : EuclideanSpace ℝ α) (b : β) :
-    matCLM M x b = ∑ a, M b a * x a := by
-  simp [matCLM, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct]
-
-theorem ent_matCLM (M : Matrix β α ℝ) (b : β) (a : α) : ent (matCLM M) b a = M b a := by
-  rw [ent, matCLM_apply]
-  simp
-
 theorem matCLM_ent (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β) :
     matCLM (Matrix.of fun b a => ent F b a) = F := by
   ext x b
-  rw [matCLM_apply, apply_eq_sum_ent F x b]
+  rw [matCLM_apply, Heat.clm_apply_eq_sum F x b]
   rfl
 
 theorem continuous_matCLM : Continuous (matCLM : Matrix β α ℝ → _) := by
@@ -138,7 +131,7 @@ omit [Fintype β] in
 theorem tensIdL_eq_colMap (R : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ α) :
     (tensIdL R : EuclideanSpace ℝ (α × γ) →L[ℝ] _) = colMap R := by
   ext w q
-  rw [tensIdL, matCLM_apply, colMap_apply, apply_eq_sum_ent R, Fintype.sum_prod_type]
+  rw [tensIdL, matCLM_apply, colMap_apply, Heat.clm_apply_eq_sum R, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Finset.sum_eq_single q.2]
   · simp [col]

@@ -1,3 +1,4 @@
+import CommunicationComplexity.Bounds.SubpolyRank.Local.Common
 import CommunicationComplexity.Bounds.SubpolyRank.Local.Coupling
 
 /-!
@@ -9,8 +10,8 @@ Tools for `Local/Assembly.lean`, which proves `MatrixRect` from the parts of `Lo
   `sq_le_dotProduct_qmat` (`(R_x^* v)² ≤ ‖J_{x,a} v‖²`, the first claim of (6.2)),
   `trace_qmat_le` (`tr J_{x,a}^* J_{x,a} ≤ r + r²/a`, the second), and the potential:
   `pot_nonneg`, `one_le_stateD`, `stateD_cons`.
-* `elig_step`: the one-step guarantee (6.6) (l.1250–1286) from `PotDrop`, Markov's inequality and
-  `couplingMass`, for thresholds `H₀`, `H₁` with `47/48 · H₀ ≤ 99/100 · H₁`.
+* `elig_step`: the one-step guarantee (6.6) (l.1250–1286) from `PotDrop`, Markov's inequality
+  (`coupling_markov_le`, `Local/Common.lean`) and `couplingMass`, for thresholds `H₀`, `H₁` with `47/48 · H₀ ≤ 99/100 · H₁`.
 -/
 
 namespace CommunicationComplexity.SubpolyRank.Local
@@ -195,40 +196,6 @@ section Step
 variable {P : Type} [Fintype P] [DecidableEq P] {ι : Type} [Fintype ι] {κ : Type} [Fintype κ]
   [DecidableEq κ]
 
-theorem sum_coupling_total {p : P → ℝ} (hp : IsLaw p) {c : ℝ} (hc : 0 ≤ c)
-    (z : P → EuclideanSpace ℝ ι) : ∑ i, ∑ x, coupling p c z i x = 1 := by
-  rw [← hp.2]
-  exact Finset.sum_congr rfl fun i _ => sum_coupling_right hp.1 hc z i
-
-/-- **Markov's inequality for the coupling.** -/
-theorem coupling_markov {p : P → ℝ} (hp : IsLaw p) {c : ℝ} (hc : 0 ≤ c)
-    (z : P → EuclideanSpace ℝ ι) (φ : P → P → ℝ) (hφ : ∀ i x, 0 ≤ φ i x) {H : ℝ} (hH : 0 < H)
-    (hE : ∑ i, ∑ x, coupling p c z i x * φ i x ≤ 99 / 100 * H) :
-    1 / 100 ≤ ∑ q ∈ Finset.univ.filter (fun q : P × P => φ q.1 q.2 ≤ H),
-      coupling p c z q.1 q.2 := by
-  rw [Finset.sum_filter, Fintype.sum_prod_type]
-  have hpt : ∀ i x, coupling p c z i x ≤
-      (if φ i x ≤ H then coupling p c z i x else 0) + coupling p c z i x * φ i x / H := by
-    intro i x
-    have h0 := coupling_nonneg p c z i x
-    split_ifs with h
-    · have : 0 ≤ coupling p c z i x * φ i x / H := by
-        have := hφ i x
-        positivity
-      linarith
-    · push Not at h
-      rw [zero_add, le_div_iff₀ hH]
-      exact mul_le_mul_of_nonneg_left h.le h0
-  have hsum := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) =>
-    Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt i x
-  simp only [Finset.sum_add_distrib] at hsum
-  rw [sum_coupling_total hp hc z] at hsum
-  have h2 : ∑ i, ∑ x, coupling p c z i x * φ i x / H ≤ 99 / 100 := by
-    simp only [← Finset.sum_div]
-    rw [div_le_iff₀ hH]
-    linarith
-  linarith
-
 /-- **The one-step guarantee (6.6)** (l.1250–1286). Let the probability law `p` on the points be
 supported on rows with `F_i(D) ≤ H₀`. If `47/48 · H₀`, `4r/Λ` and `2 · 2^{-l} F_l` are at most
 `99/100 · H₁`, where `F_l` bounds `tr(J_{i,t}^* J_{i,t} D⁻¹)`, then independent `i, x ∼ p` have
@@ -281,7 +248,7 @@ theorem elig_step (hPD : PotDrop) {z : P → EuclideanSpace ℝ ι} (hz : Functi
     refine le_trans hD ?_
     rw [Matrix.le_iff, add_sub_cancel_left]
     exact (qmat_posSemidef t z S x).smul hΛ.le
-  have hmk := coupling_markov hp htl z (fun i x => pot t l z S (D + Λ • qmat t z S x) i) hφ
+  have hmk := coupling_markov_le hp htl z (fun i x => pot t l z S (D + Λ • qmat t z S x) i) hφ
     hH₁ hEle
   have hcm := couplingMass (p := p.prob) hp (t * l) htl z (10 * (t * l))
     (fun i => by nlinarith [hz5 i]) s hs _ hmk

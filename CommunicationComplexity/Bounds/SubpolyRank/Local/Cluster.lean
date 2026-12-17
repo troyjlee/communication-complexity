@@ -18,7 +18,8 @@ support, a set `T` of columns of `q`-mass at least `1/(300000 (r+1)^s)` has
   sign differences `S(v_y - v_{y'}) ∈ {0, ±2}`) and `CommutatorBound` give
   `E_π (f^k_y - f^k_{y'})² ≤ d! L^d ≤ 16^{-d}` (`d! ≤ d^d`), so
   `E_π ‖J_{x,dh}(v_y - v_{y'})‖² ≤ r 16^{-d} ≤ δ²/8`.
-* `coupling_markov_le` (Markov's inequality for the coupling, for column types in any universe):
+* `coupling_markov_le` (`Local/Common.lean`; Markov's inequality for the coupling, for column
+  types in any universe):
   the event `B = {‖J_{x,dh}(v_y - v_{y'})‖² ≤ δ²/4}` has `π(B) ≥ 1/100`.
 * `CouplingMass` with `c = 1/(2L) = 8d` and `A = 16 d R²`, applied to the points
   `w'_y = (J_{x,h}^* J_{x,h})^{1/2} v_y ∈ ℝ^κ` (set to `0` off the support of `q`): they have the
@@ -61,49 +62,12 @@ theorem exists_coord {P κ : Type*} [Fintype P] [Fintype κ] [DecidableEq κ] (J
       dotProduct_mulVec, ← mulVec_transpose, hMt, mulVec_mulVec, hMM, ← mulVec_mulVec,
       mulVec_transpose, ← dotProduct_mulVec]
 
-/-! ### Markov's inequality and a heavy row -/
+/-! ### A heavy row -/
 
-section Markov
+section HeavyRow
 
-variable {Y : Type*} [Fintype Y] [DecidableEq Y] {E : Type*} [NormedAddCommGroup E]
-  [InnerProductSpace ℝ E]
+variable {Y : Type*} [Fintype Y]
 
-/-- The coupling of a law has total mass one. -/
-theorem sum_coupling_eq_one {p : Y → ℝ} (hp : IsLaw p) {c : ℝ} (hc : 0 ≤ c) (wp : Y → E) :
-    ∑ i, ∑ x, coupling p c wp i x = 1 := by
-  rw [← hp.2]
-  exact Finset.sum_congr rfl fun i _ => sum_coupling_right hp.1 hc wp i
-
-/-- **Markov's inequality for the coupling** (l.1191–1192), for column types in any universe. -/
-theorem coupling_markov_le {p : Y → ℝ} (hp : IsLaw p) {c : ℝ} (hc : 0 ≤ c) (wp : Y → E)
-    (φ : Y → Y → ℝ) (hφ : ∀ i x, 0 ≤ φ i x) {H : ℝ} (hH : 0 < H)
-    (hE : ∑ i, ∑ x, coupling p c wp i x * φ i x ≤ 99 / 100 * H) :
-    1 / 100 ≤ ∑ r ∈ Finset.univ.filter (fun r : Y × Y => φ r.1 r.2 ≤ H),
-      coupling p c wp r.1 r.2 := by
-  rw [Finset.sum_filter, Fintype.sum_prod_type]
-  have hpt : ∀ i x, coupling p c wp i x ≤
-      (if φ i x ≤ H then coupling p c wp i x else 0) + coupling p c wp i x * φ i x / H := by
-    intro i x
-    have h0 := coupling_nonneg p c wp i x
-    split_ifs with h
-    · have : 0 ≤ coupling p c wp i x * φ i x / H := by
-        have := hφ i x
-        positivity
-      linarith
-    · push Not at h
-      rw [zero_add, le_div_iff₀ hH]
-      exact mul_le_mul_of_nonneg_left h.le h0
-  have hsum := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) =>
-    Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => hpt i x
-  simp only [Finset.sum_add_distrib] at hsum
-  rw [sum_coupling_eq_one hp hc wp] at hsum
-  have h2 : ∑ i, ∑ x, coupling p c wp i x * φ i x / H ≤ 99 / 100 := by
-    simp only [← Finset.sum_div]
-    rw [div_le_iff₀ hH]
-    linarith
-  linarith
-
-omit [DecidableEq Y] [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
 /-- **A heavy row** (l.1194–1195): if an event `B = {φ ≤ H}` has `(q × q)(B) ≥ m`, some `y₀` with
 `q_{y₀} ≠ 0` has `q{y : φ(y₀, y) ≤ H} ≥ m`. -/
 theorem exists_heavy_row {q : Y → ℝ} (hq : IsLaw q) (φ : Y → Y → ℝ) (H m : ℝ)
@@ -139,7 +103,7 @@ theorem exists_heavy_row {q : Y → ℝ} (hq : IsLaw q) (φ : Y → Y → ℝ) (
   have hqpos : 0 < q y₀ := lt_of_le_of_ne (hq.1 y₀) (Ne.symm hq0)
   exact ⟨y₀, hq0, le_of_mul_le_mul_left hle₀ hqpos⟩
 
-end Markov
+end HeavyRow
 
 /-! ### Kernels with the same distances -/
 

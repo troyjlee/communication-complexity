@@ -18,9 +18,9 @@ insertion bound of §3.2 (lines 316–320).
   tensor fixed by all slot permutations is one (the fibres of two words with equal content are
   matched by `Equiv.ofFiberEquiv`).
 * `dw_ev`: for such `Z` of order `a + s'`, `∂_κ ⟨Z, g^{⊗(a+s')}⟩ = (a+s')_a ⟨Z(κ, ·), g^{⊗ s'}⟩`.
-* `fockSq_ev_le`: `‖⟨W, g^{⊗m}⟩‖² ≤ m! ‖W‖²` for every (not necessarily symmetric) `W`; this is
-  the insertion bound (`sec3-heat.md`, F13), derived from `⟨g^ι, p⟩ = (∂_ι p)(0)` and the
-  normal ordering of Lemma 3.2 (`fockSq_mul_expand`).
+* `fockSq_ev_le` (`Heat/Common.lean`): `‖⟨W, g^{⊗m}⟩‖² ≤ m! ‖W‖²` for every (not necessarily
+  symmetric) `W`; this is the insertion bound (`sec3-heat.md`, F13), derived from
+  `⟨g^ι, p⟩ = (∂_ι p)(0)` and the normal ordering of Lemma 3.2 (`fockSq_mul_expand`).
 -/
 
 namespace CommunicationComplexity.SubpolyRank.Heat.ErrorEst
@@ -275,14 +275,6 @@ theorem ev_cast {m m' : ℕ} (h : m' = m) (Z : VT n m) :
 
 /-! ### Derivatives of `⟨Z, g^{⊗ s}⟩` -/
 
-theorem gw_cons {m : ℕ} (i : Fin n) (ι : Fin m → Fin n) :
-    gw (Fin.cons i ι : Fin (m + 1) → Fin n) = X i * gw ι := by
-  simp [gw, Fin.prod_univ_succ]
-
-theorem gw_append {a b : ℕ} (κ : Fin a → Fin n) (κ' : Fin b → Fin n) :
-    gw (Fin.append κ κ') = gw κ * gw κ' := by
-  simp [gw, Fin.prod_univ_add]
-
 theorem pderiv_gw {m : ℕ} (ι : Fin (m + 1) → Fin n) (i : Fin n) :
     pderiv i (gw ι) = ∑ j : Fin (m + 1), if ι j = i then gw (Fin.removeNth j ι) else 0 := by
   classical
@@ -371,83 +363,7 @@ theorem dw_ev {a s' : ℕ} (κ : Fin a → Fin n) (Z : VT n (a + s')) (hZ : Symm
       rw [cnt_comp_cast, cnt_append, cnt_cons, cnt_append, cnt_cons]
       abel)
 
-/-! ### The insertion bound -/
-
-theorem fock_one_left (p : Pol n) : fock 1 p = p.coeff 0 := by
-  rw [fock_eq_left (s := {0}) (by simp), sum_singleton]
-  simp [mfact]
-
-/-- `⟨g^ι, p⟩ = (∂_ι p)(0)`. -/
-theorem fock_gw {m : ℕ} (ι : Fin m → Fin n) (p : Pol n) : fock (gw ι) p = (dw ι p).coeff 0 := by
-  induction m generalizing p with
-  | zero =>
-    have : gw ι = 1 := by simp [gw]
-    rw [this, fock_one_left, dw_zero]
-  | succ m ih =>
-    rw [← Fin.cons_self_tail ι, gw_cons, fock_X_mul, ih, dw_pderiv, dw_cons]
-
-theorem coeff_zero_sq_le (q : Pol n) : (q.coeff 0) ^ 2 ≤ fockSq q := by
-  by_cases h : q.coeff 0 = 0
-  · rw [h, zero_pow two_ne_zero]; exact fockSq_nonneg q
-  have hm : (0 : Fin n →₀ ℕ) ∈ q.support := mem_support_iff.mpr h
-  rw [fockSq, fock_eq_left (s := q.support) Subset.rfl]
-  have ht : ∀ α ∈ q.support, 0 ≤ (mfact α : ℝ) * q.coeff α * q.coeff α := fun α _ => by
-    rw [mul_assoc]; exact mul_nonneg (mfact_pos _).le (mul_self_nonneg _)
-  simpa [mfact, sq] using single_le_sum ht hm
-
-theorem coeff_zero_dop_one (r : Pol n) : (dop r 1).coeff 0 = r.coeff 0 := by
-  rw [← fock_one_left, ← fock_mul_dop, mul_one, fock_comm, fock_one_left]
-
-/-- `∑_{ι ∈ [n]^m} (∂_ι p)(0)² ≤ m! ‖p‖²`. -/
-theorem sum_coeff0_dw_sq_le (p : Pol n) (m : ℕ) :
-    ∑ ι : Fin m → Fin n, ((dw ι p).coeff 0) ^ 2 ≤ m.factorial * fockSq p := by
-  set H := p.totalDegree
-  have hp : DegLT p (H + 1) := degLT_of_totalDegree_le le_rfl
-  by_cases hm : m ≤ H
-  · have e := fockSq_mul_expand hp 1
-    rw [mul_one] at e
-    have hterm : ((m.factorial : ℝ))⁻¹ * ∑ ι : Fin m → Fin n, fockSq (dop (dw ι p) 1) ≤
-        fockSq p := by
-      rw [e]
-      exact single_le_sum (f := fun h => ((h.factorial : ℝ))⁻¹ *
-          ∑ ι : Fin h → Fin n, fockSq (dop (dw ι p) 1))
-        (fun h _ => mul_nonneg (by positivity) (sum_nonneg fun _ _ => fockSq_nonneg _))
-        (mem_range.mpr (by omega))
-    have h2 : ∑ ι : Fin m → Fin n, ((dw ι p).coeff 0) ^ 2 ≤
-        ∑ ι : Fin m → Fin n, fockSq (dop (dw ι p) 1) := sum_le_sum fun ι _ => by
-      rw [← coeff_zero_dop_one]; exact coeff_zero_sq_le _
-    have hf : (0 : ℝ) < m.factorial := by positivity
-    calc ∑ ι : Fin m → Fin n, ((dw ι p).coeff 0) ^ 2
-        ≤ ∑ ι : Fin m → Fin n, fockSq (dop (dw ι p) 1) := h2
-      _ = m.factorial * (((m.factorial : ℝ))⁻¹ *
-            ∑ ι : Fin m → Fin n, fockSq (dop (dw ι p) 1)) := by
-          rw [← mul_assoc, mul_inv_cancel₀ hf.ne', one_mul]
-      _ ≤ m.factorial * fockSq p := mul_le_mul_of_nonneg_left hterm hf.le
-  · have h0 : ∀ ι : Fin m → Fin n, dw ι p = 0 := fun ι => dw_eq_zero (hp.mono (by omega)) ι
-    have h1 : ∑ ι : Fin m → Fin n, ((dw ι p).coeff 0) ^ 2 = 0 :=
-      sum_eq_zero fun ι _ => by rw [h0]; simp
-    rw [h1]
-    exact mul_nonneg (by positivity) (fockSq_nonneg p)
-
-/-- **Gaussian insertion**: `‖⟨W, g^{⊗m}⟩‖² ≤ m! ‖W‖²`. -/
-theorem fockSq_ev_le {m : ℕ} (W : VT n m) : fockSq (ev W) ≤ m.factorial * ‖W‖ ^ 2 := by
-  set x := fockSq (ev W)
-  have hx0 : 0 ≤ x := fockSq_nonneg _
-  have h1 : x = ∑ ι, W ι * (dw ι (ev W)).coeff 0 := by
-    simp only [x, fockSq]
-    conv_lhs => arg 1; rw [ev]
-    rw [fock_sum_left]
-    simp [fock_smul_left, fock_gw]
-  have h2 : x ^ 2 ≤ (∑ ι, W ι ^ 2) * ∑ ι : Fin m → Fin n, ((dw ι (ev W)).coeff 0) ^ 2 := by
-    rw [h1]; exact sum_mul_sq_le_sq_mul_sq _ _ _
-  rw [← EuclideanSpace.real_norm_sq_eq] at h2
-  have h3 := sum_coeff0_dw_sq_le (ev W) m
-  have h4 : x * x ≤ (m.factorial * ‖W‖ ^ 2) * x := by
-    have := h2.trans (mul_le_mul_of_nonneg_left h3 (by positivity))
-    nlinarith
-  rcases hx0.lt_or_eq with hpos | hzero
-  · exact le_of_mul_le_mul_right h4 hpos
-  · rw [← hzero]; positivity
+/-! ### Pairs of words -/
 
 /-- Pairs of words as words: `∑_{(ι, ι')} Y_{ι ι'} g^ι g^{ι'} = ⟨Y, g^{⊗(a+b)}⟩`. -/
 theorem sum_pair_gw {a b : ℕ} (Y : (Fin a → Fin n) × (Fin b → Fin n) → ℝ) :

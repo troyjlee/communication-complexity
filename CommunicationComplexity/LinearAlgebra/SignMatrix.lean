@@ -84,7 +84,7 @@ theorem rank_smul_eq [Fintype Y] (A : Matrix X Y ℝ) {c : ℝ} (hc : c ≠ 0) :
     (c • A).rank = A.rank :=
   rank_smul_of_mem_nonZeroDivisors A (mem_nonZeroDivisors_of_ne_zero hc)
 
-/-- **Sign rank versus `0/1` rank.** `rank A ≤ rank B + 1`. -/
+/-- **Sign-matrix rank versus `0/1` rank.** `rank A ≤ rank B + 1`. -/
 theorem rank_signMatrix_le_rank_boolMatrix_add_one [Fintype Y] (f : X → Y → Bool) :
     (signMatrix f).rank ≤ (boolMatrix ℝ f).rank + 1 := by
   rw [signMatrix_eq_two_smul_boolMatrix_sub, sub_eq_add_neg]
@@ -92,7 +92,7 @@ theorem rank_signMatrix_le_rank_boolMatrix_add_one [Fintype Y] (f : X → Y → 
   rw [rank_smul_eq _ (by norm_num : (2 : ℝ) ≠ 0), rank_neg_eq]
   exact Nat.add_le_add_left (rank_const_le _) _
 
-/-- **`0/1` rank versus sign rank.** `rank B ≤ rank A + 1`. -/
+/-- **`0/1` rank versus sign-matrix rank.** `rank B ≤ rank A + 1`. -/
 theorem rank_boolMatrix_le_rank_signMatrix_add_one [Fintype Y] (f : X → Y → Bool) :
     (boolMatrix ℝ f).rank ≤ (signMatrix f).rank + 1 := by
   rw [boolMatrix_eq_half_smul, rank_smul_eq _ (by norm_num : (1 / 2 : ℝ) ≠ 0)]

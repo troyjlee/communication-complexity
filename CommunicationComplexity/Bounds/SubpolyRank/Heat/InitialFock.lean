@@ -1,5 +1,4 @@
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.Pins
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.ProductRule
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Common
 
 /-!
 # Fock-space facts used by (3.9)
@@ -8,16 +7,17 @@ Facts about the Fock model of `Heat/FockModel.lean` that the three bounds (3.9) 
 Proposition 3.1 (Luo, §3.3, lines 416–444 of the source) use; the statements are in the
 sub-namespace `Heat.Initial`.
 
-* `fockSq_ev_le`: `‖⟨T, g^{⊗s}⟩_bil‖² ≤ s! ‖T‖²` for every `T ∈ V^{⊗s}` (§3.2, lines 316–317:
-  for symmetric `T` it is an equality; the inequality is what the bounds use). The proof is by
-  induction on `s`, from `ev_{s+1}(T) = ∑_i g_i ev_s(T(i, ·))` and the insertion bound
+* The bound `‖⟨T, g^{⊗s}⟩_bil‖² ≤ s! ‖T‖²` for every `T ∈ V^{⊗s}` (§3.2, lines 316–317: for
+  symmetric `T` it is an equality; the inequality is what the bounds use) is `fockSq_ev_le` of
+  `Heat/Common.lean`; here `sqrt_fockSq_ev_le` and `norm_embH_ev_le` restate it. This file also
+  has `ev_{s+1}(T) = ∑_i g_i ev_s(T(i, ·))` (`ev_succ`) and the insertion bound
   `‖∑_i g_i q_i‖² ≤ (d + 1) ∑_i ‖q_i‖²` for `deg q_i ≤ d` (`fockSq_sum_X_mul_le`), which uses
   `∂_i^* = M_{g_i}` and the one-derivative case of Lemma 3.2.
 * `ev_mul_ev`, `norm_tensT`: `ev_a(x) ev_b(y) = ev_{a+b}(x ⊗ y)` and `‖x ⊗ y‖ = ‖x‖ ‖y‖`.
 * `fockSq_sq_le`: `‖f‖⁴ ≤ ‖f²‖²`, the algebraic replacement of `‖f‖_4² ≥ ‖f‖_2²` (milestone-0
   report, F30): the `α = 0` weight of Lemma 3.2's expansion.
-* `norm_embH_sq_le`, `norm_embH_sq`: the normalized coordinates of `H` see at most the Fock norm,
-  and all of it for polynomials of degree at most `2D`.
+* `norm_embH_sq_le`, `norm_embH_sq` (`Heat/Common.lean`): the normalized coordinates of `H` see
+  at most the Fock norm, and all of it for polynomials of degree at most `2D`.
 * `fFock_zero`: `f(0) = ∑_{s=1}^{D} ζ^{s/2}/s! ⟨T_s, g^{⊗s}⟩`, since `Z_s(0) = T_s`.
 -/
 
@@ -30,18 +30,11 @@ variable {n : ℕ}
 
 /-! ### The Fock form -/
 
-theorem fock_one_left (q : Pol n) : fock 1 q = q.coeff 0 := by
-  rw [fock_eq_left (s := {0}) (by simp), sum_singleton]
-  simp [mfact]
-
 theorem fockSq_one : fockSq (1 : Pol n) = 1 := by
   rw [fockSq, fock_one_left]; simp
 
 theorem fock_sub_right (p q q' : Pol n) : fock p (q - q') = fock p q - fock p q' := by
   rw [fock_comm, fock_sub_left, fock_comm q, fock_comm q']
-
-theorem fock_zero_right (p : Pol n) : fock p 0 = 0 := by
-  simp [fock]
 
 /-- `2 ⟨p, q⟩ ≤ ‖p‖² + ‖q‖²`. -/
 theorem two_fock_le (p q : Pol n) : 2 * fock p q ≤ fockSq p + fockSq q := by
@@ -127,25 +120,8 @@ theorem fockSq_sum_X_mul_le {d : ℕ} (q : Fin n → Pol n) (hq : ∀ i, DegLT (
 
 /-! ### Words and the evaluation map `ev_s` -/
 
-theorem gw_cons {h : ℕ} (i : Fin n) (ι : Fin h → Fin n) :
-    gw (Fin.cons i ι : Fin (h + 1) → Fin n) = X i * gw ι := by
-  simp [gw, Fin.prod_univ_succ]
-
-theorem gw_append {a b : ℕ} (α : Fin a → Fin n) (β : Fin b → Fin n) :
-    gw (Fin.append α β) = gw α * gw β := by
-  simp [gw, Fin.prod_univ_add, Fin.append_left, Fin.append_right]
-
 theorem gw_elim0 (ι : Fin 0 → Fin n) : gw ι = 1 := by
   simp [gw]
-
-theorem gw_comp_perm {s : ℕ} (ι : Fin s → Fin n) (σ : Equiv.Perm (Fin s)) :
-    gw (ι ∘ σ) = gw ι := by
-  simp only [gw, Function.comp_apply]
-  exact Equiv.prod_comp σ (fun r => X (ι r))
-
-theorem totalDegree_gw_le {s : ℕ} (ι : Fin s → Fin n) : (gw ι).totalDegree ≤ s := by
-  unfold gw
-  exact (totalDegree_finsetProd _ _).trans (by simp)
 
 theorem ev_add {s : ℕ} (T T' : VT n s) : ev (T + T') = ev T + ev T' := by
   simp [ev, add_smul, Finset.sum_add_distrib]
@@ -171,13 +147,8 @@ theorem ev_sub {s : ℕ} (T T' : VT n s) : ev (T - T') = ev T - ev T' := map_sub
 
 theorem ev_zero {s : ℕ} : ev (0 : VT n s) = 0 := map_zero (evL s)
 
-theorem totalDegree_ev_le {s : ℕ} (T : VT n s) : (ev T).totalDegree ≤ s := by
-  apply totalDegree_finsetSum_le
-  intro ι _
-  exact (totalDegree_smul_le _ _).trans (totalDegree_gw_le ι)
-
 theorem degLT_ev {s : ℕ} (T : VT n s) : DegLT (ev T) (s + 1) :=
-  degLT_of_totalDegree_le (totalDegree_ev_le T)
+  degLT_of_totalDegree_le (totalDegree_ev T)
 
 /-- The slice `T(i, ·)` of `T ∈ V^{⊗(s+1)}`. -/
 noncomputable def consSlice {s : ℕ} (T : VT n (s + 1)) (i : Fin n) : VT n s :=
@@ -199,28 +170,6 @@ theorem norm_sq_eq_sum_consSlice {s : ℕ} (T : VT n (s + 1)) :
 
 theorem ev_order_zero (T : VT n 0) : ev T = C (T Fin.elim0) := by
   rw [ev, sum_words_zero, gw_elim0, smul_eq_C_mul, mul_one]
-
-/-- **The Fock norm of `ev_s`** (§3.2, lines 316–317): `‖⟨T, g^{⊗s}⟩_bil‖² ≤ s! ‖T‖²`, with
-equality for symmetric `T` (not needed here). -/
-theorem fockSq_ev_le : ∀ {s : ℕ} (T : VT n s), fockSq (ev T) ≤ s.factorial * ‖T‖ ^ 2
-  | 0, T => by
-    rw [ev_order_zero, EuclideanSpace.real_norm_sq_eq, sum_words_zero, ← mul_one (C _),
-      ← smul_eq_C_mul]
-    simp only [fockSq, fock_smul_left, fock_smul_right]
-    rw [← fockSq, fockSq_one]
-    simp only [Nat.factorial_zero, Nat.cast_one, one_mul, mul_one]
-    exact (sq _).symm.le
-  | s + 1, T => by
-    rw [ev_succ]
-    calc fockSq (∑ i, X i * ev (consSlice T i))
-        ≤ (s + 1) * ∑ i, fockSq (ev (consSlice T i)) :=
-          fockSq_sum_X_mul_le _ fun i => degLT_ev _
-      _ ≤ (s + 1) * ∑ i, (s.factorial * ‖consSlice T i‖ ^ 2) := by
-          gcongr with i
-          exact fockSq_ev_le _
-      _ = (s + 1).factorial * ‖T‖ ^ 2 := by
-          rw [norm_sq_eq_sum_consSlice, ← Finset.mul_sum, Nat.factorial_succ]
-          push_cast; ring
 
 /-- `x ⊗ y ∈ V^{⊗(a+b)}`: `x` on the first `a` slots, `y` on the last `b`. -/
 noncomputable def tensT {a b : ℕ} (x : VT n a) (y : VT n b) : VT n (a + b) :=
@@ -270,13 +219,6 @@ noncomputable def embHL (E : ℕ) : Pol n →ₗ[ℝ] EuclideanSpace ℝ (HIdx E
 
 theorem embHL_apply (E : ℕ) (p : Pol n) : embHL E p = embH E p := rfl
 
-theorem embH_sum (E : ℕ) {ι : Type*} (S : Finset ι) (p : ι → Pol n) :
-    embH E (∑ i ∈ S, p i) = ∑ i ∈ S, embH E (p i) :=
-  map_sum (embHL E) p S
-
-theorem embH_smul (E : ℕ) (c : ℝ) (p : Pol n) : embH E (c • p) = c • embH E p :=
-  map_smul (embHL E) c p
-
 theorem embH_neg (E : ℕ) (p : Pol n) : embH E (-p) = -embH E p := map_neg (embHL E) p
 
 theorem embH_sub (E : ℕ) (p q : Pol n) : embH E (p - q) = embH E p - embH E q :=
@@ -295,23 +237,8 @@ theorem sum_sq_embH (E : ℕ) (p : Pol n) :
   change _ = (mfact α.val : ℝ) * p.coeff α.val * p.coeff α.val
   ring
 
-/-- The normalized coordinates see at most the Fock norm: `‖embH p‖² ≤ ‖p‖²`. -/
-theorem norm_embH_sq_le (E : ℕ) (p : Pol n) : ‖embH E p‖ ^ 2 ≤ fockSq p := by
-  classical
-  rw [EuclideanSpace.real_norm_sq_eq, sum_sq_embH, fockSq,
-    fock_eq_left (s := p.support ∪ univ.map (monoEmb n (2 * dD E))) subset_union_left]
-  exact sum_le_sum_of_subset_of_nonneg subset_union_right fun α _ _ => by
-    rw [mul_assoc]; exact mul_nonneg (mfact_pos α).le (mul_self_nonneg _)
-
 theorem norm_embH_le (E : ℕ) (p : Pol n) : ‖embH E p‖ ≤ √(fockSq p) :=
   Real.le_sqrt_of_sq_le (norm_embH_sq_le E p)
-
-/-- For degree at most `2D` the normalized coordinates see the whole Fock norm. -/
-theorem norm_embH_sq {E : ℕ} {p : Pol n} (h : p.totalDegree ≤ 2 * dD E) :
-    ‖embH E p‖ ^ 2 = fockSq p := by
-  rw [EuclideanSpace.real_norm_sq_eq, sum_sq_embH, fockSq, fock_eq_left]
-  intro α hα
-  exact mem_map.mpr ⟨⟨α, (le_totalDegree hα).trans h⟩, mem_univ _, rfl⟩
 
 /-- `‖embH(ev_s T)‖ ≤ √(s!) ‖T‖`. -/
 theorem norm_embH_ev_le (E : ℕ) {s : ℕ} (T : VT n s) :
@@ -335,16 +262,6 @@ theorem fFock_zero (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (T : 
     fFock E Φ T 0 =
       ∑ s ∈ Icc 1 (dD E), ((dD E : ℝ) ^ (20 * s) / s.factorial) • ev (T s) := by
   simp only [fFock, heatZ_zero]
-
-theorem totalDegree_fFock_le (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u)
-    (T : ∀ s, VT n s) (t : ℝ) : (fFock E Φ T t).totalDegree ≤ dD E := by
-  apply totalDegree_finsetSum_le
-  intro s hs
-  exact (totalDegree_smul_le _ _).trans ((totalDegree_ev_le _).trans (mem_Icc.mp hs).2)
-
-theorem totalDegree_xFock_le (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u)
-    (T : ∀ s, VT n s) (t : ℝ) : (xFock E Φ T t).totalDegree ≤ 2 * dD E :=
-  (totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ (totalDegree_fFock_le E Φ T t))
 
 end Flow
 

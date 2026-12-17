@@ -85,12 +85,6 @@ end General
 
 variable {n : ℕ}
 
-theorem apply_eq_sum_ent {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β]
-    (F : EuclideanSpace ℝ α →L[ℝ] EuclideanSpace ℝ β) (x : EuclideanSpace ℝ α) (b : β) :
-    F x b = ∑ a, ent F b a * x a := by
-  conv_lhs => rw [← (EuclideanSpace.basisFun α ℝ).sum_repr x]
-  simp [map_sum, ent, mul_comm]
-
 /-- The word on `[s]` that is `w` (read through the increasing enumeration of `I`) on `I` and
 `ρ` off `I`. -/
 noncomputable def combine {s : ℕ} (I : Finset (Fin s)) (w : Fin I.card → Fin n)
@@ -131,7 +125,7 @@ of `x` with the slots off `I` fixed to `ρ`. -/
 theorem phiOn_apply_eq (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) {s : ℕ} (I : Finset (Fin s))
     (x : VT n s) (q : (μ I.card × (Fin I.card → Option (Fin n))) × ({r // r ∉ I} → Fin n)) :
     phiOn Φ I x q = Φ I.card (sliceOn I x q.2) q.1 := by
-  rw [apply_eq_sum_ent (Φ I.card)]
+  rw [clm_apply_eq_sum (Φ I.card)]
   change (∑ κ : Fin s → Fin n, (ent (Φ I.card) q.1 (fun j => κ (I.orderIsoOfFin rfl j)) *
       if (fun r : {r // r ∉ I} => κ r.1) = q.2 then 1 else 0) * x κ) = _
   rw [← (splitEquiv I).symm.sum_comp, Fintype.sum_prod_type, Finset.sum_comm,
@@ -212,18 +206,6 @@ theorem inner_heatOp_one (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u)
     ⟪v, heatOp E Φ 1 v⟫_ℝ = lam E 1 * ‖Φ 1 v‖ ^ 2 := by
   rw [← heatOp_symm, inner_heatOp, filter_ne_empty_one, sum_singleton, real_inner_self_eq_norm_sq,
     norm_phiOn_univ_one]
-  rfl
-
-theorem hasDerivAt_heatZ (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (T : ∀ s, VT n s)
-    (s : ℕ) (t : ℝ) :
-    HasDerivAt (heatZ E Φ T s) (-(heatOp E Φ s (heatZ E Φ T s t))) t := by
-  have he := (hasDerivAt_exp_smul_const' (𝕂 := ℝ) (-(heatOp E Φ s)) t).clm_apply
-    (hasDerivAt_const t (T s))
-  have hfun : heatZ E Φ T s = fun τ => (NormedSpace.exp (τ • -(heatOp E Φ s))) (T s) := by
-    funext τ; simp only [heatZ, smul_neg]
-  rw [hfun]
-  convert he using 1
-  simp only [smul_neg, map_zero, add_zero]
   rfl
 
 end Phi
@@ -403,7 +385,7 @@ theorem persistentStep_proof : PersistentStep := by
     nlinarith
   -- `‖X(t)‖² = ‖f²‖² ≥ ‖f‖⁴ ≥ (ζ/4)²`
   have hx : (zeta E / 4) ^ 2 ≤ ‖xH E Φ T t‖ ^ 2 := by
-    rw [xH, norm_embH_sq (totalDegree_xFock_le E Φ T t), xFock]
+    rw [xH, norm_embH_sq E (totalDegree_xFock E Φ T t), xFock]
     exact (pow_le_pow_left₀ (by positivity) hf 2).trans (fockSq_sq_le _)
   exact (pow_le_pow_iff_left₀ (by positivity) (norm_nonneg _) two_ne_zero).mp hx
 

@@ -29,12 +29,6 @@ variable {n : ℕ}
 
 /-! ### Kronecker powers -/
 
-theorem sum_fun_succ {M : Type*} [AddCommMonoid M] {α : Type*} [Fintype α] {d : ℕ}
-    (F : (Fin (d + 1) → α) → M) :
-    ∑ a, F a = ∑ a₀, ∑ a' : Fin d → α, F (Fin.cons a₀ a') := by
-  rw [← Fintype.sum_prod_type']
-  exact (Fintype.sum_equiv (Fin.consEquiv (fun _ => α)) _ _ fun x => rfl).symm
-
 /-- **Kronecker powers**: if `‖K w‖² ≤ C ‖w‖²` for all `w`, then
 `‖K^{⊗d} v‖² ≤ C^d ‖v‖²` for all `v`. -/
 theorem sum_sq_kron_le {α β : Type*} [Fintype α] [Fintype β] (K : β → α → ℝ) {C : ℝ}

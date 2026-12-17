@@ -31,7 +31,8 @@ is `D'_x = D + Λ J_{x,t}^* J_{x,t}`.
   `τ_j = E_π tr(B_{ij} Θ_x)`.
 * `∑_{j<l} 2^{-j} f_{j+1} = 2(f - f_0 + 2^{-l} f_l) ≤ 3f` when `2 · 2^{-l} f_l ≤ f`, and
   `∑_{j<l} 2^{-j} (f_j - r/Λ)_+ ≥ f - 2r/Λ ≥ f/2` when `4r/Λ ≤ f`.
-* Hölder with three exponents `3` (`holder3`, proved from the three-term AM–GM inequality)
+* Hölder with three exponents `3` (`holder3` of `Local/Common.lean`, proved from the
+  three-term AM–GM inequality)
   gives `(f/2)³ ≤ f · 3f · 2Δ`, so `Δ ≥ f/48` and `E_π F_i(D'_x) ≤ (47/48) f`.
 
 ## Differences from the paper
@@ -46,105 +47,6 @@ namespace CommunicationComplexity.SubpolyRank.Local.Drop
 
 open Matrix CubeRootRank
 open scoped InnerProductSpace MatrixOrder
-
-/-! ### Hölder's inequality with three exponents `3` -/
-
-section Holder
-
-/-- The three-term AM–GM inequality in cubed form: `27 ABC ≤ (A + B + C)³`. -/
-theorem amgm3_cube {A B C : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C) :
-    27 * (A * B * C) ≤ (A + B + C) ^ 3 := by
-  nlinarith [mul_nonneg hA (sq_nonneg (B - C)), mul_nonneg hB (sq_nonneg (C - A)),
-    mul_nonneg hC (sq_nonneg (A - B)),
-    mul_nonneg (add_nonneg (add_nonneg hA hB) hC) (sq_nonneg (A - B)),
-    mul_nonneg (add_nonneg (add_nonneg hA hB) hC) (sq_nonneg (B - C)),
-    mul_nonneg (add_nonneg (add_nonneg hA hB) hC) (sq_nonneg (C - A))]
-
-/-- `m³ ≤ ABC` gives `3m ≤ A + B + C` for nonnegative `A`, `B`, `C`. -/
-theorem three_mul_le_of_cube_le {m A B C : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C)
-    (h : m ^ 3 ≤ A * B * C) : 3 * m ≤ A + B + C := by
-  have h1 := amgm3_cube hA hB hC
-  have h2 : (3 * m) ^ 3 ≤ (A + B + C) ^ 3 := by nlinarith
-  exact le_of_pow_le_pow_left₀ (by norm_num) (by positivity) h2
-
-theorem sum_eq_zero_of_cube_le {J : Type*} {s : Finset J} {u x w : J → ℝ}
-    (hu : ∀ j ∈ s, 0 ≤ u j) (h : ∀ j ∈ s, u j ^ 3 ≤ x j * w j) (hx : ∀ j ∈ s, x j = 0) :
-    ∑ j ∈ s, u j = 0 := by
-  refine Finset.sum_eq_zero fun j hj => ?_
-  have h3 : u j ^ 3 = 0 :=
-    le_antisymm (by simpa [hx j hj] using h j hj) (pow_nonneg (hu j hj) 3)
-  exact (pow_eq_zero_iff (by norm_num)).1 h3
-
-/-- The real cube root of `X⁻¹` for `X > 0`. -/
-theorem cube_root_spec {X : ℝ} (hX : 0 < X) :
-    0 < X⁻¹ ^ ((1 : ℝ) / 3) ∧ (X⁻¹ ^ ((1 : ℝ) / 3)) ^ 3 = X⁻¹ := by
-  refine ⟨Real.rpow_pos_of_pos (inv_pos.2 hX) _, ?_⟩
-  rw [← Real.rpow_natCast, ← Real.rpow_mul (inv_nonneg.2 hX.le)]
-  norm_num
-
-/-- **Hölder's inequality with three exponents `3`**: if `u_j³ ≤ x_j y_j z_j` for nonnegative
-numbers, then `(∑ u)³ ≤ (∑ x)(∑ y)(∑ z)`. The proof: AM–GM for `α³x_j`, `β³y_j`, `γ³z_j` with
-`α³ = 1/∑ x`, `β³ = 1/∑ y`, `γ³ = 1/∑ z` (and the sum of `u` vanishes if one of the sums does). -/
-theorem holder3 {J : Type*} (s : Finset J) {u x y z : J → ℝ} (hu : ∀ j ∈ s, 0 ≤ u j)
-    (hx : ∀ j ∈ s, 0 ≤ x j) (hy : ∀ j ∈ s, 0 ≤ y j) (hz : ∀ j ∈ s, 0 ≤ z j)
-    (h : ∀ j ∈ s, u j ^ 3 ≤ x j * y j * z j) :
-    (∑ j ∈ s, u j) ^ 3 ≤ (∑ j ∈ s, x j) * (∑ j ∈ s, y j) * (∑ j ∈ s, z j) := by
-  set X := ∑ j ∈ s, x j with hXd
-  set Y := ∑ j ∈ s, y j with hYd
-  set Z := ∑ j ∈ s, z j with hZd
-  have hX0 : 0 ≤ X := Finset.sum_nonneg hx
-  have hY0 : 0 ≤ Y := Finset.sum_nonneg hy
-  have hZ0 : 0 ≤ Z := Finset.sum_nonneg hz
-  have hzero : ∑ j ∈ s, u j = 0 → (∑ j ∈ s, u j) ^ 3 ≤ X * Y * Z := fun h0 => by
-    rw [h0]
-    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
-    positivity
-  rcases hX0.eq_or_lt with hX | hX
-  · exact hzero (sum_eq_zero_of_cube_le hu (w := fun j => y j * z j)
-      (fun j hj => by rw [← mul_assoc]; exact h j hj)
-      ((Finset.sum_eq_zero_iff_of_nonneg hx).1 hX.symm))
-  rcases hY0.eq_or_lt with hY | hY
-  · exact hzero (sum_eq_zero_of_cube_le hu (w := fun j => x j * z j)
-      (fun j hj => by have := h j hj; linarith [show x j * y j * z j = y j * (x j * z j) by ring])
-      ((Finset.sum_eq_zero_iff_of_nonneg hy).1 hY.symm))
-  rcases hZ0.eq_or_lt with hZ | hZ
-  · exact hzero (sum_eq_zero_of_cube_le hu (w := fun j => x j * y j)
-      (fun j hj => by have := h j hj; linarith [show x j * y j * z j = z j * (x j * y j) by ring])
-      ((Finset.sum_eq_zero_iff_of_nonneg hz).1 hZ.symm))
-  obtain ⟨hα, hα3⟩ := cube_root_spec hX
-  obtain ⟨hβ, hβ3⟩ := cube_root_spec hY
-  obtain ⟨hγ, hγ3⟩ := cube_root_spec hZ
-  set α := X⁻¹ ^ ((1 : ℝ) / 3)
-  set β := Y⁻¹ ^ ((1 : ℝ) / 3)
-  set γ := Z⁻¹ ^ ((1 : ℝ) / 3)
-  have hterm : ∀ j ∈ s, 3 * (α * β * γ * u j) ≤ α ^ 3 * x j + β ^ 3 * y j + γ ^ 3 * z j := by
-    intro j hj
-    refine three_mul_le_of_cube_le (by have := hx j hj; positivity)
-      (by have := hy j hj; positivity) (by have := hz j hj; positivity) ?_
-    have h1 := mul_le_mul_of_nonneg_left (h j hj)
-      (by positivity : (0 : ℝ) ≤ α ^ 3 * β ^ 3 * γ ^ 3)
-    calc (α * β * γ * u j) ^ 3 = α ^ 3 * β ^ 3 * γ ^ 3 * u j ^ 3 := by ring
-      _ ≤ α ^ 3 * β ^ 3 * γ ^ 3 * (x j * y j * z j) := h1
-      _ = α ^ 3 * x j * (β ^ 3 * y j) * (γ ^ 3 * z j) := by ring
-  have hsum := Finset.sum_le_sum hterm
-  rw [← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_add_distrib,
-    ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, hα3, hβ3, hγ3,
-    inv_mul_cancel₀ hX.ne', inv_mul_cancel₀ hY.ne', inv_mul_cancel₀ hZ.ne'] at hsum
-  set U := ∑ j ∈ s, u j
-  have hU0 : 0 ≤ U := Finset.sum_nonneg hu
-  have h1 : α * β * γ * U ≤ 1 := by linarith
-  have h2 : (α * β * γ * U) ^ 3 ≤ 1 := pow_le_one₀ (by positivity) h1
-  have e : (α * β * γ * U) ^ 3 = X⁻¹ * Y⁻¹ * Z⁻¹ * U ^ 3 := by
-    rw [mul_pow, mul_pow, mul_pow, hα3, hβ3, hγ3]
-  rw [e] at h2
-  have e2 : U ^ 3 = X * Y * Z * (X⁻¹ * Y⁻¹ * Z⁻¹ * U ^ 3) := by
-    field_simp
-  rw [e2]
-  calc X * Y * Z * (X⁻¹ * Y⁻¹ * Z⁻¹ * U ^ 3) ≤ X * Y * Z * 1 :=
-        mul_le_mul_of_nonneg_left h2 (by positivity)
-    _ = X * Y * Z := mul_one _
-
-end Holder
 
 /-! ### The scales `a_j = 2tl/(l + j)` -/
 
@@ -193,13 +95,6 @@ theorem scale_succ_lt {t : ℝ} (ht : 0 < t) {l : ℕ} (hl : 1 ≤ l) (j : ℕ) 
   rw [scale, scale]
   push_cast
   exact div_lt_div_of_pos_left (by positivity) (by positivity) (by linarith)
-
-/-- `∑_{j<l} 2^{-j} ≤ 2`. -/
-theorem sum_half_pow_le (l : ℕ) : ∑ j ∈ Finset.range l, (1 / 2 : ℝ) ^ j ≤ 2 := by
-  rw [geom_sum_eq (by norm_num)]
-  have : (0 : ℝ) ≤ (1 / 2) ^ l := by positivity
-  rw [div_le_iff_of_neg (by norm_num)]
-  linarith
 
 end Scales
 
@@ -416,7 +311,7 @@ theorem pot_drop (hLB : LevelBound) {z : P → EuclideanSpace ℝ ι} (hz : Func
         f - Fintype.card κ / Λ * ∑ j ∈ Finset.range l, w j := by
       rw [hfsum, Finset.mul_sum, ← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun j _ => by ring
-    have h3 : ∑ j ∈ Finset.range l, w j ≤ 2 := sum_half_pow_le l
+    have h3 : ∑ j ∈ Finset.range l, w j ≤ 2 := sum_geometric_two_le l
     have h5 : 0 ≤ (Fintype.card κ : ℝ) / Λ := by positivity
     have h6 : 4 * (Fintype.card κ : ℝ) / Λ = 4 * ((Fintype.card κ : ℝ) / Λ) := by ring
     rw [h6] at h4

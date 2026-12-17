@@ -85,11 +85,6 @@ theorem sum_norm_col_slice_le {n a s' r : ℕ} {μ : Type} [Fintype μ]
 
 /-! ### Parameters -/
 
-theorem mw_pos {a : ℕ} (ha : 1 ≤ a) : 0 < mw a := by
-  have : (1 : ℝ) ≤ a := by exact_mod_cast ha
-  unfold mw
-  positivity
-
 /-- `β_a^{-1} = 10⁶ a²`, for orders `a ≥ 1` (the domain of the moment weight). -/
 theorem inv_mw {a : ℕ} (_ha : 1 ≤ a) : (mw a)⁻¹ = 10 ^ 6 * (a : ℝ) ^ 2 := by
   unfold mw; rw [inv_inv]
@@ -103,11 +98,6 @@ theorem mw_add_mul_le {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) :
   push_cast
   rw [inv_mul_le_iff₀ (by positivity)]
   nlinarith
-
-theorem pbu_le_pbu {E G a b : ℕ} (h : a ≤ b) : pbu E G b ≤ pbu E G a := by
-  unfold pbu
-  apply Nat.sub_le_sub_left
-  exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h)
 
 /-- `b_{a+b} + D g₀ ≤ b_b` when `a ≥ 1` and `b_{a+b} ≥ 1` (lines 758–759: the grade room). -/
 theorem pbu_add_le {E G a b : ℕ} (ha : 1 ≤ a) (h1 : 1 ≤ pbu E G (a + b)) :
@@ -246,11 +236,11 @@ theorem grade_ext_le (κ : AKey 𝔤.E) (ω : Fin κ.ka → Option (Fin 𝔤.n))
       dD 𝔤.E * g0 𝔤.E 𝔤.G := by
   have h1 : ∑ k, mgrade 𝔤.gr (omon 𝔤.gr 𝔤.base (g0 𝔤.E 𝔤.G) (ω k)) ≤ κ.ka * g0 𝔤.E 𝔤.G := by
     calc _ ≤ ∑ _k : Fin κ.ka, g0 𝔤.E 𝔤.G :=
-          sum_le_sum fun k _ => Second.mgrade_omon_le _ _ _ _
+          sum_le_sum fun k _ => mgrade_omon_le _ _ _ _
       _ = _ := by simp
   have h2 : ∑ j, mgrade 𝔤.gr (bmon 𝔤.gr 𝔤.base (g0 𝔤.E 𝔤.G) (ρ' j)) ≤ κ.ks * g0 𝔤.E 𝔤.G := by
     calc _ ≤ ∑ _j : Fin κ.ks, g0 𝔤.E 𝔤.G :=
-          sum_le_sum fun j _ => Second.mgrade_omon_le _ _ _ (some (ρ' j))
+          sum_le_sum fun j _ => mgrade_omon_le _ _ _ (some (ρ' j))
       _ = _ := by simp
   have h3 := κ.ka_add_ks_le
   calc _ ≤ κ.ka * g0 𝔤.E 𝔤.G + κ.ks * g0 𝔤.E 𝔤.G := add_le_add h1 h2
@@ -307,11 +297,11 @@ theorem name_mem_monSet {room : Finset τ}
       omega
   · rw [mdeg_single_add]
     omega
-  · rw [Third.mgrade_add]
+  · rw [mgrade_add]
     have hsingle : mgrade 𝔤.gr (Pi.single v 1 : τ → ℕ) = 𝔤.gr v := by
       simp [mgrade, Pi.single_apply]
     have hsub : mgrade 𝔤.gr (μ.1 - ν.1) + mgrade 𝔤.gr ν.1 = mgrade 𝔤.gr μ.1 := by
-      rw [← Third.mgrade_add, tsub_add_cancel_of_le hle]
+      rw [← mgrade_add, tsub_add_cancel_of_le hle]
     have hext := grade_ext_le 𝔤 κ A.1.1 A.1.2
     have hdg : dgrade 𝔤.gr 𝔤.base 𝔤.E 𝔤.G 𝔤.r 𝔤.loc ⟨f, κ, (((ν, A.1.1), A.1.2), A.2)⟩ =
         mgrade 𝔤.gr ν.1 + ∑ k, mgrade 𝔤.gr (omon 𝔤.gr 𝔤.base (g0 𝔤.E 𝔤.G) (A.1.1 k)) +
@@ -406,7 +396,7 @@ theorem translate_bound {room : Finset τ} (cv : 𝔤.GSp) (hyp : 𝔤.Hyp room)
     (S' := 𝔤.loc (peu 𝔤.E (κ₁.ka + κ₂.ka) + 1)) (bA := pbu 𝔤.E 𝔤.G κ₁.ka)
     (bB := pbu 𝔤.E 𝔤.G κ₂.ka) (bU := pbu 𝔤.E 𝔤.G (κ₁.ka + κ₂.ka)) (βa := mw κ₁.ka)
     (βb := mw κ₂.ka) (βu := mw (κ₁.ka + κ₂.ka))
-    (hloc.2.1 _ he0) (pbu_le_pbu (by omega)) (pbu_le_pbu (by omega)) (mw_pos ha1) (mw_pos hb1)
+    (hloc.2.1 _ he0) (pbu_anti (by omega)) (pbu_anti (by omega)) (mw_pos ha1) (mw_pos hb1)
     (mw_pos (by omega)) (mw_add_mul_le ha1 hb1) (stageZ 𝔤.h 𝔤.tj (𝔤.pts u) x) x
     (stageZ_self _ _ _ x)
     (fun i A => Ridge.cf (𝔤.Lm u i κ₁.ka (peu 𝔤.E (κ₁.ka + κ₂.ka)))

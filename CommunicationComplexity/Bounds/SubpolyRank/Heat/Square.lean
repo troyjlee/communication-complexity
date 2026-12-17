@@ -10,7 +10,8 @@ normalized coordinates of `Heat/FockModel.lean`, the curve `X(t) = f(t)²` has d
 `C = 𝓑 X - 2 W`. The only hypothesis is that the `Φ_u` intertwine slot permutations
 (`Intertwines`); `E ≥ 1`, symmetry of the `T_s` and conditions (i)–(iv) are not used.
 
-The proof follows the paper. By `bH_xH` (the first equality of (3.6), `𝓑 X = 2 W + C`), the
+The proof follows the paper. By `bH_xH` (the first equality of (3.6), `𝓑 X = 2 W + C`, proved
+in `Heat/Common.lean`), the
 claim is `Ẋ = -2 𝓑^* W`. `Ẋ = ḟ f + f ḟ` (`Heat/SquareCalculus.lean`), so it suffices that
 `⟨f ḟ, q⟩ = -∑_u ⟨W_u, 𝓑_u q⟩` for every polynomial `q` (`fock_fFock_mul_fDot`). This
 combines three facts:
@@ -24,8 +25,9 @@ combines three facts:
 The paper phrases the last step as "(3.adj) commutes with scalar multiplication in the
 indicated degree range"; here the commutation is that of `f(∂)` with `𝓑_u` on the dual side.
 The Euclidean inner products of `H` and `G` are the Fock forms on polynomials of the relevant
-degrees (`inner_embH`, `inner_embG`; every `W_u` has degree at most `2D - u`, `totalDegree_wFock`),
-and every vector of `H` is `embH` of a polynomial of degree at most `2D` (`embH_unembH`).
+degrees (`inner_embH`, and `inner_embG` of `Heat/Common.lean`; every `W_u` has degree at most
+`2D - u`, `totalDegree_wFock` of `Heat/Common.lean`), and every vector of `H` is `embH` of a
+polynomial of degree at most `2D` (`embH_unembH`).
 
 Main result: `squareStep : SquareStep`.
 -/
@@ -66,20 +68,6 @@ theorem inner_embH (E : ℕ) {p : Pol n} (h : p.totalDegree ≤ 2 * dD E) (q : P
   refine sum_congr rfl fun α _ => ?_
   simp only [embH, RCLike.inner_apply', conj_trivial]
 
-/-- The inner product of `G` is the sum of the Fock forms of the components, if the components of
-the first family have the degrees of `G`. -/
-theorem inner_embG {μ : ℕ → Type} [∀ u, Fintype (μ u)] (E : ℕ)
-    (W V : ∀ u, CodIdx n μ u → Pol n) (h : ∀ u q, (W u q).totalDegree ≤ 2 * dD E - u) :
-    ⟪embG E W, embG E V⟫_ℝ =
-      ∑ i : Fin (2 * dD E), ∑ q, fock (W (i.val + 1) q) (V (i.val + 1) q) := by
-  rw [PiLp.inner_apply, Fintype.sum_sigma]
-  refine sum_congr rfl fun i _ => ?_
-  rw [Fintype.sum_prod_type]
-  refine sum_congr rfl fun q _ => ?_
-  rw [← sum_mono_eq_fock (h _ q)]
-  refine sum_congr rfl fun α _ => ?_
-  simp only [embG, RCLike.inner_apply', conj_trivial]
-
 /-- Every vector of `H` is the coordinate vector of a polynomial. -/
 theorem embH_unembH (E : ℕ) (v : EuclideanSpace ℝ (HIdx E n)) : embH E (unembH E v) = v := by
   classical
@@ -94,88 +82,24 @@ theorem embH_unembH (E : ℕ) (v : EuclideanSpace ℝ (HIdx E n)) : embH E (unem
     rw [ite_eq_right (fun h => hβ (Subtype.ext h))]
   · simp
 
-/-- A polynomial of degree at most `2D` is recovered from its coordinates. -/
-theorem unembH_embH (E : ℕ) {p : Pol n} (h : p.totalDegree ≤ 2 * dD E) :
-    unembH E (embH E p) = p := by
-  classical
-  have hsum : ∑ α ∈ univ.map (monoEmb n (2 * dD E)), monomial α (p.coeff α) = p := by
-    refine Eq.trans (sum_subset (support_subset_mono h) ?_).symm (support_sum_monomial_coeff p)
-    intro α _ hα
-    rw [notMem_support_iff.mp hα, map_zero]
-  rw [sum_map] at hsum
-  refine Eq.trans (sum_congr rfl ?_) hsum
-  intro α _
-  change (√(mfact α.val : ℝ) * p.coeff α.val / √(mfact α.val : ℝ)) •
-    monomial α.val (1 : ℝ) = monomial α.val (p.coeff α.val)
-  have hn := (Real.sqrt_pos.mpr (mfact_pos α.val)).ne'
-  rw [mul_div_cancel_left₀ _ hn, smul_monomial, smul_eq_mul, mul_one]
-
 /-! ### Degrees -/
-
-theorem totalDegree_gw {s : ℕ} (ι : Fin s → Fin n) : (gw ι).totalDegree ≤ s := by
-  unfold gw
-  exact (totalDegree_finsetProd _ _).trans (by simp)
-
-theorem totalDegree_ev {s : ℕ} (Z : VT n s) : (ev Z).totalDegree ≤ s :=
-  totalDegree_finsetSum_le fun ι _ => (totalDegree_smul_le _ _).trans (totalDegree_gw ι)
-
-theorem totalDegree_dw {d : ℕ} {p : Pol n} (h : p.totalDegree ≤ d) {u : ℕ}
-    (ι : Fin u → Fin n) : (dw ι p).totalDegree ≤ d - u := by
-  apply Finset.sup_le
-  exact fun α hα => Nat.le_of_lt_succ (degLT_dw_sub (degLT_of_totalDegree_le h) ι α hα)
 
 section Model
 
 variable {μ : ℕ → Type} [∀ u, Fintype (μ u)] (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u)
   (T : ∀ s, VT n s) (t : ℝ)
 
-theorem totalDegree_fFock : (fFock E Φ T t).totalDegree ≤ dD E :=
-  totalDegree_finsetSum_le fun _ hs =>
-    (totalDegree_smul_le _ _).trans ((totalDegree_ev _).trans (mem_Icc.mp hs).2)
-
 theorem totalDegree_fDot : (fDot E Φ T t).totalDegree ≤ dD E :=
   totalDegree_finsetSum_le fun _ hs =>
     (totalDegree_smul_le _ _).trans ((totalDegree_ev _).trans (mem_Icc.mp hs).2)
 
-theorem totalDegree_xFock : (xFock E Φ T t).totalDegree ≤ 2 * dD E :=
-  (totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ (totalDegree_fFock E Φ T t))
-
-theorem totalDegree_bOp (u : ℕ) (q : CodIdx n μ u) {d : ℕ} {p : Pol n}
-    (hp : p.totalDegree ≤ d) : (bOp E Φ u p q).totalDegree ≤ d - u :=
-  (totalDegree_smul_le _ _).trans (totalDegree_finsetSum_le fun ι _ =>
-    (totalDegree_smul_le _ _).trans (totalDegree_dw hp ι))
-
-/-- `W_u = f 𝓑_u f` has degree at most `2D - u`. -/
-theorem totalDegree_wFock (u : ℕ) (q : CodIdx n μ u) :
-    (wFock E Φ T u t q).totalDegree ≤ 2 * dD E - u := by
-  by_cases h : u ≤ dD E
-  · exact (totalDegree_mul _ _).trans ((Nat.add_le_add (totalDegree_fFock E Φ T t)
-      (totalDegree_bOp E Φ u q (totalDegree_fFock E Φ T t))).trans (by omega))
-  · have hh : DegLT (fFock E Φ T t) u :=
-      (degLT_of_totalDegree_le (totalDegree_fFock E Φ T t)).mono (by omega)
-    simp [wFock, bOp, dw_eq_zero hh]
-
-/-- The first equality of (3.6), `𝓑 X = 2 W + C`, in the coordinates of `G`. -/
-theorem bH_xH : bH E Φ (xH E Φ T t) = (2 : ℝ) • wH E Φ T t + cH E Φ T t := by
-  rw [xH, bH_apply, unembH_embH E (totalDegree_xFock E Φ T t), wH, cH, ← embG_smul, ← embG_add]
-  apply congrArg (embG E)
-  funext u q
-  simp only [Pi.add_apply, Pi.smul_apply, wFock, cFock]
-  rw [show (2 : ℝ) = 1 + 1 by norm_num, add_smul, one_smul]
-  ring
-
 /-! ### The identity behind (3.6) -/
-
-theorem bOp_sum (u : ℕ) {ι : Type*} (S : Finset ι) (P : ι → Pol n) (c : CodIdx n μ u) :
-    bOp E Φ u (∑ i ∈ S, P i) c = ∑ i ∈ S, bOp E Φ u (P i) c := by
-  simp only [bOp, dw, map_sum, Finset.smul_sum]
-  rw [Finset.sum_comm]
 
 /-- `𝓑_u f = ∑_s ζ^{s/2}/s! 𝓑_u ⟨Z_s, g^{⊗s}⟩`. -/
 theorem bOp_fFock (u : ℕ) (c : CodIdx n μ u) :
     bOp E Φ u (fFock E Φ T t) c = ∑ s ∈ Icc 1 (dD E),
       ((dD E : ℝ) ^ (20 * s) / s.factorial) • bOp E Φ u (ev (heatZ E Φ T s t)) c := by
-  rw [fFock, bOp_sum]
+  rw [fFock, bOp_sum, Finset.sum_apply]
   refine sum_congr rfl fun s _ => ?_
   rw [bOp_smul, Pi.smul_apply]
 
@@ -206,11 +130,6 @@ theorem fock_fFock_mul_fDot (hint : Intertwines E Φ) (q : Pol n) :
 
 end Model
 
-theorem sum_Icc_one_eq_sum_fin {M : Type*} [AddCommMonoid M] (N : ℕ) (g : ℕ → M) :
-    ∑ u ∈ Icc 1 N, g u = ∑ i : Fin N, g (i.val + 1) := by
-  rw [Fin.sum_univ_eq_sum_range (fun i => g (i + 1)) N, Finset.range_eq_Ico,
-    Finset.sum_Ico_add' g 0 N 1, zero_add, Finset.Ico_add_one_right_eq_Icc]
-
 /-- **(3.6)** for one choice of data: `Ẋ = -A X + 𝓑^* C` in the coordinates of `H` and `G`. -/
 theorem hasDerivAt_xH_eq {μ : ℕ → Type} [∀ u, Fintype (μ u)] (E : ℕ)
     (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (hint : Intertwines E Φ) (T : ∀ s, VT n s) (t : ℝ) :
@@ -229,14 +148,14 @@ theorem hasDerivAt_xH_eq {μ : ℕ → Type} [∀ u, Fintype (μ u)] (E : ℕ)
   have hW : ⟪wH E Φ T t, bH E Φ v⟫_ℝ = ∑ i : Fin (2 * dD E), ∑ c,
       fock (wFock E Φ T (i.val + 1) t c) (bOp E Φ (i.val + 1) (unembH E v) c) := by
     rw [wH, bH_apply]
-    exact inner_embG E _ _ (fun u c => totalDegree_wFock E Φ T t u c)
+    exact inner_embG E _ _ (fun u c => totalDegree_wFock E Φ T t (u.val + 1) c)
   have hR : ⟪embH E (fDot E Φ T t * fFock E Φ T t + fFock E Φ T t * fDot E Φ T t), v⟫_ℝ =
       -(2 * ∑ i : Fin (2 * dD E), ∑ c,
         fock (wFock E Φ T (i.val + 1) t c) (bOp E Φ (i.val + 1) (unembH E v) c)) := by
     conv_lhs => rw [hv]
     rw [inner_embH E hdeg, fock_add_left, mul_comm (fDot E Φ T t),
       fock_fFock_mul_fDot E Φ T t hint,
-      sum_Icc_one_eq_sum_fin (2 * dD E) (fun u => ∑ c, fock (wFock E Φ T u t c)
+      ← sum_fin_succ_eq_Icc (2 * dD E) (fun u => ∑ c, fock (wFock E Φ T u t c)
         (bOp E Φ u (unembH E v) c))]
     ring
   rw [hR, inner_add_left, inner_neg_left, ContinuousLinearMap.adjoint_inner_left,

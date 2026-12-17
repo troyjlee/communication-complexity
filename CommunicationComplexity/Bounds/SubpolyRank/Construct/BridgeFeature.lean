@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Poly
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Monomial
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Data.Nat.Choose.Multinomial
@@ -159,13 +160,6 @@ noncomputable def vecV (w : EuclideanSpace ℝ (Mon gr Finset.univ G)) : FockS n
   ∑ l ∈ Finset.range (G + 1), lp.single 2 l (vecC gr G w l)
 
 variable {gr G}
-
-theorem pmon_smul (ν : Fin n → ℕ) (s : ℝ) (z : EuclideanSpace ℝ (Fin n)) :
-    pmon ν (s • z) = s ^ mdeg ν * pmon ν z := by
-  unfold pmon mdeg
-  simp only [PiLp.smul_apply, smul_eq_mul, mul_pow, Finset.prod_mul_distrib,
-    Finset.prod_pow_eq_pow_sum]
-  ring
 
 /-- **The fit in the feature space**: for `a = hG`,
 `⟨vecV w, q_a(z)⟩ = ⟨w, evalV gr univ G (√h z)⟩`. -/

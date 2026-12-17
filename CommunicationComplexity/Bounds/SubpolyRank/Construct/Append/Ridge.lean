@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Continuity
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Monomial
 
 /-!
 # The ridge relations at fixed `ρ` (`FiniteRel`)
@@ -152,17 +153,6 @@ theorem dominate {β₂ : Type*} [Fintype β₂] (L₂ : EuclideanSpace ℝ α �
 
 end Ridge
 
-theorem monSet_mono {τ : Type} [Fintype τ] [DecidableEq τ] (gr : τ → ℕ) {S S' : Finset τ}
-    (h : S ⊆ S') (b : ℕ) : monSet gr S b ⊆ monSet gr S' b := by
-  intro ν hν
-  simp only [monSet, Finset.mem_filter, Fintype.mem_piFinset] at hν ⊢
-  refine ⟨fun i => ?_, hν.2⟩
-  have hi := hν.1 i
-  by_cases hS : i ∈ S
-  · simpa [hS, h hS] using hi
-  · simp only [hS, ite_false, Finset.mem_singleton] at hi
-    split_ifs <;> simp [hi]
-
 theorem evMat_apply {τ : Type} [Fintype τ] [DecidableEq τ] {X : Type*} [Fintype X]
     (gr : τ → ℕ) (S : Finset τ) (b : ℕ) (β : ℝ) (z : X → EuclideanSpace ℝ τ)
     (v : EuclideanSpace ℝ X) (ν : Mon gr S b) :
@@ -216,7 +206,7 @@ theorem finiteRel : FiniteRel.{u} := by
     have hle : peu 𝔤.E i ≤ pemax 𝔤.E := by unfold peu pemax; omega
     have hsub : monSet 𝔤.gr (𝔤.loc f) (pbu 𝔤.E 𝔤.G i) ⊆
         monSet 𝔤.gr (𝔤.loc (peu 𝔤.E i)) (pbu 𝔤.E 𝔤.G i) :=
-      monSet_mono _ (LocRel.mono hyp.2.1 hf.le hle) _
+      monSet_mono (LocRel.mono hyp.2.1 hf.le hle) le_rfl
     refine Ridge.dominate _ _ (hy f) (hs _) (yρ_le_sρ hρ0 hρ1 hf hle)
       (fun ν => ⟨ν.1, hsub ν.2⟩) (fun ν ν' h => Subtype.ext (by
         simpa only [Subtype.mk.injEq] using h))

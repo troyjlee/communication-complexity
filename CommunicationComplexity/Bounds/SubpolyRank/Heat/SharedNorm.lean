@@ -208,7 +208,7 @@ theorem sum_fockSq_dopt_le : ∀ {u : ℕ} (b : Fin u → Bool) (P Q : Pol n) {D
     simp only [cnt, Finset.univ_eq_empty, Finset.sum_empty, pow_zero, one_mul]
     exact le_rfl
   | u + 1, b, P, Q, D, hQ => by
-    rw [sum_cons, Fintype.sum_option, cnt_cons]
+    rw [sum_fun_succ, Fintype.sum_option, cnt_cons]
     simp only [ind_cons, dopt_cons_none, dopt_cons_some, Option.isSome_none, Option.isSome_some]
     have ih := fun Q' (hQ' : Q'.totalDegree ≤ D) =>
       sum_fockSq_dopt_le (Fin.tail b) P Q' hQ'
@@ -234,7 +234,7 @@ theorem card_masks_le : ∀ (u h : ℕ),
     (∑ b : Fin u → Bool, if cnt b ≤ h then (1 : ℝ) else 0) ≤ ((u : ℝ) + 1) ^ h
   | 0, h => by simp [cnt]
   | u + 1, h => by
-    rw [sum_cons, Fintype.sum_bool]
+    rw [sum_fun_succ, Fintype.sum_bool]
     simp only [cnt_cons, Fin.cons_zero, Fin.tail_cons, ite_true, Bool.false_eq_true, ite_false,
       zero_add]
     push_cast

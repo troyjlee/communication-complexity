@@ -3,6 +3,8 @@ import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Sqrt
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Covariance
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.TestAlgebra
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Ridge
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.ParamScales
+import CommunicationComplexity.Bounds.SubpolyRank.Reduction
 
 /-!
 # The parameter regime, the analysis norm, and the assembly of the proved parts
@@ -27,19 +29,9 @@ universe u v
 
 /-! ### The parameter regime -/
 
-theorem one_le_dD {E : ℕ} (hE : 1 ≤ E) : (20 : ℝ) ≤ dD E := by
-  unfold dD
-  push_cast
-  have : (1 : ℝ) ≤ E := by exact_mod_cast hE
-  linarith
-
-theorem one_le_rR {E : ℕ} (hE : 1 ≤ E) : 1 ≤ rR E := by
-  unfold rR
-  exact one_le_pow₀ (by linarith [one_le_dD hE])
-
 /-- `10¹² D⁴ ≤ R`. -/
 theorem le_rR {E : ℕ} (hE : 1 ≤ E) : (10 ^ 6 * (dD E : ℝ) ^ 2) ^ 2 ≤ rR E := by
-  have hD := one_le_dD hE
+  have hD := Param.twenty_le_D hE
   have hD1 : (1 : ℝ) ≤ dD E := by linarith
   unfold rR
   have he : (10 ^ 6 : ℕ) = 4 + 10 + 999986 := by norm_num
@@ -55,12 +47,6 @@ theorem le_rR {E : ℕ} (hE : 1 ≤ E) : (10 ^ 6 * (dD E : ℝ) ^ 2) ^ 2 ≤ rR 
     _ = (dD E : ℝ) ^ 4 * (dD E : ℝ) ^ 10 * 1 := by ring
     _ ≤ (dD E : ℝ) ^ 4 * (dD E : ℝ) ^ 10 * (dD E : ℝ) ^ 999986 :=
         mul_le_mul_of_nonneg_left h1 (mul_nonneg h4 hD10)
-
-/-- `ln J ≤ 2 √J`. -/
-theorem log_le_two_sqrt {J : ℝ} (hJ : 0 < J) : Real.log J ≤ 2 * Real.sqrt J := by
-  have h := Real.log_le_sub_one_of_pos (Real.sqrt_pos.mpr hJ)
-  rw [Real.log_sqrt hJ.le] at h
-  linarith
 
 /-- `E ≥ 1` for `ln r` large. -/
 theorem one_le_pE {cs : ℝ} (hcs : 0 < cs) {r : ℕ}
@@ -79,7 +65,7 @@ theorem one_le_pE {cs : ℝ} (hcs : 0 < cs) {r : ℕ}
   -- `J / ln J ≥ √J / 2`
   have h2 : Real.sqrt J / 2 ≤ J / Real.log J := by
     rw [div_le_div_iff₀ (by norm_num) hlJ]
-    have h3 := log_le_two_sqrt hJ0
+    have h3 := log_le_two_mul_sqrt hJ0
     have h4 : Real.sqrt J * Real.sqrt J = J := Real.mul_self_sqrt hJ0.le
     nlinarith
   have h3 : 1 / cs ^ 2 ≤ J / Real.log J := by
@@ -115,7 +101,7 @@ theorem appendRegime : AppendRegime := by
   set k := pk cs r with hkdef
   have hk1 : 1 ≤ k := (one_lt_pk hcs hlog).le
   have hk0 : 0 < k := by linarith
-  have hR1 := one_le_rR hE
+  have hR1 := Param.one_le_rR hE
   have hR0 : 0 < rR E := by linarith
   have hT : 0 < pT cs r := pow_pos hR0 _
   have hRj : 0 < rR E ^ (jp + 1) := pow_pos hR0 _
@@ -217,7 +203,7 @@ theorem anaNorm_of_structuralMaps (hSM : StructuralMaps) : AnaNorm := by
         EuclideanSpace ℝ (Mon gr (loc f) (pbu E G i)))) m‖ ≤
       ‖(transfer m : EuclideanSpace ℝ (Mon gr (loc (peu E i)) (pbu E G i)))‖
     rw [sub_zero]
-    refine norm_le_norm_transfer (monSet_mono gr ?_ _) m
+    refine norm_le_norm_transfer (monSet_mono ?_ le_rfl) m
     have : peu E i ≠ 0 := by unfold peu; omega
     simp only [loc, this, ite_false]
     exact hlocS f

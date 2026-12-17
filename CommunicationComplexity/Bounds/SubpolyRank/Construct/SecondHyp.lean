@@ -86,7 +86,7 @@ theorem norm_phiMap_one_le {X : Type*} [Fintype X] (E G Gp : ℕ) (hE : 1 ≤ E)
     ‖phiMap base Rb 1 (dvec gr base (g0 E G) (fun μ => ext0 wcur μ / ‖wcur‖))‖ ≤ 3 * eta E := by
   have hη : 0 ≤ eta E := by
     unfold eta lL
-    have := rR_pos hE
+    have := Param.rR_pos hE
     positivity
   have hS : loc (peu E 1) ⊆ base ∪ room := by
     have hle := peu_one_le E
@@ -104,7 +104,7 @@ theorem norm_phiMap_one_le {X : Type*} [Fintype X] (E G Gp : ℕ) (hE : 1 ≤ E)
         · exact hi (mem_union_left _ (hbo h'))
         · exact hi (mem_union_right _ h')
       have h2 : omon gr base (g0 E G) (q.2 0) i = 0 :=
-        omon_zero_of_not_mem gr base _ _ fun h => hi (mem_union_left _ (hbo h))
+        omon_eq_zero_off gr base _ _ fun h => hi (mem_union_left _ (hbo h))
       simp only [phq, Pi.add_apply, h1, h2]
     · unfold phq
       rw [mdeg_add]
@@ -155,7 +155,7 @@ theorem norm_phiMap_one_le {X : Type*} [Fintype X] (E G Gp : ℕ) (hE : 1 ≤ E)
           rcases mem_union.mp (hS h) with h' | h'
           · exact hi h'
           · exact hir h'
-        have h2 := omon_zero_of_not_mem gr base (g0 E G) (q.2 0) hi
+        have h2 := omon_eq_zero_off gr base (g0 E G) (q.2 0) hi
         simp only [phq, Pi.add_apply, h1, h2]
       · exact (mem_monSet_iff.mp hmem).1 i hio
     have hpos := mdeg_pos_of_mem hmem
@@ -204,7 +204,7 @@ theorem condII_of_good (cs : ℝ) (r jp : ℕ) (hE : 1 ≤ pE cs r)
   have ha : 0 < ‖wcur‖ := by
     have hT : 0 < pT cs r := by
       unfold pT
-      have := rR_pos hE
+      have := Param.rR_pos hE
       positivity
     exact (inv_pos.mpr hT).trans_le hQ.1
   have hT1 : cycT gr base cs r jp wprev wcur 1 =
@@ -217,8 +217,8 @@ theorem condII_of_good (cs : ℝ) (r jp : ℕ) (hE : 1 ≤ pE cs r)
     rw [hT1, inner_dvec_tensT, ← sum_subset hsub1]
     · have hpt := pt_succ cs r jp hE
       exact pairing_eq gr base old (pG cs r jp) (pG cs r (jp + 1)) (pE cs r) (rR (pE cs r))
-        (ph cs r) (pt cs r (jp + 1)) (pγ cs r) (rR_pos hE) (pt_pos hE _).ne' F p x y wprev wcur
-        (hsub1.trans hsub2) (fun i => by rw [← hpt]; exact hprev i) hcur ha
+        (ph cs r) (pt cs r (jp + 1)) (pγ cs r) (Param.rR_pos hE) (pt_pos hE _).ne' F p x y wprev
+        wcur (hsub1.trans hsub2) (fun i => by rw [← hpt]; exact hprev i) hcur ha
     · intro μ _ hμ
       simp [wPoly, hμ]
   · -- `‖Φ_1 v‖ ≤ 3η`

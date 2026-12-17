@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.ThirdComb
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Basis
 
 /-!
 # The polynomial `W` of a qualified column (§4.3, §4.6)
@@ -25,21 +26,6 @@ variable {τ : Type} [Fintype τ]
 
 /-! ### Monomials -/
 
-theorem pmon_congr {ν : τ → ℕ} {z z' : EuclideanSpace ℝ τ} (h : ∀ i, ν i ≠ 0 → z i = z' i) :
-    pmon ν z = pmon ν z' := by
-  rw [pmon_eq, pmon_eq]
-  congr 1
-  refine prod_congr rfl fun i _ => ?_
-  by_cases hi : ν i = 0
-  · rw [hi, pow_zero, pow_zero]
-  · rw [h i hi]
-
-theorem pmon_smul (ν : τ → ℕ) (c : ℝ) (z : EuclideanSpace ℝ τ) :
-    pmon ν (c • z) = c ^ mdeg ν * pmon ν z := by
-  rw [pmon_eq, pmon_eq]
-  simp only [PiLp.smul_apply, smul_eq_mul, mul_pow, prod_mul_distrib, prod_pow_eq_pow_sum, mdeg]
-  ring
-
 variable [DecidableEq τ]
 
 theorem mem_monSet {gr : τ → ℕ} {S : Finset τ} {b : ℕ} {ν : τ → ℕ} :
@@ -53,19 +39,6 @@ theorem monSet_eq_zero {gr : τ → ℕ} {S : Finset τ} {b : ℕ} {ν : τ → 
   have := (mem_monSet.1 h).1 i
   rw [ite_eq_right hi] at this
   exact mem_singleton.1 this
-
-theorem mem_monSet_of {gr : τ → ℕ} (hgr : ∀ v, 1 ≤ gr v) {S : Finset τ} {b : ℕ} {ν : τ → ℕ}
-    (hS : ∀ i, i ∉ S → ν i = 0) (hd : 0 < mdeg ν) (hg : mgrade gr ν ≤ b) :
-    ν ∈ monSet gr S b := by
-  refine mem_monSet.2 ⟨fun i => ?_, hd, hg⟩
-  by_cases hi : i ∈ S
-  · rw [ite_eq_left hi, mem_range]
-    have h1 : gr i * ν i ≤ mgrade gr ν :=
-      single_le_sum (f := fun j => gr j * ν j) (fun _ _ => Nat.zero_le _) (mem_univ i)
-    have h2 : ν i ≤ gr i * ν i := Nat.le_mul_of_pos_left _ (hgr i)
-    omega
-  · rw [ite_eq_right hi, hS i hi]
-    exact mem_singleton_self 0
 
 /-- Products of two base monomials of grade at most `G'` are moments of grade at most `b` in any
 `S ⊇ base`, for `2 G' ≤ b`. -/
@@ -106,12 +79,6 @@ theorem wPoly_zero (w : EuclideanSpace ℝ (Mon gr base (pG cs r jp))) (a : ℝ)
   rw [dite_eq_right_iff]
   intro h
   exact absurd (mem_monSet.1 h).2.1 (by rw [mdeg_zero]; exact lt_irrefl 0)
-
-theorem wPoly_support (w : EuclideanSpace ℝ (Mon gr base (pG cs r jp))) (a : ℝ) (ν : τ → ℕ)
-    (h : wPoly gr base cs r jp w a ν ≠ 0) : ν ∈ monSet gr base (pG cs r jp) := by
-  unfold wPoly at h
-  by_contra hν
-  exact h (dite_eq_right_iff.2 fun h' => absurd h' hν)
 
 theorem wPoly_mem (w : EuclideanSpace ℝ (Mon gr base (pG cs r jp))) (a : ℝ)
     (ν : Mon gr base (pG cs r jp)) :

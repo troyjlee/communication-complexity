@@ -53,7 +53,7 @@ theorem testRaw_apply_onFirst {n a b s' l' : ℕ} {ι₁ ι₂ ν : Type} [Finty
           kron U₁ U₂ (EuclideanSpace.single p 1) := by
     ext pp
     simp only [onFirst_eq_slice, WithLp.ofLp_sum, Finset.sum_apply, PiLp.smul_apply, smul_eq_mul]
-    rw [apply_eq_sum_ent U₁, apply_eq_sum_ent U₂, sum_mul_sum, ← Fintype.sum_prod_type']
+    rw [Heat.clm_apply_eq_sum U₁, Heat.clm_apply_eq_sum U₂, sum_mul_sum, ← Fintype.sum_prod_type']
     refine sum_congr rfl fun p _ => ?_
     simp only [kron, PiLp.toLp_apply, slice]
     rw [sum_eq_single p]

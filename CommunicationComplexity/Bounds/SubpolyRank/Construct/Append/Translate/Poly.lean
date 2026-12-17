@@ -50,7 +50,7 @@ theorem splitCoef_two_mul (μ ν : τ → ℕ) (h : ν ≤ μ) :
       Third.nrm μ * (Third.mchoose μ ν : ℝ) := by
   rw [Third.splitCoef_eq]
   simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
-  have hpos : ∀ ν : τ → ℕ, (0 : ℝ) < mfact ν := fun ν => by exact_mod_cast Third.mfact_pos ν
+  have hpos : ∀ ν : τ → ℕ, (0 : ℝ) < mfact ν := fun ν => by exact_mod_cast mfact_pos ν
   have h1 := Third.nrm_pos ν
   have h2 := Third.nrm_pos (μ - ν)
   have hm := Third.mchoose_mul h
@@ -112,15 +112,15 @@ omit [DecidableEq τ] in
 theorem splitCoef_two_sq (μ ν : τ → ℕ) (h : ν ≤ μ) :
     splitCoef μ ![ν, μ - ν] ^ 2 =
       ((mdeg μ).choose (mdeg ν) : ℝ) * (Third.mchoose μ ν : ℝ) := by
-  have hpos : ∀ ν : τ → ℕ, (0 : ℝ) < mfact ν := fun ν => by exact_mod_cast Third.mfact_pos ν
+  have hpos : ∀ ν : τ → ℕ, (0 : ℝ) < mfact ν := fun ν => by exact_mod_cast mfact_pos ν
   have hfpos : ∀ l : ℕ, (0 : ℝ) < l.factorial := fun l => by exact_mod_cast Nat.factorial_pos l
   unfold splitCoef
   simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [Real.sq_sqrt (by
     have := hpos ν; have := hpos (μ - ν); have := hfpos (mdeg ν); have := hfpos (mdeg (μ - ν))
     positivity)]
-  have hd : mdeg ν ≤ mdeg μ := Third.mdeg_le_of_le h
-  have hsub : mdeg (μ - ν) = mdeg μ - mdeg ν := Third.mdeg_sub h
+  have hd : mdeg ν ≤ mdeg μ := mdeg_mono h
+  have hsub : mdeg (μ - ν) = mdeg μ - mdeg ν := mdeg_sub h
   have hc := Nat.choose_mul_factorial_mul_factorial hd
   have hc' : ((mdeg μ).choose (mdeg ν) : ℝ) * (mdeg ν).factorial * (mdeg (μ - ν)).factorial =
       (mdeg μ).factorial := by
@@ -157,8 +157,8 @@ theorem sum_splitCoef_sq_le {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (μ : τ �
           ((Third.mchoose μ ν : ℝ) * x ^ mdeg ν * y ^ mdeg (μ - ν)) := by
         refine sum_le_sum fun ν hν => ?_
         have hle := Third.mem_boxF.1 hν
-        rw [splitCoef_two_sq μ ν hle, Third.mdeg_sub hle]
-        have hd : mdeg ν ≤ mdeg μ := Third.mdeg_le_of_le hle
+        rw [splitCoef_two_sq μ ν hle, mdeg_sub hle]
+        have hd : mdeg ν ≤ mdeg μ := mdeg_mono hle
         have h1 := choose_mul_le_pow hx hy hd
         have h2 : (0 : ℝ) ≤ (Third.mchoose μ ν : ℝ) * x ^ mdeg ν * y ^ (mdeg μ - mdeg ν) := by
           positivity
@@ -176,7 +176,7 @@ theorem sum_splitCoef_sq_le {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (μ : τ �
 
 /-- `|e_v + μ| = |μ| + 1`. -/
 theorem mdeg_single_add (v : τ) (μ : τ → ℕ) : mdeg (Pi.single v 1 + μ) = mdeg μ + 1 := by
-  rw [Third.mdeg_add]
+  rw [mdeg_add]
   have : mdeg (Pi.single v 1 : τ → ℕ) = 1 := by
     unfold mdeg
     rw [sum_eq_single v]
@@ -221,7 +221,7 @@ theorem nrm_le_nrm_single_add {v : τ} {μ : τ → ℕ} (hv : μ v = 0) :
   unfold Third.nrm
   apply Real.sqrt_le_sqrt
   rw [mdeg_single_add, mfact_single_add hv]
-  have hpos : (0 : ℝ) < mfact μ := by exact_mod_cast Third.mfact_pos μ
+  have hpos : (0 : ℝ) < mfact μ := by exact_mod_cast mfact_pos μ
   apply div_le_div_of_nonneg_right _ hpos.le
   exact_mod_cast Nat.factorial_le (Nat.le_succ _)
 
@@ -232,20 +232,6 @@ theorem zero_not_mem_monSet (gr : τ → ℕ) (S : Finset τ) (b : ℕ) : (0 : �
   have := (Second.mem_monSet_iff.mp h).2.2.1
   simp [mdeg] at this
 
-omit [DecidableEq τ] in
-theorem mdeg_pos_of_ne_zero {ν : τ → ℕ} (h : ν ≠ 0) : 0 < mdeg ν := by
-  obtain ⟨i, hi⟩ : ∃ i, ν i ≠ 0 := by
-    by_contra hc
-    push Not at hc
-    exact h (funext hc)
-  unfold mdeg
-  exact lt_of_lt_of_le (Nat.pos_of_ne_zero hi) (single_le_sum (fun j _ => Nat.zero_le _)
-    (mem_univ i))
-
-omit [DecidableEq τ] in
-theorem mgrade_le_of_le (gr : τ → ℕ) {ν μ : τ → ℕ} (h : ν ≤ μ) : mgrade gr ν ≤ mgrade gr μ :=
-  sum_le_sum fun i _ => Nat.mul_le_mul_left _ (h i)
-
 /-- A nonzero part `ν ≤ μ` of a monomial of `monSet gr S b` lies in `monSet gr S b'`, `b ≤ b'`. -/
 theorem mem_monSet_of_le {gr : τ → ℕ} {S : Finset τ} {b b' : ℕ} {μ ν : τ → ℕ}
     (hμ : μ ∈ monSet gr S b) (hle : ν ≤ μ) (hne : ν ≠ 0) (hb : b ≤ b') : ν ∈ monSet gr S b' := by
@@ -253,7 +239,7 @@ theorem mem_monSet_of_le {gr : τ → ℕ} {S : Finset τ} {b b' : ℕ} {μ ν :
   refine Second.mem_monSet_iff.mpr ⟨fun i hi => ?_, fun i => ?_, mdeg_pos_of_ne_zero hne, ?_⟩
   · exact Nat.le_zero.mp ((hle i).trans (h1 i hi).le)
   · exact (hle i).trans ((h2 i).trans hb)
-  · exact (mgrade_le_of_le gr hle).trans (h4.trans hb)
+  · exact (mgrade_mono gr hle).trans (h4.trans hb)
 
 /-- A monomial of `monSet gr S b` is in `monSet gr S' b'` for `S ⊆ S'`, `b ≤ b'`. -/
 theorem mem_monSet_mono {gr : τ → ℕ} {S S' : Finset τ} {b b' : ℕ} {μ : τ → ℕ}

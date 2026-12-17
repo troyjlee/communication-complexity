@@ -1,5 +1,6 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Pins
 import CommunicationComplexity.Bounds.SubpolyRank.Reduction
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Scales
 
 /-!
 # Parameter facts for hypothesis (iii) (§4.2, §4.3, §4.6)
@@ -11,8 +12,8 @@ import CommunicationComplexity.Bounds.SubpolyRank.Reduction
   line 569 ("`|θ| ≤ 2^m/k ≤ L^{-10}`").
 * `theta_le`: `γ/(a t_j^E) ≤ L^{-10}` for `j ≤ m` and `a > 2^{-m}`: `γ/t_j^E = k R^{jE}/r` and
   `R^{mE} = T^E ≤ r/k²` (the definition of `m`), so `γ/(a t_j^E) ≤ 2^m/k`.
-* `two_mul_le_pbu`: `2 G_{j-1} ≤ b_s` for `1 ≤ s ≤ 2D` (`G_j = D^{10} G_{j-1}`, line 830),
-  `pG_succ`, `pt_eq`: `t_{j-1} = R t_j`.
+* `two_mul_le_pbu`: `2 G_{j-1} ≤ b_s` for `1 ≤ s ≤ 2D` (`G_j = D^{10} G_{j-1}`, line 830, is
+  `pG_succ` of `Construct/Common/Scales.lean`), `pt_eq`: `t_{j-1} = R t_j`.
 * `eps_le`: with `ε = 1/(R β_s)`, `8 ε² ≤ 1` and `ε ≤ 1` for `1 ≤ s ≤ 2D` (the decay behind the
   weighted degree bound of line 603).
 -/
@@ -23,34 +24,9 @@ open Heat
 
 /-! ### The scales -/
 
-theorem dD_cast (E : ℕ) : (dD E : ℝ) = 20 * E := by
-  simp [dD]
-
-theorem twenty_le_dD {E : ℕ} (hE : 1 ≤ E) : (20 : ℝ) ≤ dD E := by
-  rw [dD_cast]
-  have : (1 : ℝ) ≤ E := by exact_mod_cast hE
-  linarith
-
 theorem dD_le_rR {E : ℕ} (hE : 1 ≤ E) : (dD E : ℝ) ≤ rR E := by
   unfold rR
-  exact le_self_pow₀ (by linarith [twenty_le_dD hE]) (by norm_num)
-
-theorem rR_pos {E : ℕ} (hE : 1 ≤ E) : 0 < rR E :=
-  lt_of_lt_of_le (by linarith [twenty_le_dD hE]) (dD_le_rR hE)
-
-theorem one_le_rR {E : ℕ} (hE : 1 ≤ E) : 1 ≤ rR E :=
-  le_trans (by linarith [twenty_le_dD hE]) (dD_le_rR hE)
-
-theorem lL_pos {E : ℕ} (hE : 1 ≤ E) : 0 < lL E := by
-  unfold lL
-  exact pow_pos (rR_pos hE) _
-
-/-- `ln R = 10⁶ ln D`, for `E ≥ 1` (where `D, R > 0`). -/
-theorem log_rR {E : ℕ} (_hE : 1 ≤ E) : Real.log (rR E) = 10 ^ 6 * Real.log (dD E) := by
-  unfold rR
-  rw [Real.log_pow]
-  push_cast
-  ring
+  exact le_self_pow₀ (by linarith [Param.twenty_le_D hE]) (by norm_num)
 
 /-- `ln L = D ln R`, for `E ≥ 1`. -/
 theorem log_lL {E : ℕ} (_hE : 1 ≤ E) : Real.log (lL E) = dD E * Real.log (rR E) := by
@@ -76,7 +52,7 @@ theorem two_pow_mul_lL_le {cs : ℝ} (hcs : 0 < cs) (hcs1 : cs ≤ 1 / 100000) {
   have hk : Real.log (pk cs r) = J / E := by rw [pk_eq, Real.log_exp]
   have hk0 : 0 ≤ J / E := div_nonneg hJpos.le hE0.le
   set R := rR E with hRdef
-  have hR16 : (16 : ℝ) ≤ R := le_trans (by linarith [twenty_le_dD hE1]) (dD_le_rR hE1)
+  have hR16 : (16 : ℝ) ≤ R := le_trans (by linarith [Param.twenty_le_D hE1]) (dD_le_rR hE1)
   have hlogR : 4 * Real.log 2 ≤ Real.log R := by
     have : Real.log 16 = 4 * Real.log 2 := by
       rw [show (16 : ℝ) = 2 ^ 4 by norm_num, Real.log_pow]
@@ -129,7 +105,7 @@ theorem two_pow_mul_lL_le {cs : ℝ} (hcs : 0 < cs) (hcs1 : cs ≤ 1 / 100000) {
     calc cs ^ 2 ≤ (1 / 100000) ^ 2 := pow_le_pow_left₀ hcs.le hcs1 2
       _ = 1 / 10 ^ 10 := by norm_num
   have hlogL : 10 * Real.log (lL E) = 2 * 10 ^ 8 * E * Real.log (20 * E) := by
-    rw [log_lL hE1, log_rR hE1, dD_cast]
+    rw [log_lL hE1, Param.log_rR hE1, Param.dD_cast]
     ring
   have hL : 10 * Real.log (lL E) ≤ 3 / 4 * (J / E) := by
     rw [hlogL]
@@ -145,9 +121,11 @@ theorem two_pow_mul_lL_le {cs : ℝ} (hcs : 0 < cs) (hcs1 : cs ≤ 1 / 100000) {
     rw [show 3 / 4 * (J / E) = 3 / 4 * J / E by ring, le_div_iff₀ hE0]
     nlinarith
   -- combine
-  have hpos : 0 < (2 : ℝ) ^ pm cs r * lL E ^ 10 := mul_pos (by positivity) (pow_pos (lL_pos hE1) _)
+  have hpos : 0 < (2 : ℝ) ^ pm cs r * lL E ^ 10 :=
+    mul_pos (by positivity) (pow_pos (Param.lL_pos hE1) _)
   have hlog : Real.log ((2 : ℝ) ^ pm cs r * lL E ^ 10) ≤ Real.log (pk cs r) := by
-    rw [Real.log_mul (by positivity) (pow_pos (lL_pos hE1) _).ne', Real.log_pow, Real.log_pow, hk]
+    rw [Real.log_mul (by positivity) (pow_pos (Param.lL_pos hE1) _).ne', Real.log_pow, Real.log_pow,
+      hk]
     push_cast
     linarith
   calc (2 : ℝ) ^ pm cs r * lL E ^ 10 = Real.exp (Real.log ((2 : ℝ) ^ pm cs r * lL E ^ 10)) :=
@@ -169,10 +147,10 @@ theorem theta_le {cs : ℝ} (hcs : 0 < cs) (hcs1 : cs ≤ 1 / 100000) {r : ℕ}
   have hr0 : (0 : ℝ) < r := lt_of_lt_of_le (Real.exp_pos _) hree
   have hE0 : (0 : ℝ) < E := by exact_mod_cast (show 0 < E by omega)
   set R := rR E with hRdef
-  have hR0 : 0 < R := rR_pos hE1
-  have hR1 : 1 ≤ R := one_le_rR hE1
+  have hR0 : 0 < R := Param.rR_pos hE1
+  have hR1 : 1 ≤ R := Param.one_le_rR hE1
   have hlogRpos : 0 < Real.log R := by
-    have : (16 : ℝ) ≤ R := le_trans (by linarith [twenty_le_dD hE1]) (dD_le_rR hE1)
+    have : (16 : ℝ) ≤ R := le_trans (by linarith [Param.twenty_le_D hE1]) (dD_le_rR hE1)
     exact Real.log_pos (by linarith)
   set k := pk cs r with hkdef
   have hk0 : 0 < k := by rw [hkdef, pk_eq]; exact Real.exp_pos _
@@ -217,7 +195,7 @@ theorem theta_le {cs : ℝ} (hcs : 0 < cs) (hcs1 : cs ≤ 1 / 100000) {r : ℕ}
   -- combine with `1/a < 2^m` and `2^m L^{10} ≤ k`
   have h2L := two_pow_mul_lL_le hcs hcs1 hr
   rw [← hEdef, ← hmdef, ← hkdef] at h2L
-  have hL0 : 0 < lL E ^ 10 := pow_pos (lL_pos hE1) _
+  have hL0 : 0 < lL E ^ 10 := pow_pos (Param.lL_pos hE1) _
   have hainv : 1 / a ≤ 2 ^ m := by
     rw [div_le_iff₀ ha0]
     have := mul_lt_mul_of_pos_left ha (show (0 : ℝ) < 2 ^ m by positivity)
@@ -236,16 +214,11 @@ theorem theta_le {cs : ℝ} (hcs : 0 < cs) (hcs1 : cs ≤ 1 / 100000) {r : ℕ}
 
 /-! ### Grades, scales and weights -/
 
-theorem pG_succ (cs : ℝ) (r j : ℕ) : pG cs r (j + 1) = dD (pE cs r) ^ 10 * pG cs r j := by
-  unfold pG
-  rw [show 10 * (j + 1) = 10 + 10 * j by ring, pow_add]
-  ring
-
 /-- `t_{j-1} = R t_j`. -/
 theorem pt_eq {cs : ℝ} {r : ℕ} (hE : 1 ≤ pE cs r) (j : ℕ) :
     pt cs r j = rR (pE cs r) * pt cs r (j + 1) := by
   unfold pt
-  have := rR_pos hE
+  have := Param.rR_pos hE
   rw [pow_succ]
   field_simp
 
@@ -274,12 +247,12 @@ theorem two_mul_le_pbu {E : ℕ} (hE : 1 ≤ E) (Gp s : ℕ) (hs : s ≤ 2 * dD 
 /-- `ε = 1/(R β_s) = 10⁶ s²/R` satisfies `8 ε² ≤ 1` and `ε ≤ 1` for `1 ≤ s ≤ 2D`. -/
 theorem eps_le {E : ℕ} (hE : 1 ≤ E) {s : ℕ} (hs1 : 1 ≤ s) (hs : s ≤ 2 * dD E) :
     8 * (1 / (rR E * mw s)) ^ 2 ≤ 1 ∧ 1 / (rR E * mw s) ≤ 1 := by
-  have hD := twenty_le_dD hE
+  have hD := Param.twenty_le_D hE
   set D : ℝ := (dD E : ℝ) with hDdef
   have hε : 1 / (rR E * mw s) = 10 ^ 6 * (s : ℝ) ^ 2 / rR E := by
     have hs0 : (0 : ℝ) < s := by exact_mod_cast hs1
     unfold mw
-    have := rR_pos hE
+    have := Param.rR_pos hE
     field_simp
   have hsD : (s : ℝ) ≤ 2 * D := by rw [hDdef]; exact_mod_cast hs
   have hR : D ^ 12 ≤ rR E := by
@@ -294,7 +267,7 @@ theorem eps_le {E : ℕ} (hE : 1 ≤ E) {s : ℕ} (hs1 : 1 ≤ s) (hs : s ≤ 2 
   have hs2 : 10 ^ 6 * (s : ℝ) ^ 2 ≤ 4 * 10 ^ 6 * D ^ 2 := by
     have : (s : ℝ) ^ 2 ≤ (2 * D) ^ 2 := pow_le_pow_left₀ (by positivity) hsD 2
     nlinarith
-  have hR0 := rR_pos hE
+  have hR0 := Param.rR_pos hE
   have hεs : 10 ^ 6 * (s : ℝ) ^ 2 / rR E ≤ 1 / 10 := by
     rw [div_le_iff₀ hR0]
     nlinarith

@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Structural.Comb
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Basis
 
 /-!
 # The coordinates of `V`, permutation symmetry and the module property (3.2)
@@ -7,8 +8,9 @@ Luo §4.3, lines 584–586 and 629–639, with the grade truncation of the miles
 (`sec4a-setup.md`, F34 and F37).
 
 * The coordinates of `V = ℝⁿ` are the positive-degree base monomials of grade at most `g₀`
-  (`bmon`): `bmon` is injective, and every positive-degree divisor of a coordinate monomial is a
-  coordinate monomial (`exists_bmon_of_le`). `omon` (with the unit `none ↦ 0`) is injective.
+  (`bmon`): every positive-degree divisor of a coordinate monomial is a coordinate monomial
+  (`exists_bmon_of_le`). That `bmon` and `omon` (with the unit `none ↦ 0`) are injective is in
+  `Construct/Common/Basis.lean`.
 * `synthEntry` is `synthVal` on its support `SynthCond` (`synthEntry_eq`): the outputs `κ` with
   `κ_k = ν_k + ω_k`, `|ν_k| ≥ 1`, `∑_k ν_k = ν`. Its moments are base-supported
   (`SynthCond.eq_zero_off`).
@@ -34,56 +36,13 @@ variable {τ : Type} [Fintype τ] [DecidableEq τ] (gr : τ → ℕ) (base : Fin
 
 section Coord
 
-theorem bmon_mem (i : Fin (nB gr base g)) : bmon gr base g i ∈ monSet gr base g :=
-  ((Fintype.equivFin (Mon gr base g)).symm i).2
-
-theorem bmon_injective : Function.Injective (bmon gr base g) := by
-  intro i j h
-  exact (Fintype.equivFin _).symm.injective (Subtype.ext h)
-
 theorem exists_bmon_eq {μ : τ → ℕ} (h : μ ∈ monSet gr base g) :
     ∃ i, bmon gr base g i = μ :=
   ⟨Fintype.equivFin _ ⟨μ, h⟩, by simp [bmon]⟩
 
-theorem mdeg_bmon_pos (i : Fin (nB gr base g)) : 0 < mdeg (bmon gr base g i) :=
-  pos_mdeg_of_mem_monSet (bmon_mem gr base g i)
-
 theorem bmon_eq_zero_off (i : Fin (nB gr base g)) {v : τ} (hv : v ∉ base) :
     bmon gr base g i v = 0 :=
   eq_zero_of_mem_monSet (bmon_mem gr base g i) hv
-
-@[simp] theorem omon_none : omon gr base g none = 0 := rfl
-
-@[simp] theorem omon_some (i : Fin (nB gr base g)) :
-    omon gr base g (some i) = bmon gr base g i := rfl
-
-theorem omon_injective : Function.Injective (omon gr base g) := by
-  intro o o' h
-  cases o with
-  | none =>
-    cases o' with
-    | none => rfl
-    | some j =>
-      have := mdeg_bmon_pos gr base g j
-      simp only [omon_none, omon_some] at h
-      rw [← h, mdeg_zero] at this
-      exact absurd this (lt_irrefl 0)
-  | some i =>
-    cases o' with
-    | none =>
-      have := mdeg_bmon_pos gr base g i
-      simp only [omon_none, omon_some] at h
-      rw [h, mdeg_zero] at this
-      exact absurd this (lt_irrefl 0)
-    | some j =>
-      simp only [omon_some] at h
-      rw [bmon_injective gr base g h]
-
-theorem omon_eq_zero_off (o : Option (Fin (nB gr base g))) {v : τ} (hv : v ∉ base) :
-    omon gr base g o v = 0 := by
-  cases o with
-  | none => rfl
-  | some i => exact bmon_eq_zero_off gr base g i hv
 
 /-- A positive-degree divisor of a coordinate monomial is a coordinate monomial (grades cannot
 decrease, line 586). -/
@@ -255,10 +214,6 @@ theorem dc_of_bmon_eq {i k : Fin (nB gr base g)} {o : Option (Fin (nB gr base g)
     simp only [dc, omon_some] at h ⊢
     rw [ite_eq_left h]
 
-theorem dc_none_out (i : Fin (nB gr base g)) (o : Option (Fin (nB gr base g))) :
-    dc gr base g (some i) o none = 0 := by
-  cases o <;> simp [dc]
-
 /-- **The entry identity of (3.2)**: summing the external products slotwise against the entries
 with trivial external factors gives the entries with external factors `ω`. -/
 theorem sum_synth_dc (β : ℝ) {u : ℕ} (ν : τ → ℕ) (ω : Fin u → Option (Fin (nB gr base g)))
@@ -364,18 +319,6 @@ theorem adjoint_anaM_tensM (S : Finset τ) (b : ℕ) (β : ℝ) {u : ℕ}
   rw [anaM, adjoint_matCLM_apply, Fintype.sum_prod_type]
   rfl
 
-/-- `𝒜_u^*(m ⊗ 1^{⊗u})` at `κ`. -/
-theorem adjoint_anaM_one (S : Finset τ) (b : ℕ) (β : ℝ) {u : ℕ}
-    (m : EuclideanSpace ℝ (Mon gr S b)) (κ : Fin u → Fin (nB gr base g)) :
-    ContinuousLinearMap.adjoint (anaM gr base g S b β u) (tensM m (oneT _ u)) κ =
-      ∑ ν : Mon gr S b, synthEntry gr base g β ν.1 (fun _ => none) κ * m ν := by
-  rw [adjoint_anaM_tensM]
-  refine sum_congr rfl fun ν _ => ?_
-  rw [sum_eq_single (fun _ => none)]
-  · simp [oneT]
-  · intro ω _ hω; simp [oneT, hω]
-  · intro h; exact absurd (mem_univ _) h
-
 /-- **The module property (3.2) for `𝒜_u`**, for the structure constants `dc`. -/
 theorem anaM_module (S : Finset τ) (b : ℕ) (β : ℝ) (u : ℕ) (A : HeatAlg (nB gr base g))
     (hA : A.c = dc gr base g) (m : EuclideanSpace ℝ (Mon gr S b)) (w : VPT (nB gr base g) u) :
@@ -398,7 +341,7 @@ theorem anaM_module (S : Finset τ) (b : ℕ) (β : ℝ) (u : ℕ) (A : HeatAlg 
     symm
     refine sum_eq_zero fun ρ _ => mul_eq_zero_of_right _ (sum_eq_zero fun ω _ => ?_)
     refine mul_eq_zero_of_right _ (prod_eq_zero (mem_univ r) ?_)
-    rw [hr]; exact dc_none_out _ _
+    rw [hr]; exact dc_ideal _ _ _ _ _
   · simp only [not_exists] at hnone
     set κ : Fin u → Fin (nB gr base g) := fun r => (κ' r).get (Option.isSome_iff_ne_none.2 (hnone r))
       with hκ

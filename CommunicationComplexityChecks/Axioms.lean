@@ -1302,3 +1302,15 @@ statements of the `Interfaces.lean` files.
 
 /-- info: 'CommunicationComplexity.SubpolyRank.commonRowRepr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.commonRowRepr
+
+/-- info: 'CommunicationComplexity.SubpolyRank.mainBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.mainBound
+
+/-- info: 'CommunicationComplexity.SubpolyRank.mainBound_boolMatrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.mainBound_boolMatrix
+
+/-- info: 'CommunicationComplexity.SubpolyRank.detComplexity_le_mul_rpow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.detComplexity_le_mul_rpow
+
+/-- info: 'CommunicationComplexity.SubpolyRank.hasExpFit_iff_feature' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.SubpolyRank.hasExpFit_iff_feature

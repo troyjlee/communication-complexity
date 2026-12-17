@@ -1,4 +1,4 @@
-import CommunicationComplexity.Bounds.SubpolyRank.Construct.Maps
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Basis
 
 /-!
 # The damped algebra: the monomial form of its structure constants (§4.3)
@@ -18,7 +18,8 @@ This is associative because grades cannot decrease." This file puts the structur
   products present too. This is the paper's "grades cannot decrease".
 * `wt_assoc`: `wt a b · wt (a+b) c = wt b c · wt a (b+c)`; both sides are
   `d_a d_b d_c / d_{a+b+c} · √(|a|!|b|!|c|!(a+b+c)! / (a!b!c!|a+b+c|!))`.
-* `dc_assoc`, `dc_comm`, `dc_unit`, `dc_ideal`: the axioms `assoc`, `comm`, `unit_mul`, `ideal`.
+* `dc_assoc`, `dc_comm`, `dc_unit`, and `dc_ideal` (in `Construct/Common/Basis.lean`): the axioms
+  `assoc`, `comm`, `unit_mul`, `ideal`.
 
 The grade function `gr` may take any values here (no `gr ≥ 1` is needed): the box `ν_i ≤ g` in
 `monSet` and the grade bound are both preserved by passing to smaller monomials.
@@ -32,45 +33,17 @@ variable {τ : Type} [Fintype τ]
 
 /-! ### Degrees, factorials and the weights -/
 
-theorem mdeg_add (μ ν : τ → ℕ) : mdeg (μ + ν) = mdeg μ + mdeg ν := by
-  simp only [mdeg, Pi.add_apply, Finset.sum_add_distrib]
-
-theorem mdeg_zero : mdeg (0 : τ → ℕ) = 0 := by simp [mdeg]
-
-theorem mfact_zero : mfact (0 : τ → ℕ) = 1 := by simp [mfact]
-
-theorem mfact_pos (ν : τ → ℕ) : 0 < mfact ν :=
-  Finset.prod_pos fun _ _ => Nat.factorial_pos _
-
 theorem mfact_cast_ne_zero (ν : τ → ℕ) : (mfact ν : ℝ) ≠ 0 :=
   Nat.cast_ne_zero.2 (mfact_pos ν).ne'
 
 theorem fact_cast_ne_zero (l : ℕ) : (l.factorial : ℝ) ≠ 0 :=
   Nat.cast_ne_zero.2 (Nat.factorial_pos l).ne'
 
-theorem damp_pos (l : ℕ) : 0 < damp l := by unfold damp; positivity
-
-theorem damp_zero : damp 0 = 1 := by simp [damp]
-
-theorem mdeg_pos_of_ne_zero {μ : τ → ℕ} (h : μ ≠ 0) : 0 < mdeg μ := by
-  obtain ⟨i, hi⟩ := Function.ne_iff.1 h
-  exact lt_of_lt_of_le (Nat.pos_of_ne_zero hi)
-    (Finset.single_le_sum (fun j _ => Nat.zero_le _) (Finset.mem_univ i))
-
 theorem mulCoef_comm (μ ν : τ → ℕ) : mulCoef μ ν = mulCoef ν μ := by
   unfold mulCoef
   rw [add_comm ν μ]
   congr 1
   ring
-
-theorem mulCoef_zero_left (μ : τ → ℕ) : mulCoef 0 μ = 1 := by
-  unfold mulCoef
-  rw [zero_add, mdeg_zero, mfact_zero, Nat.factorial_zero]
-  have h1 := fact_cast_ne_zero (mdeg μ)
-  have h2 := mfact_cast_ne_zero μ
-  rw [show ((1 : ℕ) : ℝ) * ((mdeg μ).factorial : ℝ) * (mfact μ : ℝ) /
-      ((1 : ℕ) * (mfact μ : ℝ) * ((mdeg μ).factorial : ℝ)) = 1 by field_simp,
-    Real.sqrt_one]
 
 /-- The coefficient of `e_{μ₁+μ₂}` in the product `e_{μ₁} e_{μ₂}` in the damped basis. -/
 noncomputable def wt (μ₁ μ₂ : τ → ℕ) : ℝ :=
@@ -135,37 +108,6 @@ section Mon
 
 variable [DecidableEq τ] (gr : τ → ℕ) (base : Finset τ) (g : ℕ)
 
-theorem bmon_mem (i : Fin (nB gr base g)) : bmon gr base g i ∈ monSet gr base g :=
-  ((Fintype.equivFin (Mon gr base g)).symm i).2
-
-theorem bmon_injective : Function.Injective (bmon gr base g) := fun _ _ h =>
-  (Fintype.equivFin (Mon gr base g)).symm.injective (Subtype.ext h)
-
-theorem mdeg_pos_of_mem {ν : τ → ℕ} (h : ν ∈ monSet gr base g) : 0 < mdeg ν :=
-  (Finset.mem_filter.1 h).2.1
-
-theorem bmon_ne_zero (i : Fin (nB gr base g)) : bmon gr base g i ≠ 0 := fun h => by
-  have := mdeg_pos_of_mem gr base g (bmon_mem gr base g i)
-  rw [h, mdeg_zero] at this
-  exact lt_irrefl _ this
-
-@[simp] theorem omon_none : omon gr base g none = 0 := rfl
-
-@[simp] theorem omon_some (i : Fin (nB gr base g)) : omon gr base g (some i) = bmon gr base g i :=
-  rfl
-
-theorem omon_injective : Function.Injective (omon gr base g) := by
-  intro a b h
-  cases a with
-  | none =>
-    cases b with
-    | none => rfl
-    | some j => exact absurd h.symm (bmon_ne_zero gr base g j)
-  | some i =>
-    cases b with
-    | none => exact absurd h (bmon_ne_zero gr base g i)
-    | some j => rw [bmon_injective gr base g h]
-
 /-- A smaller monomial of positive degree is again a coordinate: the box and the grade bound
 pass to smaller monomials. -/
 theorem mem_monSet_of_le {μ ν : τ → ℕ} (hν : ν ∈ monSet gr base g) (hle : μ ≤ ν)
@@ -225,7 +167,7 @@ theorem dc_eq (a b k : Option (Fin (nB gr base g))) :
       | none =>
         simp only [dc, omon_none, omon_some]
         split_ifs with h
-        · have := mdeg_pos_of_mem gr base g (bmon_mem gr base g i)
+        · have := mdeg_pos_of_mem (bmon_mem gr base g i)
           have h2 := congrArg mdeg h
           rw [mdeg_add, mdeg_zero] at h2
           omega
@@ -282,12 +224,6 @@ theorem dc_assoc (i j k l : Option (Fin (nB gr base g))) :
 
 theorem dc_unit (j k : Option (Fin (nB gr base g))) :
     dc gr base g none j k = if j = k then 1 else 0 := rfl
-
-theorem dc_ideal (i : Fin (nB gr base g)) (j : Option (Fin (nB gr base g))) :
-    dc gr base g (some i) j none = 0 := by
-  cases j with
-  | none => simp [dc]
-  | some j => rfl
 
 end Mon
 

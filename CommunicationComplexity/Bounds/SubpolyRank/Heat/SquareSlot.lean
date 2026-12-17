@@ -1,5 +1,4 @@
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.Pins
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.ProductRule
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Common
 
 /-!
 # The slot identity: on order `s`, `A = 𝓑^*𝓑` acts as `A_s`
@@ -200,12 +199,6 @@ theorem gram_comp_symm {u : ℕ} {F : VT n u →L[ℝ] Cod n μ u}
   simp only [ent_comp_symm hF]
   exact Fintype.sum_equiv (Equiv.prodCongr (Equiv.refl μ) (σ.symm.arrowCongr (Equiv.refl _)))
     _ _ (fun c => rfl)
-
-/-- `g^{a ∘ π} = g^a`. -/
-theorem gw_comp_perm {u : ℕ} (a : Fin u → Fin n) (π : Equiv.Perm (Fin u)) :
-    gw (a ∘ π) = gw a := by
-  unfold gw
-  exact Fintype.prod_equiv π _ _ (fun r => rfl)
 
 /-- Intertwining makes `H(b)` symmetric in the word `b`. -/
 theorem hPol_comp_perm {u : ℕ} {F : VT n u →L[ℝ] Cod n μ u}
@@ -436,25 +429,6 @@ theorem ev_heatOp (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (hint 
   rw [this]
   rfl
 
-/-- `g^a(∂) = ∂_a`. -/
-theorem dop_gw {h : ℕ} (a : Fin h → Fin n) (r : Pol n) : dop (gw a) r = dw a r := by
-  induction h generalizing r with
-  | zero =>
-    have : gw a = C 1 := by simp [gw]
-    rw [this, dop_C]
-    simp
-  | succ h ih =>
-    have : gw a = gw (Fin.tail a) * X (a 0) := by
-      unfold gw
-      rw [Fin.prod_univ_succ, mul_comm]
-      rfl
-    rw [this, dop_mul_X, ih, dw_pderiv, dw_succ]
-
-/-- `⟨g^a p, r⟩ = ⟨p, ∂_a r⟩`. -/
-theorem fock_gw_mul {h : ℕ} (a : Fin h → Fin n) (p r : Pol n) :
-    fock (gw a * p) r = fock p (dw a r) := by
-  rw [fock_mul_dop, dop_gw]
-
 /-- `∂_ι` commutes with `r(∂)`. -/
 theorem dw_dop {h : ℕ} (ι : Fin h → Fin n) (f q : Pol n) : dw ι (dop f q) = dop f (dw ι q) := by
   induction h with
@@ -465,10 +439,6 @@ theorem dw_dop {h : ℕ} (ι : Fin h → Fin n) (f q : Pol n) : dw ι (dop f q) 
 theorem bOp_dop (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (u : ℕ) (f q : Pol n)
     (c : CodIdx n μ u) : bOp E Φ u (dop f q) c = dop f (bOp E Φ u q c) := by
   simp only [bOp, dw_dop, map_smul, map_sum]
-
-theorem lam_nonneg (E u : ℕ) : 0 ≤ lam E u := by
-  unfold lam lL rR
-  positivity
 
 /-- `c_u² = λ_u/u!`. -/
 theorem cB_mul_self (E u : ℕ) : cB E u * cB E u = lam E u * ((u.factorial : ℝ))⁻¹ := by

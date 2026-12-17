@@ -1,5 +1,4 @@
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.Pins
-import CommunicationComplexity.Bounds.SubpolyRank.Heat.ProductRule
+import CommunicationComplexity.Bounds.SubpolyRank.Heat.Common
 
 /-!
 # Tools for the correction `S` of §3.3
@@ -8,7 +7,7 @@ Facts about the Fock model of `Heat/FockModel.lean` used for the correction for 
 (Luo, §3.3, source lines 375–414): the bound on `S` (`sharedSmallStep`, `Heat/SharedSmall.lean`)
 and (3.8) (`Heat/Shared.lean`).
 
-* `fock_gw_mul`: insertion is the Fock adjoint of the ordered derivative,
+* `fock_gw_mul` (`Heat/Common.lean`): insertion is the Fock adjoint of the ordered derivative,
   `⟨g^ι a, b⟩ = ⟨a, ∂_ι b⟩`; `sum_fock_sq_le`: Cauchy–Schwarz for the Fock form.
 * `fockSq_ins_le`: the insertion bound of source lines 316–320, `‖∑_ι g^ι Z_ι‖² ≤ d^h ∑_ι ‖Z_ι‖²`
   when the left side has degree at most `d` (the paper's `(2D)^{h/2}` for `d = 2D`). It is
@@ -22,8 +21,8 @@ and (3.8) (`Heat/Shared.lean`).
   polynomials `m_{ik} = ⟨g, μ₀(e_i ⊗ e_k)⟩` (`mlin`) as `∑_{k,k'} (∏_r m_{k_r k'_r}) ∂_k P ∂_{k'} Q`;
   `S = ∑_{h=1}^{D} ζ^{-h/2}/h! Σ_h(f, f)` (`sFock_eq`). `fockSq_sig_le` bounds `‖Σ_h(P, Q)‖²`
   by `d^h 16^h ∑_{k,k'} ‖∂_k P ∂_{k'} Q‖²`.
-* `sum_mono_le`, `norm_embH_sq_le`, `norm_embH_sq`: the normalized coordinates capture at most
-  the Fock norm, and all of it in degree at most `2D`.
+* `sum_mono_le`, `norm_embH_sq_le`, `norm_embH_sq` (`Heat/Common.lean`): the normalized
+  coordinates capture at most the Fock norm, and all of it in degree at most `2D`.
 -/
 
 namespace CommunicationComplexity.SubpolyRank.Heat.Shared
@@ -34,22 +33,6 @@ open scoped InnerProductSpace
 variable {n : ℕ}
 
 /-! ### The Fock form: adjoints, norms, Cauchy–Schwarz -/
-
-/-- `fockSq` as a weighted sum of squares over any finite set containing the support. -/
-theorem fockSq_eq_sum {p : Pol n} {s : Finset (Fin n →₀ ℕ)} (hs : p.support ⊆ s) :
-    fockSq p = ∑ α ∈ s, (mfact α : ℝ) * p.coeff α ^ 2 := by
-  rw [fockSq, fock_eq_left hs]
-  exact Finset.sum_congr rfl fun α _ => by ring
-
-/-- `⟨g^ι a, b⟩ = ⟨a, ∂_ι b⟩`: insertion is the Fock adjoint of the ordered derivative. -/
-theorem fock_gw_mul {h : ℕ} (ι : Fin h → Fin n) (a b : Pol n) :
-    fock (gw ι * a) b = fock a (dw ι b) := by
-  induction h generalizing a b with
-  | zero => simp [gw]
-  | succ h ih =>
-    rw [gw, Fin.prod_univ_succ, mul_assoc, fock_X_mul]
-    have e : ∏ r : Fin h, X (ι r.succ) = gw (Fin.tail ι) := rfl
-    rw [e, ih, dw_succ ι b, dw_pderiv]
 
 /-- Cauchy–Schwarz for the Fock form, summed over a finite family. -/
 theorem sum_fock_sq_le {κ : Type*} [Fintype κ] (a b : κ → Pol n) :
@@ -172,13 +155,6 @@ theorem SqBound.equiv {β β' γ : Type*} [Fintype β] [Fintype β'] [Fintype γ
   simp only [e1, e2]
   exact h
 
-/-- Splitting a function on `Fin (h + 1)` into its value at `0` and its tail. -/
-theorem sum_cons {M : Type*} [AddCommMonoid M] {δ : Type*} [Fintype δ] {h : ℕ}
-    (F : (Fin (h + 1) → δ) → M) :
-    ∑ k, F k = ∑ a, ∑ k : Fin h → δ, F (Fin.cons a k) := by
-  rw [← Fintype.sum_prod_type']
-  exact (Fintype.sum_equiv (Fin.consEquiv (fun _ => δ)) _ _ fun x => rfl).symm
-
 /-- Tensor products of matrices: the squared norm bounds multiply. -/
 theorem sqBound_pi {β γ : Type*} [Fintype β] [Fintype γ] {h : ℕ} (M : Fin h → β → γ → ℝ)
     (c : Fin h → ℝ) (hM : ∀ r, SqBound (M r) (c r)) (hc : ∀ r, 0 ≤ c r) :
@@ -198,7 +174,7 @@ theorem sqBound_pi {β γ : Type*} [Fintype β] [Fintype γ] {h : ℕ} (M : Fin 
         (∏ r, M r (k r) ((Fin.cons a ι' : Fin (h + 1) → γ) r)) * x k =
         ∑ b, M 0 b a * y b ι' := by
       intro a ι'
-      rw [sum_cons]
+      rw [sum_fun_succ]
       refine Finset.sum_congr rfl fun b _ => ?_
       simp only [y, Finset.mul_sum]
       refine Finset.sum_congr rfl fun k' _ => ?_
@@ -207,7 +183,7 @@ theorem sqBound_pi {β γ : Type*} [Fintype β] [Fintype γ] {h : ℕ} (M : Fin 
       ring
     calc ∑ ι : Fin (h + 1) → γ, (∑ k : Fin (h + 1) → β, (∏ r, M r (k r) (ι r)) * x k) ^ 2
         = ∑ ι' : Fin h → γ, ∑ a, (∑ b, M 0 b a * y b ι') ^ 2 := by
-          rw [sum_cons, Finset.sum_comm]
+          rw [sum_fun_succ, Finset.sum_comm]
           exact Finset.sum_congr rfl fun ι' _ => Finset.sum_congr rfl fun a _ => by rw [e1]
       _ ≤ ∑ ι' : Fin h → γ, c 0 * ∑ b, y b ι' ^ 2 :=
           Finset.sum_le_sum fun ι' _ => hM 0 (fun b => y b ι')
@@ -217,7 +193,7 @@ theorem sqBound_pi {β γ : Type*} [Fintype β] [Fintype γ] {h : ℕ} (M : Fin 
           mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun b _ => hy (fun k' => x (Fin.cons b k')))
             (hc 0)
       _ = (∏ r, c r) * ∑ k, x k ^ 2 := by
-          rw [Fin.prod_univ_succ, sum_cons (fun k => x k ^ 2), ← Finset.mul_sum, mul_assoc]
+          rw [Fin.prod_univ_succ, sum_fun_succ (fun k => x k ^ 2), ← Finset.mul_sum, mul_assoc]
 
 /-- Multiplication `V⁺ ⊗ V⁺ → V⁺` has squared norm at most `16` (the hypothesis on `V⁺`). -/
 theorem sqBound_mul (A : HeatAlg n) :
@@ -391,15 +367,6 @@ theorem sig_smul_right (A : HeatAlg n) (h : ℕ) (c : ℝ) (P Q : Pol n) :
 
 /-! ### Degrees -/
 
-theorem totalDegree_gw {h : ℕ} (ι : Fin h → Fin n) : (gw ι).totalDegree ≤ h := by
-  unfold gw
-  exact (totalDegree_finsetProd _ _).trans (by simp)
-
-theorem totalDegree_dw {p : Pol n} {d : ℕ} (hp : p.totalDegree ≤ d) {h : ℕ}
-    (ι : Fin h → Fin n) : (dw ι p).totalDegree ≤ d - h := by
-  apply Finset.sup_le
-  exact fun α hα => Nat.le_of_lt_succ (degLT_dw_sub (degLT_of_totalDegree_le hp) ι α hα)
-
 theorem totalDegree_pderiv_le (p : Pol n) (i : Fin n) :
     (pderiv i p).totalDegree ≤ p.totalDegree := by
   have := totalDegree_dw (le_refl p.totalDegree) (Fin.cons i Fin.elim0 : Fin 1 → Fin n)
@@ -447,72 +414,11 @@ theorem fockSq_sig_le (A : HeatAlg n) (h : ℕ) (P Q : Pol n) {d : ℕ}
   simp only [Fintype.sum_unique, Fintype.sum_prod_type] at this
   exact this
 
-/-! ### Normalized coordinates -/
-
-/-- The coordinates of degree at most `d` capture at most the Fock norm. -/
-theorem sum_mono_le (d : ℕ) (p : Pol n) :
-    ∑ α : Mono n d, (mfact α.1 : ℝ) * p.coeff α.1 ^ 2 ≤ fockSq p := by
-  classical
-  set e : Mono n d ↪ (Fin n →₀ ℕ) := ⟨Subtype.val, Subtype.val_injective⟩
-  rw [fockSq_eq_sum (s := Finset.univ.map e ∪ p.support) subset_union_right]
-  calc ∑ α : Mono n d, (mfact α.1 : ℝ) * p.coeff α.1 ^ 2
-      = ∑ α ∈ Finset.univ.map e, (mfact α : ℝ) * p.coeff α ^ 2 := by rw [Finset.sum_map]; rfl
-    _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg subset_union_left fun α _ _ =>
-        mul_nonneg (mfact_pos α).le (sq_nonneg _)
-
-/-- ... with equality for polynomials of degree at most `d`. -/
-theorem sum_mono_eq {d : ℕ} {p : Pol n} (hp : p.totalDegree ≤ d) :
-    ∑ α : Mono n d, (mfact α.1 : ℝ) * p.coeff α.1 ^ 2 = fockSq p := by
-  classical
-  set e : Mono n d ↪ (Fin n →₀ ℕ) := ⟨Subtype.val, Subtype.val_injective⟩
-  have hs : p.support ⊆ Finset.univ.map e := fun α hα =>
-    Finset.mem_map.mpr ⟨⟨α, (le_totalDegree hα).trans hp⟩, Finset.mem_univ _, rfl⟩
-  rw [fockSq_eq_sum hs, Finset.sum_map]
-  rfl
-
-theorem norm_embH_sq_le (E : ℕ) (p : Pol n) : ‖embH E p‖ ^ 2 ≤ fockSq p := by
-  rw [EuclideanSpace.real_norm_sq_eq]
-  refine le_of_eq_of_le (Finset.sum_congr rfl fun α _ => ?_) (sum_mono_le (2 * dD E) p)
-  simp only [embH, PiLp.toLp_apply]
-  rw [mul_pow, Real.sq_sqrt (mfact_pos _).le]
-
-theorem norm_embH_sq (E : ℕ) {p : Pol n} (hp : p.totalDegree ≤ 2 * dD E) :
-    ‖embH E p‖ ^ 2 = fockSq p := by
-  rw [EuclideanSpace.real_norm_sq_eq, ← sum_mono_eq hp]
-  refine Finset.sum_congr rfl fun α _ => ?_
-  simp only [embH, PiLp.toLp_apply]
-  rw [mul_pow, Real.sq_sqrt (mfact_pos _).le]
-
-theorem embH_smul (E : ℕ) (c : ℝ) (p : Pol n) : embH E (c • p) = c • embH E p := by
-  ext α
-  simp only [embH, coeff_smul, smul_eq_mul, PiLp.toLp_apply, PiLp.smul_apply]
-  ring
-
-theorem embH_sum (E : ℕ) {ι : Type*} (s : Finset ι) (p : ι → Pol n) :
-    embH E (∑ i ∈ s, p i) = ∑ i ∈ s, embH E (p i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => ext α; simp [embH]
-  | insert a s ha ih => rw [sum_insert ha, sum_insert ha, embH_add, ih]
-
-/-! ### The model: degrees and `S` as a sum of `Σ_h` -/
+/-! ### The model: `S` as a sum of `Σ_h` -/
 
 section Model
 
 variable {μ : ℕ → Type} [∀ u, Fintype (μ u)]
-
-theorem totalDegree_fFock (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (T : ∀ s, VT n s)
-    (t : ℝ) : (fFock E Φ T t).totalDegree ≤ dD E := by
-  apply totalDegree_finsetSum_le
-  intro s hs
-  refine (totalDegree_smul_le _ _).trans ?_
-  apply totalDegree_finsetSum_le
-  intro ι _
-  exact (totalDegree_smul_le _ _).trans ((totalDegree_gw ι).trans (Finset.mem_Icc.mp hs).2)
-
-theorem totalDegree_xFock (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (T : ∀ s, VT n s)
-    (t : ℝ) : (xFock E Φ T t).totalDegree ≤ 2 * dD E :=
-  (totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ (totalDegree_fFock E Φ T t))
 
 /-- `S = ∑_{h=1}^{D} ζ^{-h/2}/h! Σ_h(f, f)`. -/
 theorem sFock_eq (E : ℕ) (A : HeatAlg n) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u)
@@ -524,10 +430,6 @@ theorem sFock_eq (E : ℕ) (A : HeatAlg n) (Φ : ∀ u, VT n u →L[ℝ] Cod n (
 end Model
 
 /-! ### Constants -/
-
-theorem twenty_le_dD' {E : ℕ} (hE : 1 ≤ E) : (20 : ℝ) ≤ dD E := by
-  have : 20 ≤ dD E := by unfold dD; omega
-  exact_mod_cast this
 
 /-- `ζ^{-h/2}/h! · D^{3h} ≤ D^{-3}` for `h ≥ 1`. -/
 theorem coeff_le {D : ℝ} (hD : 1 ≤ D) {h : ℕ} (hh : 1 ≤ h) :

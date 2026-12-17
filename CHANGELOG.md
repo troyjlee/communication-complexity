@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+Luo's subpolynomial log-rank bound ([*A Subpolynomial Bound for the Log-Rank
+Problem*](https://hexagonmath.org/pdf/2612.02635v1)), proved without hypotheses:
+
+- `SubpolyRank.mainBound` (Theorem 1.1): one absolute constant `C > 0` such that every Boolean
+  matrix whose `±1` form has real rank `r` has a deterministic protocol of cost at most
+  `H_C(r) = exp(C √(ℓ(r) ℓ(ℓ(r))))`, with `ℓ(x) = max(1, ln x)`, and, under every product
+  distribution, a monochromatic rectangle of mass at least `exp(−H_C(r))`;
+- its forms for the `0/1` rank (`SubpolyRank.mainBound_boolMatrix`) and as `o(r^ε)` for every
+  `ε > 0` (`SubpolyRank.detComplexity_le_mul_rpow`);
+- the paper's intermediate results: Lemma 2.1 (`SubpolyRank.localInterpBound`), Proposition 2.2
+  (`SubpolyRank.commonRowRepr`), Proposition 3.1 (`SubpolyRank.Heat.heatEstimate`) and Lemma 4.1
+  (`SubpolyRank.twoSamples`);
+- Brouwer's fixed-point theorem for closed balls in finite-dimensional real normed spaces
+  (`Brouwer.exists_fixedPoint_closedBall`, `exists_fixedPoint_closedBall_of_normedSpace`), which
+  Mathlib lacks and §4.4 of the paper uses.
+
+A reader's guide to the paper, [`papers/Luo26/`](papers/Luo26/README.md), shows the statements,
+with a Lean file that CI compiles to check them.
+
 More of the Song–Zhang paper in the paper's own form:
 
 - Definition 3.3: the number of singular coordinates is the real rank of the sign matrix

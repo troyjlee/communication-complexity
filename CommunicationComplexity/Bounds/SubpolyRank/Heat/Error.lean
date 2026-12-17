@@ -22,8 +22,8 @@ The proof:
   (`ret_le`). With at most `D³` splits, `‖C‖ ≤ 4 D^{-16} ‖W‖ + D^{86D+5} L^{-8}`
   (`norm_cH_le`).
 * **Coordinates.** `‖cH‖² = ∑_u ‖C_u‖²` and `‖wH‖² = ∑_u ‖W_u‖²` (`norm_cH`, `norm_wH`), and
-  `𝓑 X = 2 W + C` in the coordinates of `H` and `G` (`bx_eq`), which gives the second
-  inequality. These coordinate facts follow the audit probe `Coordinates.lean.txt`
+  `𝓑 X = 2 W + C` in the coordinates of `H` and `G` (`bH_xH`, `Heat/Common.lean`), which gives
+  the second inequality. These coordinate facts follow the audit probe `Coordinates.lean.txt`
   (`audit-evidence/2026-12-16-fe9effc`).
 -/
 
@@ -54,55 +54,8 @@ theorem norm_formula {d : ℕ} {p : Pol n} (h : p.totalDegree ≤ d) :
   rw [mul_pow, Real.sq_sqrt (mfact_pos _).le]
   ring
 
-theorem recover {E : ℕ} {p : Pol n} (h : p.totalDegree ≤ 2 * dD E) :
-    unembH E (embH E p) = p := by
-  classical
-  have hsum : ∑ α ∈ univ.map (monoEmb n (2 * dD E)), monomial α (p.coeff α) = p := by
-    refine Eq.trans (sum_subset (covered h) ?_).symm (support_sum_monomial_coeff p)
-    intro α _ hα
-    rw [notMem_support_iff.mp hα, map_zero]
-  rw [sum_map] at hsum
-  refine Eq.trans (sum_congr rfl ?_) hsum
-  intro α _
-  change (√(mfact α.val : ℝ) * p.coeff α.val / √(mfact α.val : ℝ)) •
-    monomial α.val (1 : ℝ) = monomial α.val (p.coeff α.val)
-  have hn := (Real.sqrt_pos.mpr (mfact_pos α.val)).ne'
-  rw [mul_div_cancel_left₀ _ hn, smul_monomial, smul_eq_mul, mul_one]
-
-theorem totalDegree_dw {d : ℕ} {p : Pol n} (h : p.totalDegree ≤ d) {u : ℕ} (ι : Fin u → Fin n) :
-    (dw ι p).totalDegree ≤ d - u := by
-  apply Finset.sup_le
-  exact fun α hα => Nat.le_of_lt_succ (degLT_dw_sub (degLT_of_totalDegree_le h) ι α hα)
-
 variable {μ : ℕ → Type} [∀ u, Fintype (μ u)]
   (E : ℕ) (Φ : ∀ u, VT n u →L[ℝ] Cod n (μ u) u) (T : ∀ s, VT n s) (t : ℝ)
-
-theorem totalDegree_xFock : (xFock E Φ T t).totalDegree ≤ 2 * dD E :=
-  (totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ (totalDegree_fFock E Φ T t))
-
-/-- The first equality of (3.6), `𝓑 X = 2 W + C`, in the coordinates of `H` and `G`. -/
-theorem bx_eq : bH E Φ (xH E Φ T t) = (2 : ℝ) • wH E Φ T t + cH E Φ T t := by
-  rw [xH, bH_apply, recover (totalDegree_xFock E Φ T t), wH, cH, ← embG_smul, ← embG_add]
-  apply congrArg (embG E)
-  funext u q
-  simp only [Pi.add_apply, Pi.smul_apply, wFock, cFock]
-  rw [show (2 : ℝ) = 1 + 1 by norm_num, add_smul, one_smul]
-  ring
-
-theorem totalDegree_bOp (u : ℕ) (q : CodIdx n μ u) {d : ℕ} {p : Pol n}
-    (hp : p.totalDegree ≤ d) : (bOp E Φ u p q).totalDegree ≤ d - u := by
-  refine (totalDegree_smul_le _ _).trans ?_
-  apply totalDegree_finsetSum_le
-  exact fun ι _ => (totalDegree_smul_le _ _).trans (totalDegree_dw hp ι)
-
-theorem totalDegree_wFock (u : ℕ) (q : CodIdx n μ u) :
-    (wFock E Φ T u t q).totalDegree ≤ 2 * dD E - u := by
-  by_cases h : u ≤ dD E
-  · exact (totalDegree_mul _ _).trans ((Nat.add_le_add (totalDegree_fFock E Φ T t)
-      (totalDegree_bOp E Φ u q (totalDegree_fFock E Φ T t))).trans (by omega))
-  · have hh : DegLT (fFock E Φ T t) u :=
-      (degLT_of_totalDegree_le (totalDegree_fFock E Φ T t)).mono (by omega)
-    simp [wFock, bOp, dw_eq_zero hh]
 
 theorem totalDegree_cFock (u : ℕ) (q : CodIdx n μ u) :
     (cFock E Φ T u t q).totalDegree ≤ 2 * dD E - u := by
@@ -237,18 +190,10 @@ section Const
 
 variable {E : ℕ}
 
-theorem lam_nonneg (E u : ℕ) : 0 ≤ lam E u := by
-  unfold lam lL rR
-  positivity
-
 theorem cB_nonneg (E u : ℕ) : 0 ≤ cB E u := Real.sqrt_nonneg _
 
 theorem cB_sq (E u : ℕ) : cB E u ^ 2 = lam E u / u.factorial :=
   Real.sq_sqrt (div_nonneg (lam_nonneg E u) (by positivity))
-
-theorem lL_eq (E : ℕ) : lL E = (dD E : ℝ) ^ (10 ^ 6 * dD E) := by
-  unfold lL rR
-  rw [← pow_mul]
 
 /-- `c_{a+b} binom(a+b, a) √((D)_b) ≤ 2 D^{-19} c_a`: the coefficient of `‖W_a‖` in the bound of
 one split. -/
@@ -595,7 +540,7 @@ theorem errorStep : ErrorStep := by
   refine ⟨h1, ?_⟩
   have h2 : (2 : ℝ) * ‖wH E Φ T t‖ ≤ ‖bH E Φ (xH E Φ T t)‖ + ‖cH E Φ T t‖ := by
     have e : (2 : ℝ) • wH E Φ T t = bH E Φ (xH E Φ T t) - cH E Φ T t := by
-      rw [bx_eq]
+      rw [bH_xH]
       abel
     calc (2 : ℝ) * ‖wH E Φ T t‖ = ‖(2 : ℝ) • wH E Φ T t‖ := by
           rw [norm_smul, Real.norm_two]

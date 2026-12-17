@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Stages.Assembly
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Scales
 
 /-!
 # The parameter facts of the stage process from five master facts (§4.1, §4.7)
@@ -94,13 +95,6 @@ theorem one_le_L : 1 ≤ lL (pE cs r) := by linarith [h.L_ge]
 
 theorem L_pos : 0 < lL (pE cs r) := by linarith [h.L_ge]
 
-omit h in
-theorem k_pos : 0 < pk cs r := Real.exp_pos _
-
-omit h in
-theorem log_k : Real.log (pk cs r) = Real.log r / pE cs r := by
-  rw [pk_eq, Real.log_exp]
-
 theorem L_le_k : lL (pE cs r) ≤ pk cs r := by
   refine le_trans ?_ h.L_pow_le_k
   calc lL (pE cs r) = lL (pE cs r) ^ 1 := (pow_one _).symm
@@ -126,7 +120,7 @@ theorem m_arg_ge : Real.log (pk cs r) / Real.log (rR (pE cs r)) / 2 ≤
     (Real.log r - 2 * Real.log (pk cs r)) / (pE cs r * Real.log (rR (pE cs r))) := by
   have hE := h.four_le_E'
   have hlR := h.log_R_ge
-  rw [log_k]
+  rw [log_pk]
   rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
   have hJ := h.J_pos
   have : Real.log r - 2 * (Real.log r / pE cs r) ≥ Real.log r / 2 := by
@@ -158,9 +152,9 @@ theorem m_le : (pm cs r : ℝ) ≤ Real.log (pk cs r) / Real.log (rR (pE cs r)) 
   have hlR := h.log_R_ge
   have hE := h.four_le_E'
   have h0 : 0 ≤ (Real.log r - 2 * Real.log (pk cs r)) / (pE cs r * Real.log (rR (pE cs r))) :=
-    le_trans (by have := h.J_pos; rw [log_k]; positivity) h.m_arg_ge
+    le_trans (by have := h.J_pos; rw [log_pk]; positivity) h.m_arg_ge
   refine (Nat.floor_le h0).trans ?_
-  rw [log_k, div_le_div_iff₀ (by positivity) (by positivity)]
+  rw [log_pk, div_le_div_iff₀ (by positivity) (by positivity)]
   have hk : 0 ≤ Real.log r / pE cs r := by have := h.J_pos; positivity
   have : Real.log r / pE cs r * (pE cs r * Real.log (rR (pE cs r))) =
       Real.log r * Real.log (rR (pE cs r)) := by field_simp
@@ -172,7 +166,7 @@ theorem m_le_J : (pm cs r : ℝ) * Real.log (rR (pE cs r)) ≤ Real.log r := by
   have hlR := h.log_R_ge
   rw [le_div_iff₀ (by linarith)] at h1
   refine h1.trans ?_
-  rw [log_k]
+  rw [log_pk]
   exact div_le_self h.J_pos.le (by linarith [h.four_le_E'])
 
 theorem m_le_L : (pm cs r : ℝ) ≤ lL (pE cs r) := by
@@ -184,7 +178,7 @@ theorem m_le_L : (pm cs r : ℝ) ≤ lL (pE cs r) := by
   exact this.trans h.J_le_L
 
 theorem R_pow_m_le_k : rR (pE cs r) ^ pm cs r ≤ pk cs r := by
-  rw [← Real.log_le_log_iff (pow_pos h.R_pos _) k_pos, Real.log_pow]
+  rw [← Real.log_le_log_iff (pow_pos h.R_pos _) (pk_pos cs r), Real.log_pow]
   have h1 := h.m_le
   have hlR := h.log_R_ge
   rw [le_div_iff₀ (by linarith)] at h1
@@ -288,9 +282,9 @@ theorem G_m_add_one_le : (pG cs r (pm cs r) : ℝ) + 1 ≤ pk cs r := by
   have h3 : ((dD (pE cs r) : ℝ) ^ (10 * pm cs r) * (Real.log r ^ 2 + 2)) ^ 2 ≤
       pk cs r ^ 2 := by
     rw [mul_pow, sq (pk cs r)]
-    exact mul_le_mul h1 h2 (by positivity) k_pos.le
+    exact mul_le_mul h1 h2 (by positivity) (pk_pos cs r).le
   have h4 : (dD (pE cs r) : ℝ) ^ (10 * pm cs r) * (Real.log r ^ 2 + 2) ≤ pk cs r :=
-    (pow_le_pow_iff_left₀ (by positivity) k_pos.le two_ne_zero).1 h3
+    (pow_le_pow_iff_left₀ (by positivity) (pk_pos cs r).le two_ne_zero).1 h3
   have h5 : (dD (pE cs r) : ℝ) ^ (10 * pm cs r) * ((⌈Real.log r ^ 2⌉₊ : ℕ) : ℝ) + 1 ≤
       (dD (pE cs r) : ℝ) ^ (10 * pm cs r) * (Real.log r ^ 2 + 2) := by
     nlinarith
@@ -355,7 +349,7 @@ theorem mass : Real.exp (-(pk cs r * lL (pE cs r) ^ 10)) ≤
       have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 4 by norm_num); linarith
     nlinarith
   have hcost : pk cs r * Real.log (1 + r) + Real.log 4 ≤ 3 * pk cs r * Real.log r := by
-    nlinarith [k_pos (cs := cs) (r := r)]
+    nlinarith [pk_pos cs r]
   -- `3 N m J ≤ L^{10}`
   have hm := h.m_le_J
   have hlR := h.log_R_ge
@@ -380,7 +374,7 @@ theorem mass : Real.exp (-(pk cs r * lL (pE cs r) ^ 10)) ≤
     calc (n : ℝ) * (pk cs r * Real.log (1 + r) + Real.log 4) ≤
         (n : ℝ) * (3 * pk cs r * Real.log r) := mul_le_mul_of_nonneg_left hcost hn0
       _ = pk cs r * (3 * n * Real.log r) := by ring
-      _ ≤ pk cs r * lL (pE cs r) ^ 10 := mul_le_mul_of_nonneg_left hnJ k_pos.le
+      _ ≤ pk cs r * lL (pE cs r) ^ 10 := mul_le_mul_of_nonneg_left hnJ (pk_pos cs r).le
   have hρ : massF cs r = Real.exp (-(pk cs r * Real.log (1 + r)) - Real.log 4) := by
     unfold massF
     rw [Real.exp_sub, Real.exp_log (by norm_num)]
@@ -389,7 +383,7 @@ theorem mass : Real.exp (-(pk cs r * lL (pE cs r) ^ 10)) ≤
   linarith
 
 theorem alpha_sq_mul_le : alpha (pk cs r) ^ 2 * lL (pE cs r) ^ 33 ≤ 1 := by
-  have hk := k_pos (cs := cs) (r := r)
+  have hk := pk_pos cs r
   have h8 : alpha (pk cs r) ^ 8 = (pk cs r)⁻¹ := by
     unfold alpha
     rw [← Real.rpow_mul_natCast hk.le]

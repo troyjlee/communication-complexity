@@ -496,12 +496,18 @@ theorem sum_words_zero {M : Type*} [AddCommMonoid M] (F : (Fin 0 → Fin n) → 
   rw [Fintype.sum_unique]
   congr 1
 
+/-- Splitting a function on `Fin (d + 1)` into its value at `0` and its tail. -/
+theorem sum_fun_succ {M : Type*} [AddCommMonoid M] {α : Type*} [Fintype α] {d : ℕ}
+    (F : (Fin (d + 1) → α) → M) :
+    ∑ a, F a = ∑ a₀, ∑ a' : Fin d → α, F (Fin.cons a₀ a') := by
+  rw [← Fintype.sum_prod_type']
+  exact (Fintype.sum_equiv (Fin.consEquiv (fun _ => α)) _ _ fun x => rfl).symm
+
 /-- Splitting a word of length `h + 1` into its first letter and the rest. -/
 theorem sum_words_succ {M : Type*} [AddCommMonoid M] {h : ℕ}
     (F : (Fin (h + 1) → Fin n) → M) :
-    ∑ ι : Fin (h + 1) → Fin n, F ι = ∑ i, ∑ ι : Fin h → Fin n, F (Fin.cons i ι) := by
-  rw [← Fintype.sum_prod_type']
-  exact (Fintype.sum_equiv (Fin.consEquiv (fun _ => Fin n)) _ _ fun x => rfl).symm
+    ∑ ι : Fin (h + 1) → Fin n, F ι = ∑ i, ∑ ι : Fin h → Fin n, F (Fin.cons i ι) :=
+  sum_fun_succ F
 
 /-- Inserting the letter `i` at position `m`. -/
 theorem sum_words_insertNth {M : Type*} [AddCommMonoid M] {h : ℕ} (m : Fin (h + 1))

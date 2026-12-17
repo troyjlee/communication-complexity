@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.ThirdComb
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Basis
 
 /-!
 # `C_s(T) = Δ_s(W²)` for `T_s = Δ_s W` in the damped algebra (§4.6, hypothesis (iii))
@@ -230,32 +231,6 @@ end Slots
 section Damped
 
 variable (gr : τ → ℕ) (base : Finset τ) (g : ℕ)
-
-theorem bmon_mem (i : Fin (nB gr base g)) : bmon gr base g i ∈ monSet gr base g :=
-  ((Fintype.equivFin (Mon gr base g)).symm i).2
-
-theorem bmon_injective : Function.Injective (bmon gr base g) := by
-  intro i j h
-  exact (Fintype.equivFin (Mon gr base g)).symm.injective (Subtype.ext h)
-
-theorem mdeg_bmon_pos (i : Fin (nB gr base g)) : 0 < mdeg (bmon gr base g i) :=
-  (mem_filter.1 (bmon_mem gr base g i)).2.1
-
-theorem bmon_ne_zero (i : Fin (nB gr base g)) : bmon gr base g i ≠ 0 := by
-  intro h
-  have := mdeg_bmon_pos gr base g i
-  rw [h, mdeg_zero] at this
-  exact lt_irrefl 0 this
-
-theorem omon_none : omon gr base g none = 0 := rfl
-
-theorem omon_some (i : Fin (nB gr base g)) : omon gr base g (some i) = bmon gr base g i := rfl
-
-theorem damp_zero : damp 0 = 1 := by simp [damp]
-
-theorem damp_pos (l : ℕ) : 0 < damp l := by
-  unfold damp
-  positivity
 
 /-- The structure constants of the damped algebra on a coordinate output: the factors must add up
 to the output monomial, with the unit as the empty monomial. -/

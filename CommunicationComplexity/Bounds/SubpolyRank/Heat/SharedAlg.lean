@@ -134,10 +134,6 @@ noncomputable def kV (A : HeatAlg n) (h : ℕ) {u : ℕ} (Y : (Fin u → Fin n) 
   fun ρ => ∑ k : Fin u → Option (Fin n),
     (h.descFactorial (wt k) : ℝ) • sig A (h - wt k) (rmul A k Y ρ) (dopt k Q)
 
-theorem gw_cons {u : ℕ} (i : Fin n) (ρ : Fin u → Fin n) :
-    gw (Fin.cons i ρ : Fin (u + 1) → Fin n) = X i * gw ρ := by
-  simp only [gw, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ]
-
 theorem ins_zero (Y : (Fin 0 → Fin n) → Pol n) : ins Y = Y Fin.elim0 := by
   simp only [ins, sum_words_zero, gw, Finset.univ_eq_empty, Finset.prod_empty, one_mul]
 
@@ -216,7 +212,7 @@ theorem kV_cons (A : HeatAlg n) (h : ℕ) {u : ℕ} (Y : (Fin (u + 1) → Fin n)
         ((h + 1 : ℕ) : ℝ) • ∑ b, ∑ ι₀, A.c (some ι₀) (some b) (some ι') •
           kV A h (fun ρ'' => Y (Fin.cons ι₀ ρ'')) (pderiv b Q) ρ := by
   simp only [kV]
-  rw [sum_cons, Fintype.sum_option]
+  rw [sum_fun_succ, Fintype.sum_option]
   congr 1
   · refine Finset.sum_congr rfl fun k _ => ?_
     rw [wt_cons, rmul_cons_none, dopt_cons_none]

@@ -1,4 +1,5 @@
 import CommunicationComplexity.Bounds.SubpolyRank.Construct.Append.Defs
+import CommunicationComplexity.Bounds.SubpolyRank.Construct.Common.Basis
 import Mathlib.Algebra.Order.Field.GeomSum
 
 /-!
@@ -71,12 +72,6 @@ theorem mgrade_bmon_le (gr : τ → ℕ) (base : Finset τ) (g : ℕ) (i : Fin (
 omit [DecidableEq τ] in
 @[simp] theorem mgrade_zero (gr : τ → ℕ) : mgrade gr (0 : τ → ℕ) = 0 := by
   simp [mgrade]
-
-theorem mgrade_omon_le (gr : τ → ℕ) (base : Finset τ) (g : ℕ) (o : Option (Fin (nB gr base g))) :
-    mgrade gr (omon gr base g o) ≤ g := by
-  cases o with
-  | none => simp [omon]
-  | some i => exact mgrade_bmon_le gr base g i
 
 /-- An entry has grade at least one: its moment has positive degree. -/
 theorem one_le_agrade {gr : τ → ℕ} (hgr : ∀ v, 1 ≤ gr v) (base : Finset τ) (E G r : ℕ)
