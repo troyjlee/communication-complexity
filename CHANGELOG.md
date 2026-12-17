@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-17)
 
 Luo's subpolynomial log-rank bound ([*A Subpolynomial Bound for the Log-Rank
 Problem*](https://hexagonmath.org/pdf/2612.02635v1)), proved without hypotheses:
@@ -14,6 +14,9 @@ Problem*](https://hexagonmath.org/pdf/2612.02635v1)), proved without hypotheses:
 - the paper's intermediate results: Lemma 2.1 (`SubpolyRank.localInterpBound`), Proposition 2.2
   (`SubpolyRank.commonRowRepr`), Proposition 3.1 (`SubpolyRank.Heat.heatEstimate`) and Lemma 4.1
   (`SubpolyRank.twoSamples`);
+- the paper's form of a fit, with its feature map `q_a` (`SubpolyRank.hasExpFit_iff_feature`):
+  for `a > 0` and `M ≥ 0` the library's Gram-form fits are exactly the paper's fits
+  `⟨w, q_a(p_i − p_x)⟩ = c_i` with `‖w‖ ≤ M`;
 - Brouwer's fixed-point theorem for closed balls in finite-dimensional real normed spaces
   (`Brouwer.exists_fixedPoint_closedBall`, `exists_fixedPoint_closedBall_of_normedSpace`), which
   Mathlib lacks and §4.4 of the paper uses.
