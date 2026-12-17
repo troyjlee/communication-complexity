@@ -54,12 +54,14 @@ private theorem probe_count {α : Type*} [DecidableEq α] {T : Finset (Fin l)} (
 
 /-- A single change of variables on the complete tape protects the joint view
 of an arbitrary set of probes, even across many dependent gates. -/
-theorem couples_of_probes {h : I} {k₀ : Fin n}
+theorem couple_on_of_probes (domain : Data m k → Prop) {h : I} {k₀ : Fin n}
     {a : Data m k → W → G} {f : Data m k → Terminals W J I G n}
     {run : Data m k → Coins W J I G n → Fin l → Bool}
-    (hv : ∀ u, promise u → Valid (a u) (f u))
+    (hv : ∀ u, domain u → Valid (a u) (f u))
     (P : ∀ p, Probe h k₀ a f run p) (hD : 2 * D < Fintype.card I) :
-    Couples run D := by
+    ∀ T : Finset (Fin l), T.card ≤ D → ∃ S : Finset (Fin m × Fin k), S.card ≤ D ∧
+      ∀ u v, domain u → domain v → (∀ i ∈ S, u i.1 i.2 = v i.1 i.2) →
+        ∃ e : Equiv.Perm (Coins W J I G n), ∀ r, ∀ p ∈ T, run u r p = run v (e r) p := by
   intro T hT
   let R := T.biUnion fun p => (P p).raw
   let S := fun w => T.biUnion fun p => (P p).wire w
@@ -80,6 +82,15 @@ theorem couples_of_probes {h : I} {k₀ : Fin n}
   exact ⟨e, fun r p hp => (P p).reads u v (eq p hp) r (e r)
     (fun w i hi => (he r).1 w i (Finset.mem_biUnion.mpr ⟨p, hp, hi⟩))
     (fun j i hi => (he r).2 j i (Finset.mem_biUnion.mpr ⟨p, hp, hi⟩))⟩
+
+/-- Specialization to the promise that all or at most a quarter of the rows are hit. -/
+theorem couples_of_probes {h : I} {k₀ : Fin n}
+    {a : Data m k → W → G} {f : Data m k → Terminals W J I G n}
+    {run : Data m k → Coins W J I G n → Fin l → Bool}
+    (hv : ∀ u, promise u → Valid (a u) (f u))
+    (P : ∀ p, Probe h k₀ a f run p) (hD : 2 * D < Fintype.card I) :
+    Couples run D :=
+  couple_on_of_probes promise hv P hD
 
 /-- It suffices to verify local access bounds for the proposed encoding. The
 random tapes may include more bits than the transcript delivered to the players. -/

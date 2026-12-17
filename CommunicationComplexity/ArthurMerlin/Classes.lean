@@ -34,7 +34,8 @@ def InMA (F : Family) : Prop :=
   ∃ C k : ℕ, ∀ᶠ N in atTop,
     ∃ a c, a + c ≤ C * Nat.clog 2 N ^ k ∧ HasMAProtocol (Problem.total (F N)) (1 / 3) a c
 
-private theorem eventually_polylog_lt (C k : ℕ) :
+/-- Every fixed polynomial in the ceiling binary logarithm is eventually sublinear. -/
+theorem eventually_polylog_lt (C k : ℕ) :
     ∀ᶠ N in atTop, C * Nat.clog 2 N ^ k < N := by
   have ht : Tendsto (fun r : ℕ => ((2 * C : ℕ) : ℝ) * ((r : ℝ) ^ k / 2 ^ r))
       atTop (𝓝 0) := by
