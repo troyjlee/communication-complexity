@@ -1,6 +1,7 @@
 import CommunicationComplexity.QMA.Protocol
 import CommunicationComplexity.QMA.Separation
 import CommunicationComplexity.QMA.Lengths
+import CommunicationComplexity.QMA.Weight
 
 /-!
 # Quantum Merlin–Arthur communication
@@ -13,8 +14,9 @@ import CommunicationComplexity.QMA.Lengths
   block width used in the research draft.
 * `QMA.communication_bounds` and `QMA.exists_inSBP_not_inQMA` give the
   quantitative and class separations on total functions, unconditionally.
-* `QMA.Encodings.bounds` translates alternative encoding sizes into
-  communication exponents, conditional on the corresponding encodings.
+* `QMA.Encodings.bounds` translates encoding sizes into communication bounds.
+* `QMA.weight_bounds` and `QMA.weight_communication_bounds` give logarithmic
+  SBP cost and QMA cost Ω((N/log² N)^(1/4)) using the private weight encoding.
 
-See `docs/plans/SBP_QMA_PLAN.md` for the hypotheses and proof.
+See `docs/plans/SBP_QMA_PLAN.md` and `docs/plans/SBP_WEIGHT_PLAN.md`.
 -/

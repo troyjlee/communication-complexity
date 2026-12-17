@@ -4,6 +4,11 @@ Import `CommunicationComplexity.SBP`. The main statements are in
 `CommunicationComplexity.SBP`. They concern total Boolean functions on
 two $N$-bit strings, with the same input length for Alice and Bob.
 
+For the single-copy QMA lower bound with the shorter
+[private weight encoding](SBP_WEIGHT_PLAN.md), see the
+[inner-product lifting proof](SBP_QMA_PLAN.md). The two-copy
+communication results here use the graph certificate and index gadget.
+
 * [`communication_not_closed_under_intersection`](../../CommunicationComplexity/SBP/CommunicationClasses.lean)
   gives two families $F,G$ in SBP whose pointwise conjunction is outside SBP.
 * [`exists_inSBP_not_inMA`](../../CommunicationComplexity/SBP/CommunicationClasses.lean)

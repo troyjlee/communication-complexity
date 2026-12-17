@@ -10,6 +10,11 @@ lifts the total query witness to a two-party problem and derives the MA lower bo
   gives two families of total Boolean functions on the same variables.
   Each is in `InQuerySBP` and their pointwise conjunction is outside it.
   The functions apply the same test to disjoint blocks.
+* [`Weight.query_bounds`](../../CommunicationComplexity/SBP/Weight/Query.lean)
+  uses a [private encoding of the weight](SBP_WEIGHT_PLAN.md) for every
+  $N\ge 2^{256}$ bits per block. Six queries suffice with threshold at least
+  $1/(2N)$. For the AND of two copies, every SBP depth $c$ satisfies
+  $N<(2^{20}c)^2\lceil\log_2 N\rceil^3$ at any positive threshold.
 * [`Counting.total_separation`](../../CommunicationComplexity/SBP/Padding.lean)
   gives a function for every $N\ge224\cdot8^{11}$ bits per block. Four queries
   suffice with threshold at least $1/(2N)$. If a depth-$c$ SBP tree computes
