@@ -17,7 +17,8 @@ The section on small facts proves what the reader relies on beyond the statement
 those of its sign matrix; the hypotheses `Nonempty X`, `Nonempty Y` say exactly that the rank of
 the sign matrix is at least one; the `0/1` matrix has rank `0` only for the all-`false` function;
 the convention `ℓ = max 1 ln` agrees with the paper's formula from `r = e^e` on, does not depend
-on how it is applied to `ln ln r`, and gives `H_C ≥ e^C`; a mass bound `exp(-H) ≤ μ(A) ν(B)` is
+on how it is applied to `ln ln r` (for `r ≥ 2`), and gives `H_C ≥ e^C`; at `0/1` rank zero the
+conclusions hold with any budget, so `H_C(0)` does not matter; a mass bound `exp(-H) ≤ μ(A) ν(B)` is
 the paper's cost bound `-ln(μ(A) ν(B)) ≤ H`; Theorem 1.1 in the paper's own terms (a `±1` matrix
 of rank `r ≥ 1`, rectangle costs); for large rank, Theorem 1.1 implies Song–Zhang's cube-root
 bound; the depth of a protocol bounds the bits it sends on every input; and the example protocol
@@ -247,9 +248,12 @@ theorem rank_boolMatrix_eq_zero_iff {X Y : Type*} [Fintype X] [Fintype Y] (f : X
 #print axioms Luo26HeadlineVerification.rank_boolMatrix_eq_zero_iff
 
 /-- Applying "at least one" to `ln ln r` or to the inner logarithm first gives the same number:
-`ℓ(ℓ(r)) = max(1, ln ln r)` for every natural number `r`. -/
-theorem logOne_logOne_eq (r : ℕ) : logOne (logOne r) = max 1 (Real.log (Real.log r)) := by
-  have h0 : 0 ≤ Real.log (r : ℝ) := Real.log_natCast_nonneg r
+`ℓ(ℓ(r)) = max(1, ln ln r)` for every natural number `r ≥ 2`. (At `r = 1`, `ln ln 1 = ln 0` is
+undefined, while `ℓ(ℓ(1)) = ℓ(1) = 1`.) -/
+theorem logOne_logOne_eq {r : ℕ} (hr : 2 ≤ r) :
+    logOne (logOne r) = max 1 (Real.log (Real.log r)) := by
+  have h0 : 0 ≤ Real.log (r : ℝ) :=
+    (Real.log_pos (by exact_mod_cast (show 1 < r by omega))).le
   rcases le_or_gt 1 (Real.log (r : ℝ)) with h | h
   · rw [logOne_def (r : ℝ), max_eq_right h, logOne_def]
   · have h1 : logOne (r : ℝ) = 1 := max_eq_left h.le
@@ -276,14 +280,32 @@ theorem exp_le_subRate_all {C : ℝ} (hC : 0 ≤ C) (r : ℕ) : Real.exp C ≤ s
 /-- info: 'Luo26HeadlineVerification.exp_le_subRate_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Luo26HeadlineVerification.exp_le_subRate_all
 
-/-- At ranks `0` and `1` the bound is `H_C = e^C`: there `ℓ = 1`, by the convention (and Lean's
-`Real.log 0 = 0` at rank `0`). -/
-theorem subRate_zero_one (C : ℝ) : subRate C 0 = Real.exp C ∧ subRate C 1 = Real.exp C := by
-  refine ⟨?_, subRate_one C⟩
-  simp [subRate, logOne]
+/-- At rank `1` the bound is `H_C(1) = e^C`: there `ℓ(1) = max(1, ln 1) = 1`. -/
+theorem subRate_one_eq (C : ℝ) : subRate C 1 = Real.exp C :=
+  subRate_one C
 
-/-- info: 'Luo26HeadlineVerification.subRate_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Luo26HeadlineVerification.subRate_zero_one
+/-- info: 'Luo26HeadlineVerification.subRate_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Luo26HeadlineVerification.subRate_one_eq
+
+/-- **At `0/1` rank zero the value of `H_C(0)` does not matter.** If the `0/1` matrix of `f` has
+rank `0`, both conclusions of `mainBound_boolMatrix` hold with any budget `H ≥ 0` in place of
+`H_C(0)`: `f` is `false` everywhere, so `D(f) = 0` and the whole matrix is a monochromatic
+rectangle of mass one. In particular they do not depend on Lean's value of `Real.log 0`. -/
+theorem boolRank_zero_any_budget {X Y : Type*} [Fintype X] [Fintype Y] (f : X → Y → Bool)
+    (hz : (boolMatrix ℝ f).rank = 0) {H : ℝ} (hH : 0 ≤ H) (μ : FinDist X) (ν : FinDist Y) :
+    (detComplexity (Problem.total f) : ℝ) ≤ H ∧
+      IsMonoRect (Problem.total f) false Set.univ Set.univ ∧
+      Real.exp (-H) ≤ μ.eventMass Set.univ * ν.eventMass Set.univ := by
+  have hf : f = fun _ _ => false := funext fun x => funext fun y =>
+    (rank_boolMatrix_eq_zero_iff f).1 hz x y
+  subst hf
+  have hD : detComplexity (Problem.total fun (_ : X) (_ : Y) => false) = 0 :=
+    Nat.le_zero.1 (detComplexity_le (hasProtocol_total_const false))
+  refine ⟨by rw [hD, Nat.cast_zero]; exact hH, fun _ _ _ _ _ => rfl, ?_⟩
+  simp [neg_nonpos.mpr hH]
+
+/-- info: 'Luo26HeadlineVerification.boolRank_zero_any_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Luo26HeadlineVerification.boolRank_zero_any_budget
 
 /-- A mass bound `exp(-H) ≤ m` says exactly that `m > 0` and the cost `-ln m` is at most `H`. -/
 theorem mass_iff_cost (H m : ℝ) : Real.exp (-H) ≤ m ↔ 0 < m ∧ -Real.log m ≤ H := by

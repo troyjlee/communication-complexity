@@ -171,15 +171,17 @@ the upper bound `H_C` we take each logarithm to be at least one." `logOne` is th
 - From `r = e^e` (about `15.2`) on, both logarithms are at least one, and `subRate C r` is exactly
   `exp(C √(ln r · ln ln r))` (`subRate_eq_paper`).
 - Below that, the convention matters. Applying "at least one" to `ln ln r` as a whole, or to the
-  inner logarithm first, gives the same number: `ℓ(ℓ(r)) = max(1, ln ln r)` for every natural
-  number `r` (`logOne_logOne_eq`; where `ln ln r` is negative or undefined, both sides are `1`).
-- `H_C(r) ≥ e^C` at every rank, for `C ≥ 0` (`exp_le_subRate_all`), and `H_C(0) = H_C(1) = e^C`
-  (`subRate_zero_one`).
+  inner logarithm first, gives the same number: `ℓ(ℓ(r)) = max(1, ln ln r)` for every rank
+  `r ≥ 2` (`logOne_logOne_eq`; where `ln ln r` is negative, both sides are `1`). At `r = 1`,
+  `ln ln 1 = ln 0` is undefined, and `ℓ(ℓ(1)) = ℓ(1) = 1`.
+- `H_C(r) ≥ e^C` at every rank, for `C ≥ 0` (`exp_le_subRate_all`), and `H_C(1) = e^C`
+  (`subRate_one_eq`).
 
 Lean's `Real.log` returns `0` at `0` and is defined on negative numbers. In `ℓ(ℓ(r))` the outer
 logarithm is applied to `ℓ(r) ≥ 1`, so neither convention enters there. The inner `ln r` is a junk
-value only at `r = 0`, a rank that the main theorem never meets (see the `0/1` companion for the
-one statement where it can occur).
+value only at `r = 0`, a rank that the main theorem never meets. In the `0/1` companion, the one
+statement where it can occur, the conclusions at rank `0` hold with any budget, so the value of
+`H_C(0)` does not matter (`boolRank_zero_any_budget`).
 
 ### Protocols
 
@@ -332,7 +334,7 @@ def MainBound : Prop :=
 ```
 
 The theorem,
-[Bounds/SubpolyRank/Main.lean](../../CommunicationComplexity/Bounds/SubpolyRank/Main.lean#L33):
+[Bounds/SubpolyRank/Main.lean](../../CommunicationComplexity/Bounds/SubpolyRank/Main.lean#L34):
 
 ```lean
 theorem mainBound : MainBound.{u, v}
@@ -365,7 +367,7 @@ theorem mainBound : MainBound.{u, v}
   the paper's does, and no other.
 - *The logarithms.* `subRate` implements the paper's convention that each logarithm in `H_C` is at
   least one. For `r ≥ e^e` it is the paper's formula exactly (`subRate_eq_paper`); below, the two
-  ways of applying the convention to `ln ln r` agree (`logOne_logOne_eq`). See
+  ways of applying the convention to `ln ln r` agree for `r ≥ 2` (`logOne_logOne_eq`). See
   [The bound](#the-bound-h_c).
 - *The cost of a rectangle.* The statement bounds the mass `μ(A) ν(B)` from below by
   `exp(−H_C(r))`, which says exactly that the mass is positive and the cost is at most `H_C(r)`
@@ -409,7 +411,7 @@ particular, for every fixed `ε > 0`, the communication cost is `o(r^ε)`. The t
 throughout is the ordinary real rank of the given matrix."
 
 **`0/1` matrices.** The theorem for the rank of the `0/1` matrix,
-[Bounds/SubpolyRank/Main.lean](../../CommunicationComplexity/Bounds/SubpolyRank/Main.lean#L39):
+[Bounds/SubpolyRank/Main.lean](../../CommunicationComplexity/Bounds/SubpolyRank/Main.lean#L40):
 
 ```lean
 theorem mainBound_boolMatrix :
@@ -430,12 +432,14 @@ theorem mainBound_boolMatrix :
   takes twice the constant of `mainBound`, using the paper's argument: the rank of the sign matrix
   is at most the `0/1` rank plus one, and `H_C(r + 1) ≤ H_{2C}(r)`.
 - There is no hypothesis `r ≥ 1`. The `0/1` rank is `0` only when `f` is `false` everywhere
-  (`rank_boolMatrix_eq_zero_iff`), and there the bound is `H_C(0) = e^C` (`subRate_zero_one`;
-  `ℓ(0) = 1` uses Lean's `Real.log 0 = 0`, but any value of `ℓ(0) ≥ 1` would give a bound at least
-  as large). So the statement also covers the all-`0` matrix, which the paper's `r ≥ 1` excludes.
+  (`rank_boolMatrix_eq_zero_iff`). Then `D(f) = 0` and the whole matrix is a monochromatic
+  rectangle of mass one, so both conclusions hold with any budget `H ≥ 0` in place of `H_C(0)`
+  (`boolRank_zero_any_budget`). The value `H_C(0)`, which goes through Lean's `Real.log 0 = 0`,
+  therefore does not matter. So the statement also covers the all-`0` matrix, which the paper's
+  `r ≥ 1` excludes.
 
 **`o(r^ε)`.** The cost bound,
-[Bounds/SubpolyRank/Main.lean](../../CommunicationComplexity/Bounds/SubpolyRank/Main.lean#L54):
+[Bounds/SubpolyRank/Main.lean](../../CommunicationComplexity/Bounds/SubpolyRank/Main.lean#L55):
 
 ```lean
 theorem detComplexity_le_mul_rpow {ε : ℝ} (hε : 0 < ε) {δ : ℝ} (hδ : 0 < δ) :
@@ -589,7 +593,7 @@ intermediate results listed above (`check_localInterpBound`, `check_commonRowRep
 page cites:
 `exists_signMatrix_eq`, `isMonoRect_total_iff`, `isMonoRect_total_iff_signMatrix`,
 `one_le_rank_iff_nonempty`, `rank_boolMatrix_eq_zero_iff`, `logOne_logOne_eq`,
-`subRate_eq_paper`, `exp_le_subRate_all`, `subRate_zero_one`, `mass_iff_cost`,
+`subRate_eq_paper`, `exp_le_subRate_all`, `subRate_one_eq`, `boolRank_zero_any_budget`, `mass_iff_cost`,
 `nonempty_of_mass_pos`, `nonempty_of_finDist`, `theorem11_paper_form`,
 `cube_root_bound_for_large_rank`, `rank_unbounded`, `bitsSent_le_depth` and
 `and_protocol_example`.
@@ -609,7 +613,8 @@ git clone https://github.com/troyjlee/communication-complexity.git
 cd communication-complexity
 lake exe cache get        # download prebuilt Mathlib
 lake build CommunicationComplexity.Bounds.SubpolyRank.Main \
-  CommunicationComplexity.Bounds.SubpolyRank.BrouwerBall
+  CommunicationComplexity.Bounds.SubpolyRank.BrouwerBall \
+  CommunicationComplexity.Bounds.SubpolyRank.FeatureForm
 lake env lean papers/Luo26/VerifyHeadlineTheorems.lean
 ```
 

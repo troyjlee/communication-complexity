@@ -63,8 +63,9 @@ All names are in the `CommunicationComplexity` namespace.
 - The subpolynomial rank bound (Luo,
   [2612.02635](https://hexagonmath.org/pdf/2612.02635v1)): one absolute constant `C` such that
   every Boolean matrix whose `±1` form has real rank `r` has a deterministic protocol of cost at
-  most `H_C(r) = exp(C √(log r · log log r))` and, under every product distribution, a
-  monochromatic rectangle of mass at least `exp(−H_C(r))` (`SubpolyRank.mainBound`). The cost is
+  most `H_C(r) = exp(C √(ℓ(r) · ℓ(ℓ(r))))`, where `ℓ(x) = max(1, ln x)` (the paper takes each
+  logarithm to be at least one), and, under every product distribution, a monochromatic
+  rectangle of mass at least `exp(−H_C(r))` (`SubpolyRank.mainBound`). The cost is
   `o(r^ε)` for every `ε > 0` (`SubpolyRank.detComplexity_le_mul_rpow`). The proof includes
   Brouwer's fixed-point theorem for closed balls (`Brouwer.exists_fixedPoint_closedBall`).
 - Deterministic communication against the partition number (Göös–Pitassi–Watson):
@@ -126,8 +127,9 @@ the build on every push. It also compiles
 [`papers/Luo26/VerifyHeadlineTheorems.lean`](papers/Luo26/VerifyHeadlineTheorems.lean), which
 restate each theorem shown in the [Zhang reader](papers/Zha26/README.md), the
 [Song–Zhang reader](papers/SZ26/README.md) and the [Luo reader](papers/Luo26/README.md) word for
-word and prove it by citing the library, so the readers cannot drift from what the library
-proves.
+word and prove it by citing the library, so these restatements cannot drift from what the library
+proves. CI does not compare the Markdown readers with these files: that each Lean block in a
+reader is copied exactly from its source is checked when the reader is written.
 
 Most groups state their targets first, as definitions in an `Interfaces.lean` file (for example
 `NOF.NofDisjRandLowerBound`), and prove them in other files. Theorems such as

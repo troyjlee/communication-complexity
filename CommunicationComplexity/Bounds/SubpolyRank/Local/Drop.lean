@@ -2,12 +2,13 @@ import CommunicationComplexity.Bounds.SubpolyRank.Local.Level
 import CommunicationComplexity.Bounds.SubpolyRank.Local.Steps
 
 /-!
-# The drop of the potential (6.6) (l.1274–1285)
+# The drop of the potential (l.1274–1285), the step towards (6.6)
 
 `dropStep : DropStep`, that is `LevelBound → PotDrop`: the estimate at one level gives the drop
 of the potential `F_i(D) = ∑_{j<l} 2^{-j} tr(J_{i,a_j}^* J_{i,a_j} D⁻¹)` of Luo's §6.3 when the
 anchor `x` is drawn from the coupling (*A Subpolynomial Bound for the Log-Rank Problem*, Hexagon
-2612.02635v1, l.1274–1285; the referee's findings 6.6c, 6.6f, 6.6g and 6.6h).
+2612.02635v1, l.1274–1285; the referee's findings 6.6c, 6.6f, 6.6g and 6.6h). The eligibility
+bound (6.6) follows from it (`Local.elig_step`).
 
 ## Setting
 

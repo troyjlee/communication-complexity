@@ -20,7 +20,7 @@ import CommunicationComplexity.Bounds.SubpolyRank.Local.Cluster
   (the third claim of (6.2): a fit at the points `p_i` bounds the interpolant at
   `z_i = (p_i, R_i/√r)`);
 * `Local.selection` (choosing the anchors, l.1288–1304);
-* `Local.traceIneq` ((6.5)), `Local.levelStep` and `Local.dropStep` (the potential drop (6.6));
+* `Local.traceIneq` ((6.5)), `Local.levelStep` and `Local.dropStep` (the potential drop for (6.6));
 * `Local.tensorRep`, `Local.commutatorBound` and `Local.clusterStep` (the cluster bound (6.3)).
 
 The coupling mass (6.1) (`Local.couplingMass`), the merging of equal rows and the assembly of

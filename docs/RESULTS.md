@@ -597,8 +597,10 @@ Milestones 0–7 are those of the first plan,
     use the cube-root formalization's rectangle, and the library's Nisan–Wigderson theorem
     (`SqrtRank.nisanWigdersonBound`) turns rectangles into a protocol, in place of the paper's
     citation of Lovett's Theorem 1.4.
-  - **`SubpolyRank.localInterpBound`** (Lemma 2.1, §6): local fits of bounded norm at most pairs
-    give a large monochromatic rectangle.
+  - **`SubpolyRank.localInterpBound`** (Lemma 2.1, §6): if every pair `(x, y)` of a set of
+    product mass at least `c > 0` has a fit (2.1) of norm at most `M` at common row points, there
+    is a monochromatic rectangle of cost `O((1 + a)ℓ⁴ + (1 + M²)ℓ³ + ℓ log(1/c))`, with
+    `ℓ = log₂(16 + r² + n₀)`.
   - **`SubpolyRank.commonRowRepr`** (Proposition 2.2, §4): for every column law, common row
     points of norm at most two and parameters with `a, M, ln n₀, ln(1/c) ≤ k^C`, such that every
     row has a set of columns of mass at least `c` carrying fits of norm at most `M`. The proof
@@ -611,7 +613,8 @@ Milestones 0–7 are those of the first plan,
   - **`Brouwer.exists_fixedPoint_closedBall`** and
     **`Brouwer.exists_fixedPoint_closedBall_of_normedSpace`**: Brouwer's fixed-point theorem for
     closed balls of finite-dimensional real inner product and normed spaces, proved analytically
-    (Mathlib has none); `SubpolyRank.brouwerBall` is the form §4.4 uses.
+    (Mathlib has none). The construction of §4.4 uses the normed-space form, on a product space
+    (`Construct/Append/Fixed.lean`); `SubpolyRank.brouwerBall` is the pinned Euclidean form.
   - Not formalized: Corollary 1.2 (Fourier sparsity and parity decision trees), which needs
     Hatami–Hosseini–Lovett's Theorem I.2, and Proposition 7.1 (an example showing the dimension
     condition of Lemma 4.1 is necessary up to a constant).

@@ -6,8 +6,9 @@ import CommunicationComplexity.Bounds.SubpolyRank.CommonRowRepr
 
 J. Luo, *A Subpolynomial Bound for the Log-Rank Problem* (Hexagon 2612.02635v1), Theorem 1.1:
 one absolute constant `C > 0` such that every total Boolean function whose sign matrix has real
-rank `r` has a deterministic protocol of cost at most `H_C(r) = exp(C √(ln r · ln ln r))`, and
-under every product distribution a monochromatic rectangle of cost at most `H_C(r)`.
+rank `r` has a deterministic protocol of cost at most `H_C(r) = exp(C √(ℓ(r) · ℓ(ℓ(r))))`, with
+`ℓ(x) = max(1, ln x)` (the paper takes each logarithm to be at least one; `subRate`), and under
+every product distribution a monochromatic rectangle of cost at most `H_C(r)`.
 
 * `mainBound : MainBound`: Theorem 1.1 as pinned in `Interfaces.lean`, from Lemma 2.1
   (`localInterpBound`, `LocalInterp.lean`) and Proposition 2.2 (`commonRowRepr`,
