@@ -162,6 +162,12 @@ import CommunicationComplexity.ApproxDegree.WeakDuality
 import CommunicationComplexity.ApproxDegree.Upper
 import CommunicationComplexity.ApproxDegree.Bridge
 import CommunicationComplexity.ApproxDegree.OrWitness
+import CommunicationComplexity.ApproxDegree.BestApprox
+import CommunicationComplexity.ApproxDegree.Alternation
+import CommunicationComplexity.ApproxDegree.PropExact
+import CommunicationComplexity.ApproxDegree.Sharp
+import CommunicationComplexity.ApproxDegree.SharpPhase
+import CommunicationComplexity.ApproxDegree.CubeReduction
 import CommunicationComplexity.NOF.OrWitness
 import CommunicationComplexity.NOF.GIP
 import CommunicationComplexity.NOF.CubeBound

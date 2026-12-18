@@ -9,16 +9,18 @@ names below are in `CommunicationComplexity.ArthurMerlin` unless noted.
   `eventually_hard_family` rules out each fixed polylogarithmic MA budget
   at every sufficiently large input length.
 * [`total_separation`](../../CommunicationComplexity/ArthurMerlin/Separation.lean)
-  gives a function for every $N\ge 2^{1704}$ bits per party. AM has perfect
+  gives a function for every $N\ge 2^{1524}$ bits per party. AM has perfect
   completeness, soundness error at most $1/4$ and certificate length at most
   $3\lceil\log_2 N\rceil$. Every MA protocol of error at most $1/3$ with $a$
   proof bits and $c$ communication bits satisfies
-  $N<(1024(a+c+2))^{36}$. Thus $a+c>N^{1/36}/1024-2$.
+  $N<(256(a+c+2))^{36}$. Thus $a+c>N^{1/36}/256-2$.
 * In the same file, `total_discrepancy` retains the distribution on the
   final inputs. Its rectangle discrepancy is at most $2^{-d}$ with
-  $N<2^{300}d^{18}$. The resulting `total_product_bound` gives
-  $N<2^{300}(13(a+1)(c+1))^{18}$. In particular, if the proof has constant
+  $N<2^{228}d^{18}$. The resulting `total_product_bound` gives
+  $N<2^{228}(13(a+1)(c+1))^{18}$. In particular, if the proof has constant
   length, the verification alone costs $\Omega(N^{1/18})$ bits.
+* `total_bounds` states all of the above for a single function: the AM
+  protocol, the discrepancy bound and both MA bounds.
 * [`Rows.Certificate.finite_bounds`](../../CommunicationComplexity/ArthurMerlin/Construction.lean)
   gives the bound before choosing the parameters. Its hypotheses are purely
   numerical.
@@ -62,7 +64,7 @@ The transcript must have three properties.
 For a positive index width $M$ and a bit length $N$, assume
 
 $$
- k\ge(1285D)^2,\qquad
+ k\ge512D^2,\qquad
  m\ge D\lceil\log_2(l+1)\rceil+d+1,\qquad
  (d+2)M\ge12l,\qquad N\ge Ml .
 $$
@@ -86,7 +88,7 @@ yes inputs for which its particular proof is unsuitable.
 | --- | --- |
 | Basic, Discrepancy | The two quantifier orders, fixed-proof amplification, and the discrepancy lower bound for MA |
 | Totalization, Rows | Certify a violation or a one in a uniformly sampled row |
-| RowLaws, ProductRows | Split the existing dual witness for OR at error $255/512$, take independent rows, and bound the no tail by $2^{-m}$ |
+| RowLaws, ProductRows | Split the dual witness for OR at error $255/512$, of degree $\lfloor\sqrt{k/512}\rfloor$ (`ApproxDegree.exists_dualWitness_OR_sqrt`), take independent rows, and bound the no tail by $2^{-m}$ |
 | Transcript, Simulation | Bound each signed parity correlation by that tail. A permutation coupling gives a bounded simulator |
 | LowDegree, IndexLift | Remove low-degree Walsh coefficients in $\ell_1$ and apply the one-pointer instance of the library's pattern-tensor theorem |
 | Reduction, Bitstrings | Bound the number of small supports by $(l+1)^D$ and encode the two alphabets on equal-length strings |
@@ -164,16 +166,16 @@ $$
 
 [Sizes](../../CommunicationComplexity/ArthurMerlin/Sizes.lean) and
 [Separation](../../CommunicationComplexity/ArthurMerlin/Separation.lean)
-choose $b=2^p$ with $p=\lfloor(\lfloor\log_2 N\rfloor-192)/108\rfloor\ge14$,
+choose $b=2^p$ with $p=\lfloor(\lfloor\log_2 N\rfloor-120)/108\rfloor\ge13$,
 and take
 
 $$
- d=b^6,\quad m=b^7,\quad k=2^{26}b^{12},\quad
- t=16b^6,\quad M=2^{98}b^{51}.
+ d=b^6,\quad m=b^7,\quad k=2^{15}b^{12},\quad
+ t=16b^6,\quad M=2^{62}b^{51}.
 $$
 
-Both $l$ and $s$ are at most $2^{94}b^{57}$. This yields
-$Ml\le 2^{192}b^{108}\le N<2^{300}b^{108}$ and $sM^4+kM\le N^3$.
+Both $l$ and $s$ are at most $2^{58}b^{57}$. This yields
+$Ml\le 2^{120}b^{108}\le N<2^{228}b^{108}$ and $sM^4+kM\le N^3$.
 Combining the upper bound on $N$ with $4b^6\le 13(a+c+2)^2$ gives
 the claimed exponent. The large threshold makes the row inequality
 and padding uniform over all larger lengths.

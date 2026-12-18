@@ -42,7 +42,7 @@ the AM and MA bounds on the same total function for every feasible size. -/
 theorem finite_bounds {N m k t d M : ℕ} (hm : 0 < m) (hk : 0 < k)
     (ht : 2 * (2 * (d + 2)) < t) (hM : 0 < M)
     (hn : M * bits m k t ≤ N) (hsize : 12 * bits m k t ≤ (d + 2) * M)
-    (hwidth : (1285 * (2 * (d + 2))) ^ 2 ≤ k)
+    (hwidth : 512 * (2 * (d + 2)) ^ 2 ≤ k)
     (hrows : 2 * (d + 2) * Nat.clog 2 (bits m k t + 1) + (d + 1) ≤ m) :
     ∃ F : (Fin N → Bool) → (Fin N → Bool) → Bool,
       HasAMProtocol (Problem.total F) 0 (1 / 4) (Nat.clog 2 (checks m k t * M ^ 4 + k * M)) ∧

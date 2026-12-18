@@ -100,7 +100,7 @@ theorem Layout.binary_bounds_of_probes {s q M d N : ℕ} [NeZero m]
     {run : Data m k → Coins W J I G n → Fin l → Bool}
     (hM : 0 < M) (hn : M * l ≤ N)
     (hsize : 12 * l ≤ (d + 2) * M)
-    (hwidth : (1285 * (2 * (d + 2))) ^ 2 ≤ k)
+    (hwidth : 512 * (2 * (d + 2)) ^ 2 ≤ k)
     (hrows : 2 * (d + 2) * Nat.clog 2 (l + 1) + (d + 1) ≤ m)
     (hL : L.Sound)
     (hr : ∀ u, promise u → ∀ r, L.bad (run u r) = false ∧ L.data (run u r) = u)

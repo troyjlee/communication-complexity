@@ -69,11 +69,11 @@ distribution only uses honest proofs on promised data, so this bound needs no
 soundness assumption on other transcripts. -/
 theorem Layout.exists_discBound [NeZero m] (hM : 0 < M)
     (hsize : 12 * l ≤ (d + 2) * M)
-    (hwidth : (1285 * (2 * (d + 2))) ^ 2 ≤ k)
+    (hwidth : 512 * (2 * (d + 2)) ^ 2 ≤ k)
     (hrows : 2 * (d + 2) * Nat.clog 2 (l + 1) + (d + 1) ≤ m)
     (he : L.Honest E) (hp : Private E (2 * (d + 2))) :
     ∃ ν, DiscBound (L.indexProblem M) ν ((2 : ℝ) ^ d)⁻¹ := by
-  obtain ⟨R⟩ := exists_rowLaws ((by positivity : 0 < (1285 * (2 * (d + 2))) ^ 2).trans_le
+  obtain ⟨R⟩ := exists_rowLaws ((by positivity : 0 < 512 * (2 * (d + 2)) ^ 2).trans_le
     hwidth) hwidth
   let μ := (balanced (R.yes.pi m) (R.no.pi m)).mix E
   refine ⟨distribution hM μ, discBound_of_lowMass (f := L.answer) hM hsize ?_⟩
@@ -84,7 +84,7 @@ theorem Layout.exists_discBound [NeZero m] (hM : 0 < M)
 uses `m` seeds. MA may use arbitrary public randomness and an interactive verifier. -/
 theorem Layout.bounds [NeZero m] (hM : 0 < M)
     (hsize : 12 * l ≤ (d + 2) * M)
-    (hwidth : (1285 * (2 * (d + 2))) ^ 2 ≤ k)
+    (hwidth : 512 * (2 * (d + 2)) ^ 2 ≤ k)
     (hrows : 2 * (d + 2) * Nat.clog 2 (l + 1) + (d + 1) ≤ m)
     (hL : L.Sound) (he : L.Honest E) (hp : Private E (2 * (d + 2))) :
     HasAMCover (L.indexProblem M) 0 (1 / 4) m (s * M ^ q + k * M) ∧

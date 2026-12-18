@@ -65,25 +65,25 @@ theorem eventually_hard_family :
       (∀ᶠ N in atTop, HasAMProtocol (Problem.total (F N)) 0 (1 / 4) (3 * Nat.clog 2 N)) ∧
       ∀ C k : ℕ, ∀ᶠ N in atTop, ∀ a c, HasMAProtocol (Problem.total (F N)) (1 / 3) a c →
         C * Nat.clog 2 N ^ k < a + c := by
-  have hex (N : ℕ) : ∃ f : (Fin N → Bool) → (Fin N → Bool) → Bool, 2 ^ 1704 ≤ N →
+  have hex (N : ℕ) : ∃ f : (Fin N → Bool) → (Fin N → Bool) → Bool, 2 ^ 1524 ≤ N →
       HasAMProtocol (Problem.total f) 0 (1 / 4) (3 * Nat.clog 2 N) ∧
       ∀ a c, HasMAProtocol (Problem.total f) (1 / 3) a c →
-        N < (1024 * (a + c + 2)) ^ 36 := by
-    by_cases hn : 2 ^ 1704 ≤ N
+        N < (256 * (a + c + 2)) ^ 36 := by
+    by_cases hn : 2 ^ 1524 ≤ N
     · obtain ⟨f, hf⟩ := total_separation hn
       exact ⟨f, fun _ => hf⟩
     · exact ⟨fun _ _ => false, fun h => (hn h).elim⟩
   choose F hF using hex
   refine ⟨F, (eventually_ge_atTop _).mono (fun N hN => (hF N hN).1), fun C k => ?_⟩
-  filter_upwards [eventually_ge_atTop (2 ^ 1704), eventually_gt_atTop 1,
-    eventually_polylog_lt ((1024 * (C + 2)) ^ 36) (k * 36)] with N hN hN' hsmall
+  filter_upwards [eventually_ge_atTop (2 ^ 1524), eventually_gt_atTop 1,
+    eventually_polylog_lt ((256 * (C + 2)) ^ 36) (k * 36)] with N hN hN' hsmall
   intro a c h
   by_contra! hcost
   have hlog : 1 ≤ Nat.clog 2 N ^ k := Nat.one_le_pow _ _ (Nat.clog_pos Nat.one_lt_two hN')
   have hupper : a + c + 2 ≤ (C + 2) * Nat.clog 2 N ^ k := by rw [add_mul]; omega
   refine (lt_irrefl N) (((hF N hN).2 a c h).trans_le ?_)
   calc
-    _ ≤ (1024 * ((C + 2) * Nat.clog 2 N ^ k)) ^ 36 :=
+    _ ≤ (256 * ((C + 2) * Nat.clog 2 N ^ k)) ^ 36 :=
       Nat.pow_le_pow_left (Nat.mul_le_mul_left _ hupper) _
     _ ≤ N := by rw [← mul_assoc, mul_pow, ← pow_mul]; exact hsmall.le
 

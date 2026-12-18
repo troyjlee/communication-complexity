@@ -99,8 +99,8 @@ planar graphs.
 Lean `v4.35.0-rc2` and Mathlib, pinned to commit `0653561` in [`lean-toolchain`](lean-toolchain),
 [`lakefile.toml`](lakefile.toml) and [`lake-manifest.json`](lake-manifest.json). There are no
 other dependencies. The modules in `CommunicationComplexity/ApproxDegree/` are ported from the
-author's approximate-degree library [`approx-degree-or`](https://github.com/troyjlee/approx-degree-or) (version 0.1.0) and adapted to
-this toolchain; each records its source file.
+author's approximate-degree library [`approx-degree-or`](https://github.com/troyjlee/approx-degree-or) (version 0.1.0; `CubeReduction.lean` from
+version 0.2.0) and adapted to this toolchain; each records its source file.
 
 ## Build
 

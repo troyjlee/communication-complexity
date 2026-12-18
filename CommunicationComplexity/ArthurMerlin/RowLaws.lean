@@ -1,5 +1,6 @@
 import CommunicationComplexity.ArthurMerlin.Transcript
 import CommunicationComplexity.NOF.OrWitness
+import CommunicationComplexity.ApproxDegree.CubeReduction
 
 /-!
 # Matching row distributions from the dual witness for OR
@@ -117,15 +118,16 @@ private theorem rowLaws_of_dual {d : ℕ} (hd : D ≤ d)
         ring
       _ = 0 := by rw [ho, mul_zero]
 
-/-- A quadratic row width suffices for exact matching on `D` positions. -/
-theorem exists_rowLaws (hk : 1 ≤ k) (hwidth : (1285 * D) ^ 2 ≤ k) :
+/-- A quadratic row width suffices for exact matching on `D` positions: the dual witness
+of `exists_dualWitness_OR_sqrt` at error `255/512` has degree `⌊√(k/512)⌋`. -/
+theorem exists_rowLaws (hk : 1 ≤ k) (hwidth : 512 * D ^ 2 ≤ k) :
     Nonempty (RowLaws k D) := by
-  obtain ⟨W⟩ := NOF.orDualWitness k (255 / 512) hk (by norm_num) (by norm_num)
+  obtain ⟨W⟩ := exists_dualWitness_OR_sqrt k hk (255 / 512) (by norm_num) (by norm_num)
   refine rowLaws_of_dual ?_ W
   apply Nat.le_floor
-  have h : 1285 * (D : ℝ) ≤ Real.sqrt k := by
-    rw [Real.le_sqrt (by positivity) (by positivity)]
-    exact_mod_cast hwidth
+  have hc : (1 - 2 * (255 / 512 : ℝ)) / 2 = 1 / 512 := by norm_num
+  have h : (512 : ℝ) * (D : ℝ) ^ 2 ≤ k := by exact_mod_cast hwidth
+  rw [hc, ← Real.sqrt_mul (by norm_num), Real.le_sqrt (by positivity) (by positivity)]
   linarith
 
 end CommunicationComplexity.ArthurMerlin.Rows
