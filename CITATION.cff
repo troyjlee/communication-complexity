@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use this library, please cite it using this metadata and the release or commit used."
 title: "Communication complexity in Lean"
 type: software
-version: 0.3.0
-doi: 10.5281/zenodo.25320485
-date-released: 2026-12-17
+version: 0.4.0
+doi: 10.5281/zenodo.25091158
+date-released: 2026-12-18
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.25320485
-    description: "Version 0.3.0, archived on Zenodo"
   - type: doi
     value: 10.5281/zenodo.25091158
     description: "Concept DOI: resolves to the latest version"
+  - type: doi
+    value: 10.5281/zenodo.25320485
+    description: "Version 0.3.0, archived on Zenodo"
 authors:
   - family-names: Lee
     given-names: Troy
@@ -39,4 +39,7 @@ abstract: >-
   subpolynomial bound exp(O(√(log r · log log r))) on the deterministic
   communication complexity of a Boolean matrix of real rank r, and lower
   bounds for multiparty disjointness, including Sherstov's Ω(√n/(k 2^k))
-  bound for randomized protocols.
+  bound for randomized protocols. On total Boolean functions it separates AM
+  from MA, and SBP from MA and from QMA, with explicit constants, and shows
+  that SBP query and communication complexity are not closed under
+  intersection.

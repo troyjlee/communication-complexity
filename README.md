@@ -73,6 +73,25 @@ All names are in the `CommunicationComplexity` namespace.
   `Partition.gpwTheorem2`), with the Raz–McKenzie simulation theorem
   (`Partition.simulationTheorem`).
 
+**Arthur–Merlin, SBP and QMA on total functions.** Separations of communication classes on
+total Boolean functions of two `N`-bit strings, with explicit constants; `B = ⌈log₂ N⌉`. The
+plans `AM_TOTAL_PLAN.md` and `SBP_*_PLAN.md` in [`docs/plans/`](docs/plans/) give the models.
+
+- AM versus MA: a family of total functions in AM and outside MA
+  (`ArthurMerlin.exists_inAM_not_inMA`). For every `N ≥ 2^1524` there is one with AM
+  certificates of `3B` bits, perfect completeness and soundness error `1/4`, while every MA
+  protocol of error `1/3` with `a` proof bits and `c` bits of communication has
+  `N < (256(a + c + 2))^36` (`ArthurMerlin.total_separation`). The proof uses an explicit dual
+  polynomial for OR on the cube, ported from
+  [`approx-degree-or`](https://github.com/troyjlee/approx-degree-or).
+- SBP: query and communication SBP are not closed under intersection for total functions
+  (`SBP.not_closed_under_intersection`, `SBP.communication_not_closed_under_intersection`), and a
+  family in SBP is outside MA (`SBP.exists_inSBP_not_inMA`).
+- SBP versus QMA: a family of total functions in SBP and outside QMA
+  (`QMA.exists_inSBP_not_inQMA`). For every `N ≥ 2^256` there is one with SBP cost `26B` for
+  which every QMA verifier with `a` proof qubits and `c` qubits of communication has
+  `N < (2^35(a + c + 1))^4 B^2` (`QMA.weight_communication_bounds`).
+
 **Number on the forehead.** `k` players each see every input but their own and write on a shared
 blackboard.
 

@@ -748,6 +748,30 @@ Milestones 0–7 are those of the first plan,
   - `partitionTargets` collects the seven targets of `Partition/Interfaces.lean`, without
     hypotheses.
 
+- **Total functions: AM, SBP and QMA** ([AM](plans/AM_TOTAL_PLAN.md),
+  [SBP query](plans/SBP_QUERY_PLAN.md), [SBP communication](plans/SBP_COMMUNICATION_PLAN.md),
+  [weight encoding](plans/SBP_WEIGHT_PLAN.md), [QMA](plans/SBP_QMA_PLAN.md)). Functions take two
+  `N`-bit strings, and `B = ⌈log₂ N⌉`.
+  - **AM versus MA**: `ArthurMerlin.exists_inAM_not_inMA`, one family in AM and outside MA.
+    `ArthurMerlin.total_separation`: for `N ≥ 2^1524`, AM certificates of `3B` bits with perfect
+    completeness and soundness error `1/4`, and every MA protocol of error `1/3` with `a` proof
+    bits and `c` bits of communication has `N < (256(a + c + 2))^36`;
+    `ArthurMerlin.total_product_bound`: `N < 2^228 (13(a + 1)(c + 1))^18`.
+    `ArthurMerlin.total_separation_verifier` and `ArthurMerlin.inAM_iff_verifier` restate AM with
+    interactive verifiers.
+  - **SBP query complexity**: `SBP.not_closed_under_intersection`.
+    `SBP.Counting.total_separation`: for `N ≥ 224 · 8^11`, four queries at threshold at least
+    `1/(2N)`, and depth `c` for the AND of two copies only if `N < (64c)^11`.
+    `SBP.Weight.query_bounds`: for `N ≥ 2^256`, six queries, and `N < (2^20 c)^2 B^3`.
+  - **SBP communication**: `SBP.communication_not_closed_under_intersection` and
+    `SBP.exists_inSBP_not_inMA`. `SBP.communication_separation`: for `N ≥ 2^465`, SBP cost `6B`,
+    cost `k` on two copies only if `N < (64k)^55`, and MA only if `N < (4736(a + 1)(c + 1))^55`.
+  - **SBP versus QMA**: `QMA.exists_inSBP_not_inQMA`. `QMA.weight_communication_bounds`: for
+    `N ≥ 2^256`, SBP cost `26B` and `N < (2^35(a + c + 1))^4 B^2` for every QMA verifier with `a`
+    proof qubits and `c` qubits of communication. `QMA.communication_bounds`: for `N ≥ 2^800`,
+    SBP cost `18B` and `N B^10 < (2^28(a + c + 1))^22`. The lower bounds hold for an expanded
+    verifier model that contains every fixed-schedule protocol (`QMA.Run.protocol`,
+    `QMA.Run.protocol_flip`).
 - **Number on the forehead** ([plan](plans/NOF_PLAN.md)): `k` players, where player `i` sees every
   input except its own `x_i`, and writes on a shared blackboard (`NOF/`, after Lee and
   Shraibman, Chapters 8–9).

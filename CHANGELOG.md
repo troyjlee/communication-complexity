@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.4.0 (2026-12-18)
+
+Separations of communication classes on total Boolean functions, with explicit constants. The
+functions take two `N`-bit strings, and `B = ⌈log₂ N⌉`. The plans
+[`AM_TOTAL_PLAN.md`](docs/plans/AM_TOTAL_PLAN.md),
+[`SBP_QUERY_PLAN.md`](docs/plans/SBP_QUERY_PLAN.md),
+[`SBP_COMMUNICATION_PLAN.md`](docs/plans/SBP_COMMUNICATION_PLAN.md),
+[`SBP_WEIGHT_PLAN.md`](docs/plans/SBP_WEIGHT_PLAN.md) and
+[`SBP_QMA_PLAN.md`](docs/plans/SBP_QMA_PLAN.md) give the models and the proofs.
+
+- AM versus MA: a family of total functions in AM and outside MA
+  (`ArthurMerlin.exists_inAM_not_inMA`). For every `N ≥ 2^1524`, `ArthurMerlin.total_separation`
+  gives a total function with AM certificates of `3B` bits, perfect completeness and soundness
+  error `1/4`, while every MA protocol of error `1/3` with `a` proof bits and `c` bits of
+  communication has `N < (256(a + c + 2))^36`; `ArthurMerlin.total_product_bound` gives
+  `N < 2^228 (13(a + 1)(c + 1))^18`. `ArthurMerlin.total_separation_verifier` and
+  `ArthurMerlin.inAM_iff_verifier` give the same class with interactive verifiers.
+- SBP query complexity is not closed under intersection for total functions
+  (`SBP.not_closed_under_intersection`). For every `N ≥ 224 · 8^11`,
+  `SBP.Counting.total_separation` gives a function with four queries at threshold at least
+  `1/(2N)`, whose AND on two copies needs depth `c` with `N < (64c)^11`; with a private encoding
+  of the weight, `SBP.Weight.query_bounds` gives six queries and `N < (2^20 c)^2 B^3` for every
+  `N ≥ 2^256`.
+- SBP communication is not closed under intersection either
+  (`SBP.communication_not_closed_under_intersection`), and a family in SBP is outside MA
+  (`SBP.exists_inSBP_not_inMA`). For every `N ≥ 2^465`, `SBP.communication_separation` gives SBP
+  cost `6B`, cost `k` on two copies only if `N < (64k)^55`, and MA only if
+  `N < (4736(a + 1)(c + 1))^55`.
+- SBP versus QMA: a family of total functions in SBP and outside QMA
+  (`QMA.exists_inSBP_not_inQMA`). For every `N ≥ 2^256`, `QMA.weight_communication_bounds` gives
+  SBP cost `26B` while every QMA verifier with `a` proof qubits and `c` qubits of communication
+  has `N < (2^35(a + c + 1))^4 B^2`; for every `N ≥ 2^800`, `QMA.communication_bounds` gives SBP
+  cost `18B` and `N B^10 < (2^28(a + c + 1))^22`. The lower bounds hold for an expanded verifier
+  model that contains every fixed-schedule QMA protocol (`QMA.Run.protocol`,
+  `QMA.Run.protocol_flip`).
+- `ApproxDegree/` gains six modules ported from
+  [`approx-degree-or`](https://github.com/troyjlee/approx-degree-or): the alternation theorem,
+  best approximations and the explicit Chebyshev bounds from version 0.1.0, and the reduction to
+  the Boolean cube from version 0.2.0, whose dual witness for OR
+  (`ApproxDegree.exists_dualWitness_OR_sqrt`) the AM separation uses.
+- New axiom checks in `CommunicationComplexityChecks/`: `ArthurMerlin.lean`, `SBP.lean`,
+  `Weight.lean`, `QMA.lean` and `ApproxDegreeCube.lean`.
+
 ## 0.3.0 (2026-12-17)
 
 Luo's subpolynomial log-rank bound ([*A Subpolynomial Bound for the Log-Rank
