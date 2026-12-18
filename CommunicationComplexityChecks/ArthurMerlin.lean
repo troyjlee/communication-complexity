@@ -128,6 +128,9 @@ end CommunicationComplexityChecks.ArthurMerlin
 /-- info: 'CommunicationComplexity.ArthurMerlin.total_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.ArthurMerlin.total_separation
 
+/-- info: 'CommunicationComplexity.ArthurMerlin.total_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.ArthurMerlin.total_bounds
+
 /-- info: 'CommunicationComplexity.ArthurMerlin.eventually_hard_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms CommunicationComplexity.ArthurMerlin.eventually_hard_family
 

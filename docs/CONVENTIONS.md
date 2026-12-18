@@ -458,7 +458,8 @@ not yet implemented.
   Asymptotic targets quantify their constants existentially (`NofDisjLowerBound`,
   `ExactNUpperBound`).
 - **Approximate degree.** `ApproxDegree/` holds material ported from the approximate-degree
-  library [`approx-degree-or`](https://github.com/troyjlee/approx-degree-or) (version 0.1.0). Each module records its source
+  library [`approx-degree-or`](https://github.com/troyjlee/approx-degree-or) (version 0.1.0, and version 0.2.0 for
+  `CubeReduction.lean`). Each module records its source
   file. It is copied and adapted to the pinned toolchain, never imported as a Lake
   dependency. It does not mention communication.
 

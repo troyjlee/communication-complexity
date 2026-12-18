@@ -8,6 +8,8 @@ import CommunicationComplexity.ArthurMerlin.Verifier
   sufficiently large number of input bits per party.
 * `ArthurMerlin.total_discrepancy` and `ArthurMerlin.total_product_bound`
   preserve the discrepancy estimate and asymmetric MA bound on bit strings.
+* `ArthurMerlin.total_bounds` states the AM protocol, the discrepancy estimate
+  and both MA bounds for a single function.
 * `ArthurMerlin.inAM_iff_verifier` and `ArthurMerlin.total_separation_verifier`
   express the result with interactive verification for both classes.
 * `HasMAProtocol.cost_of_discrepancy` bounds the product of the proof and

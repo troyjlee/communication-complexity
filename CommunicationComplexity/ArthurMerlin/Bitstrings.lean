@@ -98,7 +98,7 @@ theorem Layout.binary_bounds {m k l s q M d : ℕ} [NeZero m]
     {L : Layout (Fin l) m k s q} {E : Encoder m k l}
     (hM : 0 < M) (hn : M * l ≤ n)
     (hsize : 12 * l ≤ (d + 2) * M)
-    (hwidth : (1285 * (2 * (d + 2))) ^ 2 ≤ k)
+    (hwidth : 512 * (2 * (d + 2)) ^ 2 ≤ k)
     (hrows : 2 * (d + 2) * Nat.clog 2 (l + 1) + (d + 1) ≤ m)
     (hL : L.Sound) (he : L.Honest E) (hp : Private E (2 * (d + 2))) :
     ∃ F : (Fin n → Bool) → (Fin n → Bool) → Bool,

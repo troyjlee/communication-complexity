@@ -79,11 +79,11 @@ open Filter
 
 /-- The total separation holds when both proofs are bit strings and both
 verifiers are interactive public-output protocols. -/
-theorem total_separation_verifier {N : ℕ} (hN : 2 ^ 1704 ≤ N) :
+theorem total_separation_verifier {N : ℕ} (hN : 2 ^ 1524 ≤ N) :
     ∃ F : (Fin N → Bool) → (Fin N → Bool) → Bool,
       HasAMVerifier (Problem.total F) 0 (1 / 4) (3 * Nat.clog 2 N) 2 ∧
       ∀ a c, HasMAProtocol (Problem.total F) (1 / 3) a c →
-        N < (1024 * (a + c + 2)) ^ 36 := by
+        N < (256 * (a + c + 2)) ^ 36 := by
   obtain ⟨F, ham, hma⟩ := total_separation hN
   exact ⟨F, ham.verifier, hma⟩
 
